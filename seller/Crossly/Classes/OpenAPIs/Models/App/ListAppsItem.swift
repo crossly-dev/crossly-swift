@@ -51,14 +51,14 @@ public struct ListAppsItem: Codable, JSONEncodable, Hashable {
     public var supportUrl: String?
     public var privacyUrl: String?
     public var termsUrl: String?
-    public var docsLinks: [ListAppsItemDocsLinks]
+    public var docsLinks: [LabelUrl]
     /** Live connections (grants not revoked). */
     public var installCount: Double
     public var listedAt: String?
     /** The canonical profile path, e.g. `/seller-apps/labelbot`. */
     public var profilePath: String
 
-    public init(clientId: String, slug: String? = nil, name: String, tagline: String? = nil, description: String? = nil, longDescription: String? = nil, category: String? = nil, audience: Audience, logoUrl: String? = nil, bannerUrl: String? = nil, screenshots: [String], demoVideoUrl: String? = nil, verified: Bool, featured: Bool, developerName: String? = nil, scopes: [String], capabilities: [ListAppsItemCapabilities], monetization: String, revShareBps: Double? = nil, revShareCapCents: Double? = nil, revShareMinOrderCents: Double? = nil, revShareSummary: String? = nil, pricingNote: String? = nil, homepageUrl: String? = nil, installUrl: String? = nil, supportEmail: String? = nil, supportUrl: String? = nil, privacyUrl: String? = nil, termsUrl: String? = nil, docsLinks: [ListAppsItemDocsLinks], installCount: Double, listedAt: String? = nil, profilePath: String) {
+    public init(clientId: String, slug: String? = nil, name: String, tagline: String? = nil, description: String? = nil, longDescription: String? = nil, category: String? = nil, audience: Audience, logoUrl: String? = nil, bannerUrl: String? = nil, screenshots: [String], demoVideoUrl: String? = nil, verified: Bool, featured: Bool, developerName: String? = nil, scopes: [String], capabilities: [ListAppsItemCapabilities], monetization: String, revShareBps: Double? = nil, revShareCapCents: Double? = nil, revShareMinOrderCents: Double? = nil, revShareSummary: String? = nil, pricingNote: String? = nil, homepageUrl: String? = nil, installUrl: String? = nil, supportEmail: String? = nil, supportUrl: String? = nil, privacyUrl: String? = nil, termsUrl: String? = nil, docsLinks: [LabelUrl], installCount: Double, listedAt: String? = nil, profilePath: String) {
         self.clientId = clientId
         self.slug = slug
         self.name = name

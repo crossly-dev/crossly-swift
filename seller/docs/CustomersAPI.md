@@ -13,7 +13,9 @@ Method | HTTP request | Description
 [**createLoyaltyAirdropSubmit**](CustomersAPI.md#createloyaltyairdropsubmit) | **POST** /v1/loyalty/airdrops/{id}/submit | Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
 [**createLoyaltyProgramInvite**](CustomersAPI.md#createloyaltyprograminvite) | **POST** /v1/loyalty/program/invite | Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
 [**createLoyaltyProgramMemberOverride**](CustomersAPI.md#createloyaltyprogrammemberoverride) | **POST** /v1/loyalty/program/members/{id}/override | Pin a member to a tier (tierId null clears the pin), with a reason.
+[**createLoyaltyProgramMemberPoint**](CustomersAPI.md#createloyaltyprogrammemberpoint) | **POST** /v1/loyalty/program/members/{id}/points | Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
 [**createLoyaltyTier**](CustomersAPI.md#createloyaltytier) | **POST** /v1/loyalty/tiers | Add a tier: name, look, threshold and typed perks (% off, free shipping, early access, members-only listings, wholesale access, token gates, airdrops, Bucks, World items, event tickets, …).
+[**deleteLoyaltyReward**](CustomersAPI.md#deleteloyaltyreward) | **DELETE** /v1/loyalty/rewards/{rewardId} | Take a reward off the shelf. Perks already redeemed stay with their buyers.
 [**deleteLoyaltyTier**](CustomersAPI.md#deleteloyaltytier) | **DELETE** /v1/loyalty/tiers/{id} | Delete a tier; its members are re-evaluated.
 [**getCustomer**](CustomersAPI.md#getcustomer) | **GET** /v1/customers/{handle} | Get one customer: recent 50 orders, buyer profiles per platform, and stats over all of their orders.
 [**getCustomerNote**](CustomersAPI.md#getcustomernote) | **GET** /v1/customers/{handle}/notes | Your private notes on a customer (empty when none). Works before their first order.
@@ -25,16 +27,20 @@ Method | HTTP request | Description
 [**listLoyaltyAirdrops**](CustomersAPI.md#listloyaltyairdrops) | **GET** /v1/loyalty/airdrops | NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
 [**listLoyaltyMembers**](CustomersAPI.md#listloyaltymembers) | **GET** /v1/loyalty/members | Your loyalty club’s members, by spend with you.
 [**listLoyaltyProgramInviteCandidates**](CustomersAPI.md#listloyaltyprograminvitecandidates) | **GET** /v1/loyalty/program/invite-candidates | Crossly buyers who bought from you and are not loyalty members yet (q searches by name): who you can invite.
+[**listLoyaltyProgramMemberPoints**](CustomersAPI.md#listloyaltyprogrammemberpoints) | **GET** /v1/loyalty/program/members/{id}/points | A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
 [**listLoyaltyProgramMembers**](CustomersAPI.md#listloyaltyprogrammembers) | **GET** /v1/loyalty/program/members | Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
+[**listLoyaltyRewards**](CustomersAPI.md#listloyaltyrewards) | **GET** /v1/loyalty/rewards | Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
 [**updateCustomerNote**](CustomersAPI.md#updatecustomernote) | **PUT** /v1/customers/{handle}/notes | Save your private notes on a customer (an empty string clears them).
 [**updateLoyaltyClub**](CustomersAPI.md#updateloyaltyclub) | **PUT** /v1/loyalty/club | Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
 [**updateLoyaltyProgram**](CustomersAPI.md#updateloyaltyprogram) | **PUT** /v1/loyalty/program | Create or update your loyalty program settings.
+[**updateLoyaltyReward**](CustomersAPI.md#updateloyaltyreward) | **PUT** /v1/loyalty/rewards | Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+[**updateLoyaltyRewardByRewardId**](CustomersAPI.md#updateloyaltyrewardbyrewardid) | **PUT** /v1/loyalty/rewards/{rewardId} | Add a reward to the shelf, or replace the one with this id.
 [**updateLoyaltyTier**](CustomersAPI.md#updateloyaltytier) | **PUT** /v1/loyalty/tiers/{id} | Replace a tier. Members holding it get the edited perks.
 
 
 # **createCustomerBulkDelete**
 ```swift
-    open class func createCustomerBulkDelete(completion: @escaping (_ data: CreateCustomerBulkDeleteResponse?, _ error: Error?) -> Void)
+    open class func createCustomerBulkDelete(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest, completion: @escaping (_ data: CreateCustomerBulkDeleteResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk blocklist customer handles.
@@ -44,9 +50,10 @@ Bulk blocklist customer handles.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCustomerBulkDeleteRequest = CreateCustomerBulkDeleteRequest(handles: ["handles_example"]) // CreateCustomerBulkDeleteRequest | 
 
 // Bulk blocklist customer handles.
-CustomersAPI.createCustomerBulkDelete() { (response, error) in
+CustomersAPI.createCustomerBulkDelete(createCustomerBulkDeleteRequest: createCustomerBulkDeleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -59,7 +66,10 @@ CustomersAPI.createCustomerBulkDelete() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCustomerBulkDeleteRequest** | **CreateCustomerBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -71,14 +81,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCustomerBulkExport**
 ```swift
-    open class func createCustomerBulkExport(completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+    open class func createCustomerBulkExport(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest, completion: @escaping (_ data: String?, _ error: Error?) -> Void)
 ```
 
 Bulk export aggregated customers as CSV.
@@ -88,9 +98,10 @@ Bulk export aggregated customers as CSV.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCustomerBulkDeleteRequest = CreateCustomerBulkDeleteRequest(handles: ["handles_example"]) // CreateCustomerBulkDeleteRequest | 
 
 // Bulk export aggregated customers as CSV.
-CustomersAPI.createCustomerBulkExport() { (response, error) in
+CustomersAPI.createCustomerBulkExport(createCustomerBulkDeleteRequest: createCustomerBulkDeleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -103,7 +114,10 @@ CustomersAPI.createCustomerBulkExport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCustomerBulkDeleteRequest** | **CreateCustomerBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -115,8 +129,8 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Content-Type**: application/json
+ - **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
@@ -314,7 +328,7 @@ Name | Type | Description  | Notes
 
 # **createLoyaltyAirdropSubmit**
 ```swift
-    open class func createLoyaltyAirdropSubmit(id: String, completion: @escaping (_ data: LoyaltyAirdropResponse?, _ error: Error?) -> Void)
+    open class func createLoyaltyAirdropSubmit(id: String, createLoyaltyAirdropSubmitRequest: CreateLoyaltyAirdropSubmitRequest, completion: @escaping (_ data: LoyaltyAirdropResponse?, _ error: Error?) -> Void)
 ```
 
 Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
@@ -325,9 +339,10 @@ Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a
 import Crossly
 
 let id = "id_example" // String | 
+let createLoyaltyAirdropSubmitRequest = CreateLoyaltyAirdropSubmitRequest(txHash: "txHash_example", signatures: ["signatures_example"]) // CreateLoyaltyAirdropSubmitRequest | 
 
 // Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
-CustomersAPI.createLoyaltyAirdropSubmit(id: id) { (response, error) in
+CustomersAPI.createLoyaltyAirdropSubmit(id: id, createLoyaltyAirdropSubmitRequest: createLoyaltyAirdropSubmitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -344,6 +359,7 @@ CustomersAPI.createLoyaltyAirdropSubmit(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createLoyaltyAirdropSubmitRequest** | **CreateLoyaltyAirdropSubmitRequest** |  | 
 
 ### Return type
 
@@ -355,14 +371,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createLoyaltyProgramInvite**
 ```swift
-    open class func createLoyaltyProgramInvite(completion: @escaping (_ data: CreateLoyaltyProgramInviteResponse?, _ error: Error?) -> Void)
+    open class func createLoyaltyProgramInvite(createLoyaltyProgramInviteRequest: CreateLoyaltyProgramInviteRequest, completion: @escaping (_ data: CreateLoyaltyProgramInviteResponse?, _ error: Error?) -> Void)
 ```
 
 Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
@@ -372,9 +388,10 @@ Invite Crossly buyers to your loyalty program by user id (up to 500); returns ho
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createLoyaltyProgramInviteRequest = CreateLoyaltyProgramInviteRequest(buyerUserIds: ["buyerUserIds_example"]) // CreateLoyaltyProgramInviteRequest | 
 
 // Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
-CustomersAPI.createLoyaltyProgramInvite() { (response, error) in
+CustomersAPI.createLoyaltyProgramInvite(createLoyaltyProgramInviteRequest: createLoyaltyProgramInviteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -387,7 +404,10 @@ CustomersAPI.createLoyaltyProgramInvite() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLoyaltyProgramInviteRequest** | **CreateLoyaltyProgramInviteRequest** |  | 
 
 ### Return type
 
@@ -399,14 +419,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createLoyaltyProgramMemberOverride**
 ```swift
-    open class func createLoyaltyProgramMemberOverride(id: String, completion: @escaping (_ data: GetLoyaltyProgramMemberResponse?, _ error: Error?) -> Void)
+    open class func createLoyaltyProgramMemberOverride(id: String, createLoyaltyProgramMemberOverrideRequest: CreateLoyaltyProgramMemberOverrideRequest, completion: @escaping (_ data: GetLoyaltyProgramMemberResponse?, _ error: Error?) -> Void)
 ```
 
 Pin a member to a tier (tierId null clears the pin), with a reason.
@@ -417,9 +437,10 @@ Pin a member to a tier (tierId null clears the pin), with a reason.
 import Crossly
 
 let id = "id_example" // String | 
+let createLoyaltyProgramMemberOverrideRequest = CreateLoyaltyProgramMemberOverrideRequest(tierId: "tierId_example", reason: "reason_example") // CreateLoyaltyProgramMemberOverrideRequest | 
 
 // Pin a member to a tier (tierId null clears the pin), with a reason.
-CustomersAPI.createLoyaltyProgramMemberOverride(id: id) { (response, error) in
+CustomersAPI.createLoyaltyProgramMemberOverride(id: id, createLoyaltyProgramMemberOverrideRequest: createLoyaltyProgramMemberOverrideRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -436,6 +457,7 @@ CustomersAPI.createLoyaltyProgramMemberOverride(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createLoyaltyProgramMemberOverrideRequest** | **CreateLoyaltyProgramMemberOverrideRequest** |  | 
 
 ### Return type
 
@@ -447,7 +469,57 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLoyaltyProgramMemberPoint**
+```swift
+    open class func createLoyaltyProgramMemberPoint(id: String, createLoyaltyProgramMemberPointRequest: CreateLoyaltyProgramMemberPointRequest, completion: @escaping (_ data: CreateLoyaltyProgramMemberPointResponse?, _ error: Error?) -> Void)
+```
+
+Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let createLoyaltyProgramMemberPointRequest = CreateLoyaltyProgramMemberPointRequest(points: 123) // CreateLoyaltyProgramMemberPointRequest | 
+
+// Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+CustomersAPI.createLoyaltyProgramMemberPoint(id: id, createLoyaltyProgramMemberPointRequest: createLoyaltyProgramMemberPointRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createLoyaltyProgramMemberPointRequest** | **CreateLoyaltyProgramMemberPointRequest** |  | 
+
+### Return type
+
+**CreateLoyaltyProgramMemberPointResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -484,6 +556,54 @@ This endpoint does not need any parameter.
 ### Return type
 
 **CreateLoyaltyTierResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteLoyaltyReward**
+```swift
+    open class func deleteLoyaltyReward(rewardId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+```
+
+Take a reward off the shelf. Perks already redeemed stay with their buyers.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let rewardId = "rewardId_example" // String | 
+
+// Take a reward off the shelf. Perks already redeemed stay with their buyers.
+CustomersAPI.deleteLoyaltyReward(rewardId: rewardId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **rewardId** | **String** |  | 
+
+### Return type
+
+**UpdateGroupBuyResponse**
 
 ### Authorization
 
@@ -870,7 +990,7 @@ This endpoint does not need any parameter.
 
 # **listLoyaltyAirdrops**
 ```swift
-    open class func listLoyaltyAirdrops(completion: @escaping (_ data: ListLoyaltyAirdropsResponse?, _ error: Error?) -> Void)
+    open class func listLoyaltyAirdrops(status: Status_listLoyaltyAirdrops? = nil, limit: Double? = nil, completion: @escaping (_ data: ListLoyaltyAirdropsResponse?, _ error: Error?) -> Void)
 ```
 
 NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
@@ -880,9 +1000,11 @@ NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiti
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let status = "status_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
-CustomersAPI.listLoyaltyAirdrops() { (response, error) in
+CustomersAPI.listLoyaltyAirdrops(status: status, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -895,7 +1017,11 @@ CustomersAPI.listLoyaltyAirdrops() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1000,6 +1126,54 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listLoyaltyProgramMemberPoints**
+```swift
+    open class func listLoyaltyProgramMemberPoints(id: String, completion: @escaping (_ data: ListLoyaltyProgramMemberPointsResponse?, _ error: Error?) -> Void)
+```
+
+A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+CustomersAPI.listLoyaltyProgramMemberPoints(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**ListLoyaltyProgramMemberPointsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listLoyaltyProgramMembers**
 ```swift
     open class func listLoyaltyProgramMembers(completion: @escaping (_ data: ListLoyaltyProgramMembersResponse?, _ error: Error?) -> Void)
@@ -1032,6 +1206,50 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListLoyaltyProgramMembersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listLoyaltyRewards**
+```swift
+    open class func listLoyaltyRewards(completion: @escaping (_ data: ListLoyaltyRewardsResponse?, _ error: Error?) -> Void)
+```
+
+Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+CustomersAPI.listLoyaltyRewards() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListLoyaltyRewardsResponse**
 
 ### Authorization
 
@@ -1096,7 +1314,7 @@ Name | Type | Description  | Notes
 
 # **updateLoyaltyClub**
 ```swift
-    open class func updateLoyaltyClub(completion: @escaping (_ data: GetLoyaltyClubResponse?, _ error: Error?) -> Void)
+    open class func updateLoyaltyClub(updateLoyaltyClubRequest: UpdateLoyaltyClubRequest, completion: @escaping (_ data: GetLoyaltyClubResponse?, _ error: Error?) -> Void)
 ```
 
 Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
@@ -1106,9 +1324,10 @@ Create or update your loyalty club: name, on/off, and up to 6 spend tiers each w
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateLoyaltyClubRequest = UpdateLoyaltyClubRequest(name: "name_example", tiers: [UpdateLoyaltyClubRequestTiers(name: "name_example", minSpendCents: 123, discountBps: 123, id: "id_example", perks: "perks_example")], description: "description_example", active: false) // UpdateLoyaltyClubRequest | 
 
 // Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
-CustomersAPI.updateLoyaltyClub() { (response, error) in
+CustomersAPI.updateLoyaltyClub(updateLoyaltyClubRequest: updateLoyaltyClubRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1121,7 +1340,10 @@ CustomersAPI.updateLoyaltyClub() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLoyaltyClubRequest** | **UpdateLoyaltyClubRequest** |  | 
 
 ### Return type
 
@@ -1133,7 +1355,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1170,6 +1392,102 @@ This endpoint does not need any parameter.
 ### Return type
 
 **UpdateLoyaltyProgramResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLoyaltyReward**
+```swift
+    open class func updateLoyaltyReward(updateLoyaltyRewardRequest: UpdateLoyaltyRewardRequest, completion: @escaping (_ data: ListLoyaltyRewardsResponse?, _ error: Error?) -> Void)
+```
+
+Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateLoyaltyRewardRequest = UpdateLoyaltyRewardRequest(rewards: ["TODO"]) // UpdateLoyaltyRewardRequest | 
+
+// Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+CustomersAPI.updateLoyaltyReward(updateLoyaltyRewardRequest: updateLoyaltyRewardRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLoyaltyRewardRequest** | **UpdateLoyaltyRewardRequest** |  | 
+
+### Return type
+
+**ListLoyaltyRewardsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLoyaltyRewardByRewardId**
+```swift
+    open class func updateLoyaltyRewardByRewardId(rewardId: String, completion: @escaping (_ data: UpdateLoyaltyRewardByRewardIdResponse?, _ error: Error?) -> Void)
+```
+
+Add a reward to the shelf, or replace the one with this id.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let rewardId = "rewardId_example" // String | 
+
+// Add a reward to the shelf, or replace the one with this id.
+CustomersAPI.updateLoyaltyRewardByRewardId(rewardId: rewardId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **rewardId** | **String** |  | 
+
+### Return type
+
+**UpdateLoyaltyRewardByRewardIdResponse**
 
 ### Authorization
 

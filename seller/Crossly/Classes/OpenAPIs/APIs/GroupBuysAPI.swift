@@ -15,12 +15,13 @@ open class GroupBuysAPI {
     /**
      Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
      
+     - parameter createGroupBuyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGroupBuy(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBreakResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGroupBuyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createGroupBuy(createGroupBuyRequest: CreateGroupBuyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBreakResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGroupBuyWithRequestBuilder(createGroupBuyRequest: createGroupBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class GroupBuysAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createGroupBuyRequest: (body)  
      - returns: RequestBuilder<CreateBreakResponse> 
      */
-    open class func createGroupBuyWithRequestBuilder() -> RequestBuilder<CreateBreakResponse> {
+    open class func createGroupBuyWithRequestBuilder(createGroupBuyRequest: CreateGroupBuyRequest) -> RequestBuilder<CreateBreakResponse> {
         let localVariablePath = "/v1/group-buys"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGroupBuyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +160,13 @@ open class GroupBuysAPI {
      Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
      
      - parameter id: (path)  
+     - parameter createGroupBuyExtendRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGroupBuyExtend(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGroupBuyExtendResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGroupBuyExtendWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createGroupBuyExtend(id: String, createGroupBuyExtendRequest: CreateGroupBuyExtendRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGroupBuyExtendResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGroupBuyExtendWithRequestBuilder(id: id, createGroupBuyExtendRequest: createGroupBuyExtendRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +183,16 @@ open class GroupBuysAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createGroupBuyExtendRequest: (body)  (optional)
      - returns: RequestBuilder<CreateGroupBuyExtendResponse> 
      */
-    open class func createGroupBuyExtendWithRequestBuilder(id: String) -> RequestBuilder<CreateGroupBuyExtendResponse> {
+    open class func createGroupBuyExtendWithRequestBuilder(id: String, createGroupBuyExtendRequest: CreateGroupBuyExtendRequest? = nil) -> RequestBuilder<CreateGroupBuyExtendResponse> {
         var localVariablePath = "/v1/group-buys/{id}/extend"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGroupBuyExtendRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -207,12 +211,13 @@ open class GroupBuysAPI {
      Send a notification to every buyer committed to the group buy.
      
      - parameter id: (path)  
+     - parameter createGroupBuyMessageRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGroupBuyMessage(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGroupBuyMessageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGroupBuyMessageWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createGroupBuyMessage(id: String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGroupBuyMessageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGroupBuyMessageWithRequestBuilder(id: id, createGroupBuyMessageRequest: createGroupBuyMessageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -229,15 +234,16 @@ open class GroupBuysAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createGroupBuyMessageRequest: (body)  (optional)
      - returns: RequestBuilder<CreateGroupBuyMessageResponse> 
      */
-    open class func createGroupBuyMessageWithRequestBuilder(id: String) -> RequestBuilder<CreateGroupBuyMessageResponse> {
+    open class func createGroupBuyMessageWithRequestBuilder(id: String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = nil) -> RequestBuilder<CreateGroupBuyMessageResponse> {
         var localVariablePath = "/v1/group-buys/{id}/message"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGroupBuyMessageRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -398,12 +404,13 @@ open class GroupBuysAPI {
      Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
      
      - parameter id: (path)  
+     - parameter updateGroupBuyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateGroupBuy(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateGroupBuyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateGroupBuy(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateGroupBuyWithRequestBuilder(id: id, updateGroupBuyRequest: updateGroupBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -420,15 +427,16 @@ open class GroupBuysAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateGroupBuyRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateGroupBuyResponse> 
      */
-    open class func updateGroupBuyWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func updateGroupBuyWithRequestBuilder(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
         var localVariablePath = "/v1/group-buys/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateGroupBuyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

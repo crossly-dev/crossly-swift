@@ -15,12 +15,13 @@ open class TaxAPI {
     /**
      Create a mileage entry.
      
+     - parameter createMileageRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMileage(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMileageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMileageWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createMileage(createMileageRequest: CreateMileageRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMileageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMileageWithRequestBuilder(createMileageRequest: createMileageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class TaxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createMileageRequest: (body)  
      - returns: RequestBuilder<CreateMileageResponse> 
      */
-    open class func createMileageWithRequestBuilder() -> RequestBuilder<CreateMileageResponse> {
+    open class func createMileageWithRequestBuilder(createMileageRequest: CreateMileageRequest) -> RequestBuilder<CreateMileageResponse> {
         let localVariablePath = "/v1/mileage"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMileageRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -106,50 +108,6 @@ open class TaxAPI {
     }
 
     /**
-     Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-     
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @discardableResult
-    open class func getBookTaxProfile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookTaxProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getBookTaxProfileWithRequestBuilder().execute(apiResponseQueue) { result in
-            switch result {
-            case let .success(response):
-                completion(response.body, nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-     - GET /v1/books/tax-profile
-     - BASIC:
-       - type: http
-       - name: PersonalAccessToken
-     - returns: RequestBuilder<GetBookTaxProfileResponse> 
-     */
-    open class func getBookTaxProfileWithRequestBuilder() -> RequestBuilder<GetBookTaxProfileResponse> {
-        let localVariablePath = "/v1/books/tax-profile"
-        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            :
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<GetBookTaxProfileResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
-
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
-    }
-
-    /**
      Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in `rates`); `ratePerMile` is the January rate.
      
      - parameter year: (query) Calendar tax year. Default the current year. (optional)
@@ -194,55 +152,6 @@ open class TaxAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetMileageSummaryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
-
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
-    }
-
-    /**
-     Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-     
-     - parameter id: (path)  
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @discardableResult
-    open class func getOrderSalesTax(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetOrderSalesTaxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getOrderSalesTaxWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
-            switch result {
-            case let .success(response):
-                completion(response.body, nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-     - GET /v1/orders/{id}/sales-tax
-     - BASIC:
-       - type: http
-       - name: PersonalAccessToken
-     - parameter id: (path)  
-     - returns: RequestBuilder<GetOrderSalesTaxResponse> 
-     */
-    open class func getOrderSalesTaxWithRequestBuilder(id: UUID) -> RequestBuilder<GetOrderSalesTaxResponse> {
-        var localVariablePath = "/v1/orders/{id}/sales-tax"
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
-        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            :
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<GetOrderSalesTaxResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -302,12 +211,13 @@ open class TaxAPI {
     /**
      Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
      
+     - parameter year: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getTaxScheduleC(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTaxScheduleCResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getTaxScheduleCWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getTaxScheduleC(year: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTaxScheduleCResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getTaxScheduleCWithRequestBuilder(year: year).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -323,14 +233,18 @@ open class TaxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter year: (query)  (optional)
      - returns: RequestBuilder<GetTaxScheduleCResponse> 
      */
-    open class func getTaxScheduleCWithRequestBuilder() -> RequestBuilder<GetTaxScheduleCResponse> {
+    open class func getTaxScheduleCWithRequestBuilder(year: Double? = nil) -> RequestBuilder<GetTaxScheduleCResponse> {
         let localVariablePath = "/v1/tax/schedule-c"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "year": year?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -507,59 +421,16 @@ open class TaxAPI {
     }
 
     /**
-     Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-     
-     - parameter apiResponseQueue: The queue on which api response is dispatched.
-     - parameter completion: completion handler to receive the data and the error objects
-     */
-    @discardableResult
-    open class func updateBookTaxProfile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookTaxProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBookTaxProfileWithRequestBuilder().execute(apiResponseQueue) { result in
-            switch result {
-            case let .success(response):
-                completion(response.body, nil)
-            case let .failure(error):
-                completion(nil, error)
-            }
-        }
-    }
-
-    /**
-     Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-     - PUT /v1/books/tax-profile
-     - BASIC:
-       - type: http
-       - name: PersonalAccessToken
-     - returns: RequestBuilder<GetBookTaxProfileResponse> 
-     */
-    open class func updateBookTaxProfileWithRequestBuilder() -> RequestBuilder<GetBookTaxProfileResponse> {
-        let localVariablePath = "/v1/books/tax-profile"
-        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: Any?] = [
-            :
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<GetBookTaxProfileResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
-
-        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
-    }
-
-    /**
      Update a mileage entry.
      
      - parameter id: (path)  
+     - parameter updateMileageRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateMileage(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMileageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateMileageWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateMileage(id: UUID, updateMileageRequest: UpdateMileageRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMileageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateMileageWithRequestBuilder(id: id, updateMileageRequest: updateMileageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -576,15 +447,16 @@ open class TaxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateMileageRequest: (body)  
      - returns: RequestBuilder<CreateMileageResponse> 
      */
-    open class func updateMileageWithRequestBuilder(id: UUID) -> RequestBuilder<CreateMileageResponse> {
+    open class func updateMileageWithRequestBuilder(id: UUID, updateMileageRequest: UpdateMileageRequest) -> RequestBuilder<CreateMileageResponse> {
         var localVariablePath = "/v1/mileage/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateMileageRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

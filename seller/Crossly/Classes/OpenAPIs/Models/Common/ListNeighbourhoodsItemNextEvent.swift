@@ -17,27 +17,27 @@ public struct ListNeighbourhoodsItemNextEvent: Codable, JSONEncodable, Hashable 
         case swapMeet = "swap_meet"
     }
     public var id: String
-    public var title: String
     public var live: Bool
-    public var endsAt: String
     public var kind: Kind
+    public var title: String
+    public var endsAt: String
     public var startsAt: String
 
-    public init(id: String, title: String, live: Bool, endsAt: String, kind: Kind, startsAt: String) {
+    public init(id: String, live: Bool, kind: Kind, title: String, endsAt: String, startsAt: String) {
         self.id = id
-        self.title = title
         self.live = live
-        self.endsAt = endsAt
         self.kind = kind
+        self.title = title
+        self.endsAt = endsAt
         self.startsAt = startsAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
-        case title
         case live
-        case endsAt
         case kind
+        case title
+        case endsAt
         case startsAt
     }
 
@@ -46,10 +46,10 @@ public struct ListNeighbourhoodsItemNextEvent: Codable, JSONEncodable, Hashable 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
-        try container.encode(title, forKey: .title)
         try container.encode(live, forKey: .live)
-        try container.encode(endsAt, forKey: .endsAt)
         try container.encode(kind, forKey: .kind)
+        try container.encode(title, forKey: .title)
+        try container.encode(endsAt, forKey: .endsAt)
         try container.encode(startsAt, forKey: .startsAt)
     }
 }

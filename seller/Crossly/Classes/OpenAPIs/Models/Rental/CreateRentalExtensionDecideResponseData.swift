@@ -16,17 +16,20 @@ public struct CreateRentalExtensionDecideResponseData: Codable, JSONEncodable, H
     public var rentalId: String
     public var days: Double
     public var cents: Double
+    /** Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521. */
+    public var freeDays: Double?
     /** 'requested' (waiting on the seller) | 'approved' (waiting on payment) | 'paid' | 'declined' | 'expired'. */
     public var status: String
     public var stripePaymentIntentId: String?
     public var createdAt: Date
     public var decidedAt: Date?
 
-    public init(id: String, rentalId: String, days: Double, cents: Double, status: String, stripePaymentIntentId: String? = nil, createdAt: Date, decidedAt: Date? = nil) {
+    public init(id: String, rentalId: String, days: Double, cents: Double, freeDays: Double? = nil, status: String, stripePaymentIntentId: String? = nil, createdAt: Date, decidedAt: Date? = nil) {
         self.id = id
         self.rentalId = rentalId
         self.days = days
         self.cents = cents
+        self.freeDays = freeDays
         self.status = status
         self.stripePaymentIntentId = stripePaymentIntentId
         self.createdAt = createdAt
@@ -38,6 +41,7 @@ public struct CreateRentalExtensionDecideResponseData: Codable, JSONEncodable, H
         case rentalId
         case days
         case cents
+        case freeDays
         case status
         case stripePaymentIntentId
         case createdAt
@@ -52,6 +56,7 @@ public struct CreateRentalExtensionDecideResponseData: Codable, JSONEncodable, H
         try container.encode(rentalId, forKey: .rentalId)
         try container.encode(days, forKey: .days)
         try container.encode(cents, forKey: .cents)
+        try container.encodeIfPresent(freeDays, forKey: .freeDays)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(stripePaymentIntentId, forKey: .stripePaymentIntentId)
         try container.encode(createdAt, forKey: .createdAt)

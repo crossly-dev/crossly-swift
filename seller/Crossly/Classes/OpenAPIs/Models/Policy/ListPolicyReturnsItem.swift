@@ -19,6 +19,7 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
     public var carrier: String?
     public var shippedAt: Date?
     public var refundedAt: Date?
+    public var note: String?
     public var buyerUserId: String
     public var reason: String
     public var receivedAt: Date?
@@ -26,14 +27,13 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
     public var sellerUserId: String
     public var refundStripeId: String?
     public var purchaseId: String
-    public var note: String?
     public var feeCents: Double
     public var trackingCode: String?
     public var fit: String?
     public var refundCents: Double
     public var prepaidLabel: Bool
 
-    public init(orderId: String? = nil, id: String, createdAt: Date, status: String, carrier: String? = nil, shippedAt: Date? = nil, refundedAt: Date? = nil, buyerUserId: String, reason: String, receivedAt: Date? = nil, labelUrl: String? = nil, sellerUserId: String, refundStripeId: String? = nil, purchaseId: String, note: String? = nil, feeCents: Double, trackingCode: String? = nil, fit: String? = nil, refundCents: Double, prepaidLabel: Bool) {
+    public init(orderId: String? = nil, id: String, createdAt: Date, status: String, carrier: String? = nil, shippedAt: Date? = nil, refundedAt: Date? = nil, note: String? = nil, buyerUserId: String, reason: String, receivedAt: Date? = nil, labelUrl: String? = nil, sellerUserId: String, refundStripeId: String? = nil, purchaseId: String, feeCents: Double, trackingCode: String? = nil, fit: String? = nil, refundCents: Double, prepaidLabel: Bool) {
         self.orderId = orderId
         self.id = id
         self.createdAt = createdAt
@@ -41,6 +41,7 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
         self.carrier = carrier
         self.shippedAt = shippedAt
         self.refundedAt = refundedAt
+        self.note = note
         self.buyerUserId = buyerUserId
         self.reason = reason
         self.receivedAt = receivedAt
@@ -48,7 +49,6 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
         self.sellerUserId = sellerUserId
         self.refundStripeId = refundStripeId
         self.purchaseId = purchaseId
-        self.note = note
         self.feeCents = feeCents
         self.trackingCode = trackingCode
         self.fit = fit
@@ -64,6 +64,7 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
         case carrier
         case shippedAt
         case refundedAt
+        case note
         case buyerUserId
         case reason
         case receivedAt
@@ -71,7 +72,6 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
         case sellerUserId
         case refundStripeId
         case purchaseId
-        case note
         case feeCents
         case trackingCode
         case fit
@@ -90,6 +90,7 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(carrier, forKey: .carrier)
         try container.encodeIfPresent(shippedAt, forKey: .shippedAt)
         try container.encodeIfPresent(refundedAt, forKey: .refundedAt)
+        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encode(reason, forKey: .reason)
         try container.encodeIfPresent(receivedAt, forKey: .receivedAt)
@@ -97,7 +98,6 @@ public struct ListPolicyReturnsItem: Codable, JSONEncodable, Hashable {
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encodeIfPresent(refundStripeId, forKey: .refundStripeId)
         try container.encode(purchaseId, forKey: .purchaseId)
-        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(feeCents, forKey: .feeCents)
         try container.encodeIfPresent(trackingCode, forKey: .trackingCode)
         try container.encodeIfPresent(fit, forKey: .fit)

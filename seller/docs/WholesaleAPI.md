@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**createWholesaleBuyerInvite**](WholesaleAPI.md#createwholesalebuyerinvite) | **POST** /v1/wholesale/buyers/invite | Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 [**createWholesaleBuyerRemove**](WholesaleAPI.md#createwholesalebuyerremove) | **POST** /v1/wholesale/buyers/remove | Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 [**createWholesaleCatalog**](WholesaleAPI.md#createwholesalecatalog) | **POST** /v1/wholesale/catalogs | Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
+[**createWholesaleCatalogAccessResend**](WholesaleAPI.md#createwholesalecatalogaccessresend) | **POST** /v1/wholesale/catalogs/{id}/access/{grantId}/resend | Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
 [**createWholesaleCatalogItem**](WholesaleAPI.md#createwholesalecatalogitem) | **POST** /v1/wholesale/catalogs/{id}/items | Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 [**createWholesaleDrop**](WholesaleAPI.md#createwholesaledrop) | **POST** /v1/wholesale/drops | Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
 [**createWholesaleDropRelease**](WholesaleAPI.md#createwholesaledroprelease) | **POST** /v1/wholesale/drops/{id}/release | Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
@@ -26,6 +27,7 @@ Method | HTTP request | Description
 [**createWholesaleTierBulk**](WholesaleAPI.md#createwholesaletierbulk) | **POST** /v1/wholesale/tiers/bulk | One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
 [**deleteWholesaleBuyerTerm**](WholesaleAPI.md#deletewholesalebuyerterm) | **DELETE** /v1/wholesale/buyers/{buyerUserId}/terms | Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
 [**deleteWholesaleCatalog**](WholesaleAPI.md#deletewholesalecatalog) | **DELETE** /v1/wholesale/catalogs/{id} | Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
+[**deleteWholesaleCatalogAccess**](WholesaleAPI.md#deletewholesalecatalogaccess) | **DELETE** /v1/wholesale/catalogs/{id}/access/{grantId} | Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
 [**deleteWholesaleCatalogItem**](WholesaleAPI.md#deletewholesalecatalogitem) | **DELETE** /v1/wholesale/catalogs/{id}/items/{platformListingId} | Take an item out of a catalog. The listing itself is untouched.
 [**deleteWholesaleGroup**](WholesaleAPI.md#deletewholesalegroup) | **DELETE** /v1/wholesale/groups/{id} | Delete a customer group. Its members keep any other group or account rate.
 [**deleteWholesaleGroupMember**](WholesaleAPI.md#deletewholesalegroupmember) | **DELETE** /v1/wholesale/groups/{id}/members/{buyerUserId} | Take a buyer out of a group.
@@ -64,7 +66,7 @@ Method | HTTP request | Description
 
 # **createWholesaleBuyerInvite**
 ```swift
-    open class func createWholesaleBuyerInvite(completion: @escaping (_ data: CreateWholesaleBuyerInviteResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleBuyerInvite(createWholesaleBuyerInviteRequest: CreateWholesaleBuyerInviteRequest? = nil, completion: @escaping (_ data: CreateWholesaleBuyerInviteResponse?, _ error: Error?) -> Void)
 ```
 
 Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
@@ -74,9 +76,10 @@ Invite a buyer by email to one or more of your catalogs. Binds to their account 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWholesaleBuyerInviteRequest = CreateWholesaleBuyerInviteRequest(email: "email_example", catalogIds: ["catalogIds_example"]) // CreateWholesaleBuyerInviteRequest |  (optional)
 
 // Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
-WholesaleAPI.createWholesaleBuyerInvite() { (response, error) in
+WholesaleAPI.createWholesaleBuyerInvite(createWholesaleBuyerInviteRequest: createWholesaleBuyerInviteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -89,7 +92,10 @@ WholesaleAPI.createWholesaleBuyerInvite() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerInviteRequest** | **CreateWholesaleBuyerInviteRequest** |  | [optional] 
 
 ### Return type
 
@@ -101,14 +107,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleBuyerRemove**
 ```swift
-    open class func createWholesaleBuyerRemove(completion: @escaping (_ data: CreateWholesaleBuyerRemoveResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleBuyerRemove(createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = nil, completion: @escaping (_ data: CreateWholesaleBuyerRemoveResponse?, _ error: Error?) -> Void)
 ```
 
 Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
@@ -118,9 +124,10 @@ Revoke every catalog grant a buyer (or invited email) has with you. Their terms 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWholesaleBuyerRemoveRequest = CreateWholesaleBuyerRemoveRequest(buyerUserId: "buyerUserId_example", email: "email_example") // CreateWholesaleBuyerRemoveRequest |  (optional)
 
 // Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
-WholesaleAPI.createWholesaleBuyerRemove() { (response, error) in
+WholesaleAPI.createWholesaleBuyerRemove(createWholesaleBuyerRemoveRequest: createWholesaleBuyerRemoveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -133,7 +140,10 @@ WholesaleAPI.createWholesaleBuyerRemove() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest** |  | [optional] 
 
 ### Return type
 
@@ -145,14 +155,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleCatalog**
 ```swift
-    open class func createWholesaleCatalog(completion: @escaping (_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleCatalog(createWholesaleCatalogRequest: CreateWholesaleCatalogRequest? = nil, completion: @escaping (_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)
 ```
 
 Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
@@ -162,9 +172,10 @@ Create a catalog. visibility public | public_prices_private (prices for approved
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWholesaleCatalogRequest = CreateWholesaleCatalogRequest(name: "name_example", minOrderQuantity: 123, casePack: 123, restockEta: "restockEta_example", leadTimeDays: 123, verifiedOnly: false, priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", maxPerOrder: 123, backorder: "backorder_example", slug: "slug_example", description: "description_example", visibility: "visibility_example", autoApprove: "autoApprove_example", minOrderCents: 123, requiresBusinessVerification: false, coverImageUrl: "coverImageUrl_example", listed: false, directoryCategories: ["directoryCategories_example"], shipsFromRegion: "shipsFromRegion_example", directoryBlurb: "directoryBlurb_example") // CreateWholesaleCatalogRequest |  (optional)
 
 // Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
-WholesaleAPI.createWholesaleCatalog() { (response, error) in
+WholesaleAPI.createWholesaleCatalog(createWholesaleCatalogRequest: createWholesaleCatalogRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -177,7 +188,10 @@ WholesaleAPI.createWholesaleCatalog() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleCatalogRequest** | **CreateWholesaleCatalogRequest** |  | [optional] 
 
 ### Return type
 
@@ -189,17 +203,17 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createWholesaleCatalogItem**
+# **createWholesaleCatalogAccessResend**
 ```swift
-    open class func createWholesaleCatalogItem(id: String, completion: @escaping (_ data: CreateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleCatalogAccessResend(id: String, grantId: String, completion: @escaping (_ data: CreateWholesaleCatalogAccessResendResponse?, _ error: Error?) -> Void)
 ```
 
-Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
 
 ### Example
 ```swift
@@ -207,9 +221,10 @@ Add your Crossly listings to a catalog (up to 500), each with an optional wholes
 import Crossly
 
 let id = "id_example" // String | 
+let grantId = "grantId_example" // String | 
 
-// Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
-WholesaleAPI.createWholesaleCatalogItem(id: id) { (response, error) in
+// Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+WholesaleAPI.createWholesaleCatalogAccessResend(id: id, grantId: grantId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -226,10 +241,11 @@ WholesaleAPI.createWholesaleCatalogItem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **grantId** | **String** |  | 
 
 ### Return type
 
-**CreateWholesaleCatalogItemResponse**
+**CreateWholesaleCatalogAccessResendResponse**
 
 ### Authorization
 
@@ -242,21 +258,23 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createWholesaleDrop**
+# **createWholesaleCatalogItem**
 ```swift
-    open class func createWholesaleDrop(completion: @escaping (_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleCatalogItem(id: String, createWholesaleCatalogItemRequest: CreateWholesaleCatalogItemRequest? = nil, completion: @escaping (_ data: CreateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)
 ```
 
-Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
+Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let id = "id_example" // String | 
+let createWholesaleCatalogItemRequest = CreateWholesaleCatalogItemRequest(items: [CreateWholesaleCatalogItemRequestItems(platformListingId: "platformListingId_example", restockEta: "restockEta_example", leadTimeDays: 123, verifiedOnly: false, priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", maxPerOrder: 123, backorder: "backorder_example", wholesalePriceCents: 123, minOrderQuantity: 123, casePack: 123, source: "source_example")]) // CreateWholesaleCatalogItemRequest |  (optional)
 
-// Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
-WholesaleAPI.createWholesaleDrop() { (response, error) in
+// Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+WholesaleAPI.createWholesaleCatalogItem(id: id, createWholesaleCatalogItemRequest: createWholesaleCatalogItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -269,7 +287,59 @@ WholesaleAPI.createWholesaleDrop() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createWholesaleCatalogItemRequest** | **CreateWholesaleCatalogItemRequest** |  | [optional] 
+
+### Return type
+
+**CreateWholesaleCatalogItemResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createWholesaleDrop**
+```swift
+    open class func createWholesaleDrop(createWholesaleDropRequest: CreateWholesaleDropRequest? = nil, completion: @escaping (_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)
+```
+
+Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createWholesaleDropRequest = CreateWholesaleDropRequest(name: "name_example", dropAt: "dropAt_example", audience: "audience_example", kind: "kind_example", description: "description_example", coverImageUrl: "coverImageUrl_example", endsAt: "endsAt_example", audienceCatalogId: "audienceCatalogId_example", depositBps: 123, shipBy: "shipBy_example", balanceNetDays: 123, perCustomerLimit: 123, listingIds: ["listingIds_example"], platformListingIds: ["platformListingIds_example"]) // CreateWholesaleDropRequest |  (optional)
+
+// Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
+WholesaleAPI.createWholesaleDrop(createWholesaleDropRequest: createWholesaleDropRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleDropRequest** | **CreateWholesaleDropRequest** |  | [optional] 
 
 ### Return type
 
@@ -281,7 +351,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -336,7 +406,7 @@ Name | Type | Description  | Notes
 
 # **createWholesaleFreightRequestAnswer**
 ```swift
-    open class func createWholesaleFreightRequestAnswer(id: String, completion: @escaping (_ data: CreateWholesaleFreightRequestAnswerResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleFreightRequestAnswer(id: String, createWholesaleFreightRequestAnswerRequest: CreateWholesaleFreightRequestAnswerRequest? = nil, completion: @escaping (_ data: CreateWholesaleFreightRequestAnswerResponse?, _ error: Error?) -> Void)
 ```
 
 Answer an open freight request with a figure in CENTS (and an optional note).
@@ -347,9 +417,10 @@ Answer an open freight request with a figure in CENTS (and an optional note).
 import Crossly
 
 let id = "id_example" // String | 
+let createWholesaleFreightRequestAnswerRequest = CreateWholesaleFreightRequestAnswerRequest(quotedCents: 123, note: "note_example") // CreateWholesaleFreightRequestAnswerRequest |  (optional)
 
 // Answer an open freight request with a figure in CENTS (and an optional note).
-WholesaleAPI.createWholesaleFreightRequestAnswer(id: id) { (response, error) in
+WholesaleAPI.createWholesaleFreightRequestAnswer(id: id, createWholesaleFreightRequestAnswerRequest: createWholesaleFreightRequestAnswerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -366,6 +437,7 @@ WholesaleAPI.createWholesaleFreightRequestAnswer(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWholesaleFreightRequestAnswerRequest** | **CreateWholesaleFreightRequestAnswerRequest** |  | [optional] 
 
 ### Return type
 
@@ -377,14 +449,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleGroup**
 ```swift
-    open class func createWholesaleGroup(completion: @escaping (_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleGroup(createWholesaleGroupRequest: CreateWholesaleGroupRequest? = nil, completion: @escaping (_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)
 ```
 
 Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
@@ -394,9 +466,10 @@ Create a customer group with a discount in basis points (up to 9000). A buyer in
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWholesaleGroupRequest = CreateWholesaleGroupRequest(name: "name_example", discountPercentBps: 123) // CreateWholesaleGroupRequest |  (optional)
 
 // Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
-WholesaleAPI.createWholesaleGroup() { (response, error) in
+WholesaleAPI.createWholesaleGroup(createWholesaleGroupRequest: createWholesaleGroupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -409,7 +482,10 @@ WholesaleAPI.createWholesaleGroup() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleGroupRequest** | **CreateWholesaleGroupRequest** |  | [optional] 
 
 ### Return type
 
@@ -421,14 +497,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleGroupMember**
 ```swift
-    open class func createWholesaleGroupMember(id: String, completion: @escaping (_ data: CreateWholesaleGroupMemberResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleGroupMember(id: String, createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = nil, completion: @escaping (_ data: CreateWholesaleGroupMemberResponse?, _ error: Error?) -> Void)
 ```
 
 Add a buyer to a group by account id or by the email of an existing Crossly account.
@@ -439,9 +515,10 @@ Add a buyer to a group by account id or by the email of an existing Crossly acco
 import Crossly
 
 let id = "id_example" // String | 
+let createWholesaleBuyerRemoveRequest = CreateWholesaleBuyerRemoveRequest(buyerUserId: "buyerUserId_example", email: "email_example") // CreateWholesaleBuyerRemoveRequest |  (optional)
 
 // Add a buyer to a group by account id or by the email of an existing Crossly account.
-WholesaleAPI.createWholesaleGroupMember(id: id) { (response, error) in
+WholesaleAPI.createWholesaleGroupMember(id: id, createWholesaleBuyerRemoveRequest: createWholesaleBuyerRemoveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -458,6 +535,7 @@ WholesaleAPI.createWholesaleGroupMember(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest** |  | [optional] 
 
 ### Return type
 
@@ -469,14 +547,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleInvoiceCreditNote**
 ```swift
-    open class func createWholesaleInvoiceCreditNote(id: String, completion: @escaping (_ data: CreateWholesaleInvoiceCreditNoteResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleInvoiceCreditNote(id: String, createWholesaleInvoiceCreditNoteRequest: CreateWholesaleInvoiceCreditNoteRequest? = nil, completion: @escaping (_ data: CreateWholesaleInvoiceCreditNoteResponse?, _ error: Error?) -> Void)
 ```
 
 Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered <invoice>-CN<n>; settling the rest closes the invoice paid. Not a refund.
@@ -487,9 +565,10 @@ Issue a credit note on an on-account invoice (short shipment, damaged, pricing e
 import Crossly
 
 let id = "id_example" // String | 
+let createWholesaleInvoiceCreditNoteRequest = CreateWholesaleInvoiceCreditNoteRequest(amountCents: 123, reason: "reason_example", note: "note_example") // CreateWholesaleInvoiceCreditNoteRequest |  (optional)
 
 // Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered <invoice>-CN<n>; settling the rest closes the invoice paid. Not a refund.
-WholesaleAPI.createWholesaleInvoiceCreditNote(id: id) { (response, error) in
+WholesaleAPI.createWholesaleInvoiceCreditNote(id: id, createWholesaleInvoiceCreditNoteRequest: createWholesaleInvoiceCreditNoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -506,6 +585,7 @@ WholesaleAPI.createWholesaleInvoiceCreditNote(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWholesaleInvoiceCreditNoteRequest** | **CreateWholesaleInvoiceCreditNoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -517,7 +597,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -572,7 +652,7 @@ Name | Type | Description  | Notes
 
 # **createWholesaleInvoiceMarkPaid**
 ```swift
-    open class func createWholesaleInvoiceMarkPaid(id: String, completion: @escaping (_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleInvoiceMarkPaid(id: String, createWholesaleInvoiceMarkPaidRequest: CreateWholesaleInvoiceMarkPaidRequest? = nil, completion: @escaping (_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)
 ```
 
 Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly's fee and the tax it remits are charged to your billing card.
@@ -583,9 +663,10 @@ Record a payment the buyer made to you directly: method ach | check | wire | car
 import Crossly
 
 let id = "id_example" // String | 
+let createWholesaleInvoiceMarkPaidRequest = CreateWholesaleInvoiceMarkPaidRequest(method: "method_example", reference: "reference_example", amountCents: 123) // CreateWholesaleInvoiceMarkPaidRequest |  (optional)
 
 // Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly's fee and the tax it remits are charged to your billing card.
-WholesaleAPI.createWholesaleInvoiceMarkPaid(id: id) { (response, error) in
+WholesaleAPI.createWholesaleInvoiceMarkPaid(id: id, createWholesaleInvoiceMarkPaidRequest: createWholesaleInvoiceMarkPaidRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -602,6 +683,7 @@ WholesaleAPI.createWholesaleInvoiceMarkPaid(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWholesaleInvoiceMarkPaidRequest** | **CreateWholesaleInvoiceMarkPaidRequest** |  | [optional] 
 
 ### Return type
 
@@ -613,7 +695,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -716,7 +798,7 @@ Name | Type | Description  | Notes
 
 # **createWholesaleInvoiceWriteOff**
 ```swift
-    open class func createWholesaleInvoiceWriteOff(id: String, completion: @escaping (_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleInvoiceWriteOff(id: String, noteRequest: NoteRequest? = nil, completion: @escaping (_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)
 ```
 
 Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer's credit.
@@ -727,9 +809,10 @@ Write off what is left on an invoice (bad debt): it closes as written_off and st
 import Crossly
 
 let id = "id_example" // String | 
+let noteRequest = NoteRequest(note: "note_example") // NoteRequest |  (optional)
 
 // Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer's credit.
-WholesaleAPI.createWholesaleInvoiceWriteOff(id: id) { (response, error) in
+WholesaleAPI.createWholesaleInvoiceWriteOff(id: id, noteRequest: noteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -746,6 +829,7 @@ WholesaleAPI.createWholesaleInvoiceWriteOff(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **noteRequest** | **NoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -757,14 +841,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleProfileShipsFromValidate**
 ```swift
-    open class func createWholesaleProfileShipsFromValidate(completion: @escaping (_ data: CreateWholesaleProfileShipsFromValidateResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleProfileShipsFromValidate(createWholesaleProfileShipsFromValidateRequest: CreateWholesaleProfileShipsFromValidateRequest? = nil, completion: @escaping (_ data: CreateWholesaleProfileShipsFromValidateResponse?, _ error: Error?) -> Void)
 ```
 
 Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
@@ -774,9 +858,10 @@ Check a ships-from origin ({ postalCode, country, city?, region? }) with the shi
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWholesaleProfileShipsFromValidateRequest = CreateWholesaleProfileShipsFromValidateRequest(postalCode: "postalCode_example", country: "country_example", city: "city_example", region: "region_example") // CreateWholesaleProfileShipsFromValidateRequest |  (optional)
 
 // Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
-WholesaleAPI.createWholesaleProfileShipsFromValidate() { (response, error) in
+WholesaleAPI.createWholesaleProfileShipsFromValidate(createWholesaleProfileShipsFromValidateRequest: createWholesaleProfileShipsFromValidateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -789,7 +874,10 @@ WholesaleAPI.createWholesaleProfileShipsFromValidate() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleProfileShipsFromValidateRequest** | **CreateWholesaleProfileShipsFromValidateRequest** |  | [optional] 
 
 ### Return type
 
@@ -801,14 +889,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleQuoteAnswer**
 ```swift
-    open class func createWholesaleQuoteAnswer(id: String, completion: @escaping (_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleQuoteAnswer(id: String, createWholesaleQuoteAnswerRequest: CreateWholesaleQuoteAnswerRequest? = nil, completion: @escaping (_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
@@ -819,9 +907,10 @@ Answer (or revise) a quote: a unit price in CENTS per item you quote, an expires
 import Crossly
 
 let id = "id_example" // String | 
+let createWholesaleQuoteAnswerRequest = CreateWholesaleQuoteAnswerRequest(items: [CreateWholesaleQuoteAnswerRequestItems(itemId: "itemId_example", unitPriceCents: 123)], expiresAt: "expiresAt_example", note: "note_example") // CreateWholesaleQuoteAnswerRequest |  (optional)
 
 // Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
-WholesaleAPI.createWholesaleQuoteAnswer(id: id) { (response, error) in
+WholesaleAPI.createWholesaleQuoteAnswer(id: id, createWholesaleQuoteAnswerRequest: createWholesaleQuoteAnswerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -838,6 +927,7 @@ WholesaleAPI.createWholesaleQuoteAnswer(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWholesaleQuoteAnswerRequest** | **CreateWholesaleQuoteAnswerRequest** |  | [optional] 
 
 ### Return type
 
@@ -849,14 +939,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleQuoteDecline**
 ```swift
-    open class func createWholesaleQuoteDecline(id: String, completion: @escaping (_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleQuoteDecline(id: String, reasonRequest2: ReasonRequest2? = nil, completion: @escaping (_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Decline a quote request, with an optional reason the buyer sees.
@@ -867,9 +957,10 @@ Decline a quote request, with an optional reason the buyer sees.
 import Crossly
 
 let id = "id_example" // String | 
+let reasonRequest2 = ReasonRequest2(reason: "reason_example") // ReasonRequest2 |  (optional)
 
 // Decline a quote request, with an optional reason the buyer sees.
-WholesaleAPI.createWholesaleQuoteDecline(id: id) { (response, error) in
+WholesaleAPI.createWholesaleQuoteDecline(id: id, reasonRequest2: reasonRequest2) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -886,6 +977,7 @@ WholesaleAPI.createWholesaleQuoteDecline(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **reasonRequest2** | **ReasonRequest2** |  | [optional] 
 
 ### Return type
 
@@ -897,14 +989,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleRequestDecide**
 ```swift
-    open class func createWholesaleRequestDecide(id: String, completion: @escaping (_ data: CreateWholesaleRequestDecideResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleRequestDecide(id: String, createWholesaleRequestDecideRequest: CreateWholesaleRequestDecideRequest? = nil, completion: @escaping (_ data: CreateWholesaleRequestDecideResponse?, _ error: Error?) -> Void)
 ```
 
 Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
@@ -915,9 +1007,10 @@ Approve (grants access to that catalog; optional groupId adds the buyer to a cus
 import Crossly
 
 let id = "id_example" // String | 
+let createWholesaleRequestDecideRequest = CreateWholesaleRequestDecideRequest(decision: "decision_example", declineReason: "declineReason_example", groupId: "groupId_example", catalogIds: ["catalogIds_example"]) // CreateWholesaleRequestDecideRequest |  (optional)
 
 // Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
-WholesaleAPI.createWholesaleRequestDecide(id: id) { (response, error) in
+WholesaleAPI.createWholesaleRequestDecide(id: id, createWholesaleRequestDecideRequest: createWholesaleRequestDecideRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -934,6 +1027,7 @@ WholesaleAPI.createWholesaleRequestDecide(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWholesaleRequestDecideRequest** | **CreateWholesaleRequestDecideRequest** |  | [optional] 
 
 ### Return type
 
@@ -945,14 +1039,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleTierBulk**
 ```swift
-    open class func createWholesaleTierBulk(completion: @escaping (_ data: CreateWholesaleTierBulkResponse?, _ error: Error?) -> Void)
+    open class func createWholesaleTierBulk(createWholesaleTierBulkRequest: CreateWholesaleTierBulkRequest? = nil, completion: @escaping (_ data: CreateWholesaleTierBulkResponse?, _ error: Error?) -> Void)
 ```
 
 One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
@@ -962,9 +1056,10 @@ One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWholesaleTierBulkRequest = CreateWholesaleTierBulkRequest(platformListingIds: ["platformListingIds_example"], breaks: [CreateWholesaleTierBulkRequestBreaks(minQuantity: 123, discountBps: 123)]) // CreateWholesaleTierBulkRequest |  (optional)
 
 // One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
-WholesaleAPI.createWholesaleTierBulk() { (response, error) in
+WholesaleAPI.createWholesaleTierBulk(createWholesaleTierBulkRequest: createWholesaleTierBulkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -977,7 +1072,10 @@ WholesaleAPI.createWholesaleTierBulk() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleTierBulkRequest** | **CreateWholesaleTierBulkRequest** |  | [optional] 
 
 ### Return type
 
@@ -989,7 +1087,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1078,6 +1176,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateGroupBuyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteWholesaleCatalogAccess**
+```swift
+    open class func deleteWholesaleCatalogAccess(id: String, grantId: String, completion: @escaping (_ data: DeleteWholesaleCatalogAccessResponse?, _ error: Error?) -> Void)
+```
+
+Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let grantId = "grantId_example" // String | 
+
+// Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+WholesaleAPI.deleteWholesaleCatalogAccess(id: id, grantId: grantId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **grantId** | **String** |  | 
+
+### Return type
+
+**DeleteWholesaleCatalogAccessResponse**
 
 ### Authorization
 
@@ -1660,7 +1808,7 @@ Name | Type | Description  | Notes
 
 # **getWholesaleTermPreview**
 ```swift
-    open class func getWholesaleTermPreview(completion: @escaping (_ data: GetWholesaleTermPreviewResponse?, _ error: Error?) -> Void)
+    open class func getWholesaleTermPreview(catalogId: String? = nil, platformListingId: String? = nil, storefrontId: String? = nil, completion: @escaping (_ data: GetWholesaleTermPreviewResponse?, _ error: Error?) -> Void)
 ```
 
 The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
@@ -1670,9 +1818,12 @@ The trade terms that apply to a catalog item (?catalogId&platformListingId), a c
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let catalogId = "catalogId_example" // String |  (optional)
+let platformListingId = "platformListingId_example" // String |  (optional)
+let storefrontId = "storefrontId_example" // String |  (optional)
 
 // The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
-WholesaleAPI.getWholesaleTermPreview() { (response, error) in
+WholesaleAPI.getWholesaleTermPreview(catalogId: catalogId, platformListingId: platformListingId, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1685,7 +1836,12 @@ WholesaleAPI.getWholesaleTermPreview() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **catalogId** | **String** |  | [optional] 
+ **platformListingId** | **String** |  | [optional] 
+ **storefrontId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1840,7 +1996,7 @@ This endpoint does not need any parameter.
 
 # **listWholesaleDrops**
 ```swift
-    open class func listWholesaleDrops(completion: @escaping (_ data: ListWholesaleDropsResponse?, _ error: Error?) -> Void)
+    open class func listWholesaleDrops(status: Status_listWholesaleDrops? = nil, completion: @escaping (_ data: ListWholesaleDropsResponse?, _ error: Error?) -> Void)
 ```
 
 Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
@@ -1850,9 +2006,10 @@ Your trade drops and pre-books: audience (trade = your approved trade buyers, ca
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let status = "status_example" // String |  (optional)
 
 // Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
-WholesaleAPI.listWholesaleDrops() { (response, error) in
+WholesaleAPI.listWholesaleDrops(status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1865,7 +2022,10 @@ WholesaleAPI.listWholesaleDrops() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1972,7 +2132,7 @@ This endpoint does not need any parameter.
 
 # **listWholesaleInvoices**
 ```swift
-    open class func listWholesaleInvoices(completion: @escaping (_ data: ListWholesaleInvoicesResponse?, _ error: Error?) -> Void)
+    open class func listWholesaleInvoices(status: Status_listWholesaleInvoices? = nil, buyerUserId: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWholesaleInvoicesResponse?, _ error: Error?) -> Void)
 ```
 
 On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
@@ -1982,9 +2142,12 @@ On-account invoices, newest first, with balance due. ?status=unpaid for open, pa
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let status = "status_example" // String |  (optional)
+let buyerUserId = "buyerUserId_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
-WholesaleAPI.listWholesaleInvoices() { (response, error) in
+WholesaleAPI.listWholesaleInvoices(status: status, buyerUserId: buyerUserId, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1997,7 +2160,12 @@ WholesaleAPI.listWholesaleInvoices() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
+ **buyerUserId** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -2060,7 +2228,7 @@ This endpoint does not need any parameter.
 
 # **listWholesaleQuotes**
 ```swift
-    open class func listWholesaleQuotes(completion: @escaping (_ data: ListWholesaleQuotesResponse?, _ error: Error?) -> Void)
+    open class func listWholesaleQuotes(status: Status_listWholesaleQuotes? = nil, completion: @escaping (_ data: ListWholesaleQuotesResponse?, _ error: Error?) -> Void)
 ```
 
 Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
@@ -2070,9 +2238,10 @@ Quote requests (RFQ) from trade buyers: items with quantity and target price, yo
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let status = "status_example" // String |  (optional)
 
 // Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
-WholesaleAPI.listWholesaleQuotes() { (response, error) in
+WholesaleAPI.listWholesaleQuotes(status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2085,7 +2254,10 @@ WholesaleAPI.listWholesaleQuotes() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
 
 ### Return type
 
@@ -2192,7 +2364,7 @@ This endpoint does not need any parameter.
 
 # **updateWholesaleBuyerTerm**
 ```swift
-    open class func updateWholesaleBuyerTerm(buyerUserId: String, completion: @escaping (_ data: UpdateWholesaleBuyerTermResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleBuyerTerm(buyerUserId: String, updateWholesaleBuyerTermRequest: UpdateWholesaleBuyerTermRequest? = nil, completion: @escaping (_ data: UpdateWholesaleBuyerTermResponse?, _ error: Error?) -> Void)
 ```
 
 Set a buyer's account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null = no limit) and discountPercentBps (their negotiated rate).
@@ -2203,9 +2375,10 @@ Set a buyer's account terms: netDays (0-120) for paying on account, creditLimitC
 import Crossly
 
 let buyerUserId = "buyerUserId_example" // String | 
+let updateWholesaleBuyerTermRequest = UpdateWholesaleBuyerTermRequest(netDays: 123, creditLimitCents: 123, discountPercentBps: 123, active: false) // UpdateWholesaleBuyerTermRequest |  (optional)
 
 // Set a buyer's account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null = no limit) and discountPercentBps (their negotiated rate).
-WholesaleAPI.updateWholesaleBuyerTerm(buyerUserId: buyerUserId) { (response, error) in
+WholesaleAPI.updateWholesaleBuyerTerm(buyerUserId: buyerUserId, updateWholesaleBuyerTermRequest: updateWholesaleBuyerTermRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2222,6 +2395,7 @@ WholesaleAPI.updateWholesaleBuyerTerm(buyerUserId: buyerUserId) { (response, err
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **buyerUserId** | **String** |  | 
+ **updateWholesaleBuyerTermRequest** | **UpdateWholesaleBuyerTermRequest** |  | [optional] 
 
 ### Return type
 
@@ -2233,14 +2407,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalog**
 ```swift
-    open class func updateWholesaleCatalog(id: String, completion: @escaping (_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleCatalog(id: String, updateWholesaleCatalogRequest: UpdateWholesaleCatalogRequest? = nil, completion: @escaping (_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
@@ -2251,9 +2425,10 @@ Edit a catalog: name, slug, description, cover image, visibility, opening-order 
 import Crossly
 
 let id = "id_example" // String | 
+let updateWholesaleCatalogRequest = UpdateWholesaleCatalogRequest(minOrderQuantity: 123, casePack: 123, restockEta: "restockEta_example", leadTimeDays: 123, verifiedOnly: false, priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", maxPerOrder: 123, backorder: "backorder_example", name: "name_example", slug: "slug_example", description: "description_example", autoApprove: "autoApprove_example", requiresBusinessVerification: false, coverImageUrl: "coverImageUrl_example", listed: false, directoryCategories: ["directoryCategories_example"], shipsFromRegion: "shipsFromRegion_example", directoryBlurb: "directoryBlurb_example", active: false, minOrderCents: 123, visibility: "visibility_example") // UpdateWholesaleCatalogRequest |  (optional)
 
 // Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
-WholesaleAPI.updateWholesaleCatalog(id: id) { (response, error) in
+WholesaleAPI.updateWholesaleCatalog(id: id, updateWholesaleCatalogRequest: updateWholesaleCatalogRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2270,6 +2445,7 @@ WholesaleAPI.updateWholesaleCatalog(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWholesaleCatalogRequest** | **UpdateWholesaleCatalogRequest** |  | [optional] 
 
 ### Return type
 
@@ -2281,14 +2457,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalogItem**
 ```swift
-    open class func updateWholesaleCatalogItem(id: String, completion: @escaping (_ data: UpdateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleCatalogItem(id: String, updateWholesaleCatalogItemRequest: UpdateWholesaleCatalogItemRequest? = nil, completion: @escaping (_ data: UpdateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)
 ```
 
 Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
@@ -2299,9 +2475,10 @@ Change many catalog items at once: items[] sets each row (trade price, MOQ, case
 import Crossly
 
 let id = "id_example" // String | 
+let updateWholesaleCatalogItemRequest = UpdateWholesaleCatalogItemRequest(items: [UpdateWholesaleCatalogItemRequestItems(platformListingId: "platformListingId_example", restockEta: "restockEta_example", leadTimeDays: 123, verifiedOnly: false, priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", maxPerOrder: 123, backorder: "backorder_example", wholesalePriceCents: 123, minOrderQuantity: 123, casePack: 123)], platformListingIds: ["platformListingIds_example"], _set: UpdateWholesaleCatalogItemRequestSet(pctOffRetailBps: 123, restockEta: "restockEta_example", leadTimeDays: 123, verifiedOnly: false, priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", maxPerOrder: 123, backorder: "backorder_example", wholesalePriceCents: 123, minOrderQuantity: 123, casePack: 123)) // UpdateWholesaleCatalogItemRequest |  (optional)
 
 // Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
-WholesaleAPI.updateWholesaleCatalogItem(id: id) { (response, error) in
+WholesaleAPI.updateWholesaleCatalogItem(id: id, updateWholesaleCatalogItemRequest: updateWholesaleCatalogItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2318,6 +2495,7 @@ WholesaleAPI.updateWholesaleCatalogItem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWholesaleCatalogItemRequest** | **UpdateWholesaleCatalogItemRequest** |  | [optional] 
 
 ### Return type
 
@@ -2329,14 +2507,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalogItemByPlatformListingId**
 ```swift
-    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
@@ -2348,9 +2526,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let platformListingId = "platformListingId_example" // String | 
+let updateWholesaleCatalogItemByPlatformListingIdRequest = UpdateWholesaleCatalogItemByPlatformListingIdRequest(restockEta: "restockEta_example", leadTimeDays: 123, verifiedOnly: false, priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", maxPerOrder: 123, backorder: "backorder_example", wholesalePriceCents: 123, minOrderQuantity: 123, casePack: 123) // UpdateWholesaleCatalogItemByPlatformListingIdRequest |  (optional)
 
 // Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
-WholesaleAPI.updateWholesaleCatalogItemByPlatformListingId(id: id, platformListingId: platformListingId) { (response, error) in
+WholesaleAPI.updateWholesaleCatalogItemByPlatformListingId(id: id, platformListingId: platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest: updateWholesaleCatalogItemByPlatformListingIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2368,6 +2547,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **platformListingId** | **String** |  | 
+ **updateWholesaleCatalogItemByPlatformListingIdRequest** | **UpdateWholesaleCatalogItemByPlatformListingIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -2379,14 +2559,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalogItemOrder**
 ```swift
-    open class func updateWholesaleCatalogItemOrder(id: String, completion: @escaping (_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleCatalogItemOrder(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest? = nil, completion: @escaping (_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)
 ```
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
@@ -2397,9 +2577,10 @@ Set the merchandising order: platform listing ids, first to last. Items left out
 import Crossly
 
 let id = "id_example" // String | 
+let updateLiveStreamLineupRequest = UpdateLiveStreamLineupRequest(platformListingIds: ["platformListingIds_example"]) // UpdateLiveStreamLineupRequest |  (optional)
 
 // Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
-WholesaleAPI.updateWholesaleCatalogItemOrder(id: id) { (response, error) in
+WholesaleAPI.updateWholesaleCatalogItemOrder(id: id, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2416,6 +2597,7 @@ WholesaleAPI.updateWholesaleCatalogItemOrder(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | [optional] 
 
 ### Return type
 
@@ -2427,14 +2609,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleDrop**
 ```swift
-    open class func updateWholesaleDrop(id: String, completion: @escaping (_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleDrop(id: String, updateWholesaleDropRequest: UpdateWholesaleDropRequest? = nil, completion: @escaping (_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a trade drop (any create field but kind), schedule it (status \"scheduled\", with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
@@ -2445,9 +2627,10 @@ Edit a trade drop (any create field but kind), schedule it (status \"scheduled\"
 import Crossly
 
 let id = "id_example" // String | 
+let updateWholesaleDropRequest = UpdateWholesaleDropRequest(status: "status_example", name: "name_example", description: "description_example", coverImageUrl: "coverImageUrl_example", dropAt: "dropAt_example", endsAt: "endsAt_example", audience: "audience_example", audienceCatalogId: "audienceCatalogId_example", depositBps: 123, shipBy: "shipBy_example", balanceNetDays: 123, perCustomerLimit: 123, listingIds: ["listingIds_example"], platformListingIds: ["platformListingIds_example"]) // UpdateWholesaleDropRequest |  (optional)
 
 // Edit a trade drop (any create field but kind), schedule it (status \"scheduled\", with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
-WholesaleAPI.updateWholesaleDrop(id: id) { (response, error) in
+WholesaleAPI.updateWholesaleDrop(id: id, updateWholesaleDropRequest: updateWholesaleDropRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2464,6 +2647,7 @@ WholesaleAPI.updateWholesaleDrop(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWholesaleDropRequest** | **UpdateWholesaleDropRequest** |  | [optional] 
 
 ### Return type
 
@@ -2475,14 +2659,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleGroup**
 ```swift
-    open class func updateWholesaleGroup(id: String, completion: @escaping (_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleGroup(id: String, updateWholesaleGroupRequest: UpdateWholesaleGroupRequest? = nil, completion: @escaping (_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)
 ```
 
 Rename a group, change its discount, or pause it (active=false).
@@ -2493,9 +2677,10 @@ Rename a group, change its discount, or pause it (active=false).
 import Crossly
 
 let id = "id_example" // String | 
+let updateWholesaleGroupRequest = UpdateWholesaleGroupRequest(name: "name_example", discountPercentBps: 123, active: false) // UpdateWholesaleGroupRequest |  (optional)
 
 // Rename a group, change its discount, or pause it (active=false).
-WholesaleAPI.updateWholesaleGroup(id: id) { (response, error) in
+WholesaleAPI.updateWholesaleGroup(id: id, updateWholesaleGroupRequest: updateWholesaleGroupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2512,6 +2697,7 @@ WholesaleAPI.updateWholesaleGroup(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWholesaleGroupRequest** | **UpdateWholesaleGroupRequest** |  | [optional] 
 
 ### Return type
 
@@ -2523,14 +2709,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleListingTier**
 ```swift
-    open class func updateWholesaleListingTier(platformListingId: String, completion: @escaping (_ data: UpdateWholesaleListingTierResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleListingTier(platformListingId: String, updateWholesaleListingTierRequest: UpdateWholesaleListingTierRequest? = nil, completion: @escaping (_ data: UpdateWholesaleListingTierResponse?, _ error: Error?) -> Void)
 ```
 
 Replace one listing's quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
@@ -2541,9 +2727,10 @@ Replace one listing's quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], 
 import Crossly
 
 let platformListingId = "platformListingId_example" // String | 
+let updateWholesaleListingTierRequest = UpdateWholesaleListingTierRequest(tiers: [UpdateWholesaleListingTierItem(minQuantity: 123, unitPriceCents: 123)]) // UpdateWholesaleListingTierRequest |  (optional)
 
 // Replace one listing's quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
-WholesaleAPI.updateWholesaleListingTier(platformListingId: platformListingId) { (response, error) in
+WholesaleAPI.updateWholesaleListingTier(platformListingId: platformListingId, updateWholesaleListingTierRequest: updateWholesaleListingTierRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2560,6 +2747,7 @@ WholesaleAPI.updateWholesaleListingTier(platformListingId: platformListingId) { 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platformListingId** | **String** |  | 
+ **updateWholesaleListingTierRequest** | **UpdateWholesaleListingTierRequest** |  | [optional] 
 
 ### Return type
 
@@ -2571,14 +2759,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleProfile**
 ```swift
-    open class func updateWholesaleProfile(completion: @escaping (_ data: UpdateWholesaleProfileResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleProfile(updateWholesaleProfileRequest: UpdateWholesaleProfileRequest? = nil, completion: @escaping (_ data: UpdateWholesaleProfileResponse?, _ error: Error?) -> Void)
 ```
 
 Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
@@ -2588,9 +2776,10 @@ Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFr
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWholesaleProfileRequest = UpdateWholesaleProfileRequest(companyName: "companyName_example", tagline: "tagline_example", logoUrl: "logoUrl_example", bannerUrl: "bannerUrl_example", contactEmail: "contactEmail_example", yearFounded: 123, brandsCarried: ["brandsCarried_example"], shipsFrom: CreateStorefrontSitePreviewResponseDataTradeTermsShipsFrom(city: "city_example", region: "region_example", country: "country_example", postalCode: "postalCode_example"), shipsFromRegion: "shipsFromRegion_example", leadTimeDays: 123, minOrderCents: 123, minFirstOrderCents: 123, minReorderCents: 123, tradeRewardsBps: 123, minOrderQuantity: 123, casePack: 123, maxPerOrder: 123, backorder: "backorder_example", priceVisibility: "priceVisibility_example", returnPresetId: "returnPresetId_example", paymentPresetId: "paymentPresetId_example", shippingPresetId: "shippingPresetId_example", paymentTermsOffered: [UpdateWholesaleProfileRequestPaymentTermsOfferedItem()], returnPolicy: "returnPolicy_example", invoicingEnabled: false, invoiceSettings: UpdateWholesaleProfileRequestInvoiceSettings(_prefix: "_prefix_example", nextNumber: 123, autoSend: false, reminderDays: [123], lateFeeBps: 123, statementDay: 123, defaultNetDays: 123, ccEmails: ["ccEmails_example"], earlyPayDiscountBps: 123, earlyPayDays: 123), directoryListed: false, directoryCategories: ["directoryCategories_example"], directoryBlurb: "directoryBlurb_example", requiresBusinessVerification: false, buyerRequirements: UpdateWholesaleProfileRequestBuyerRequirements(requireResaleCert: false, certStates: ["certStates_example"], requireTaxId: false, questions: [UpdateWholesaleProfileRequestBuyerRequirementsQuestions(id: "id_example", label: "label_example", type: "type_example", options: ["options_example"], _required: false)]), acceptsFunding: false) // UpdateWholesaleProfileRequest |  (optional)
 
 // Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
-WholesaleAPI.updateWholesaleProfile() { (response, error) in
+WholesaleAPI.updateWholesaleProfile(updateWholesaleProfileRequest: updateWholesaleProfileRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2603,7 +2792,10 @@ WholesaleAPI.updateWholesaleProfile() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWholesaleProfileRequest** | **UpdateWholesaleProfileRequest** |  | [optional] 
 
 ### Return type
 
@@ -2615,14 +2807,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleReserve**
 ```swift
-    open class func updateWholesaleReserve(inventoryItemId: String, completion: @escaping (_ data: GetWholesaleReserveResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleReserve(inventoryItemId: String, updateWholesaleReserveRequest: UpdateWholesaleReserveRequest? = nil, completion: @escaping (_ data: GetWholesaleReserveResponse?, _ error: Error?) -> Void)
 ```
 
 Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
@@ -2633,9 +2825,10 @@ Reserve N units of an inventory item for wholesale: retail channels advertise th
 import Crossly
 
 let inventoryItemId = "inventoryItemId_example" // String | 
+let updateWholesaleReserveRequest = UpdateWholesaleReserveRequest(units: 123) // UpdateWholesaleReserveRequest |  (optional)
 
 // Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
-WholesaleAPI.updateWholesaleReserve(inventoryItemId: inventoryItemId) { (response, error) in
+WholesaleAPI.updateWholesaleReserve(inventoryItemId: inventoryItemId, updateWholesaleReserveRequest: updateWholesaleReserveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2652,6 +2845,7 @@ WholesaleAPI.updateWholesaleReserve(inventoryItemId: inventoryItemId) { (respons
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **String** |  | 
+ **updateWholesaleReserveRequest** | **UpdateWholesaleReserveRequest** |  | [optional] 
 
 ### Return type
 
@@ -2663,7 +2857,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

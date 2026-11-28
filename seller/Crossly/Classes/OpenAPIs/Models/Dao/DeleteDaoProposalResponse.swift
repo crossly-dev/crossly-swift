@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct DeleteDaoProposalResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: DeleteDaoProposalResponseData
+    public var data: WithdrawnObject
 
-    public init(data: DeleteDaoProposalResponseData) {
+    public init(data: WithdrawnObject) {
         self.data = data
     }
 

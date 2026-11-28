@@ -18,14 +18,17 @@ public struct CreateDetectedEventRuleReorderResponseDataFilter: Codable, JSONEnc
     public var apps: [String]?
     public var tags: [String]?
     public var itemIds: [String]?
+    /** The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts). */
+    public var storefronts: [String]?
 
-    public init(kinds: [CreateDetectedEventRuleReorderResponseDataFilterKindsItem], platforms: [String]? = nil, accounts: [String]? = nil, apps: [String]? = nil, tags: [String]? = nil, itemIds: [String]? = nil) {
+    public init(kinds: [CreateDetectedEventRuleReorderResponseDataFilterKindsItem], platforms: [String]? = nil, accounts: [String]? = nil, apps: [String]? = nil, tags: [String]? = nil, itemIds: [String]? = nil, storefronts: [String]? = nil) {
         self.kinds = kinds
         self.platforms = platforms
         self.accounts = accounts
         self.apps = apps
         self.tags = tags
         self.itemIds = itemIds
+        self.storefronts = storefronts
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +38,7 @@ public struct CreateDetectedEventRuleReorderResponseDataFilter: Codable, JSONEnc
         case apps
         case tags
         case itemIds
+        case storefronts
     }
 
     // Encodable protocol methods
@@ -47,6 +51,7 @@ public struct CreateDetectedEventRuleReorderResponseDataFilter: Codable, JSONEnc
         try container.encodeIfPresent(apps, forKey: .apps)
         try container.encodeIfPresent(tags, forKey: .tags)
         try container.encodeIfPresent(itemIds, forKey: .itemIds)
+        try container.encodeIfPresent(storefronts, forKey: .storefronts)
     }
 }
 

@@ -20,8 +20,9 @@ public struct GetBuyerSellerLoyaltyResponseDataMember: Codable, JSONEncodable, H
     public var joinedAt: String
     public var perks: [GetBuyerSellerLoyaltyResponseDataMemberPerks]
     public var history: [GetBuyerSellerLoyaltyResponseDataMemberHistory]
+    public var id: String?
 
-    public init(standing: GetBuyerSellerLoyaltyResponseDataMemberStanding, value: Double, tier: GetBuyerSellerLoyaltyResponseDataMemberTier? = nil, next: GetBuyerSellerLoyaltyResponseDataMemberNext? = nil, graceUntil: String? = nil, joinedAt: String, perks: [GetBuyerSellerLoyaltyResponseDataMemberPerks], history: [GetBuyerSellerLoyaltyResponseDataMemberHistory]) {
+    public init(standing: GetBuyerSellerLoyaltyResponseDataMemberStanding, value: Double, tier: GetBuyerSellerLoyaltyResponseDataMemberTier? = nil, next: GetBuyerSellerLoyaltyResponseDataMemberNext? = nil, graceUntil: String? = nil, joinedAt: String, perks: [GetBuyerSellerLoyaltyResponseDataMemberPerks], history: [GetBuyerSellerLoyaltyResponseDataMemberHistory], id: String? = nil) {
         self.standing = standing
         self.value = value
         self.tier = tier
@@ -30,6 +31,7 @@ public struct GetBuyerSellerLoyaltyResponseDataMember: Codable, JSONEncodable, H
         self.joinedAt = joinedAt
         self.perks = perks
         self.history = history
+        self.id = id
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +43,7 @@ public struct GetBuyerSellerLoyaltyResponseDataMember: Codable, JSONEncodable, H
         case joinedAt
         case perks
         case history
+        case id
     }
 
     // Encodable protocol methods
@@ -55,6 +58,7 @@ public struct GetBuyerSellerLoyaltyResponseDataMember: Codable, JSONEncodable, H
         try container.encode(joinedAt, forKey: .joinedAt)
         try container.encode(perks, forKey: .perks)
         try container.encode(history, forKey: .history)
+        try container.encodeIfPresent(id, forKey: .id)
     }
 }
 

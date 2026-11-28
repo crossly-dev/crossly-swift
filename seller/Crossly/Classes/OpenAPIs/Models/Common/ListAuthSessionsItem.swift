@@ -12,49 +12,103 @@ import AnyCodable
 
 public struct ListAuthSessionsItem: Codable, JSONEncodable, Hashable {
 
-    public var isCurrent: Bool
-    public var id: String
+    public enum Source: String, Codable, CaseIterable {
+        case atlas = "atlas"
+        case legacy = "legacy"
+    }
+    public enum Status: String, Codable, CaseIterable {
+        case active = "active"
+        case expired = "expired"
+    }
+    public enum DeviceType: String, Codable, CaseIterable {
+        case desktop = "desktop"
+        case mobile = "mobile"
+        case tablet = "tablet"
+        case app = "app"
+        case unknown = "unknown"
+    }
     public var userAgent: String?
-    public var ipAddress: String?
     public var ipCountry: String?
-    public var createdAt: String?
+    /** = lastActiveAt (the v1 name since before Atlas). */
     public var lastUsedAt: String?
+    /** 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15). */
+    public var source: Source
+    public var status: Status
+    public var deviceType: DeviceType
+    public var id: String
+    /** \"Chrome on macOS\". */
+    public var device: String
+    public var ipAddress: String?
+    /** \"New Brunswick, US\". */
+    public var location: String?
+    public var createdAt: String?
+    public var lastActiveAt: String?
     public var expiresAt: String?
+    /** The session making the call (cookie or bearer: Atlas marks exactly one). */
+    public var isCurrent: Bool
+    /** How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it. */
+    public var signedInWith: String?
+    /** A second step was proven at sign-in (or by a later step-up). */
+    public var twoStep: Bool
 
-    public init(isCurrent: Bool, id: String, userAgent: String? = nil, ipAddress: String? = nil, ipCountry: String? = nil, createdAt: String? = nil, lastUsedAt: String? = nil, expiresAt: String? = nil) {
-        self.isCurrent = isCurrent
-        self.id = id
+    public init(userAgent: String? = nil, ipCountry: String? = nil, lastUsedAt: String? = nil, source: Source, status: Status, deviceType: DeviceType, id: String, device: String, ipAddress: String? = nil, location: String? = nil, createdAt: String? = nil, lastActiveAt: String? = nil, expiresAt: String? = nil, isCurrent: Bool, signedInWith: String? = nil, twoStep: Bool) {
         self.userAgent = userAgent
-        self.ipAddress = ipAddress
         self.ipCountry = ipCountry
-        self.createdAt = createdAt
         self.lastUsedAt = lastUsedAt
+        self.source = source
+        self.status = status
+        self.deviceType = deviceType
+        self.id = id
+        self.device = device
+        self.ipAddress = ipAddress
+        self.location = location
+        self.createdAt = createdAt
+        self.lastActiveAt = lastActiveAt
         self.expiresAt = expiresAt
+        self.isCurrent = isCurrent
+        self.signedInWith = signedInWith
+        self.twoStep = twoStep
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case isCurrent
-        case id
         case userAgent
-        case ipAddress
         case ipCountry
-        case createdAt
         case lastUsedAt
+        case source
+        case status
+        case deviceType
+        case id
+        case device
+        case ipAddress
+        case location
+        case createdAt
+        case lastActiveAt
         case expiresAt
+        case isCurrent
+        case signedInWith
+        case twoStep
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(isCurrent, forKey: .isCurrent)
-        try container.encode(id, forKey: .id)
         try container.encodeIfPresent(userAgent, forKey: .userAgent)
-        try container.encodeIfPresent(ipAddress, forKey: .ipAddress)
         try container.encodeIfPresent(ipCountry, forKey: .ipCountry)
-        try container.encodeIfPresent(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(lastUsedAt, forKey: .lastUsedAt)
+        try container.encode(source, forKey: .source)
+        try container.encode(status, forKey: .status)
+        try container.encode(deviceType, forKey: .deviceType)
+        try container.encode(id, forKey: .id)
+        try container.encode(device, forKey: .device)
+        try container.encodeIfPresent(ipAddress, forKey: .ipAddress)
+        try container.encodeIfPresent(location, forKey: .location)
+        try container.encodeIfPresent(createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(lastActiveAt, forKey: .lastActiveAt)
         try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
+        try container.encode(isCurrent, forKey: .isCurrent)
+        try container.encodeIfPresent(signedInWith, forKey: .signedInWith)
+        try container.encode(twoStep, forKey: .twoStep)
     }
 }
 

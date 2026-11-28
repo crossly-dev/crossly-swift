@@ -19,6 +19,7 @@ public struct ListPriceRulesItem: Codable, JSONEncodable, Hashable {
         case whole = "whole"
     }
     public var id: String
+    public var name: String?
     public var createdAt: String
     public var updatedAt: String
     public var platform: String
@@ -33,8 +34,9 @@ public struct ListPriceRulesItem: Codable, JSONEncodable, Hashable {
     public var targetCurrency: String?
     public var fxBufferPercent: Double
 
-    public init(id: String, createdAt: String, updatedAt: String, platform: String, accountSlot: Double? = nil, categoryPrefix: String? = nil, enabled: Bool, adjustPercent: Double? = nil, adjustFixed: Double? = nil, rounding: Rounding, minPrice: Double? = nil, maxPrice: Double? = nil, targetCurrency: String? = nil, fxBufferPercent: Double) {
+    public init(id: String, name: String? = nil, createdAt: String, updatedAt: String, platform: String, accountSlot: Double? = nil, categoryPrefix: String? = nil, enabled: Bool, adjustPercent: Double? = nil, adjustFixed: Double? = nil, rounding: Rounding, minPrice: Double? = nil, maxPrice: Double? = nil, targetCurrency: String? = nil, fxBufferPercent: Double) {
         self.id = id
+        self.name = name
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.platform = platform
@@ -52,6 +54,7 @@ public struct ListPriceRulesItem: Codable, JSONEncodable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
+        case name
         case createdAt
         case updatedAt
         case platform
@@ -72,6 +75,7 @@ public struct ListPriceRulesItem: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(name, forKey: .name)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(platform, forKey: .platform)

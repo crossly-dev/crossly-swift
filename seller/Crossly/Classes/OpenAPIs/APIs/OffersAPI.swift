@@ -13,7 +13,7 @@ import AnyCodable
 open class OffersAPI {
 
     /**
-     Accept, decline, or counter a buyer offer on a Crossly marketplace listing.
+     Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
      
      - parameter id: (path) Offer UUID. 
      - parameter createOfferRespondRequest: (body)  
@@ -33,7 +33,7 @@ open class OffersAPI {
     }
 
     /**
-     Accept, decline, or counter a buyer offer on a Crossly marketplace listing.
+     Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
      - POST /v1/offers/{id}/respond
      - BASIC:
        - type: http
@@ -61,6 +61,60 @@ open class OffersAPI {
         let localVariableRequestBuilder: RequestBuilder<CreateOfferRespondResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
+     
+     - parameter platform: (query)  
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingOfferFloor(platform: String, id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingOfferFloorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingOfferFloorWithRequestBuilder(platform: platform, id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
+     - GET /v1/listings/{id}/offer-floor
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (query)  
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetListingOfferFloorResponse> 
+     */
+    open class func getListingOfferFloorWithRequestBuilder(platform: String, id: UUID) -> RequestBuilder<GetListingOfferFloorResponse> {
+        var localVariablePath = "/v1/listings/{id}/offer-floor"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "platform": platform.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingOfferFloorResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**

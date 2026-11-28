@@ -17,21 +17,21 @@ public struct CreateBuyerCatalogListingVideoRequestResponseData: Codable, JSONEn
     public var status: String
     public var videoUrl: String?
     public var platformListingId: String
+    public var note: String?
     public var buyerUserId: String
     public var sellerUserId: String
-    public var note: String?
     public var answeredAt: Date?
     public var sellerNote: String?
 
-    public init(id: String, createdAt: Date, status: String, videoUrl: String? = nil, platformListingId: String, buyerUserId: String, sellerUserId: String, note: String? = nil, answeredAt: Date? = nil, sellerNote: String? = nil) {
+    public init(id: String, createdAt: Date, status: String, videoUrl: String? = nil, platformListingId: String, note: String? = nil, buyerUserId: String, sellerUserId: String, answeredAt: Date? = nil, sellerNote: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.status = status
         self.videoUrl = videoUrl
         self.platformListingId = platformListingId
+        self.note = note
         self.buyerUserId = buyerUserId
         self.sellerUserId = sellerUserId
-        self.note = note
         self.answeredAt = answeredAt
         self.sellerNote = sellerNote
     }
@@ -42,9 +42,9 @@ public struct CreateBuyerCatalogListingVideoRequestResponseData: Codable, JSONEn
         case status
         case videoUrl
         case platformListingId
+        case note
         case buyerUserId
         case sellerUserId
-        case note
         case answeredAt
         case sellerNote
     }
@@ -58,9 +58,9 @@ public struct CreateBuyerCatalogListingVideoRequestResponseData: Codable, JSONEn
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(videoUrl, forKey: .videoUrl)
         try container.encode(platformListingId, forKey: .platformListingId)
+        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encode(sellerUserId, forKey: .sellerUserId)
-        try container.encodeIfPresent(note, forKey: .note)
         try container.encodeIfPresent(answeredAt, forKey: .answeredAt)
         try container.encodeIfPresent(sellerNote, forKey: .sellerNote)
     }

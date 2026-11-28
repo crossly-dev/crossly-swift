@@ -13,11 +13,11 @@ import AnyCodable
 public struct GetSpatialPartyResponsePartyInvites: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case pending = "pending"
         case cancelled = "cancelled"
         case accepted = "accepted"
         case declined = "declined"
-        case expired = "expired"
     }
     public var id: String
     public var partyId: String

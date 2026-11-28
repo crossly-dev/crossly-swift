@@ -31,7 +31,7 @@ Method | HTTP request | Description
 
 # **createInboxAiSuggest**
 ```swift
-    open class func createInboxAiSuggest(completion: @escaping (_ data: CreateInboxAiSuggestResponse?, _ error: Error?) -> Void)
+    open class func createInboxAiSuggest(createInboxAiSuggestRequest: CreateInboxAiSuggestRequest, completion: @escaping (_ data: CreateInboxAiSuggestResponse?, _ error: Error?) -> Void)
 ```
 
 AI reply suggestion for a conversation.
@@ -41,9 +41,10 @@ AI reply suggestion for a conversation.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInboxAiSuggestRequest = CreateInboxAiSuggestRequest(conversationId: "conversationId_example") // CreateInboxAiSuggestRequest | 
 
 // AI reply suggestion for a conversation.
-InboxAPI.createInboxAiSuggest() { (response, error) in
+InboxAPI.createInboxAiSuggest(createInboxAiSuggestRequest: createInboxAiSuggestRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -56,7 +57,10 @@ InboxAPI.createInboxAiSuggest() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxAiSuggestRequest** | **CreateInboxAiSuggestRequest** |  | 
 
 ### Return type
 
@@ -68,14 +72,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInboxCannedResponse**
 ```swift
-    open class func createInboxCannedResponse(completion: @escaping (_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)
+    open class func createInboxCannedResponse(createInboxCannedResponseRequest: CreateInboxCannedResponseRequest, completion: @escaping (_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)
 ```
 
 Create a canned response (added to the end of the list).
@@ -85,9 +89,10 @@ Create a canned response (added to the end of the list).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInboxCannedResponseRequest = CreateInboxCannedResponseRequest(name: "name_example", body: "body_example") // CreateInboxCannedResponseRequest | 
 
 // Create a canned response (added to the end of the list).
-InboxAPI.createInboxCannedResponse() { (response, error) in
+InboxAPI.createInboxCannedResponse(createInboxCannedResponseRequest: createInboxCannedResponseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -100,7 +105,10 @@ InboxAPI.createInboxCannedResponse() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxCannedResponseRequest** | **CreateInboxCannedResponseRequest** |  | 
 
 ### Return type
 
@@ -112,14 +120,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInboxConversationBulk**
 ```swift
-    open class func createInboxConversationBulk(completion: @escaping (_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)
+    open class func createInboxConversationBulk(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest, completion: @escaping (_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk mark read / mark unread / soft-delete conversations.
@@ -129,9 +137,10 @@ Bulk mark read / mark unread / soft-delete conversations.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInboxConversationBulkRequest = CreateInboxConversationBulkRequest(conversationIds: ["conversationIds_example"], action: "action_example") // CreateInboxConversationBulkRequest | 
 
 // Bulk mark read / mark unread / soft-delete conversations.
-InboxAPI.createInboxConversationBulk() { (response, error) in
+InboxAPI.createInboxConversationBulk(createInboxConversationBulkRequest: createInboxConversationBulkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -144,7 +153,10 @@ InboxAPI.createInboxConversationBulk() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxConversationBulkRequest** | **CreateInboxConversationBulkRequest** |  | 
 
 ### Return type
 
@@ -156,14 +168,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInboxConversationBulkAiRespond**
 ```swift
-    open class func createInboxConversationBulkAiRespond(completion: @escaping (_ data: CreateInboxConversationBulkAiRespondResponse?, _ error: Error?) -> Void)
+    open class func createInboxConversationBulkAiRespond(createInboxConversationBulkAiRespondRequest: CreateInboxConversationBulkAiRespondRequest, completion: @escaping (_ data: CreateInboxConversationBulkAiRespondResponse?, _ error: Error?) -> Void)
 ```
 
 AI reply suggestion for multiple conversations — draft or send.
@@ -173,9 +185,10 @@ AI reply suggestion for multiple conversations — draft or send.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInboxConversationBulkAiRespondRequest = CreateInboxConversationBulkAiRespondRequest(conversationIds: ["conversationIds_example"], mode: "mode_example") // CreateInboxConversationBulkAiRespondRequest | 
 
 // AI reply suggestion for multiple conversations — draft or send.
-InboxAPI.createInboxConversationBulkAiRespond() { (response, error) in
+InboxAPI.createInboxConversationBulkAiRespond(createInboxConversationBulkAiRespondRequest: createInboxConversationBulkAiRespondRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -188,7 +201,10 @@ InboxAPI.createInboxConversationBulkAiRespond() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxConversationBulkAiRespondRequest** | **CreateInboxConversationBulkAiRespondRequest** |  | 
 
 ### Return type
 
@@ -200,14 +216,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInboxConversationOfferAction**
 ```swift
-    open class func createInboxConversationOfferAction(id: UUID, completion: @escaping (_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)
+    open class func createInboxConversationOfferAction(id: UUID, createInboxConversationOfferActionRequest: CreateInboxConversationOfferActionRequest, completion: @escaping (_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)
 ```
 
 Accept / counter / decline an active offer on a conversation.
@@ -218,9 +234,10 @@ Accept / counter / decline an active offer on a conversation.
 import Crossly
 
 let id = 987 // UUID | 
+let createInboxConversationOfferActionRequest = CreateInboxConversationOfferActionRequest(action: "action_example", counterAmount: "TODO") // CreateInboxConversationOfferActionRequest | 
 
 // Accept / counter / decline an active offer on a conversation.
-InboxAPI.createInboxConversationOfferAction(id: id) { (response, error) in
+InboxAPI.createInboxConversationOfferAction(id: id, createInboxConversationOfferActionRequest: createInboxConversationOfferActionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -237,6 +254,7 @@ InboxAPI.createInboxConversationOfferAction(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createInboxConversationOfferActionRequest** | **CreateInboxConversationOfferActionRequest** |  | 
 
 ### Return type
 
@@ -248,7 +266,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -303,7 +321,7 @@ Name | Type | Description  | Notes
 
 # **createInboxOffer**
 ```swift
-    open class func createInboxOffer(id: UUID, completion: @escaping (_ data: CreateInboxOfferResponse?, _ error: Error?) -> Void)
+    open class func createInboxOffer(id: UUID, createInboxOfferRequest: CreateInboxOfferRequest, completion: @escaping (_ data: CreateInboxOfferResponse?, _ error: Error?) -> Void)
 ```
 
 Accept, counter, or decline an offer on a conversation.
@@ -314,9 +332,10 @@ Accept, counter, or decline an offer on a conversation.
 import Crossly
 
 let id = 987 // UUID | 
+let createInboxOfferRequest = CreateInboxOfferRequest(action: "action_example", counterAmount: 123) // CreateInboxOfferRequest | 
 
 // Accept, counter, or decline an offer on a conversation.
-InboxAPI.createInboxOffer(id: id) { (response, error) in
+InboxAPI.createInboxOffer(id: id, createInboxOfferRequest: createInboxOfferRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -333,6 +352,7 @@ InboxAPI.createInboxOffer(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createInboxOfferRequest** | **CreateInboxOfferRequest** |  | 
 
 ### Return type
 
@@ -344,14 +364,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInboxReply**
 ```swift
-    open class func createInboxReply(id: UUID, completion: @escaping (_ data: CreateInboxReplyResponse?, _ error: Error?) -> Void)
+    open class func createInboxReply(id: UUID, bodyRequest: BodyRequest, completion: @escaping (_ data: CreateInboxReplyResponse?, _ error: Error?) -> Void)
 ```
 
 Send a reply to a conversation thread.
@@ -362,9 +382,10 @@ Send a reply to a conversation thread.
 import Crossly
 
 let id = 987 // UUID | 
+let bodyRequest = BodyRequest(body: "body_example") // BodyRequest | 
 
 // Send a reply to a conversation thread.
-InboxAPI.createInboxReply(id: id) { (response, error) in
+InboxAPI.createInboxReply(id: id, bodyRequest: bodyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -381,6 +402,7 @@ InboxAPI.createInboxReply(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **bodyRequest** | **BodyRequest** |  | 
 
 ### Return type
 
@@ -392,7 +414,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -449,7 +471,7 @@ Name | Type | Description  | Notes
 
 # **createVideoRequestAnswer**
 ```swift
-    open class func createVideoRequestAnswer(id: String, completion: @escaping (_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)
+    open class func createVideoRequestAnswer(id: String, createVideoRequestAnswerRequest: CreateVideoRequestAnswerRequest, completion: @escaping (_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)
 ```
 
 Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
@@ -460,9 +482,10 @@ Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-
 import Crossly
 
 let id = "id_example" // String | 
+let createVideoRequestAnswerRequest = CreateVideoRequestAnswerRequest(videoUrl: "videoUrl_example", note: "note_example") // CreateVideoRequestAnswerRequest | 
 
 // Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
-InboxAPI.createVideoRequestAnswer(id: id) { (response, error) in
+InboxAPI.createVideoRequestAnswer(id: id, createVideoRequestAnswerRequest: createVideoRequestAnswerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -479,6 +502,7 @@ InboxAPI.createVideoRequestAnswer(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVideoRequestAnswerRequest** | **CreateVideoRequestAnswerRequest** |  | 
 
 ### Return type
 
@@ -490,14 +514,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVideoRequestDecline**
 ```swift
-    open class func createVideoRequestDecline(id: String, completion: @escaping (_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)
+    open class func createVideoRequestDecline(id: String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = nil, completion: @escaping (_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)
 ```
 
 Decline a video request, with an optional note to the buyer.
@@ -508,9 +532,10 @@ Decline a video request, with an optional note to the buyer.
 import Crossly
 
 let id = "id_example" // String | 
+let createVideoRequestDeclineRequest = CreateVideoRequestDeclineRequest(note: "note_example") // CreateVideoRequestDeclineRequest |  (optional)
 
 // Decline a video request, with an optional note to the buyer.
-InboxAPI.createVideoRequestDecline(id: id) { (response, error) in
+InboxAPI.createVideoRequestDecline(id: id, createVideoRequestDeclineRequest: createVideoRequestDeclineRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -527,6 +552,7 @@ InboxAPI.createVideoRequestDecline(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest** |  | [optional] 
 
 ### Return type
 
@@ -538,14 +564,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVideoRequestUploadUrl**
 ```swift
-    open class func createVideoRequestUploadUrl(completion: @escaping (_ data: CreateVideoRequestUploadUrlResponse?, _ error: Error?) -> Void)
+    open class func createVideoRequestUploadUrl(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest, completion: @escaping (_ data: CreateVideoRequestUploadUrlResponse?, _ error: Error?) -> Void)
 ```
 
 A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
@@ -555,9 +581,10 @@ A presigned upload for a video answer: PUT the file to uploadUrl with the same C
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingInvoiceFileRequest = CreateFundingInvoiceFileRequest(fileName: "fileName_example", contentType: "contentType_example", contentLength: 123) // CreateFundingInvoiceFileRequest | 
 
 // A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
-InboxAPI.createVideoRequestUploadUrl() { (response, error) in
+InboxAPI.createVideoRequestUploadUrl(createFundingInvoiceFileRequest: createFundingInvoiceFileRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -570,7 +597,10 @@ InboxAPI.createVideoRequestUploadUrl() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingInvoiceFileRequest** | **CreateFundingInvoiceFileRequest** |  | 
 
 ### Return type
 
@@ -582,7 +612,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -917,7 +947,7 @@ Name | Type | Description  | Notes
 
 # **listVideoRequests**
 ```swift
-    open class func listVideoRequests(completion: @escaping (_ data: ListVideoRequestsResponse?, _ error: Error?) -> Void)
+    open class func listVideoRequests(status: Status_listVideoRequests? = nil, completion: @escaping (_ data: ListVideoRequestsResponse?, _ error: Error?) -> Void)
 ```
 
 Buyers asking for a video of your items. status: open (default), answered, declined or all.
@@ -927,9 +957,10 @@ Buyers asking for a video of your items. status: open (default), answered, decli
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let status = "status_example" // String |  (optional)
 
 // Buyers asking for a video of your items. status: open (default), answered, declined or all.
-InboxAPI.listVideoRequests() { (response, error) in
+InboxAPI.listVideoRequests(status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -942,7 +973,10 @@ InboxAPI.listVideoRequests() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
 
 ### Return type
 
@@ -961,7 +995,7 @@ This endpoint does not need any parameter.
 
 # **updateInboxCannedResponse**
 ```swift
-    open class func updateInboxCannedResponse(id: UUID, completion: @escaping (_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)
+    open class func updateInboxCannedResponse(id: UUID, updateInboxCannedResponseRequest: UpdateInboxCannedResponseRequest, completion: @escaping (_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)
 ```
 
 Update a canned response.
@@ -972,9 +1006,10 @@ Update a canned response.
 import Crossly
 
 let id = 987 // UUID | 
+let updateInboxCannedResponseRequest = UpdateInboxCannedResponseRequest(name: "name_example", body: "body_example") // UpdateInboxCannedResponseRequest | 
 
 // Update a canned response.
-InboxAPI.updateInboxCannedResponse(id: id) { (response, error) in
+InboxAPI.updateInboxCannedResponse(id: id, updateInboxCannedResponseRequest: updateInboxCannedResponseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -991,6 +1026,7 @@ InboxAPI.updateInboxCannedResponse(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateInboxCannedResponseRequest** | **UpdateInboxCannedResponseRequest** |  | 
 
 ### Return type
 
@@ -1002,7 +1038,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1059,7 +1095,7 @@ Name | Type | Description  | Notes
 
 # **updateInboxConversation**
 ```swift
-    open class func updateInboxConversation(id: UUID, completion: @escaping (_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)
+    open class func updateInboxConversation(id: UUID, updateInboxConversationRequest: UpdateInboxConversationRequest, completion: @escaping (_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)
 ```
 
 Mark read / change status / close conversation.
@@ -1070,9 +1106,10 @@ Mark read / change status / close conversation.
 import Crossly
 
 let id = 987 // UUID | 
+let updateInboxConversationRequest = UpdateInboxConversationRequest(isRead: false, status: "status_example") // UpdateInboxConversationRequest | 
 
 // Mark read / change status / close conversation.
-InboxAPI.updateInboxConversation(id: id) { (response, error) in
+InboxAPI.updateInboxConversation(id: id, updateInboxConversationRequest: updateInboxConversationRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1089,6 +1126,7 @@ InboxAPI.updateInboxConversation(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateInboxConversationRequest** | **UpdateInboxConversationRequest** |  | 
 
 ### Return type
 
@@ -1100,7 +1138,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

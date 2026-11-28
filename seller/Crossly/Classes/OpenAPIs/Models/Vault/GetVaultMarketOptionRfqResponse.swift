@@ -17,9 +17,9 @@ public struct GetVaultMarketOptionRfqResponse: Codable, JSONEncodable, Hashable 
         case sell = "sell"
     }
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case cancelled = "cancelled"
         case _open = "open"
-        case expired = "expired"
         case filled = "filled"
     }
     public var id: String

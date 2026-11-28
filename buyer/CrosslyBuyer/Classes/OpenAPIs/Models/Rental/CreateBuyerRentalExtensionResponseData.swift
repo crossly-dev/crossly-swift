@@ -15,20 +15,26 @@ public struct CreateBuyerRentalExtensionResponseData: Codable, JSONEncodable, Ha
     public var extensionId: String
     public var status: String
     public var cents: Double
+    public var freeDays: Double
     public var clientSecret: AnyCodable?
+    public var note: String?
 
-    public init(extensionId: String, status: String, cents: Double, clientSecret: AnyCodable? = nil) {
+    public init(extensionId: String, status: String, cents: Double, freeDays: Double, clientSecret: AnyCodable? = nil, note: String? = nil) {
         self.extensionId = extensionId
         self.status = status
         self.cents = cents
+        self.freeDays = freeDays
         self.clientSecret = clientSecret
+        self.note = note
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case extensionId
         case status
         case cents
+        case freeDays
         case clientSecret
+        case note
     }
 
     // Encodable protocol methods
@@ -38,7 +44,9 @@ public struct CreateBuyerRentalExtensionResponseData: Codable, JSONEncodable, Ha
         try container.encode(extensionId, forKey: .extensionId)
         try container.encode(status, forKey: .status)
         try container.encode(cents, forKey: .cents)
+        try container.encode(freeDays, forKey: .freeDays)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
+        try container.encodeIfPresent(note, forKey: .note)
     }
 }
 

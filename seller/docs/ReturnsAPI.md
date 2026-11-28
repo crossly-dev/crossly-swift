@@ -12,6 +12,8 @@ Method | HTTP request | Description
 [**listPolicyReturns**](ReturnsAPI.md#listpolicyreturns) | **GET** /v1/policy-returns | Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
 [**listReturns**](ReturnsAPI.md#listreturns) | **GET** /v1/returns | List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
 [**updateReturn**](ReturnsAPI.md#updatereturn) | **PATCH** /v1/returns/{id} | Transition return status (received/inspected/restocked) and bump inventory on restock.
+[**updateReturnAssignee**](ReturnsAPI.md#updatereturnassignee) | **PATCH** /v1/returns/assignee | Assign many returns to a teammate, round robin across several, or unassign them (null).
+[**updateReturnAssigneeById**](ReturnsAPI.md#updatereturnassigneebyid) | **PATCH** /v1/returns/{id}/assignee | Assign one return to a teammate, or unassign it (null).
 
 
 # **createPolicyReturnReceived**
@@ -64,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **createReturn**
 ```swift
-    open class func createReturn(completion: @escaping (_ data: GetReturnResponse?, _ error: Error?) -> Void)
+    open class func createReturn(orderIdReasonRequest: OrderIdReasonRequest, completion: @escaping (_ data: GetReturnResponse?, _ error: Error?) -> Void)
 ```
 
 Open a return record on an order (rejects if another open return exists).
@@ -74,9 +76,10 @@ Open a return record on an order (rejects if another open return exists).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let orderIdReasonRequest = OrderIdReasonRequest(orderId: "orderId_example", reason: "reason_example") // OrderIdReasonRequest | 
 
 // Open a return record on an order (rejects if another open return exists).
-ReturnsAPI.createReturn() { (response, error) in
+ReturnsAPI.createReturn(orderIdReasonRequest: orderIdReasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -89,7 +92,10 @@ ReturnsAPI.createReturn() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
 
 ### Return type
 
@@ -101,14 +107,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createReturnAccept**
 ```swift
-    open class func createReturnAccept(id: UUID, completion: @escaping (_ data: CreateReturnAcceptResponse?, _ error: Error?) -> Void)
+    open class func createReturnAccept(id: UUID, createReturnAcceptRequest: CreateReturnAcceptRequest? = nil, completion: @escaping (_ data: CreateReturnAcceptResponse?, _ error: Error?) -> Void)
 ```
 
 Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
@@ -119,9 +125,10 @@ Accept a Crossly-marketplace return request: a prepaid return label to your retu
 import Crossly
 
 let id = 987 // UUID | 
+let createReturnAcceptRequest = CreateReturnAcceptRequest(refund: CreateOrderRefundRequest(amount: 123, reason: "reason_example")) // CreateReturnAcceptRequest |  (optional)
 
 // Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
-ReturnsAPI.createReturnAccept(id: id) { (response, error) in
+ReturnsAPI.createReturnAccept(id: id, createReturnAcceptRequest: createReturnAcceptRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -138,6 +145,7 @@ ReturnsAPI.createReturnAccept(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createReturnAcceptRequest** | **CreateReturnAcceptRequest** |  | [optional] 
 
 ### Return type
 
@@ -149,7 +157,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -254,7 +262,7 @@ Name | Type | Description  | Notes
 
 # **listPolicyReturns**
 ```swift
-    open class func listPolicyReturns(completion: @escaping (_ data: ListPolicyReturnsResponse?, _ error: Error?) -> Void)
+    open class func listPolicyReturns(orderId: String? = nil, completion: @escaping (_ data: ListPolicyReturnsResponse?, _ error: Error?) -> Void)
 ```
 
 Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
@@ -264,9 +272,10 @@ Returns Crossly buyers opened under your return policy or try at home; filter by
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let orderId = "orderId_example" // String |  (optional)
 
 // Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
-ReturnsAPI.listPolicyReturns() { (response, error) in
+ReturnsAPI.listPolicyReturns(orderId: orderId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -279,7 +288,10 @@ ReturnsAPI.listPolicyReturns() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -298,7 +310,7 @@ This endpoint does not need any parameter.
 
 # **listReturns**
 ```swift
-    open class func listReturns(completion: @escaping (_ data: ListReturnsResponse?, _ error: Error?) -> Void)
+    open class func listReturns(assignee: String? = nil, completion: @escaping (_ data: ListReturnsResponse?, _ error: Error?) -> Void)
 ```
 
 List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
@@ -308,9 +320,10 @@ List returns. Default: your return records (the physical-return workflow), statu
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let assignee = "assignee_example" // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 
 // List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
-ReturnsAPI.listReturns() { (response, error) in
+ReturnsAPI.listReturns(assignee: assignee) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -323,7 +336,10 @@ ReturnsAPI.listReturns() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **assignee** | **String** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] 
 
 ### Return type
 
@@ -342,7 +358,7 @@ This endpoint does not need any parameter.
 
 # **updateReturn**
 ```swift
-    open class func updateReturn(id: UUID, completion: @escaping (_ data: GetReturnResponse?, _ error: Error?) -> Void)
+    open class func updateReturn(id: UUID, updateReturnRequest: UpdateReturnRequest, completion: @escaping (_ data: GetReturnResponse?, _ error: Error?) -> Void)
 ```
 
 Transition return status (received/inspected/restocked) and bump inventory on restock.
@@ -353,9 +369,10 @@ Transition return status (received/inspected/restocked) and bump inventory on re
 import Crossly
 
 let id = 987 // UUID | 
+let updateReturnRequest = UpdateReturnRequest(status: "status_example", reason: "reason_example", notes: "notes_example", restockedToInventoryItemId: "restockedToInventoryItemId_example") // UpdateReturnRequest | 
 
 // Transition return status (received/inspected/restocked) and bump inventory on restock.
-ReturnsAPI.updateReturn(id: id) { (response, error) in
+ReturnsAPI.updateReturn(id: id, updateReturnRequest: updateReturnRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -372,10 +389,103 @@ ReturnsAPI.updateReturn(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateReturnRequest** | **UpdateReturnRequest** |  | 
 
 ### Return type
 
 **GetReturnResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateReturnAssignee**
+```swift
+    open class func updateReturnAssignee(completion: @escaping (_ data: UpdateOrderAssigneeResponse?, _ error: Error?) -> Void)
+```
+
+Assign many returns to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Assign many returns to a teammate, round robin across several, or unassign them (null).
+ReturnsAPI.updateReturnAssignee() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateReturnAssigneeById**
+```swift
+    open class func updateReturnAssigneeById(id: String, completion: @escaping (_ data: UpdateOrderAssigneeByIdResponse?, _ error: Error?) -> Void)
+```
+
+Assign one return to a teammate, or unassign it (null).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Assign one return to a teammate, or unassign it (null).
+ReturnsAPI.updateReturnAssigneeById(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

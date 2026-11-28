@@ -261,12 +261,13 @@ open class SourceSyncAPI {
      Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
      
      - parameter platform: (path)  
+     - parameter updateSourceSyncRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSourceSync(platform: Platform_updateSourceSync, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSourceSyncItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSourceSyncWithRequestBuilder(platform: platform).execute(apiResponseQueue) { result in
+    open class func updateSourceSync(platform: Platform_updateSourceSync, updateSourceSyncRequest: UpdateSourceSyncRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSourceSyncItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSourceSyncWithRequestBuilder(platform: platform, updateSourceSyncRequest: updateSourceSyncRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -283,15 +284,16 @@ open class SourceSyncAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter platform: (path)  
+     - parameter updateSourceSyncRequest: (body)  (optional)
      - returns: RequestBuilder<ListSourceSyncItem> 
      */
-    open class func updateSourceSyncWithRequestBuilder(platform: Platform_updateSourceSync) -> RequestBuilder<ListSourceSyncItem> {
+    open class func updateSourceSyncWithRequestBuilder(platform: Platform_updateSourceSync, updateSourceSyncRequest: UpdateSourceSyncRequest? = nil) -> RequestBuilder<ListSourceSyncItem> {
         var localVariablePath = "/v1/source-sync/{platform}"
         let platformPreEscape = "\(platform.rawValue)"
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSourceSyncRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

@@ -15,12 +15,13 @@ open class TemplatesAPI {
     /**
      Create a template.
      
+     - parameter createMeTemplateRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMeTemplate(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMeTemplateWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createMeTemplate(createMeTemplateRequest: CreateMeTemplateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMeTemplateWithRequestBuilder(createMeTemplateRequest: createMeTemplateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class TemplatesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createMeTemplateRequest: (body)  
      - returns: RequestBuilder<ListMeTemplatesItem> 
      */
-    open class func createMeTemplateWithRequestBuilder() -> RequestBuilder<ListMeTemplatesItem> {
+    open class func createMeTemplateWithRequestBuilder(createMeTemplateRequest: CreateMeTemplateRequest) -> RequestBuilder<ListMeTemplatesItem> {
         let localVariablePath = "/v1/me/templates"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMeTemplateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -105,12 +107,13 @@ open class TemplatesAPI {
      Render a template's title + description against a context.
      
      - parameter id: (path)  
+     - parameter createMeTemplateRenderRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMeTemplateRender(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMeTemplateRenderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMeTemplateRenderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createMeTemplateRender(id: UUID, createMeTemplateRenderRequest: CreateMeTemplateRenderRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMeTemplateRenderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMeTemplateRenderWithRequestBuilder(id: id, createMeTemplateRenderRequest: createMeTemplateRenderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -127,15 +130,16 @@ open class TemplatesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createMeTemplateRenderRequest: (body)  (optional)
      - returns: RequestBuilder<CreateMeTemplateRenderResponse> 
      */
-    open class func createMeTemplateRenderWithRequestBuilder(id: UUID) -> RequestBuilder<CreateMeTemplateRenderResponse> {
+    open class func createMeTemplateRenderWithRequestBuilder(id: UUID, createMeTemplateRenderRequest: CreateMeTemplateRenderRequest? = nil) -> RequestBuilder<CreateMeTemplateRenderResponse> {
         var localVariablePath = "/v1/me/templates/{id}/render"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMeTemplateRenderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,7 +162,7 @@ open class TemplatesAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMeTemplateShare(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMeTemplateShareResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createMeTemplateShare(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TokenObject?, _ error: Error?) -> Void)) -> RequestTask {
         return createMeTemplateShareWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -176,9 +180,9 @@ open class TemplatesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<CreateMeTemplateShareResponse> 
+     - returns: RequestBuilder<TokenObject> 
      */
-    open class func createMeTemplateShareWithRequestBuilder(id: UUID) -> RequestBuilder<CreateMeTemplateShareResponse> {
+    open class func createMeTemplateShareWithRequestBuilder(id: UUID) -> RequestBuilder<TokenObject> {
         var localVariablePath = "/v1/me/templates/{id}/share"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -194,7 +198,7 @@ open class TemplatesAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateMeTemplateShareResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TokenObject>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -439,14 +443,24 @@ open class TemplatesAPI {
     }
 
     /**
+     * enum for parameter scope
+     */
+    public enum Scope_listMeTemplates: String, CaseIterable {
+        case description = "description"
+        case listing = "listing"
+    }
+
+    /**
      List the seller's templates.
      
+     - parameter scope: (query)  (optional)
+     - parameter category: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listMeTemplates(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMeTemplatesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listMeTemplatesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listMeTemplates(scope: Scope_listMeTemplates? = nil, category: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMeTemplatesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listMeTemplatesWithRequestBuilder(scope: scope, category: category).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -462,14 +476,20 @@ open class TemplatesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter scope: (query)  (optional)
+     - parameter category: (query)  (optional)
      - returns: RequestBuilder<ListMeTemplatesResponse> 
      */
-    open class func listMeTemplatesWithRequestBuilder() -> RequestBuilder<ListMeTemplatesResponse> {
+    open class func listMeTemplatesWithRequestBuilder(scope: Scope_listMeTemplates? = nil, category: String? = nil) -> RequestBuilder<ListMeTemplatesResponse> {
         let localVariablePath = "/v1/me/templates"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "scope": scope?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -486,12 +506,13 @@ open class TemplatesAPI {
      Patch a template.
      
      - parameter id: (path)  
+     - parameter createMeTemplateRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateMeTemplate(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateMeTemplateWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateMeTemplate(id: UUID, createMeTemplateRequest: CreateMeTemplateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateMeTemplateWithRequestBuilder(id: id, createMeTemplateRequest: createMeTemplateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -508,15 +529,16 @@ open class TemplatesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createMeTemplateRequest: (body)  
      - returns: RequestBuilder<ListMeTemplatesItem> 
      */
-    open class func updateMeTemplateWithRequestBuilder(id: UUID) -> RequestBuilder<ListMeTemplatesItem> {
+    open class func updateMeTemplateWithRequestBuilder(id: UUID, createMeTemplateRequest: CreateMeTemplateRequest) -> RequestBuilder<ListMeTemplatesItem> {
         var localVariablePath = "/v1/me/templates/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMeTemplateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

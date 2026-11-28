@@ -13,9 +13,9 @@ import AnyCodable
 public struct UpdateAiImageConfigResponse: Codable, JSONEncodable, Hashable {
 
     public var success: Bool
-    public var image: GetAiStatusResponseImage
+    public var image: GetAiRoutingResponseImage
 
-    public init(success: Bool, image: GetAiStatusResponseImage) {
+    public init(success: Bool, image: GetAiRoutingResponseImage) {
         self.success = success
         self.image = image
     }

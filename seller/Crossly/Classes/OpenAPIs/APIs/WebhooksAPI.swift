@@ -13,14 +13,15 @@ import AnyCodable
 open class WebhooksAPI {
 
     /**
-     Register a webhook endpoint (returns the signing secret once).
+     Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
      
+     - parameter createWebhookRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWebhook(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWebhookResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWebhookWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWebhook(createWebhookRequest: CreateWebhookRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWebhookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWebhookWithRequestBuilder(createWebhookRequest: createWebhookRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -31,17 +32,18 @@ open class WebhooksAPI {
     }
 
     /**
-     Register a webhook endpoint (returns the signing secret once).
+     Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
      - POST /v1/webhooks
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWebhookRequest: (body)  
      - returns: RequestBuilder<CreateWebhookResponse> 
      */
-    open class func createWebhookWithRequestBuilder() -> RequestBuilder<CreateWebhookResponse> {
+    open class func createWebhookWithRequestBuilder(createWebhookRequest: CreateWebhookRequest) -> RequestBuilder<CreateWebhookResponse> {
         let localVariablePath = "/v1/webhooks"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWebhookRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -111,15 +113,15 @@ open class WebhooksAPI {
     }
 
     /**
-     Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+     Rotate the signing secret of a webhook, keeping its id, events and delivery history.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWebhookTest(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWebhookTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWebhookTestWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWebhookRotateSecret(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWebhookRotateSecretResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWebhookRotateSecretWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -130,21 +132,73 @@ open class WebhooksAPI {
     }
 
     /**
-     Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
-     - POST /v1/webhooks/{id}/test
+     Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+     - POST /v1/webhooks/{id}/rotate-secret
+     - Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<CreateWebhookTestResponse> 
+     - returns: RequestBuilder<CreateWebhookRotateSecretResponse> 
      */
-    open class func createWebhookTestWithRequestBuilder(id: UUID) -> RequestBuilder<CreateWebhookTestResponse> {
-        var localVariablePath = "/v1/webhooks/{id}/test"
+    open class func createWebhookRotateSecretWithRequestBuilder(id: UUID) -> RequestBuilder<CreateWebhookRotateSecretResponse> {
+        var localVariablePath = "/v1/webhooks/{id}/rotate-secret"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateWebhookRotateSecretResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+     
+     - parameter id: (path)  
+     - parameter createWebhookTestRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createWebhookTest(id: UUID, createWebhookTestRequest: CreateWebhookTestRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWebhookTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWebhookTestWithRequestBuilder(id: id, createWebhookTestRequest: createWebhookTestRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+     - POST /v1/webhooks/{id}/test
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createWebhookTestRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateWebhookTestResponse> 
+     */
+    open class func createWebhookTestWithRequestBuilder(id: UUID, createWebhookTestRequest: CreateWebhookTestRequest? = nil) -> RequestBuilder<CreateWebhookTestResponse> {
+        var localVariablePath = "/v1/webhooks/{id}/test"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWebhookTestRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -320,7 +374,95 @@ open class WebhooksAPI {
     }
 
     /**
-     List your registered webhook endpoints.
+     List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listWebhookEvents(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWebhookEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWebhookEventsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+     - GET /v1/webhooks/events
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListWebhookEventsResponse> 
+     */
+    open class func listWebhookEventsWithRequestBuilder() -> RequestBuilder<ListWebhookEventsResponse> {
+        let localVariablePath = "/v1/webhooks/events"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListWebhookEventsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listWebhookTypes(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWebhookTypesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWebhookTypesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+     - GET /v1/webhooks/types
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListWebhookTypesResponse> 
+     */
+    open class func listWebhookTypesWithRequestBuilder() -> RequestBuilder<ListWebhookTypesResponse> {
+        let localVariablePath = "/v1/webhooks/types"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListWebhookTypesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -338,7 +480,7 @@ open class WebhooksAPI {
     }
 
     /**
-     List your registered webhook endpoints.
+     List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
      - GET /v1/webhooks
      - BASIC:
        - type: http
@@ -361,5 +503,56 @@ open class WebhooksAPI {
         let localVariableRequestBuilder: RequestBuilder<ListWebhooksResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+     
+     - parameter id: (path)  
+     - parameter updateWebhookRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateWebhook(id: UUID, updateWebhookRequest: UpdateWebhookRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWebhookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWebhookWithRequestBuilder(id: id, updateWebhookRequest: updateWebhookRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+     - PATCH /v1/webhooks/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateWebhookRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateWebhookResponse> 
+     */
+    open class func updateWebhookWithRequestBuilder(id: UUID, updateWebhookRequest: UpdateWebhookRequest? = nil) -> RequestBuilder<UpdateWebhookResponse> {
+        var localVariablePath = "/v1/webhooks/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWebhookRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateWebhookResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

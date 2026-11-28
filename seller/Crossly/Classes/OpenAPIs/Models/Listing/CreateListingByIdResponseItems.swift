@@ -114,10 +114,14 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
     public var attributedGrantId: String?
     /** Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted). */
     public var quotaBucket: String?
+    /** The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343. */
+    public var storefrontId: String?
+    /** The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613. */
+    public var assigneeMemberId: String?
     public var createdAt: Date
     public var updatedAt: Date
 
-    public init(effectiveTitle: String, effectivePrice: String? = nil, effectiveDescription: String? = nil, effectiveImages: [String], effectiveBrand: String? = nil, effectiveCondition: String? = nil, effectiveSize: String? = nil, effectiveSku: String? = nil, effectiveColor: [String], effectiveTags: [String], platformListings: [[String: AnyCodable]], inventoryItemId: String? = nil, id: String, userId: String, name: String? = nil, title: String? = nil, description: String? = nil, descriptionHtml: String? = nil, price: String? = nil, currency: String? = nil, images: [String]? = nil, videoUrl: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], status: String, condition: String? = nil, gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, brand: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], tags: [String], sku: String? = nil, isDigital: Bool, quantity: Double, quantityAvailable: Double, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, source: String, duplicateOfListingId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil, createdAt: Date, updatedAt: Date) {
+    public init(effectiveTitle: String, effectivePrice: String? = nil, effectiveDescription: String? = nil, effectiveImages: [String], effectiveBrand: String? = nil, effectiveCondition: String? = nil, effectiveSize: String? = nil, effectiveSku: String? = nil, effectiveColor: [String], effectiveTags: [String], platformListings: [[String: AnyCodable]], inventoryItemId: String? = nil, id: String, userId: String, name: String? = nil, title: String? = nil, description: String? = nil, descriptionHtml: String? = nil, price: String? = nil, currency: String? = nil, images: [String]? = nil, videoUrl: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], status: String, condition: String? = nil, gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, brand: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], tags: [String], sku: String? = nil, isDigital: Bool, quantity: Double, quantityAvailable: Double, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, source: String, duplicateOfListingId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil, storefrontId: String? = nil, assigneeMemberId: String? = nil, createdAt: Date, updatedAt: Date) {
         self.effectiveTitle = effectiveTitle
         self.effectivePrice = effectivePrice
         self.effectiveDescription = effectiveDescription
@@ -191,6 +195,8 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
         self.attributedOauthAppId = attributedOauthAppId
         self.attributedGrantId = attributedGrantId
         self.quotaBucket = quotaBucket
+        self.storefrontId = storefrontId
+        self.assigneeMemberId = assigneeMemberId
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -269,6 +275,8 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
         case attributedOauthAppId
         case attributedGrantId
         case quotaBucket
+        case storefrontId
+        case assigneeMemberId
         case createdAt
         case updatedAt
     }
@@ -350,6 +358,8 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(attributedOauthAppId, forKey: .attributedOauthAppId)
         try container.encodeIfPresent(attributedGrantId, forKey: .attributedGrantId)
         try container.encodeIfPresent(quotaBucket, forKey: .quotaBucket)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
     }

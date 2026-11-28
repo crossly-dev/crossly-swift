@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 # **createWorldExperienceAssetMesh**
 ```swift
-    open class func createWorldExperienceAssetMesh(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceAssetMeshResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceAssetMesh(experienceId: String, createWorldExperienceAssetMeshRequest: CreateWorldExperienceAssetMeshRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceAssetMeshResponse?, _ error: Error?) -> Void)
 ```
 
 Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
@@ -41,9 +41,10 @@ Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Cros
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceAssetMeshRequest = CreateWorldExperienceAssetMeshRequest(glbBase64: "glbBase64_example", name: "name_example", fileName: "fileName_example", collision: "collision_example", placeId: "placeId_example", parentId: "parentId_example", position: [123]) // CreateWorldExperienceAssetMeshRequest |  (optional)
 
 // Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
-WorldsStudioAPI.createWorldExperienceAssetMesh(experienceId: experienceId) { (response, error) in
+WorldsStudioAPI.createWorldExperienceAssetMesh(experienceId: experienceId, createWorldExperienceAssetMeshRequest: createWorldExperienceAssetMeshRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -60,6 +61,7 @@ WorldsStudioAPI.createWorldExperienceAssetMesh(experienceId: experienceId) { (re
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceAssetMeshRequest** | **CreateWorldExperienceAssetMeshRequest** |  | [optional] 
 
 ### Return type
 
@@ -71,14 +73,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceAssetMeshCheck**
 ```swift
-    open class func createWorldExperienceAssetMeshCheck(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceAssetMeshCheckResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceAssetMeshCheck(experienceId: String, createWorldExperienceAssetMeshCheckRequest: CreateWorldExperienceAssetMeshCheckRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceAssetMeshCheckResponse?, _ error: Error?) -> Void)
 ```
 
 Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
@@ -89,9 +91,10 @@ Check a .glb (base64) for import without storing it: the budget report per devic
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceAssetMeshCheckRequest = CreateWorldExperienceAssetMeshCheckRequest(glbBase64: "glbBase64_example") // CreateWorldExperienceAssetMeshCheckRequest |  (optional)
 
 // Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
-WorldsStudioAPI.createWorldExperienceAssetMeshCheck(experienceId: experienceId) { (response, error) in
+WorldsStudioAPI.createWorldExperienceAssetMeshCheck(experienceId: experienceId, createWorldExperienceAssetMeshCheckRequest: createWorldExperienceAssetMeshCheckRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -108,6 +111,7 @@ WorldsStudioAPI.createWorldExperienceAssetMeshCheck(experienceId: experienceId) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceAssetMeshCheckRequest** | **CreateWorldExperienceAssetMeshCheckRequest** |  | [optional] 
 
 ### Return type
 
@@ -119,14 +123,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceAssistant**
 ```swift
-    open class func createWorldExperiencePlaceAssistant(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceAssistantResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceAssistant(experienceId: String, placeId: String, createWorldExperiencePlaceAssistantRequest: CreateWorldExperiencePlaceAssistantRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceAssistantResponse?, _ error: Error?) -> Void)
 ```
 
 Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
@@ -138,9 +142,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceAssistantRequest = CreateWorldExperiencePlaceAssistantRequest(mode: "mode_example", question: "question_example", scriptPath: "scriptPath_example", scriptSource: "scriptSource_example", error: "error_example", selection: ["selection_example"], history: [CreateWorldExperiencePlaceAssistantRequestHistory(role: "role_example", content: "content_example")], project: "TODO", useOwnKey: false) // CreateWorldExperiencePlaceAssistantRequest |  (optional)
 
 // Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
-WorldsStudioAPI.createWorldExperiencePlaceAssistant(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.createWorldExperiencePlaceAssistant(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceAssistantRequest: createWorldExperiencePlaceAssistantRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -158,6 +163,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceAssistantRequest** | **CreateWorldExperiencePlaceAssistantRequest** |  | [optional] 
 
 ### Return type
 
@@ -169,14 +175,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceAssistantApply**
 ```swift
-    open class func createWorldExperiencePlaceAssistantApply(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceAssistantApplyResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceAssistantApply(experienceId: String, placeId: String, createWorldExperiencePlaceAssistantApplyRequest: CreateWorldExperiencePlaceAssistantApplyRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceAssistantApplyResponse?, _ error: Error?) -> Void)
 ```
 
 Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
@@ -188,9 +194,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceAssistantApplyRequest = CreateWorldExperiencePlaceAssistantApplyRequest(changes: ["TODO"], batch: "batch_example") // CreateWorldExperiencePlaceAssistantApplyRequest |  (optional)
 
 // Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
-WorldsStudioAPI.createWorldExperiencePlaceAssistantApply(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.createWorldExperiencePlaceAssistantApply(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceAssistantApplyRequest: createWorldExperiencePlaceAssistantApplyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -208,6 +215,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceAssistantApplyRequest** | **CreateWorldExperiencePlaceAssistantApplyRequest** |  | [optional] 
 
 ### Return type
 
@@ -219,14 +227,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioEdit**
 ```swift
-    open class func createWorldExperiencePlaceStudioEdit(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioEditResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceStudioEdit(experienceId: String, placeId: String, createWorldExperiencePlaceStudioEditRequest: CreateWorldExperiencePlaceStudioEditRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioEditResponse?, _ error: Error?) -> Void)
 ```
 
 Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
@@ -238,9 +246,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceStudioEditRequest = CreateWorldExperiencePlaceStudioEditRequest(edits: ["TODO"], batch: "batch_example", note: "note_example") // CreateWorldExperiencePlaceStudioEditRequest |  (optional)
 
 // Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
-WorldsStudioAPI.createWorldExperiencePlaceStudioEdit(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.createWorldExperiencePlaceStudioEdit(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioEditRequest: createWorldExperiencePlaceStudioEditRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -258,6 +267,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceStudioEditRequest** | **CreateWorldExperiencePlaceStudioEditRequest** |  | [optional] 
 
 ### Return type
 
@@ -269,14 +279,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioInsertAsset**
 ```swift
-    open class func createWorldExperiencePlaceStudioInsertAsset(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioInsertAssetResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceStudioInsertAsset(experienceId: String, placeId: String, createWorldExperiencePlaceStudioInsertAssetRequest: CreateWorldExperiencePlaceStudioInsertAssetRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioInsertAssetResponse?, _ error: Error?) -> Void)
 ```
 
 Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
@@ -288,9 +298,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceStudioInsertAssetRequest = CreateWorldExperiencePlaceStudioInsertAssetRequest(assetId: "assetId_example", parentPath: "parentPath_example") // CreateWorldExperiencePlaceStudioInsertAssetRequest |  (optional)
 
 // Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
-WorldsStudioAPI.createWorldExperiencePlaceStudioInsertAsset(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.createWorldExperiencePlaceStudioInsertAsset(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioInsertAssetRequest: createWorldExperiencePlaceStudioInsertAssetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -308,6 +319,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceStudioInsertAssetRequest** | **CreateWorldExperiencePlaceStudioInsertAssetRequest** |  | [optional] 
 
 ### Return type
 
@@ -319,7 +331,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -426,7 +438,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePlaceStudioPublish**
 ```swift
-    open class func createWorldExperiencePlaceStudioPublish(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioPublishResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceStudioPublish(experienceId: String, placeId: String, createWorldExperiencePlaceStudioPublishRequest: CreateWorldExperiencePlaceStudioPublishRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioPublishResponse?, _ error: Error?) -> Void)
 ```
 
 Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
@@ -438,9 +450,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceStudioPublishRequest = CreateWorldExperiencePlaceStudioPublishRequest(notes: "notes_example", details: CreateWorldExperiencePlaceStudioPublishRequestDetails(name: "name_example", description: "description_example", genre: "genre_example", tags: ["tags_example"], maxPlayers: 123, devices: ["devices_example"]), ratingAnswers: "TODO", access: "access_example") // CreateWorldExperiencePlaceStudioPublishRequest |  (optional)
 
 // Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
-WorldsStudioAPI.createWorldExperiencePlaceStudioPublish(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.createWorldExperiencePlaceStudioPublish(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioPublishRequest: createWorldExperiencePlaceStudioPublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -458,6 +471,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceStudioPublishRequest** | **CreateWorldExperiencePlaceStudioPublishRequest** |  | [optional] 
 
 ### Return type
 
@@ -469,14 +483,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioScriptCommit**
 ```swift
-    open class func createWorldExperiencePlaceStudioScriptCommit(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioScriptCommitResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceStudioScriptCommit(experienceId: String, placeId: String, createWorldExperiencePlaceStudioScriptCommitRequest: CreateWorldExperiencePlaceStudioScriptCommitRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceStudioScriptCommitResponse?, _ error: Error?) -> Void)
 ```
 
 Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
@@ -488,9 +502,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceStudioScriptCommitRequest = CreateWorldExperiencePlaceStudioScriptCommitRequest(path: "path_example", source: "source_example", baseSource: "baseSource_example") // CreateWorldExperiencePlaceStudioScriptCommitRequest |  (optional)
 
 // Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
-WorldsStudioAPI.createWorldExperiencePlaceStudioScriptCommit(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.createWorldExperiencePlaceStudioScriptCommit(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioScriptCommitRequest: createWorldExperiencePlaceStudioScriptCommitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -508,6 +523,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceStudioScriptCommitRequest** | **CreateWorldExperiencePlaceStudioScriptCommitRequest** |  | [optional] 
 
 ### Return type
 
@@ -519,14 +535,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWorldExperiencePlaceStudioScript**
 ```swift
-    open class func deleteWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, completion: @escaping (_ data: DeleteWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)
+    open class func deleteWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, path: String, completion: @escaping (_ data: DeleteWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)
 ```
 
 Discard your draft of a script.
@@ -538,9 +554,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let path = "path_example" // String | 
 
 // Discard your draft of a script.
-WorldsStudioAPI.deleteWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.deleteWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, path: path) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -558,6 +575,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **path** | **String** |  | 
 
 ### Return type
 
@@ -620,7 +638,7 @@ This endpoint does not need any parameter.
 
 # **getWorldExperiencePlaceStudioFind**
 ```swift
-    open class func getWorldExperiencePlaceStudioFind(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioFindResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioFind(experienceId: String, placeId: String, name: String? = nil, _class: String? = nil, tag: String? = nil, limit: Double? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioFindResponse?, _ error: Error?) -> Void)
 ```
 
 Find instances by name (contains), exact class and/or tag.
@@ -632,9 +650,13 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let name = "name_example" // String |  (optional)
+let _class = "_class_example" // String |  (optional)
+let tag = "tag_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Find instances by name (contains), exact class and/or tag.
-WorldsStudioAPI.getWorldExperiencePlaceStudioFind(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioFind(experienceId: experienceId, placeId: placeId, name: name, _class: _class, tag: tag, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -652,6 +674,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **name** | **String** |  | [optional] 
+ **_class** | **String** |  | [optional] 
+ **tag** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -670,7 +696,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioInstance**
 ```swift
-    open class func getWorldExperiencePlaceStudioInstance(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioInstanceResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioInstance(experienceId: String, placeId: String, path: String? = nil, id: String? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioInstanceResponse?, _ error: Error?) -> Void)
 ```
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
@@ -682,9 +708,11 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let path = "path_example" // String |  (optional)
+let id = "id_example" // String |  (optional)
 
 // One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
-WorldsStudioAPI.getWorldExperiencePlaceStudioInstance(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioInstance(experienceId: experienceId, placeId: placeId, path: path, id: id) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -702,6 +730,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **path** | **String** |  | [optional] 
+ **id** | **String** |  | [optional] 
 
 ### Return type
 
@@ -720,7 +750,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioOutput**
 ```swift
-    open class func getWorldExperiencePlaceStudioOutput(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioOutputResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioOutput(experienceId: String, placeId: String, since: Double? = nil, serverId: String? = nil, level: Level_getWorldExperiencePlaceStudioOutput? = nil, scope: Scope_getWorldExperiencePlaceStudioOutput? = nil, limit: Double? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioOutputResponse?, _ error: Error?) -> Void)
 ```
 
 Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
@@ -732,9 +762,14 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let since = 987 // Double |  (optional)
+let serverId = "serverId_example" // String |  (optional)
+let level = "level_example" // String |  (optional)
+let scope = "scope_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
-WorldsStudioAPI.getWorldExperiencePlaceStudioOutput(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioOutput(experienceId: experienceId, placeId: placeId, since: since, serverId: serverId, level: level, scope: scope, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -752,6 +787,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **since** | **Double** |  | [optional] 
+ **serverId** | **String** |  | [optional] 
+ **level** | **String** |  | [optional] 
+ **scope** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -820,7 +860,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioScript**
 ```swift
-    open class func getWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, path: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)
 ```
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
@@ -832,9 +872,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let path = "path_example" // String | 
 
 // A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
-WorldsStudioAPI.getWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, path: path) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -852,6 +893,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **path** | **String** |  | 
 
 ### Return type
 
@@ -870,7 +912,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioSnapshot**
 ```swift
-    open class func getWorldExperiencePlaceStudioSnapshot(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioSnapshotResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioSnapshot(experienceId: String, placeId: String, path: String? = nil, view: View_getWorldExperiencePlaceStudioSnapshot? = nil, labels: Labels_getWorldExperiencePlaceStudioSnapshot? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioSnapshotResponse?, _ error: Error?) -> Void)
 ```
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
@@ -882,9 +924,12 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let path = "path_example" // String |  (optional)
+let view = "view_example" // String |  (optional)
+let labels = "labels_example" // String |  (optional)
 
 // A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
-WorldsStudioAPI.getWorldExperiencePlaceStudioSnapshot(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioSnapshot(experienceId: experienceId, placeId: placeId, path: path, view: view, labels: labels) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -902,6 +947,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **path** | **String** |  | [optional] 
+ **view** | **String** |  | [optional] 
+ **labels** | **String** |  | [optional] 
 
 ### Return type
 
@@ -920,7 +968,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioTree**
 ```swift
-    open class func getWorldExperiencePlaceStudioTree(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioTreeResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioTree(experienceId: String, placeId: String, path: String? = nil, depth: Double? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioTreeResponse?, _ error: Error?) -> Void)
 ```
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
@@ -932,9 +980,11 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let path = "path_example" // String |  (optional)
+let depth = 987 // Double |  (optional)
 
 // The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
-WorldsStudioAPI.getWorldExperiencePlaceStudioTree(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioTree(experienceId: experienceId, placeId: placeId, path: path, depth: depth) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -952,6 +1002,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **path** | **String** |  | [optional] 
+ **depth** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -970,7 +1022,7 @@ Name | Type | Description  | Notes
 
 # **getWorldStudioClass**
 ```swift
-    open class func getWorldStudioClass(completion: @escaping (_ data: GetWorldStudioClassResponse?, _ error: Error?) -> Void)
+    open class func getWorldStudioClass(name: String? = nil, completion: @escaping (_ data: GetWorldStudioClassResponse?, _ error: Error?) -> Void)
 ```
 
 The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
@@ -980,9 +1032,10 @@ The engine's class table: insertable classes, services, and for ?name= one class
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let name = "name_example" // String |  (optional)
 
 // The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
-WorldsStudioAPI.getWorldStudioClass() { (response, error) in
+WorldsStudioAPI.getWorldStudioClass(name: name) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -995,7 +1048,10 @@ WorldsStudioAPI.getWorldStudioClass() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1014,7 +1070,7 @@ This endpoint does not need any parameter.
 
 # **listWorldExperienceAssets**
 ```swift
-    open class func listWorldExperienceAssets(experienceId: String, completion: @escaping (_ data: ListWorldExperienceAssetsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceAssets(experienceId: String, limit: Double? = nil, completion: @escaping (_ data: ListWorldExperienceAssetsResponse?, _ error: Error?) -> Void)
 ```
 
 Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
@@ -1025,9 +1081,10 @@ Meshes imported into this experience, newest first: paths, phone LOD, bounds, hu
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let limit = 987 // Double |  (optional)
 
 // Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
-WorldsStudioAPI.listWorldExperienceAssets(experienceId: experienceId) { (response, error) in
+WorldsStudioAPI.listWorldExperienceAssets(experienceId: experienceId, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1044,6 +1101,7 @@ WorldsStudioAPI.listWorldExperienceAssets(experienceId: experienceId) { (respons
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1062,7 +1120,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperiencePlaceStudioScript**
 ```swift
-    open class func updateWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, completion: @escaping (_ data: UpdateWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, updateWorldExperiencePlaceStudioScriptRequest: UpdateWorldExperiencePlaceStudioScriptRequest? = nil, completion: @escaping (_ data: UpdateWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)
 ```
 
 Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
@@ -1074,9 +1132,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let updateWorldExperiencePlaceStudioScriptRequest = UpdateWorldExperiencePlaceStudioScriptRequest(path: "path_example", source: "source_example") // UpdateWorldExperiencePlaceStudioScriptRequest |  (optional)
 
 // Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
-WorldsStudioAPI.updateWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsStudioAPI.updateWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, updateWorldExperiencePlaceStudioScriptRequest: updateWorldExperiencePlaceStudioScriptRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1094,6 +1153,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **updateWorldExperiencePlaceStudioScriptRequest** | **UpdateWorldExperiencePlaceStudioScriptRequest** |  | [optional] 
 
 ### Return type
 
@@ -1105,7 +1165,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

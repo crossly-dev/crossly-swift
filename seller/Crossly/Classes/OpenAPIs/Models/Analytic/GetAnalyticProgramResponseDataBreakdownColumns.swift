@@ -14,12 +14,12 @@ public struct GetAnalyticProgramResponseDataBreakdownColumns: Codable, JSONEncod
 
     public enum Kind: String, Codable, CaseIterable {
         case date = "date"
+        case text = "text"
         case days = "days"
         case count = "count"
         case rate = "rate"
         case cents = "cents"
         case ratio = "ratio"
-        case text = "text"
     }
     public var key: String
     public var label: String

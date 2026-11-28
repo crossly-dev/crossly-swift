@@ -15,12 +15,13 @@ open class SalesAPI {
     /**
      Bulk soft-delete sales rows.
      
+     - parameter createListingByIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSaleBulkDelete(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSaleBulkDeleteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSaleBulkDelete(createListingByIdRequest: CreateListingByIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSaleBulkDeleteWithRequestBuilder(createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class SalesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createListingByIdRequest: (body)  
      - returns: RequestBuilder<CreateSaleBulkDeleteResponse> 
      */
-    open class func createSaleBulkDeleteWithRequestBuilder() -> RequestBuilder<CreateSaleBulkDeleteResponse> {
+    open class func createSaleBulkDeleteWithRequestBuilder(createListingByIdRequest: CreateListingByIdRequest) -> RequestBuilder<CreateSaleBulkDeleteResponse> {
         let localVariablePath = "/v1/sales/bulk-delete"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,14 @@ open class SalesAPI {
     /**
      List sales (each unique sale event).
      
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listSales(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listSalesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listSales(page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listSalesWithRequestBuilder(page: page, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,14 +84,20 @@ open class SalesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<ListSalesResponse> 
      */
-    open class func listSalesWithRequestBuilder() -> RequestBuilder<ListSalesResponse> {
+    open class func listSalesWithRequestBuilder(page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListSalesResponse> {
         let localVariablePath = "/v1/sales"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

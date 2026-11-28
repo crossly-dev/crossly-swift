@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListVaultMarketShareCardsItemChange: Codable, JSONEncodable, Hashable {
 
     public enum Since: String, Codable, CaseIterable {
+        case fill = "fill"
         case entry = "entry"
         case cost = "cost"
-        case fill = "fill"
         case inception = "inception"
     }
     public enum State: String, Codable, CaseIterable {

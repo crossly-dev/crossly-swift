@@ -173,7 +173,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceCollaborator**
 ```swift
-    open class func createWorldExperienceCollaborator(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceCollaboratorResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceCollaborator(experienceId: String, createWorldExperienceCollaboratorRequest: CreateWorldExperienceCollaboratorRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceCollaboratorResponse?, _ error: Error?) -> Void)
 ```
 
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
@@ -184,9 +184,10 @@ Invite a Crossly handle with a role. Owner or admin; only the owner makes admins
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceCollaboratorRequest = CreateWorldExperienceCollaboratorRequest(handle: "handle_example", role: "role_example") // CreateWorldExperienceCollaboratorRequest |  (optional)
 
 // Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
-WorldsTeamAPI.createWorldExperienceCollaborator(experienceId: experienceId) { (response, error) in
+WorldsTeamAPI.createWorldExperienceCollaborator(experienceId: experienceId, createWorldExperienceCollaboratorRequest: createWorldExperienceCollaboratorRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -203,6 +204,7 @@ WorldsTeamAPI.createWorldExperienceCollaborator(experienceId: experienceId) { (r
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceCollaboratorRequest** | **CreateWorldExperienceCollaboratorRequest** |  | [optional] 
 
 ### Return type
 
@@ -214,14 +216,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceCollabOp**
 ```swift
-    open class func createWorldExperiencePlaceCollabOp(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceCollabOpResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceCollabOp(experienceId: String, placeId: String, createWorldExperiencePlaceCollabOpRequest: CreateWorldExperiencePlaceCollabOpRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceCollabOpResponse?, _ error: Error?) -> Void)
 ```
 
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
@@ -233,9 +235,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceCollabOpRequest = CreateWorldExperiencePlaceCollabOpRequest(ops: ["TODO"], batch: "batch_example", baseSeq: 123) // CreateWorldExperiencePlaceCollabOpRequest |  (optional)
 
 // Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
-WorldsTeamAPI.createWorldExperiencePlaceCollabOp(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsTeamAPI.createWorldExperiencePlaceCollabOp(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceCollabOpRequest: createWorldExperiencePlaceCollabOpRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -253,6 +256,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceCollabOpRequest** | **CreateWorldExperiencePlaceCollabOpRequest** |  | [optional] 
 
 ### Return type
 
@@ -264,7 +268,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -321,7 +325,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePlaceCollabScriptCommit**
 ```swift
-    open class func createWorldExperiencePlaceCollabScriptCommit(experienceId: String, placeId: String, nodeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceCollabScriptCommitResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceCollabScriptCommit(experienceId: String, placeId: String, nodeId: String, createWorldExperiencePlaceCollabScriptCommitRequest: CreateWorldExperiencePlaceCollabScriptCommitRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceCollabScriptCommitResponse?, _ error: Error?) -> Void)
 ```
 
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
@@ -334,9 +338,10 @@ import Crossly
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
 let nodeId = "nodeId_example" // String | 
+let createWorldExperiencePlaceCollabScriptCommitRequest = CreateWorldExperiencePlaceCollabScriptCommitRequest(source: "source_example", baseSource: "baseSource_example") // CreateWorldExperiencePlaceCollabScriptCommitRequest |  (optional)
 
 // Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
-WorldsTeamAPI.createWorldExperiencePlaceCollabScriptCommit(experienceId: experienceId, placeId: placeId, nodeId: nodeId) { (response, error) in
+WorldsTeamAPI.createWorldExperiencePlaceCollabScriptCommit(experienceId: experienceId, placeId: placeId, nodeId: nodeId, createWorldExperiencePlaceCollabScriptCommitRequest: createWorldExperiencePlaceCollabScriptCommitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -355,6 +360,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
  **nodeId** | **String** |  | 
+ **createWorldExperiencePlaceCollabScriptCommitRequest** | **CreateWorldExperiencePlaceCollabScriptCommitRequest** |  | [optional] 
 
 ### Return type
 
@@ -366,7 +372,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -525,7 +531,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceCollabOp**
 ```swift
-    open class func getWorldExperiencePlaceCollabOp(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceCollabOpResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceCollabOp(experienceId: String, placeId: String, since: Double, completion: @escaping (_ data: GetWorldExperiencePlaceCollabOpResponse?, _ error: Error?) -> Void)
 ```
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
@@ -537,9 +543,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let since = 987 // Double | 
 
 // Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
-WorldsTeamAPI.getWorldExperiencePlaceCollabOp(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsTeamAPI.getWorldExperiencePlaceCollabOp(experienceId: experienceId, placeId: placeId, since: since) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -557,6 +564,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **since** | **Double** |  | 
 
 ### Return type
 
@@ -715,7 +723,7 @@ This endpoint does not need any parameter.
 
 # **listWorldExperienceActivity**
 ```swift
-    open class func listWorldExperienceActivity(experienceId: String, completion: @escaping (_ data: ListWorldExperienceActivityResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceActivity(experienceId: String, cursor: String? = nil, limit: Double? = nil, placeId: String? = nil, completion: @escaping (_ data: ListWorldExperienceActivityResponse?, _ error: Error?) -> Void)
 ```
 
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
@@ -726,9 +734,12 @@ Activity history, newest first: who changed what, when, from where (studio, api,
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let placeId = "placeId_example" // String |  (optional)
 
 // Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
-WorldsTeamAPI.listWorldExperienceActivity(experienceId: experienceId) { (response, error) in
+WorldsTeamAPI.listWorldExperienceActivity(experienceId: experienceId, cursor: cursor, limit: limit, placeId: placeId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -745,6 +756,9 @@ WorldsTeamAPI.listWorldExperienceActivity(experienceId: experienceId) { (respons
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **placeId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -813,7 +827,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperienceCollaborator**
 ```swift
-    open class func updateWorldExperienceCollaborator(experienceId: String, userId: String, completion: @escaping (_ data: CreateWorldExperienceCollaboratorResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceCollaborator(experienceId: String, userId: String, updateWorldExperienceCollaboratorRequest: UpdateWorldExperienceCollaboratorRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceCollaboratorResponse?, _ error: Error?) -> Void)
 ```
 
 Change a collaborator's role.
@@ -825,9 +839,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let userId = "userId_example" // String | 
+let updateWorldExperienceCollaboratorRequest = UpdateWorldExperienceCollaboratorRequest(role: "role_example") // UpdateWorldExperienceCollaboratorRequest |  (optional)
 
 // Change a collaborator's role.
-WorldsTeamAPI.updateWorldExperienceCollaborator(experienceId: experienceId, userId: userId) { (response, error) in
+WorldsTeamAPI.updateWorldExperienceCollaborator(experienceId: experienceId, userId: userId, updateWorldExperienceCollaboratorRequest: updateWorldExperienceCollaboratorRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -845,6 +860,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **userId** | **String** |  | 
+ **updateWorldExperienceCollaboratorRequest** | **UpdateWorldExperienceCollaboratorRequest** |  | [optional] 
 
 ### Return type
 
@@ -856,14 +872,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceCollabScript**
 ```swift
-    open class func updateWorldExperiencePlaceCollabScript(experienceId: String, placeId: String, nodeId: String, completion: @escaping (_ data: UpdateWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperiencePlaceCollabScript(experienceId: String, placeId: String, nodeId: String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = nil, completion: @escaping (_ data: UpdateWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)
 ```
 
 Save your own draft of a script (needs edit scripts).
@@ -876,9 +892,10 @@ import Crossly
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
 let nodeId = "nodeId_example" // String | 
+let updateWorldInteractiveDesignDraftRequest = UpdateWorldInteractiveDesignDraftRequest(source: "source_example") // UpdateWorldInteractiveDesignDraftRequest |  (optional)
 
 // Save your own draft of a script (needs edit scripts).
-WorldsTeamAPI.updateWorldExperiencePlaceCollabScript(experienceId: experienceId, placeId: placeId, nodeId: nodeId) { (response, error) in
+WorldsTeamAPI.updateWorldExperiencePlaceCollabScript(experienceId: experienceId, placeId: placeId, nodeId: nodeId, updateWorldInteractiveDesignDraftRequest: updateWorldInteractiveDesignDraftRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -897,6 +914,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
  **nodeId** | **String** |  | 
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest** |  | [optional] 
 
 ### Return type
 
@@ -908,14 +926,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceSplit**
 ```swift
-    open class func updateWorldExperienceSplit(experienceId: String, completion: @escaping (_ data: GetWorldExperienceSplitResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceSplit(experienceId: String, updateWorldExperienceSplitRequest: UpdateWorldExperienceSplitRequest? = nil, completion: @escaping (_ data: GetWorldExperienceSplitResponse?, _ error: Error?) -> Void)
 ```
 
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
@@ -926,9 +944,10 @@ Owner only: split the creator share (70% of net) in basis points summing to 1000
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceSplitRequest = UpdateWorldExperienceSplitRequest(shares: [UpdateWorldExperienceSplitRequestShares(userId: "userId_example", bps: 123)]) // UpdateWorldExperienceSplitRequest |  (optional)
 
 // Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
-WorldsTeamAPI.updateWorldExperienceSplit(experienceId: experienceId) { (response, error) in
+WorldsTeamAPI.updateWorldExperienceSplit(experienceId: experienceId, updateWorldExperienceSplitRequest: updateWorldExperienceSplitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -945,6 +964,7 @@ WorldsTeamAPI.updateWorldExperienceSplit(experienceId: experienceId) { (response
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceSplitRequest** | **UpdateWorldExperienceSplitRequest** |  | [optional] 
 
 ### Return type
 
@@ -956,7 +976,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

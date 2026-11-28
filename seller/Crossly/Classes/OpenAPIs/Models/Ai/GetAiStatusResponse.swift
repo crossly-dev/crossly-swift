@@ -24,18 +24,22 @@ public struct GetAiStatusResponse: Codable, JSONEncodable, Hashable {
     }
     public var hasKey: Bool
     public var aiEnabled: Bool
-    public var activeProvider: ActiveProvider
-    public var providers: [String: AnyCodable]
-    public var capabilities: GetAiStatusResponseCapabilities
-    public var customConfig: GetAiStatusResponseCustomConfig?
-    public var image: GetAiStatusResponseImage
+    public var activeProvider: ActiveProvider?
+    public var capabilities: GetAiStatusResponseOneOfCapabilities
+    public var actions: AnyCodable?
+    public var limited: Bool?
+    public var providers: [String: AnyCodable]?
+    public var customConfig: CreateAiKeyResponseKeyCustomConfig?
+    public var image: GetAiRoutingResponseImage?
 
-    public init(hasKey: Bool, aiEnabled: Bool, activeProvider: ActiveProvider, providers: [String: AnyCodable], capabilities: GetAiStatusResponseCapabilities, customConfig: GetAiStatusResponseCustomConfig? = nil, image: GetAiStatusResponseImage) {
+    public init(hasKey: Bool, aiEnabled: Bool, activeProvider: ActiveProvider? = nil, capabilities: GetAiStatusResponseOneOfCapabilities, actions: AnyCodable?, limited: Bool? = nil, providers: [String: AnyCodable]? = nil, customConfig: CreateAiKeyResponseKeyCustomConfig? = nil, image: GetAiRoutingResponseImage? = nil) {
         self.hasKey = hasKey
         self.aiEnabled = aiEnabled
         self.activeProvider = activeProvider
-        self.providers = providers
         self.capabilities = capabilities
+        self.actions = actions
+        self.limited = limited
+        self.providers = providers
         self.customConfig = customConfig
         self.image = image
     }
@@ -44,8 +48,10 @@ public struct GetAiStatusResponse: Codable, JSONEncodable, Hashable {
         case hasKey
         case aiEnabled
         case activeProvider
-        case providers
         case capabilities
+        case actions
+        case limited
+        case providers
         case customConfig
         case image
     }
@@ -56,11 +62,13 @@ public struct GetAiStatusResponse: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(hasKey, forKey: .hasKey)
         try container.encode(aiEnabled, forKey: .aiEnabled)
-        try container.encode(activeProvider, forKey: .activeProvider)
-        try container.encode(providers, forKey: .providers)
+        try container.encodeIfPresent(activeProvider, forKey: .activeProvider)
         try container.encode(capabilities, forKey: .capabilities)
+        try container.encode(actions, forKey: .actions)
+        try container.encodeIfPresent(limited, forKey: .limited)
+        try container.encodeIfPresent(providers, forKey: .providers)
         try container.encodeIfPresent(customConfig, forKey: .customConfig)
-        try container.encode(image, forKey: .image)
+        try container.encodeIfPresent(image, forKey: .image)
     }
 }
 

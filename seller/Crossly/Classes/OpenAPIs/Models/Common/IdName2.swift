@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** The owner&#39;s crew, when they are in one (crew-only needs it). */
+/** The store that owns the app and is paid what it earns (spec DV1). Null &#x3D; held until a store is chosen. */
 public struct IdName2: Codable, JSONEncodable, Hashable {
 
     public var id: String

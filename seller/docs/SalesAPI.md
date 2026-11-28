@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **createSaleBulkDelete**
 ```swift
-    open class func createSaleBulkDelete(completion: @escaping (_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)
+    open class func createSaleBulkDelete(createListingByIdRequest: CreateListingByIdRequest, completion: @escaping (_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk soft-delete sales rows.
@@ -20,9 +20,10 @@ Bulk soft-delete sales rows.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest | 
 
 // Bulk soft-delete sales rows.
-SalesAPI.createSaleBulkDelete() { (response, error) in
+SalesAPI.createSaleBulkDelete(createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -35,7 +36,10 @@ SalesAPI.createSaleBulkDelete() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -47,14 +51,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listSales**
 ```swift
-    open class func listSales(completion: @escaping (_ data: ListSalesResponse?, _ error: Error?) -> Void)
+    open class func listSales(page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: ListSalesResponse?, _ error: Error?) -> Void)
 ```
 
 List sales (each unique sale event).
@@ -64,9 +68,11 @@ List sales (each unique sale event).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let page = 987 // Int |  (optional) (default to 1)
+let limit = 987 // Int |  (optional) (default to 25)
 
 // List sales (each unique sale event).
-SalesAPI.listSales() { (response, error) in
+SalesAPI.listSales(page: page, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -79,7 +85,11 @@ SalesAPI.listSales() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **Int** |  | [optional] [default to 1]
+ **limit** | **Int** |  | [optional] [default to 25]
 
 ### Return type
 

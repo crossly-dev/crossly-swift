@@ -15,12 +15,13 @@ open class SourcingAPI {
     /**
      Append a parsed receipt to the sourcing ledger.
      
+     - parameter createSourcingReceiptRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSourcingReceipt(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSourcingReceiptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSourcingReceiptWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSourcingReceipt(createSourcingReceiptRequest: CreateSourcingReceiptRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSourcingReceiptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSourcingReceiptWithRequestBuilder(createSourcingReceiptRequest: createSourcingReceiptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class SourcingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSourcingReceiptRequest: (body)  
      - returns: RequestBuilder<CreateSourcingReceiptResponse> 
      */
-    open class func createSourcingReceiptWithRequestBuilder() -> RequestBuilder<CreateSourcingReceiptResponse> {
+    open class func createSourcingReceiptWithRequestBuilder(createSourcingReceiptRequest: CreateSourcingReceiptRequest) -> RequestBuilder<CreateSourcingReceiptResponse> {
         let localVariablePath = "/v1/sourcing/receipts"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSourcingReceiptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

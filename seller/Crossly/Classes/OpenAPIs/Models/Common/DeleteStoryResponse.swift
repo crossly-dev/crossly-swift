@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct DeleteStoryResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: DeleteStoryResponseData
+    public var data: DeleteSkuPresetResponse
 
-    public init(data: DeleteStoryResponseData) {
+    public init(data: DeleteSkuPresetResponse) {
         self.data = data
     }
 

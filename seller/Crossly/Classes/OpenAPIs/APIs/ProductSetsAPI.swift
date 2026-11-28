@@ -15,12 +15,13 @@ open class ProductSetsAPI {
     /**
      Create a product set (filters, explicit picks, or both).
      
+     - parameter createProductSetRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductSet(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductSetsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductSetWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createProductSet(createProductSetRequest: CreateProductSetRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductSetsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductSetWithRequestBuilder(createProductSetRequest: createProductSetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class ProductSetsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createProductSetRequest: (body)  
      - returns: RequestBuilder<ListProductSetsItem> 
      */
-    open class func createProductSetWithRequestBuilder() -> RequestBuilder<ListProductSetsItem> {
+    open class func createProductSetWithRequestBuilder(createProductSetRequest: CreateProductSetRequest) -> RequestBuilder<ListProductSetsItem> {
         let localVariablePath = "/v1/product-sets"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductSetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -60,12 +62,13 @@ open class ProductSetsAPI {
      Run a bulk action (delist / relist / check-status) against the set's current members.
      
      - parameter id: (path)  
+     - parameter createProductSetBulkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductSetBulk(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductSetBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductSetBulkWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createProductSetBulk(id: UUID, createProductSetBulkRequest: CreateProductSetBulkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductSetBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductSetBulkWithRequestBuilder(id: id, createProductSetBulkRequest: createProductSetBulkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,15 +85,16 @@ open class ProductSetsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createProductSetBulkRequest: (body)  
      - returns: RequestBuilder<CreateProductSetBulkResponse> 
      */
-    open class func createProductSetBulkWithRequestBuilder(id: UUID) -> RequestBuilder<CreateProductSetBulkResponse> {
+    open class func createProductSetBulkWithRequestBuilder(id: UUID, createProductSetBulkRequest: CreateProductSetBulkRequest) -> RequestBuilder<CreateProductSetBulkResponse> {
         var localVariablePath = "/v1/product-sets/{id}/bulk"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductSetBulkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -109,12 +113,13 @@ open class ProductSetsAPI {
      Add / exclude / remove explicit picks for a set.
      
      - parameter id: (path)  
+     - parameter createProductSetMemberRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductSetMember(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductSetsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductSetMemberWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createProductSetMember(id: UUID, createProductSetMemberRequest: CreateProductSetMemberRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductSetsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductSetMemberWithRequestBuilder(id: id, createProductSetMemberRequest: createProductSetMemberRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -131,15 +136,16 @@ open class ProductSetsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createProductSetMemberRequest: (body)  
      - returns: RequestBuilder<ListProductSetsItem> 
      */
-    open class func createProductSetMemberWithRequestBuilder(id: UUID) -> RequestBuilder<ListProductSetsItem> {
+    open class func createProductSetMemberWithRequestBuilder(id: UUID, createProductSetMemberRequest: CreateProductSetMemberRequest) -> RequestBuilder<ListProductSetsItem> {
         var localVariablePath = "/v1/product-sets/{id}/members"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductSetMemberRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -357,12 +363,13 @@ open class ProductSetsAPI {
      Update a set: rename, description, or replace its filters.
      
      - parameter id: (path)  
+     - parameter updateProductSetRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateProductSet(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductSetsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateProductSetWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateProductSet(id: UUID, updateProductSetRequest: UpdateProductSetRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductSetsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateProductSetWithRequestBuilder(id: id, updateProductSetRequest: updateProductSetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -379,15 +386,16 @@ open class ProductSetsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateProductSetRequest: (body)  
      - returns: RequestBuilder<ListProductSetsItem> 
      */
-    open class func updateProductSetWithRequestBuilder(id: UUID) -> RequestBuilder<ListProductSetsItem> {
+    open class func updateProductSetWithRequestBuilder(id: UUID, updateProductSetRequest: UpdateProductSetRequest) -> RequestBuilder<ListProductSetsItem> {
         var localVariablePath = "/v1/product-sets/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateProductSetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

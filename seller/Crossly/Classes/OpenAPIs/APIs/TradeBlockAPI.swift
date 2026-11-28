@@ -64,12 +64,13 @@ open class TradeBlockAPI {
     /**
      Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
      
+     - parameter createTradeBlockEvolutionRecipeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTradeBlockEvolutionRecipe(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTradeBlockEvolutionRecipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTradeBlockEvolutionRecipeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest: CreateTradeBlockEvolutionRecipeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTradeBlockEvolutionRecipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTradeBlockEvolutionRecipeWithRequestBuilder(createTradeBlockEvolutionRecipeRequest: createTradeBlockEvolutionRecipeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -85,12 +86,13 @@ open class TradeBlockAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createTradeBlockEvolutionRecipeRequest: (body)  
      - returns: RequestBuilder<CreateTradeBlockEvolutionRecipeResponse> 
      */
-    open class func createTradeBlockEvolutionRecipeWithRequestBuilder() -> RequestBuilder<CreateTradeBlockEvolutionRecipeResponse> {
+    open class func createTradeBlockEvolutionRecipeWithRequestBuilder(createTradeBlockEvolutionRecipeRequest: CreateTradeBlockEvolutionRecipeRequest) -> RequestBuilder<CreateTradeBlockEvolutionRecipeResponse> {
         let localVariablePath = "/v1/trade-block/evolution-recipes"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTradeBlockEvolutionRecipeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -109,12 +111,13 @@ open class TradeBlockAPI {
      Accept, decline, counter, or withdraw a Trade Block offer.
      
      - parameter id: (path)  
+     - parameter createTradeBlockOfferRespondRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTradeBlockOfferRespond(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTradeBlockOfferRespondResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTradeBlockOfferRespondWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createTradeBlockOfferRespond(id: String, createTradeBlockOfferRespondRequest: CreateTradeBlockOfferRespondRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTradeBlockOfferRespondResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTradeBlockOfferRespondWithRequestBuilder(id: id, createTradeBlockOfferRespondRequest: createTradeBlockOfferRespondRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -131,15 +134,16 @@ open class TradeBlockAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createTradeBlockOfferRespondRequest: (body)  
      - returns: RequestBuilder<CreateTradeBlockOfferRespondResponse> 
      */
-    open class func createTradeBlockOfferRespondWithRequestBuilder(id: String) -> RequestBuilder<CreateTradeBlockOfferRespondResponse> {
+    open class func createTradeBlockOfferRespondWithRequestBuilder(id: String, createTradeBlockOfferRespondRequest: CreateTradeBlockOfferRespondRequest) -> RequestBuilder<CreateTradeBlockOfferRespondResponse> {
         var localVariablePath = "/v1/trade-block/offers/{id}/respond"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTradeBlockOfferRespondRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -207,12 +211,13 @@ open class TradeBlockAPI {
      Respond to a post with a concrete swap: items on each side (0..N), optional cash.
      
      - parameter id: (path)  
+     - parameter createTradeBlockPostOfferRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTradeBlockPostOffer(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTradeBlockPostOfferWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createTradeBlockPostOffer(id: String, createTradeBlockPostOfferRequest: CreateTradeBlockPostOfferRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTradeBlockPostOfferWithRequestBuilder(id: id, createTradeBlockPostOfferRequest: createTradeBlockPostOfferRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -229,15 +234,16 @@ open class TradeBlockAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createTradeBlockPostOfferRequest: (body)  
      - returns: RequestBuilder<IdResponse> 
      */
-    open class func createTradeBlockPostOfferWithRequestBuilder(id: String) -> RequestBuilder<IdResponse> {
+    open class func createTradeBlockPostOfferWithRequestBuilder(id: String, createTradeBlockPostOfferRequest: CreateTradeBlockPostOfferRequest) -> RequestBuilder<IdResponse> {
         var localVariablePath = "/v1/trade-block/posts/{id}/offers"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTradeBlockPostOfferRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -255,12 +261,13 @@ open class TradeBlockAPI {
     /**
      Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
      
+     - parameter createTradeBlockSetRecipeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTradeBlockSetRecipe(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTradeBlockSetRecipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTradeBlockSetRecipeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest: CreateTradeBlockSetRecipeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTradeBlockSetRecipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTradeBlockSetRecipeWithRequestBuilder(createTradeBlockSetRecipeRequest: createTradeBlockSetRecipeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -276,12 +283,13 @@ open class TradeBlockAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createTradeBlockSetRecipeRequest: (body)  
      - returns: RequestBuilder<CreateTradeBlockSetRecipeResponse> 
      */
-    open class func createTradeBlockSetRecipeWithRequestBuilder() -> RequestBuilder<CreateTradeBlockSetRecipeResponse> {
+    open class func createTradeBlockSetRecipeWithRequestBuilder(createTradeBlockSetRecipeRequest: CreateTradeBlockSetRecipeRequest) -> RequestBuilder<CreateTradeBlockSetRecipeResponse> {
         let localVariablePath = "/v1/trade-block/set-recipes"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTradeBlockSetRecipeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

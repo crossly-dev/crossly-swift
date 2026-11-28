@@ -20,6 +20,9 @@ Method | HTTP request | Description
 [**createSpatialSceneUnpin**](WorldAPI.md#createspatialsceneunpin) | **POST** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**createSpatialSceneVisibility**](WorldAPI.md#createspatialscenevisibility) | **POST** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**createSpatialSceneWarehouseStock**](WorldAPI.md#createspatialscenewarehousestock) | **POST** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**createSpatialStreetAdmissionAccept**](WorldAPI.md#createspatialstreetadmissionaccept) | **POST** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**createSpatialStreetAdmissionDecline**](WorldAPI.md#createspatialstreetadmissiondecline) | **POST** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**createSpatialStreetAdmissionWithdraw**](WorldAPI.md#createspatialstreetadmissionwithdraw) | **POST** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**createSpatialStreetApply**](WorldAPI.md#createspatialstreetapply) | **POST** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**createSpatialStreetInvite**](WorldAPI.md#createspatialstreetinvite) | **POST** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**createWorldAttendantTestChat**](WorldAPI.md#createworldattendanttestchat) | **POST** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -107,7 +110,7 @@ Method | HTTP request | Description
 [**createWorldStaffAssignmentRateWorker**](WorldAPI.md#createworldstaffassignmentrateworker) | **POST** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**createWorldStaffPosting**](WorldAPI.md#createworldstaffposting) | **POST** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**createWorldStaffPostingStatus**](WorldAPI.md#createworldstaffpostingstatus) | **POST** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**createWorldStreetOwnedUpkeepPay**](WorldAPI.md#createworldstreetownedupkeeppay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street&#39;s upkeep forward.
+[**createWorldStreetOwnedUpkeepPay**](WorldAPI.md#createworldstreetownedupkeeppay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store&#39;s street upkeep forward.
 [**createWorldVenueBookingCancel**](WorldAPI.md#createworldvenuebookingcancel) | **POST** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**createWorldWorkAssignmentRateEmployer**](WorldAPI.md#createworldworkassignmentrateemployer) | **POST** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**createWorldWorkPostingApply**](WorldAPI.md#createworldworkpostingapply) | **POST** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -213,8 +216,10 @@ Method | HTTP request | Description
 [**getWorldSpaceCanHost**](WorldAPI.md#getworldspacecanhost) | **GET** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**getWorldStaffPosting**](WorldAPI.md#getworldstaffposting) | **GET** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**getWorldStaffReputation**](WorldAPI.md#getworldstaffreputation) | **GET** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**getWorldStand**](WorldAPI.md#getworldstand) | **GET** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**getWorldStandShop**](WorldAPI.md#getworldstandshop) | **GET** /v1/world/stands/shop | The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**getWorldStreetFund**](WorldAPI.md#getworldstreetfund) | **GET** /v1/world/streets/{slug}/fund | A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**getWorldStreetOwned**](WorldAPI.md#getworldstreetowned) | **GET** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**getWorldStreetOwned**](WorldAPI.md#getworldstreetowned) | **GET** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 [**getWorldStreetTrespassBarrier**](WorldAPI.md#getworldstreettrespassbarrier) | **GET** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**getWorldTrialLeaderboard**](WorldAPI.md#getworldtrialleaderboard) | **GET** /v1/world/trials/{course}/leaderboard | A Time Trials course&#39;s boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week&#39;s ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \&quot;A player\&quot;. 404 for an unknown course; course 1 is commons-loop.
 [**getWorldTrialMine**](WorldAPI.md#getworldtrialmine) | **GET** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -338,7 +343,7 @@ Method | HTTP request | Description
 [**updateWorldSpaceHolderGate**](WorldAPI.md#updateworldspaceholdergate) | **PUT** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 [**updateWorldStaffPosting**](WorldAPI.md#updateworldstaffposting) | **PUT** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**updateWorldStallBookingBooth**](WorldAPI.md#updateworldstallbookingbooth) | **PUT** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**updateWorldStreetOwnedTheme**](WorldAPI.md#updateworldstreetownedtheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your street&#39;s theme.
+[**updateWorldStreetOwnedTheme**](WorldAPI.md#updateworldstreetownedtheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your store&#39;s street theme.
 
 
 # **createGamePackBreak**
@@ -387,7 +392,7 @@ This endpoint does not need any parameter.
 
 # **createGamePackBreakPick**
 ```swift
-    open class func createGamePackBreakPick(id: String, completion: @escaping (_ data: CreateGamePackBreakPickResponse?, _ error: Error?) -> Void)
+    open class func createGamePackBreakPick(id: String, createGamePackBreakPickRequest: CreateGamePackBreakPickRequest? = nil, completion: @escaping (_ data: CreateGamePackBreakPickResponse?, _ error: Error?) -> Void)
 ```
 
 Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
@@ -398,9 +403,10 @@ Pick the pull you think is worth the most: every lowest open ask is revealed, an
 import Crossly
 
 let id = "id_example" // String | 
+let createGamePackBreakPickRequest = CreateGamePackBreakPickRequest(index: 123) // CreateGamePackBreakPickRequest |  (optional)
 
 // Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
-WorldAPI.createGamePackBreakPick(id: id) { (response, error) in
+WorldAPI.createGamePackBreakPick(id: id, createGamePackBreakPickRequest: createGamePackBreakPickRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -417,6 +423,7 @@ WorldAPI.createGamePackBreakPick(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createGamePackBreakPickRequest** | **CreateGamePackBreakPickRequest** |  | [optional] 
 
 ### Return type
 
@@ -428,14 +435,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createShowroom**
 ```swift
-    open class func createShowroom(storefrontId: UUID? = nil, completion: @escaping (_ data: CreateShowroomResponse?, _ error: Error?) -> Void)
+    open class func createShowroom(createShowroomRequest: CreateShowroomRequest, storefrontId: UUID? = nil, completion: @escaping (_ data: CreateShowroomResponse?, _ error: Error?) -> Void)
 ```
 
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
@@ -445,10 +452,11 @@ Add a showroom. The first is included; an extra one has a monthly fee and is add
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createShowroomRequest = CreateShowroomRequest(name: "name_example", autoIncludeInventory: false, theme: "theme_example") // CreateShowroomRequest | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
 
 // Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
-WorldAPI.createShowroom(storefrontId: storefrontId) { (response, error) in
+WorldAPI.createShowroom(createShowroomRequest: createShowroomRequest, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -464,6 +472,7 @@ WorldAPI.createShowroom(storefrontId: storefrontId) { (response, error) in
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **createShowroomRequest** | **CreateShowroomRequest** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -476,14 +485,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createShowroomPlacement**
 ```swift
-    open class func createShowroomPlacement(id: String, storefrontId: UUID? = nil, completion: @escaping (_ data: CreateShowroomPlacementResponse?, _ error: Error?) -> Void)
+    open class func createShowroomPlacement(id: String, createShowroomPlacementRequest: CreateShowroomPlacementRequest, storefrontId: UUID? = nil, completion: @escaping (_ data: CreateShowroomPlacementResponse?, _ error: Error?) -> Void)
 ```
 
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
@@ -494,10 +503,11 @@ Stand a showroom on a plot your store owns or rents (403 when it does not; 409 w
 import Crossly
 
 let id = "id_example" // String | 
+let createShowroomPlacementRequest = CreateShowroomPlacementRequest(plotId: "plotId_example") // CreateShowroomPlacementRequest | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
 
 // Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
-WorldAPI.createShowroomPlacement(id: id, storefrontId: storefrontId) { (response, error) in
+WorldAPI.createShowroomPlacement(id: id, createShowroomPlacementRequest: createShowroomPlacementRequest, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -514,6 +524,7 @@ WorldAPI.createShowroomPlacement(id: id, storefrontId: storefrontId) { (response
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createShowroomPlacementRequest** | **CreateShowroomPlacementRequest** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -526,14 +537,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialInviteAccept**
 ```swift
-    open class func createSpatialInviteAccept(completion: @escaping (_ data: CreateSpatialInviteAcceptResponse?, _ error: Error?) -> Void)
+    open class func createSpatialInviteAccept(createOrderPackScanRequest: CreateOrderPackScanRequest, completion: @escaping (_ data: CreateSpatialInviteAcceptResponse?, _ error: Error?) -> Void)
 ```
 
 Redeem an invite code (dashes optional); returns the room it opens.
@@ -543,9 +554,10 @@ Redeem an invite code (dashes optional); returns the room it opens.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderPackScanRequest = CreateOrderPackScanRequest(code: "code_example") // CreateOrderPackScanRequest | 
 
 // Redeem an invite code (dashes optional); returns the room it opens.
-WorldAPI.createSpatialInviteAccept() { (response, error) in
+WorldAPI.createSpatialInviteAccept(createOrderPackScanRequest: createOrderPackScanRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -558,7 +570,10 @@ WorldAPI.createSpatialInviteAccept() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest** |  | 
 
 ### Return type
 
@@ -570,7 +585,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -673,7 +688,7 @@ Name | Type | Description  | Notes
 
 # **createSpatialSceneGrant**
 ```swift
-    open class func createSpatialSceneGrant(id: String, completion: @escaping (_ data: CreateSpatialSceneGrantResponse?, _ error: Error?) -> Void)
+    open class func createSpatialSceneGrant(id: String, createSpatialSceneGrantRequest: CreateSpatialSceneGrantRequest, completion: @escaping (_ data: CreateSpatialSceneGrantResponse?, _ error: Error?) -> Void)
 ```
 
 Let a specific user into one of your rooms (visitor or staff), no code needed.
@@ -684,9 +699,10 @@ Let a specific user into one of your rooms (visitor or staff), no code needed.
 import Crossly
 
 let id = "id_example" // String | 
+let createSpatialSceneGrantRequest = CreateSpatialSceneGrantRequest(userId: "userId_example", role: "role_example") // CreateSpatialSceneGrantRequest | 
 
 // Let a specific user into one of your rooms (visitor or staff), no code needed.
-WorldAPI.createSpatialSceneGrant(id: id) { (response, error) in
+WorldAPI.createSpatialSceneGrant(id: id, createSpatialSceneGrantRequest: createSpatialSceneGrantRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -703,6 +719,7 @@ WorldAPI.createSpatialSceneGrant(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createSpatialSceneGrantRequest** | **CreateSpatialSceneGrantRequest** |  | 
 
 ### Return type
 
@@ -714,14 +731,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneInvite**
 ```swift
-    open class func createSpatialSceneInvite(id: String, completion: @escaping (_ data: CreateSpatialSceneInviteResponse?, _ error: Error?) -> Void)
+    open class func createSpatialSceneInvite(id: String, createSpatialSceneInviteRequest: CreateSpatialSceneInviteRequest? = nil, completion: @escaping (_ data: CreateSpatialSceneInviteResponse?, _ error: Error?) -> Void)
 ```
 
 Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
@@ -732,9 +749,10 @@ Mint an invite code to one of your rooms (visitor or staff, optional expiry in h
 import Crossly
 
 let id = "id_example" // String | 
+let createSpatialSceneInviteRequest = CreateSpatialSceneInviteRequest(role: "role_example", expiresInHours: 123) // CreateSpatialSceneInviteRequest |  (optional)
 
 // Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
-WorldAPI.createSpatialSceneInvite(id: id) { (response, error) in
+WorldAPI.createSpatialSceneInvite(id: id, createSpatialSceneInviteRequest: createSpatialSceneInviteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -751,6 +769,7 @@ WorldAPI.createSpatialSceneInvite(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createSpatialSceneInviteRequest** | **CreateSpatialSceneInviteRequest** |  | [optional] 
 
 ### Return type
 
@@ -762,14 +781,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneNode**
 ```swift
-    open class func createSpatialSceneNode(id: String, completion: @escaping (_ data: CreateSpatialSceneNodeResponse?, _ error: Error?) -> Void)
+    open class func createSpatialSceneNode(id: String, createSpatialSceneNodeRequest: CreateSpatialSceneNodeRequest, completion: @escaping (_ data: CreateSpatialSceneNodeResponse?, _ error: Error?) -> Void)
 ```
 
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
@@ -780,9 +799,10 @@ Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 import Crossly
 
 let id = "id_example" // String | 
+let createSpatialSceneNodeRequest = CreateSpatialSceneNodeRequest(unitKey: "unitKey_example", parentId: "parentId_example", segment: "segment_example", label: "label_example", sort: 123) // CreateSpatialSceneNodeRequest | 
 
 // Add a unit (rack, shelf, bin) to one of your warehouse rooms.
-WorldAPI.createSpatialSceneNode(id: id) { (response, error) in
+WorldAPI.createSpatialSceneNode(id: id, createSpatialSceneNodeRequest: createSpatialSceneNodeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -799,6 +819,7 @@ WorldAPI.createSpatialSceneNode(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createSpatialSceneNodeRequest** | **CreateSpatialSceneNodeRequest** |  | 
 
 ### Return type
 
@@ -810,7 +831,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -915,7 +936,7 @@ Name | Type | Description  | Notes
 
 # **createSpatialSceneShopPlace**
 ```swift
-    open class func createSpatialSceneShopPlace(id: String, completion: @escaping (_ data: CreateSpatialSceneShopPlaceResponse?, _ error: Error?) -> Void)
+    open class func createSpatialSceneShopPlace(id: String, createSpatialSceneShopPlaceRequest: CreateSpatialSceneShopPlaceRequest, completion: @escaping (_ data: CreateSpatialSceneShopPlaceResponse?, _ error: Error?) -> Void)
 ```
 
 Place an inventory item in a section and display of your shop room.
@@ -926,9 +947,10 @@ Place an inventory item in a section and display of your shop room.
 import Crossly
 
 let id = "id_example" // String | 
+let createSpatialSceneShopPlaceRequest = CreateSpatialSceneShopPlaceRequest(sectionId: "sectionId_example", containerKey: "containerKey_example", containerIndex: 123, slotIndex: 123, inventoryItemId: "inventoryItemId_example", inventoryUnitId: "inventoryUnitId_example") // CreateSpatialSceneShopPlaceRequest | 
 
 // Place an inventory item in a section and display of your shop room.
-WorldAPI.createSpatialSceneShopPlace(id: id) { (response, error) in
+WorldAPI.createSpatialSceneShopPlace(id: id, createSpatialSceneShopPlaceRequest: createSpatialSceneShopPlaceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -945,6 +967,7 @@ WorldAPI.createSpatialSceneShopPlace(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createSpatialSceneShopPlaceRequest** | **CreateSpatialSceneShopPlaceRequest** |  | 
 
 ### Return type
 
@@ -956,7 +979,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1061,7 +1084,7 @@ Name | Type | Description  | Notes
 
 # **createSpatialSceneWarehouseStock**
 ```swift
-    open class func createSpatialSceneWarehouseStock(id: String, completion: @escaping (_ data: CreateSpatialScenePlaceResponse?, _ error: Error?) -> Void)
+    open class func createSpatialSceneWarehouseStock(id: String, createSpatialSceneWarehouseStockRequest: CreateSpatialSceneWarehouseStockRequest, completion: @escaping (_ data: CreateSpatialScenePlaceResponse?, _ error: Error?) -> Void)
 ```
 
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
@@ -1072,9 +1095,59 @@ Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 import Crossly
 
 let id = "id_example" // String | 
+let createSpatialSceneWarehouseStockRequest = CreateSpatialSceneWarehouseStockRequest(nodeId: "nodeId_example", inventoryItemId: "inventoryItemId_example", inventoryUnitId: "inventoryUnitId_example") // CreateSpatialSceneWarehouseStockRequest | 
 
 // Put an inventory item (or unit) on a rack in one of your warehouse rooms.
-WorldAPI.createSpatialSceneWarehouseStock(id: id) { (response, error) in
+WorldAPI.createSpatialSceneWarehouseStock(id: id, createSpatialSceneWarehouseStockRequest: createSpatialSceneWarehouseStockRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createSpatialSceneWarehouseStockRequest** | **CreateSpatialSceneWarehouseStockRequest** |  | 
+
+### Return type
+
+**CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createSpatialStreetAdmissionAccept**
+```swift
+    open class func createSpatialStreetAdmissionAccept(id: String, completion: @escaping (_ data: SpatialStreetAdmissionResponse?, _ error: Error?) -> Void)
+```
+
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+WorldAPI.createSpatialStreetAdmissionAccept(id: id) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1094,7 +1167,103 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateSpatialScenePlaceResponse**
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createSpatialStreetAdmissionDecline**
+```swift
+    open class func createSpatialStreetAdmissionDecline(id: String, completion: @escaping (_ data: SpatialStreetAdmissionResponse?, _ error: Error?) -> Void)
+```
+
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+WorldAPI.createSpatialStreetAdmissionDecline(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createSpatialStreetAdmissionWithdraw**
+```swift
+    open class func createSpatialStreetAdmissionWithdraw(id: String, completion: @escaping (_ data: SpatialStreetAdmissionResponse?, _ error: Error?) -> Void)
+```
+
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Take back a street admission your store sent: its shop application, or an invitation from its street.
+WorldAPI.createSpatialStreetAdmissionWithdraw(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -1157,7 +1326,7 @@ Name | Type | Description  | Notes
 
 # **createSpatialStreetInvite**
 ```swift
-    open class func createSpatialStreetInvite(slug: String, completion: @escaping (_ data: CreateSpatialStreetApplyResponse?, _ error: Error?) -> Void)
+    open class func createSpatialStreetInvite(slug: String, createSpatialStreetInviteRequest: CreateSpatialStreetInviteRequest, completion: @escaping (_ data: CreateSpatialStreetApplyResponse?, _ error: Error?) -> Void)
 ```
 
 Invite a shop (by its slug) to open on a street you own.
@@ -1168,9 +1337,10 @@ Invite a shop (by its slug) to open on a street you own.
 import Crossly
 
 let slug = "slug_example" // String | 
+let createSpatialStreetInviteRequest = CreateSpatialStreetInviteRequest(shopSlug: "shopSlug_example") // CreateSpatialStreetInviteRequest | 
 
 // Invite a shop (by its slug) to open on a street you own.
-WorldAPI.createSpatialStreetInvite(slug: slug) { (response, error) in
+WorldAPI.createSpatialStreetInvite(slug: slug, createSpatialStreetInviteRequest: createSpatialStreetInviteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1187,6 +1357,7 @@ WorldAPI.createSpatialStreetInvite(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createSpatialStreetInviteRequest** | **CreateSpatialStreetInviteRequest** |  | 
 
 ### Return type
 
@@ -1198,14 +1369,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldAttendantTestChat**
 ```swift
-    open class func createWorldAttendantTestChat(completion: @escaping (_ data: CreateWorldAttendantTestChatResponse?, _ error: Error?) -> Void)
+    open class func createWorldAttendantTestChat(createWorldAttendantTestChatRequest: CreateWorldAttendantTestChatRequest, completion: @escaping (_ data: CreateWorldAttendantTestChatResponse?, _ error: Error?) -> Void)
 ```
 
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -1215,9 +1386,10 @@ One test answer from your AI attendant, on your own AI key (409 ai_key_required 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldAttendantTestChatRequest = CreateWorldAttendantTestChatRequest(message: "message_example", sceneId: "sceneId_example") // CreateWorldAttendantTestChatRequest | 
 
 // One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
-WorldAPI.createWorldAttendantTestChat() { (response, error) in
+WorldAPI.createWorldAttendantTestChat(createWorldAttendantTestChatRequest: createWorldAttendantTestChatRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1230,7 +1402,10 @@ WorldAPI.createWorldAttendantTestChat() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAttendantTestChatRequest** | **CreateWorldAttendantTestChatRequest** |  | 
 
 ### Return type
 
@@ -1242,7 +1417,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1345,7 +1520,7 @@ Name | Type | Description  | Notes
 
 # **createWorldAvatarWearable**
 ```swift
-    open class func createWorldAvatarWearable(completion: @escaping (_ data: CreateWorldAvatarWearableResponse?, _ error: Error?) -> Void)
+    open class func createWorldAvatarWearable(createWorldAvatarWearableRequest: CreateWorldAvatarWearableRequest? = nil, completion: @escaping (_ data: CreateWorldAvatarWearableResponse?, _ error: Error?) -> Void)
 ```
 
 Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
@@ -1355,9 +1530,10 @@ Author a wearable for a body slot (a mesh profile and params, an asking price in
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldAvatarWearableRequest = CreateWorldAvatarWearableRequest(slug: "slug_example", name: "name_example", slot: "slot_example", meshProfile: "meshProfile_example", priceBaseUnits: "priceBaseUnits_example", meshParams: "TODO", description: "description_example", previewImageUrl: "previewImageUrl_example", maxSupply: 123) // CreateWorldAvatarWearableRequest |  (optional)
 
 // Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
-WorldAPI.createWorldAvatarWearable() { (response, error) in
+WorldAPI.createWorldAvatarWearable(createWorldAvatarWearableRequest: createWorldAvatarWearableRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1370,7 +1546,10 @@ WorldAPI.createWorldAvatarWearable() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAvatarWearableRequest** | **CreateWorldAvatarWearableRequest** |  | [optional] 
 
 ### Return type
 
@@ -1382,7 +1561,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1529,7 +1708,7 @@ Name | Type | Description  | Notes
 
 # **createWorldConvention**
 ```swift
-    open class func createWorldConvention(completion: @escaping (_ data: CreateWorldConventionResponse?, _ error: Error?) -> Void)
+    open class func createWorldConvention(createWorldConventionRequest: CreateWorldConventionRequest? = nil, completion: @escaping (_ data: CreateWorldConventionResponse?, _ error: Error?) -> Void)
 ```
 
 Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
@@ -1539,9 +1718,10 @@ Host a convention in one of your rooms: title, dates, tables and how sellers get
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldConventionRequest = CreateWorldConventionRequest(sceneId: "sceneId_example", title: "title_example", startsAt: "TODO", endsAt: "TODO", entryModel: "entryModel_example", categorySlug: "categorySlug_example", entryFeeCents: 123, revenueShareBps: 123, tableCount: 123) // CreateWorldConventionRequest |  (optional)
 
 // Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
-WorldAPI.createWorldConvention() { (response, error) in
+WorldAPI.createWorldConvention(createWorldConventionRequest: createWorldConventionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1554,7 +1734,10 @@ WorldAPI.createWorldConvention() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionRequest** | **CreateWorldConventionRequest** |  | [optional] 
 
 ### Return type
 
@@ -1566,14 +1749,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionAccept**
 ```swift
-    open class func createWorldConventionAccept(id: String, completion: @escaping (_ data: CreateWorldConventionAcceptResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionAccept(id: String, createWorldConventionAcceptRequest: CreateWorldConventionAcceptRequest? = nil, completion: @escaping (_ data: CreateWorldConventionAcceptResponse?, _ error: Error?) -> Void)
 ```
 
 Accept: your own invitation (no body), or, as host, an application (username).
@@ -1584,9 +1767,10 @@ Accept: your own invitation (no body), or, as host, an application (username).
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionAcceptRequest = CreateWorldConventionAcceptRequest(username: "username_example") // CreateWorldConventionAcceptRequest |  (optional)
 
 // Accept: your own invitation (no body), or, as host, an application (username).
-WorldAPI.createWorldConventionAccept(id: id) { (response, error) in
+WorldAPI.createWorldConventionAccept(id: id, createWorldConventionAcceptRequest: createWorldConventionAcceptRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1603,6 +1787,7 @@ WorldAPI.createWorldConventionAccept(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionAcceptRequest** | **CreateWorldConventionAcceptRequest** |  | [optional] 
 
 ### Return type
 
@@ -1614,7 +1799,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1669,7 +1854,7 @@ Name | Type | Description  | Notes
 
 # **createWorldConventionBoothApply**
 ```swift
-    open class func createWorldConventionBoothApply(id: String, completion: @escaping (_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionBoothApply(id: String, createWorldConventionBoothApplyRequest: CreateWorldConventionBoothApplyRequest? = nil, completion: @escaping (_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)
 ```
 
 Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
@@ -1680,9 +1865,10 @@ Apply for a booth tier (or book it at once in open mode): { tierId, note?, categ
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionBoothApplyRequest = CreateWorldConventionBoothApplyRequest(tierId: "tierId_example", note: "note_example", categories: ["categories_example"]) // CreateWorldConventionBoothApplyRequest |  (optional)
 
 // Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
-WorldAPI.createWorldConventionBoothApply(id: id) { (response, error) in
+WorldAPI.createWorldConventionBoothApply(id: id, createWorldConventionBoothApplyRequest: createWorldConventionBoothApplyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1699,6 +1885,7 @@ WorldAPI.createWorldConventionBoothApply(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionBoothApplyRequest** | **CreateWorldConventionBoothApplyRequest** |  | [optional] 
 
 ### Return type
 
@@ -1710,14 +1897,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionBoothFee**
 ```swift
-    open class func createWorldConventionBoothFee(id: String, completion: @escaping (_ data: CreateWorldConventionBoothFeeResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionBoothFee(id: String, createWorldConventionBoothFeeRequest: CreateWorldConventionBoothFeeRequest? = nil, completion: @escaping (_ data: CreateWorldConventionBoothFeeResponse?, _ error: Error?) -> Void)
 ```
 
 Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
@@ -1728,9 +1915,10 @@ Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\"
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionBoothFeeRequest = CreateWorldConventionBoothFeeRequest(rail: "rail_example") // CreateWorldConventionBoothFeeRequest |  (optional)
 
 // Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
-WorldAPI.createWorldConventionBoothFee(id: id) { (response, error) in
+WorldAPI.createWorldConventionBoothFee(id: id, createWorldConventionBoothFeeRequest: createWorldConventionBoothFeeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1747,6 +1935,7 @@ WorldAPI.createWorldConventionBoothFee(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionBoothFeeRequest** | **CreateWorldConventionBoothFeeRequest** |  | [optional] 
 
 ### Return type
 
@@ -1758,14 +1947,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionCheckIn**
 ```swift
-    open class func createWorldConventionCheckIn(id: String, completion: @escaping (_ data: CreateWorldConventionCheckInResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionCheckIn(id: String, createWorldConventionCheckInRequest: CreateWorldConventionCheckInRequest? = nil, completion: @escaping (_ data: CreateWorldConventionCheckInResponse?, _ error: Error?) -> Void)
 ```
 
 Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
@@ -1776,9 +1965,10 @@ Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionCheckInRequest = CreateWorldConventionCheckInRequest(exhibitorId: "exhibitorId_example") // CreateWorldConventionCheckInRequest |  (optional)
 
 // Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
-WorldAPI.createWorldConventionCheckIn(id: id) { (response, error) in
+WorldAPI.createWorldConventionCheckIn(id: id, createWorldConventionCheckInRequest: createWorldConventionCheckInRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1795,6 +1985,7 @@ WorldAPI.createWorldConventionCheckIn(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionCheckInRequest** | **CreateWorldConventionCheckInRequest** |  | [optional] 
 
 ### Return type
 
@@ -1806,14 +1997,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionFull**
 ```swift
-    open class func createWorldConventionFull(completion: @escaping (_ data: GetWorldConventionManageResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionFull(createWorldConventionFullRequest: CreateWorldConventionFullRequest? = nil, completion: @escaping (_ data: GetWorldConventionManageResponse?, _ error: Error?) -> Void)
 ```
 
 Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
@@ -1823,9 +2014,10 @@ Create a convention in full: venue + days (rented and paid now on the rail), hou
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldConventionFullRequest = CreateWorldConventionFullRequest(title: "title_example", venueId: "venueId_example", startsOn: "startsOn_example", endsOn: "endsOn_example", rail: "rail_example", tiers: [CreateWorldConventionFullRequestTiers(name: "name_example", size: "size_example", priceCents: 123, count: 123, id: "id_example", perks: ["perks_example"])], description: "description_example", theme: "theme_example", categorySlug: "categorySlug_example", opensHour: 123, closesHour: 123, timezone: "timezone_example", bookingMode: "bookingMode_example", revenueShareBps: 123, sellerLimits: CreateWorldConventionFullRequestSellerLimits(maxSellers: 123, perSellerBooths: 123, categories: ["categories_example"]), promotion: CreateWorldConventionFullRequestPromotion(adsCampaignId: "adsCampaignId_example", brandingEvent: false, featuredRequested: false)) // CreateWorldConventionFullRequest |  (optional)
 
 // Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
-WorldAPI.createWorldConventionFull() { (response, error) in
+WorldAPI.createWorldConventionFull(createWorldConventionFullRequest: createWorldConventionFullRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1838,7 +2030,10 @@ WorldAPI.createWorldConventionFull() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionFullRequest** | **CreateWorldConventionFullRequest** |  | [optional] 
 
 ### Return type
 
@@ -1850,14 +2045,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionInvite**
 ```swift
-    open class func createWorldConventionInvite(id: String, completion: @escaping (_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionInvite(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, completion: @escaping (_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)
 ```
 
 Invite a seller (by shop handle) to a convention you host.
@@ -1868,9 +2063,10 @@ Invite a seller (by shop handle) to a convention you host.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionPaidRequest = CreateWorldConventionPaidRequest(username: "username_example") // CreateWorldConventionPaidRequest |  (optional)
 
 // Invite a seller (by shop handle) to a convention you host.
-WorldAPI.createWorldConventionInvite(id: id) { (response, error) in
+WorldAPI.createWorldConventionInvite(id: id, createWorldConventionPaidRequest: createWorldConventionPaidRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1887,6 +2083,7 @@ WorldAPI.createWorldConventionInvite(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest** |  | [optional] 
 
 ### Return type
 
@@ -1898,14 +2095,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionMessage**
 ```swift
-    open class func createWorldConventionMessage(id: String, completion: @escaping (_ data: CreateWorldConventionMessageResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionMessage(id: String, createWorldConventionMessageRequest: CreateWorldConventionMessageRequest? = nil, completion: @escaping (_ data: CreateWorldConventionMessageResponse?, _ error: Error?) -> Void)
 ```
 
 Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
@@ -1916,9 +2113,10 @@ Send a convention message: { body, toUserId? }. The organiser writes to one sell
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionMessageRequest = CreateWorldConventionMessageRequest(body: "body_example", toUserId: "toUserId_example") // CreateWorldConventionMessageRequest |  (optional)
 
 // Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
-WorldAPI.createWorldConventionMessage(id: id) { (response, error) in
+WorldAPI.createWorldConventionMessage(id: id, createWorldConventionMessageRequest: createWorldConventionMessageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1935,6 +2133,7 @@ WorldAPI.createWorldConventionMessage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionMessageRequest** | **CreateWorldConventionMessageRequest** |  | [optional] 
 
 ### Return type
 
@@ -1946,14 +2145,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionPaid**
 ```swift
-    open class func createWorldConventionPaid(id: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionPaid(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
 ```
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
@@ -1964,9 +2163,10 @@ As host, record that a seller (username) paid their table fee off-platform. Move
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionPaidRequest = CreateWorldConventionPaidRequest(username: "username_example") // CreateWorldConventionPaidRequest |  (optional)
 
 // As host, record that a seller (username) paid their table fee off-platform. Moves no money.
-WorldAPI.createWorldConventionPaid(id: id) { (response, error) in
+WorldAPI.createWorldConventionPaid(id: id, createWorldConventionPaidRequest: createWorldConventionPaidRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1983,6 +2183,7 @@ WorldAPI.createWorldConventionPaid(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest** |  | [optional] 
 
 ### Return type
 
@@ -1994,14 +2195,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionSellerAssign**
 ```swift
-    open class func createWorldConventionSellerAssign(id: String, completion: @escaping (_ data: CreateWorldConventionSellerAssignResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionSellerAssign(id: String, createWorldConventionSellerAssignRequest: CreateWorldConventionSellerAssignRequest? = nil, completion: @escaping (_ data: CreateWorldConventionSellerAssignResponse?, _ error: Error?) -> Void)
 ```
 
 Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
@@ -2012,9 +2213,10 @@ Move an accepted seller to another booth of their tier (swaps with whoever is th
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionSellerAssignRequest = CreateWorldConventionSellerAssignRequest(exhibitorId: "exhibitorId_example", boothKey: "boothKey_example") // CreateWorldConventionSellerAssignRequest |  (optional)
 
 // Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
-WorldAPI.createWorldConventionSellerAssign(id: id) { (response, error) in
+WorldAPI.createWorldConventionSellerAssign(id: id, createWorldConventionSellerAssignRequest: createWorldConventionSellerAssignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2031,6 +2233,7 @@ WorldAPI.createWorldConventionSellerAssign(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionSellerAssignRequest** | **CreateWorldConventionSellerAssignRequest** |  | [optional] 
 
 ### Return type
 
@@ -2042,14 +2245,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionSellerDecide**
 ```swift
-    open class func createWorldConventionSellerDecide(id: String, completion: @escaping (_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionSellerDecide(id: String, createWorldConventionSellerDecideRequest: CreateWorldConventionSellerDecideRequest? = nil, completion: @escaping (_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)
 ```
 
 Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
@@ -2060,9 +2263,10 @@ Approve (terms frozen, a booth assigned) or decline an application: { exhibitorI
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionSellerDecideRequest = CreateWorldConventionSellerDecideRequest(exhibitorId: "exhibitorId_example", decision: "decision_example") // CreateWorldConventionSellerDecideRequest |  (optional)
 
 // Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
-WorldAPI.createWorldConventionSellerDecide(id: id) { (response, error) in
+WorldAPI.createWorldConventionSellerDecide(id: id, createWorldConventionSellerDecideRequest: createWorldConventionSellerDecideRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2079,6 +2283,7 @@ WorldAPI.createWorldConventionSellerDecide(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionSellerDecideRequest** | **CreateWorldConventionSellerDecideRequest** |  | [optional] 
 
 ### Return type
 
@@ -2090,14 +2295,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionWithdraw**
 ```swift
-    open class func createWorldConventionWithdraw(id: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionWithdraw(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
@@ -2108,9 +2313,10 @@ Withdraw your table or decline your invitation; as host, decline someone (userna
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldConventionWithdrawRequest = CreateWorldConventionWithdrawRequest(username: "username_example", status: "status_example") // CreateWorldConventionWithdrawRequest |  (optional)
 
 // Withdraw your table or decline your invitation; as host, decline someone (username).
-WorldAPI.createWorldConventionWithdraw(id: id) { (response, error) in
+WorldAPI.createWorldConventionWithdraw(id: id, createWorldConventionWithdrawRequest: createWorldConventionWithdrawRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2127,6 +2333,7 @@ WorldAPI.createWorldConventionWithdraw(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldConventionWithdrawRequest** | **CreateWorldConventionWithdrawRequest** |  | [optional] 
 
 ### Return type
 
@@ -2138,7 +2345,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2333,7 +2540,7 @@ This endpoint does not need any parameter.
 
 # **createWorldDecorDesign**
 ```swift
-    open class func createWorldDecorDesign(completion: @escaping (_ data: CreateWorldDecorDesignResponse?, _ error: Error?) -> Void)
+    open class func createWorldDecorDesign(createWorldDecorDesignRequest: CreateWorldDecorDesignRequest? = nil, completion: @escaping (_ data: CreateWorldDecorDesignResponse?, _ error: Error?) -> Void)
 ```
 
 Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
@@ -2343,9 +2550,10 @@ Author a decor design (what it unlocks, a mesh profile and params, an asking pri
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldDecorDesignRequest = CreateWorldDecorDesignRequest(unlocksKey: "unlocksKey_example", slug: "slug_example", name: "name_example", meshProfile: "meshProfile_example", priceBaseUnits: "priceBaseUnits_example", meshParams: "TODO", description: "description_example", previewImageUrl: "previewImageUrl_example", maxSupply: 123) // CreateWorldDecorDesignRequest |  (optional)
 
 // Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
-WorldAPI.createWorldDecorDesign() { (response, error) in
+WorldAPI.createWorldDecorDesign(createWorldDecorDesignRequest: createWorldDecorDesignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2358,7 +2566,10 @@ WorldAPI.createWorldDecorDesign() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorDesignRequest** | **CreateWorldDecorDesignRequest** |  | [optional] 
 
 ### Return type
 
@@ -2370,7 +2581,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2425,7 +2636,7 @@ Name | Type | Description  | Notes
 
 # **createWorldDecorRetract**
 ```swift
-    open class func createWorldDecorRetract(completion: @escaping (_ data: CreateWorldDecorRetractResponse?, _ error: Error?) -> Void)
+    open class func createWorldDecorRetract(createWorldDecorRetractRequest: CreateWorldDecorRetractRequest? = nil, completion: @escaping (_ data: CreateWorldDecorRetractResponse?, _ error: Error?) -> Void)
 ```
 
 Take a placed decor piece back into your inventory; answers the inventory after.
@@ -2435,9 +2646,10 @@ Take a placed decor piece back into your inventory; answers the inventory after.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldDecorRetractRequest = CreateWorldDecorRetractRequest(space: CreateWorldDecorRetractRequestSpace(kind: "kind_example", id: "id_example"), key: "key_example", value: "value_example") // CreateWorldDecorRetractRequest |  (optional)
 
 // Take a placed decor piece back into your inventory; answers the inventory after.
-WorldAPI.createWorldDecorRetract() { (response, error) in
+WorldAPI.createWorldDecorRetract(createWorldDecorRetractRequest: createWorldDecorRetractRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2450,7 +2662,10 @@ WorldAPI.createWorldDecorRetract() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorRetractRequest** | **CreateWorldDecorRetractRequest** |  | [optional] 
 
 ### Return type
 
@@ -2462,7 +2677,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2617,7 +2832,7 @@ Name | Type | Description  | Notes
 
 # **createWorldGamePackage**
 ```swift
-    open class func createWorldGamePackage(completion: @escaping (_ data: CreateWorldGamePackageResponse?, _ error: Error?) -> Void)
+    open class func createWorldGamePackage(createWorldGamePackageRequest: CreateWorldGamePackageRequest? = nil, completion: @escaping (_ data: CreateWorldGamePackageResponse?, _ error: Error?) -> Void)
 ```
 
 Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
@@ -2627,9 +2842,10 @@ Submit a game package version for review: files as { path, base64 } (game.json, 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldGamePackageRequest = CreateWorldGamePackageRequest(files: [PathBase64(path: "path_example", base64: "base64_example")], piecePriceBaseUnits: "piecePriceBaseUnits_example", maxSupply: 123, submit: false) // CreateWorldGamePackageRequest |  (optional)
 
 // Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
-WorldAPI.createWorldGamePackage() { (response, error) in
+WorldAPI.createWorldGamePackage(createWorldGamePackageRequest: createWorldGamePackageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2642,7 +2858,10 @@ WorldAPI.createWorldGamePackage() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGamePackageRequest** | **CreateWorldGamePackageRequest** |  | [optional] 
 
 ### Return type
 
@@ -2654,14 +2873,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGamePackageCheck**
 ```swift
-    open class func createWorldGamePackageCheck(completion: @escaping (_ data: CreateWorldGamePackageCheckResponse?, _ error: Error?) -> Void)
+    open class func createWorldGamePackageCheck(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest? = nil, completion: @escaping (_ data: CreateWorldGamePackageCheckResponse?, _ error: Error?) -> Void)
 ```
 
 Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
@@ -2671,9 +2890,10 @@ Validate a game package exactly as a submission is checked (the shared intake re
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createTcgCreatorGameRequest = CreateTcgCreatorGameRequest(files: [PathBase64(path: "path_example", base64: "base64_example")]) // CreateTcgCreatorGameRequest |  (optional)
 
 // Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
-WorldAPI.createWorldGamePackageCheck() { (response, error) in
+WorldAPI.createWorldGamePackageCheck(createTcgCreatorGameRequest: createTcgCreatorGameRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2686,7 +2906,10 @@ WorldAPI.createWorldGamePackageCheck() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest** |  | [optional] 
 
 ### Return type
 
@@ -2698,14 +2921,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGamePackagePublish**
 ```swift
-    open class func createWorldGamePackagePublish(id: String, completion: @escaping (_ data: CreateWorldGamePackagePublishResponse?, _ error: Error?) -> Void)
+    open class func createWorldGamePackagePublish(id: String, createWorldGamePackagePublishRequest: CreateWorldGamePackagePublishRequest? = nil, completion: @escaping (_ data: CreateWorldGamePackagePublishResponse?, _ error: Error?) -> Void)
 ```
 
 Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
@@ -2716,9 +2939,10 @@ Make an approved version the one every placed copy runs (rollback or roll-forwar
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldGamePackagePublishRequest = CreateWorldGamePackagePublishRequest(version: "version_example") // CreateWorldGamePackagePublishRequest |  (optional)
 
 // Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
-WorldAPI.createWorldGamePackagePublish(id: id) { (response, error) in
+WorldAPI.createWorldGamePackagePublish(id: id, createWorldGamePackagePublishRequest: createWorldGamePackagePublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2735,6 +2959,7 @@ WorldAPI.createWorldGamePackagePublish(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldGamePackagePublishRequest** | **CreateWorldGamePackagePublishRequest** |  | [optional] 
 
 ### Return type
 
@@ -2746,7 +2971,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2899,7 +3124,7 @@ Name | Type | Description  | Notes
 
 # **createWorldGameRating**
 ```swift
-    open class func createWorldGameRating(id: String, completion: @escaping (_ data: CreateWorldGameRatingResponse?, _ error: Error?) -> Void)
+    open class func createWorldGameRating(id: String, createWorldGameRatingRequest: CreateWorldGameRatingRequest? = nil, completion: @escaping (_ data: CreateWorldGameRatingResponse?, _ error: Error?) -> Void)
 ```
 
 Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
@@ -2910,9 +3135,10 @@ Rate a game you played, 1 to 5 stars (rating again replaces it). Only players th
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldGameRatingRequest = CreateWorldGameRatingRequest(stars: 123) // CreateWorldGameRatingRequest |  (optional)
 
 // Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
-WorldAPI.createWorldGameRating(id: id) { (response, error) in
+WorldAPI.createWorldGameRating(id: id, createWorldGameRatingRequest: createWorldGameRatingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2929,6 +3155,7 @@ WorldAPI.createWorldGameRating(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldGameRatingRequest** | **CreateWorldGameRatingRequest** |  | [optional] 
 
 ### Return type
 
@@ -2940,14 +3167,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGameReport**
 ```swift
-    open class func createWorldGameReport(id: String, completion: @escaping (_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)
+    open class func createWorldGameReport(id: String, createWorldGameReportRequest: CreateWorldGameReportRequest? = nil, completion: @escaping (_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)
 ```
 
 Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
@@ -2958,9 +3185,10 @@ Report a game: reason broken | unfair | offensive | scam | other, optional detai
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldGameReportRequest = CreateWorldGameReportRequest(reason: "reason_example", detail: "detail_example") // CreateWorldGameReportRequest |  (optional)
 
 // Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
-WorldAPI.createWorldGameReport(id: id) { (response, error) in
+WorldAPI.createWorldGameReport(id: id, createWorldGameReportRequest: createWorldGameReportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2977,6 +3205,7 @@ WorldAPI.createWorldGameReport(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldGameReportRequest** | **CreateWorldGameReportRequest** |  | [optional] 
 
 ### Return type
 
@@ -2988,7 +3217,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3045,7 +3274,7 @@ Name | Type | Description  | Notes
 
 # **createWorldGrailMatch**
 ```swift
-    open class func createWorldGrailMatch(completion: @escaping (_ data: CreateWorldGrailMatchResponse?, _ error: Error?) -> Void)
+    open class func createWorldGrailMatch(createWorldGrailMatchRequest: CreateWorldGrailMatchRequest? = nil, completion: @escaping (_ data: CreateWorldGrailMatchResponse?, _ error: Error?) -> Void)
 ```
 
 Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
@@ -3055,9 +3284,10 @@ Grail glints: send the ids on show somewhere (listingIds -- listings.id, invento
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldGrailMatchRequest = CreateWorldGrailMatchRequest(listingIds: ["listingIds_example"], inventoryIds: ["inventoryIds_example"], skuIds: ["skuIds_example"]) // CreateWorldGrailMatchRequest |  (optional)
 
 // Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
-WorldAPI.createWorldGrailMatch() { (response, error) in
+WorldAPI.createWorldGrailMatch(createWorldGrailMatchRequest: createWorldGrailMatchRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3070,7 +3300,10 @@ WorldAPI.createWorldGrailMatch() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGrailMatchRequest** | **CreateWorldGrailMatchRequest** |  | [optional] 
 
 ### Return type
 
@@ -3082,14 +3315,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHallLoan**
 ```swift
-    open class func createWorldHallLoan(completion: @escaping (_ data: CreateWorldHallLoanResponse?, _ error: Error?) -> Void)
+    open class func createWorldHallLoan(createWorldHallLoanRequest: CreateWorldHallLoanRequest? = nil, completion: @escaping (_ data: CreateWorldHallLoanResponse?, _ error: Error?) -> Void)
 ```
 
 Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
@@ -3099,9 +3332,10 @@ Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultIt
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldHallLoanRequest = CreateWorldHallLoanRequest(vaultItemId: "vaultItemId_example", credit: "credit_example") // CreateWorldHallLoanRequest |  (optional)
 
 // Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
-WorldAPI.createWorldHallLoan() { (response, error) in
+WorldAPI.createWorldHallLoan(createWorldHallLoanRequest: createWorldHallLoanRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3114,7 +3348,10 @@ WorldAPI.createWorldHallLoan() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldHallLoanRequest** | **CreateWorldHallLoanRequest** |  | [optional] 
 
 ### Return type
 
@@ -3126,14 +3363,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHomeAsk**
 ```swift
-    open class func createWorldHomeAsk(slug: String, completion: @escaping (_ data: CreateWorldHomeAskResponse?, _ error: Error?) -> Void)
+    open class func createWorldHomeAsk(slug: String, createWorldHomeAskRequest: CreateWorldHomeAskRequest? = nil, completion: @escaping (_ data: CreateWorldHomeAskResponse?, _ error: Error?) -> Void)
 ```
 
 Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
@@ -3144,9 +3381,10 @@ Ask a home owner whether they would sell a piece you saw there (an item or a dec
 import Crossly
 
 let slug = "slug_example" // String | 
+let createWorldHomeAskRequest = CreateWorldHomeAskRequest(ref: GetWorldHomePlaceableResponseDataItemsRef(kind: "kind_example", id: "id_example")) // CreateWorldHomeAskRequest |  (optional)
 
 // Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
-WorldAPI.createWorldHomeAsk(slug: slug) { (response, error) in
+WorldAPI.createWorldHomeAsk(slug: slug, createWorldHomeAskRequest: createWorldHomeAskRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3163,6 +3401,7 @@ WorldAPI.createWorldHomeAsk(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createWorldHomeAskRequest** | **CreateWorldHomeAskRequest** |  | [optional] 
 
 ### Return type
 
@@ -3174,14 +3413,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHomeGuestbook**
 ```swift
-    open class func createWorldHomeGuestbook(slug: String, completion: @escaping (_ data: CreateWorldHomeGuestbookResponse?, _ error: Error?) -> Void)
+    open class func createWorldHomeGuestbook(slug: String, bodyRequest: BodyRequest? = nil, completion: @escaping (_ data: CreateWorldHomeGuestbookResponse?, _ error: Error?) -> Void)
 ```
 
 Sign a home guestbook (one short line).
@@ -3192,9 +3431,10 @@ Sign a home guestbook (one short line).
 import Crossly
 
 let slug = "slug_example" // String | 
+let bodyRequest = BodyRequest(body: "body_example") // BodyRequest |  (optional)
 
 // Sign a home guestbook (one short line).
-WorldAPI.createWorldHomeGuestbook(slug: slug) { (response, error) in
+WorldAPI.createWorldHomeGuestbook(slug: slug, bodyRequest: bodyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3211,6 +3451,7 @@ WorldAPI.createWorldHomeGuestbook(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **bodyRequest** | **BodyRequest** |  | [optional] 
 
 ### Return type
 
@@ -3222,14 +3463,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHomeGuestbookReport**
 ```swift
-    open class func createWorldHomeGuestbookReport(slug: String, id: String, completion: @escaping (_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)
+    open class func createWorldHomeGuestbookReport(slug: String, id: String, createWorldHomeGuestbookReportRequest: CreateWorldHomeGuestbookReportRequest? = nil, completion: @escaping (_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)
 ```
 
 Report a guestbook entry to moderation.
@@ -3241,9 +3482,10 @@ import Crossly
 
 let slug = "slug_example" // String | 
 let id = "id_example" // String | 
+let createWorldHomeGuestbookReportRequest = CreateWorldHomeGuestbookReportRequest(reason: "reason_example", detail: "detail_example") // CreateWorldHomeGuestbookReportRequest |  (optional)
 
 // Report a guestbook entry to moderation.
-WorldAPI.createWorldHomeGuestbookReport(slug: slug, id: id) { (response, error) in
+WorldAPI.createWorldHomeGuestbookReport(slug: slug, id: id, createWorldHomeGuestbookReportRequest: createWorldHomeGuestbookReportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3261,6 +3503,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
  **id** | **String** |  | 
+ **createWorldHomeGuestbookReportRequest** | **CreateWorldHomeGuestbookReportRequest** |  | [optional] 
 
 ### Return type
 
@@ -3272,7 +3515,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3323,7 +3566,7 @@ This endpoint does not need any parameter.
 
 # **createWorldInteractiveAsset**
 ```swift
-    open class func createWorldInteractiveAsset(completion: @escaping (_ data: CreateWorldInteractiveAssetResponse?, _ error: Error?) -> Void)
+    open class func createWorldInteractiveAsset(createWorldInteractiveAssetRequest: CreateWorldInteractiveAssetRequest? = nil, completion: @escaping (_ data: CreateWorldInteractiveAssetResponse?, _ error: Error?) -> Void)
 ```
 
 Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
@@ -3333,9 +3576,10 @@ Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64;
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldInteractiveAssetRequest = CreateWorldInteractiveAssetRequest(kind: "kind_example", dataBase64: "dataBase64_example", purpose: "purpose_example") // CreateWorldInteractiveAssetRequest |  (optional)
 
 // Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
-WorldAPI.createWorldInteractiveAsset() { (response, error) in
+WorldAPI.createWorldInteractiveAsset(createWorldInteractiveAssetRequest: createWorldInteractiveAssetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3348,7 +3592,10 @@ WorldAPI.createWorldInteractiveAsset() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveAssetRequest** | **CreateWorldInteractiveAssetRequest** |  | [optional] 
 
 ### Return type
 
@@ -3360,14 +3607,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldInteractiveDesign**
 ```swift
-    open class func createWorldInteractiveDesign(completion: @escaping (_ data: GetWorldInteractiveDesignResponse?, _ error: Error?) -> Void)
+    open class func createWorldInteractiveDesign(createWorldInteractiveDesignRequest: CreateWorldInteractiveDesignRequest? = nil, completion: @escaping (_ data: GetWorldInteractiveDesignResponse?, _ error: Error?) -> Void)
 ```
 
 Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
@@ -3377,9 +3624,10 @@ Create an interactive design: name, footprint (s, m, l or f), optional tint and 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldInteractiveDesignRequest = CreateWorldInteractiveDesignRequest(name: "name_example", footprint: "footprint_example", priceBaseUnits: "priceBaseUnits_example", tint: "tint_example", description: "description_example", maxSupply: 123, source: "source_example") // CreateWorldInteractiveDesignRequest |  (optional)
 
 // Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
-WorldAPI.createWorldInteractiveDesign() { (response, error) in
+WorldAPI.createWorldInteractiveDesign(createWorldInteractiveDesignRequest: createWorldInteractiveDesignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3392,7 +3640,10 @@ WorldAPI.createWorldInteractiveDesign() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveDesignRequest** | **CreateWorldInteractiveDesignRequest** |  | [optional] 
 
 ### Return type
 
@@ -3404,7 +3655,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3555,7 +3806,7 @@ Name | Type | Description  | Notes
 
 # **createWorldInteractiveReset**
 ```swift
-    open class func createWorldInteractiveReset(completion: @escaping (_ data: CreateWorldInteractiveResetResponse?, _ error: Error?) -> Void)
+    open class func createWorldInteractiveReset(createWorldInteractiveResetRequest: CreateWorldInteractiveResetRequest? = nil, completion: @escaping (_ data: CreateWorldInteractiveResetResponse?, _ error: Error?) -> Void)
 ```
 
 Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
@@ -3565,9 +3816,10 @@ Wipe the stored state of an interactive piece standing in a place you own (a hom
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldInteractiveResetRequest = CreateWorldInteractiveResetRequest(instanceId: "instanceId_example") // CreateWorldInteractiveResetRequest |  (optional)
 
 // Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
-WorldAPI.createWorldInteractiveReset() { (response, error) in
+WorldAPI.createWorldInteractiveReset(createWorldInteractiveResetRequest: createWorldInteractiveResetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3580,7 +3832,10 @@ WorldAPI.createWorldInteractiveReset() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveResetRequest** | **CreateWorldInteractiveResetRequest** |  | [optional] 
 
 ### Return type
 
@@ -3592,14 +3847,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldJobAppraisalAnswer**
 ```swift
-    open class func createWorldJobAppraisalAnswer(id: String, completion: @escaping (_ data: CreateWorldJobAppraisalAnswerResponse?, _ error: Error?) -> Void)
+    open class func createWorldJobAppraisalAnswer(id: String, createWorldJobAppraisalAnswerRequest: CreateWorldJobAppraisalAnswerRequest, completion: @escaping (_ data: CreateWorldJobAppraisalAnswerResponse?, _ error: Error?) -> Void)
 ```
 
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
@@ -3610,9 +3865,10 @@ Answer a price check: your estimate of the item value in CENTS and an optional n
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldJobAppraisalAnswerRequest = CreateWorldJobAppraisalAnswerRequest(valueCents: 123, note: "note_example") // CreateWorldJobAppraisalAnswerRequest | 
 
 // Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
-WorldAPI.createWorldJobAppraisalAnswer(id: id) { (response, error) in
+WorldAPI.createWorldJobAppraisalAnswer(id: id, createWorldJobAppraisalAnswerRequest: createWorldJobAppraisalAnswerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3629,6 +3885,7 @@ WorldAPI.createWorldJobAppraisalAnswer(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldJobAppraisalAnswerRequest** | **CreateWorldJobAppraisalAnswerRequest** |  | 
 
 ### Return type
 
@@ -3640,7 +3897,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3743,7 +4000,7 @@ Name | Type | Description  | Notes
 
 # **createWorldMarketBuy**
 ```swift
-    open class func createWorldMarketBuy(kind: String, id: String, completion: @escaping (_ data: CreateWorldMarketBuyResponse?, _ error: Error?) -> Void)
+    open class func createWorldMarketBuy(kind: String, id: String, createWorldMarketBuyRequest: CreateWorldMarketBuyRequest? = nil, completion: @escaping (_ data: CreateWorldMarketBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Buy a plot or a street.
@@ -3755,9 +4012,10 @@ import Crossly
 
 let kind = "kind_example" // String | 
 let id = "id_example" // String | 
+let createWorldMarketBuyRequest = CreateWorldMarketBuyRequest(rail: "rail_example", attemptId: "attemptId_example", showroomId: "showroomId_example", autopay: false) // CreateWorldMarketBuyRequest |  (optional)
 
 // Buy a plot or a street.
-WorldAPI.createWorldMarketBuy(kind: kind, id: id) { (response, error) in
+WorldAPI.createWorldMarketBuy(kind: kind, id: id, createWorldMarketBuyRequest: createWorldMarketBuyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3775,6 +4033,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **String** |  | 
  **id** | **String** |  | 
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest** |  | [optional] 
 
 ### Return type
 
@@ -3786,14 +4045,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMarketListing**
 ```swift
-    open class func createWorldMarketListing(completion: @escaping (_ data: CreateWorldMarketListingResponse?, _ error: Error?) -> Void)
+    open class func createWorldMarketListing(createWorldMarketListingRequest: CreateWorldMarketListingRequest, completion: @escaping (_ data: CreateWorldMarketListingResponse?, _ error: Error?) -> Void)
 ```
 
 List a plot for sale or rent, or a street for sale.
@@ -3803,9 +4062,10 @@ List a plot for sale or rent, or a street for sale.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldMarketListingRequest = CreateWorldMarketListingRequest(kind: "kind_example", id: "id_example", mode: "mode_example", priceCents: 123) // CreateWorldMarketListingRequest | 
 
 // List a plot for sale or rent, or a street for sale.
-WorldAPI.createWorldMarketListing() { (response, error) in
+WorldAPI.createWorldMarketListing(createWorldMarketListingRequest: createWorldMarketListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3818,7 +4078,10 @@ WorldAPI.createWorldMarketListing() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMarketListingRequest** | **CreateWorldMarketListingRequest** |  | 
 
 ### Return type
 
@@ -3830,14 +4093,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMarketPlotRent**
 ```swift
-    open class func createWorldMarketPlotRent(id: String, completion: @escaping (_ data: CreateWorldMarketPlotRentResponse?, _ error: Error?) -> Void)
+    open class func createWorldMarketPlotRent(id: String, createWorldMarketBuyRequest: CreateWorldMarketBuyRequest? = nil, completion: @escaping (_ data: CreateWorldMarketPlotRentResponse?, _ error: Error?) -> Void)
 ```
 
 Rent a plot offered for lease.
@@ -3848,9 +4111,10 @@ Rent a plot offered for lease.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldMarketBuyRequest = CreateWorldMarketBuyRequest(rail: "rail_example", attemptId: "attemptId_example", showroomId: "showroomId_example", autopay: false) // CreateWorldMarketBuyRequest |  (optional)
 
 // Rent a plot offered for lease.
-WorldAPI.createWorldMarketPlotRent(id: id) { (response, error) in
+WorldAPI.createWorldMarketPlotRent(id: id, createWorldMarketBuyRequest: createWorldMarketBuyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3867,6 +4131,7 @@ WorldAPI.createWorldMarketPlotRent(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest** |  | [optional] 
 
 ### Return type
 
@@ -3878,7 +4143,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4025,7 +4290,7 @@ This endpoint does not need any parameter.
 
 # **createWorldPartyChat**
 ```swift
-    open class func createWorldPartyChat(id: String, completion: @escaping (_ data: WorldResponse?, _ error: Error?) -> Void)
+    open class func createWorldPartyChat(id: String, createWorldPartyChatRequest: CreateWorldPartyChatRequest? = nil, completion: @escaping (_ data: WorldResponse?, _ error: Error?) -> Void)
 ```
 
 Say something in your party chat (up to 2000 characters).
@@ -4036,9 +4301,10 @@ Say something in your party chat (up to 2000 characters).
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldPartyChatRequest = CreateWorldPartyChatRequest(text: "text_example") // CreateWorldPartyChatRequest |  (optional)
 
 // Say something in your party chat (up to 2000 characters).
-WorldAPI.createWorldPartyChat(id: id) { (response, error) in
+WorldAPI.createWorldPartyChat(id: id, createWorldPartyChatRequest: createWorldPartyChatRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4055,6 +4321,7 @@ WorldAPI.createWorldPartyChat(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldPartyChatRequest** | **CreateWorldPartyChatRequest** |  | [optional] 
 
 ### Return type
 
@@ -4066,14 +4333,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyInvite**
 ```swift
-    open class func createWorldPartyInvite(id: String, completion: @escaping (_ data: CreateWorldPartyInviteResponse?, _ error: Error?) -> Void)
+    open class func createWorldPartyInvite(id: String, userIdRequest: UserIdRequest? = nil, completion: @escaping (_ data: CreateWorldPartyInviteResponse?, _ error: Error?) -> Void)
 ```
 
 Invite a friend (userId) to your party.
@@ -4084,9 +4351,10 @@ Invite a friend (userId) to your party.
 import Crossly
 
 let id = "id_example" // String | 
+let userIdRequest = UserIdRequest(userId: "userId_example") // UserIdRequest |  (optional)
 
 // Invite a friend (userId) to your party.
-WorldAPI.createWorldPartyInvite(id: id) { (response, error) in
+WorldAPI.createWorldPartyInvite(id: id, userIdRequest: userIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4103,6 +4371,7 @@ WorldAPI.createWorldPartyInvite(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **userIdRequest** | **UserIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -4114,7 +4383,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4217,7 +4486,7 @@ Name | Type | Description  | Notes
 
 # **createWorldPartyKick**
 ```swift
-    open class func createWorldPartyKick(id: String, completion: @escaping (_ data: CreateWorldPartyKickResponse?, _ error: Error?) -> Void)
+    open class func createWorldPartyKick(id: String, userIdRequest: UserIdRequest? = nil, completion: @escaping (_ data: CreateWorldPartyKickResponse?, _ error: Error?) -> Void)
 ```
 
 As leader, remove a member (userId).
@@ -4228,9 +4497,10 @@ As leader, remove a member (userId).
 import Crossly
 
 let id = "id_example" // String | 
+let userIdRequest = UserIdRequest(userId: "userId_example") // UserIdRequest |  (optional)
 
 // As leader, remove a member (userId).
-WorldAPI.createWorldPartyKick(id: id) { (response, error) in
+WorldAPI.createWorldPartyKick(id: id, userIdRequest: userIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4247,6 +4517,7 @@ WorldAPI.createWorldPartyKick(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **userIdRequest** | **UserIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -4258,14 +4529,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyLeader**
 ```swift
-    open class func createWorldPartyLeader(id: String, completion: @escaping (_ data: CreateWorldPartyLeaderResponse?, _ error: Error?) -> Void)
+    open class func createWorldPartyLeader(id: String, userIdRequest: UserIdRequest? = nil, completion: @escaping (_ data: CreateWorldPartyLeaderResponse?, _ error: Error?) -> Void)
 ```
 
 As leader, pass the lead to a member (userId).
@@ -4276,9 +4547,10 @@ As leader, pass the lead to a member (userId).
 import Crossly
 
 let id = "id_example" // String | 
+let userIdRequest = UserIdRequest(userId: "userId_example") // UserIdRequest |  (optional)
 
 // As leader, pass the lead to a member (userId).
-WorldAPI.createWorldPartyLeader(id: id) { (response, error) in
+WorldAPI.createWorldPartyLeader(id: id, userIdRequest: userIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4295,6 +4567,7 @@ WorldAPI.createWorldPartyLeader(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **userIdRequest** | **UserIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -4306,7 +4579,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4361,7 +4634,7 @@ Name | Type | Description  | Notes
 
 # **createWorldPartyWishlist**
 ```swift
-    open class func createWorldPartyWishlist(id: String, completion: @escaping (_ data: CreateWorldPartyWishlistResponse?, _ error: Error?) -> Void)
+    open class func createWorldPartyWishlist(id: String, createWorldPartyWishlistRequest: CreateWorldPartyWishlistRequest? = nil, completion: @escaping (_ data: CreateWorldPartyWishlistResponse?, _ error: Error?) -> Void)
 ```
 
 Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
@@ -4372,9 +4645,10 @@ Add a listing (listingId, or its shop slug) to the party wishlist; answers the w
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldPartyWishlistRequest = CreateWorldPartyWishlistRequest(listingId: "listingId_example", slug: "slug_example") // CreateWorldPartyWishlistRequest |  (optional)
 
 // Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
-WorldAPI.createWorldPartyWishlist(id: id) { (response, error) in
+WorldAPI.createWorldPartyWishlist(id: id, createWorldPartyWishlistRequest: createWorldPartyWishlistRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4391,6 +4665,7 @@ WorldAPI.createWorldPartyWishlist(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldPartyWishlistRequest** | **CreateWorldPartyWishlistRequest** |  | [optional] 
 
 ### Return type
 
@@ -4402,7 +4677,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4509,7 +4784,7 @@ Name | Type | Description  | Notes
 
 # **createWorldPropertyPlotPhotoUploadUrl**
 ```swift
-    open class func createWorldPropertyPlotPhotoUploadUrl(plotId: String, completion: @escaping (_ data: CreateWorldPropertyPlotPhotoUploadUrlResponse?, _ error: Error?) -> Void)
+    open class func createWorldPropertyPlotPhotoUploadUrl(plotId: String, createWorldPropertyPlotPhotoUploadUrlRequest: CreateWorldPropertyPlotPhotoUploadUrlRequest, completion: @escaping (_ data: CreateWorldPropertyPlotPhotoUploadUrlResponse?, _ error: Error?) -> Void)
 ```
 
 A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
@@ -4520,9 +4795,10 @@ A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image
 import Crossly
 
 let plotId = "plotId_example" // String | 
+let createWorldPropertyPlotPhotoUploadUrlRequest = CreateWorldPropertyPlotPhotoUploadUrlRequest(contentType: "contentType_example", contentLength: 123) // CreateWorldPropertyPlotPhotoUploadUrlRequest | 
 
 // A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
-WorldAPI.createWorldPropertyPlotPhotoUploadUrl(plotId: plotId) { (response, error) in
+WorldAPI.createWorldPropertyPlotPhotoUploadUrl(plotId: plotId, createWorldPropertyPlotPhotoUploadUrlRequest: createWorldPropertyPlotPhotoUploadUrlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4539,6 +4815,7 @@ WorldAPI.createWorldPropertyPlotPhotoUploadUrl(plotId: plotId) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String** |  | 
+ **createWorldPropertyPlotPhotoUploadUrlRequest** | **CreateWorldPropertyPlotPhotoUploadUrlRequest** |  | 
 
 ### Return type
 
@@ -4550,14 +4827,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPropertyPlotShowroom**
 ```swift
-    open class func createWorldPropertyPlotShowroom(plotId: String, completion: @escaping (_ data: CreateWorldPropertyPlotShowroomResponse?, _ error: Error?) -> Void)
+    open class func createWorldPropertyPlotShowroom(plotId: String, createWorldPropertyPlotShowroomRequest: CreateWorldPropertyPlotShowroomRequest, completion: @escaping (_ data: CreateWorldPropertyPlotShowroomResponse?, _ error: Error?) -> Void)
 ```
 
 Stand one of your showrooms on a plot you own or rent.
@@ -4568,9 +4845,10 @@ Stand one of your showrooms on a plot you own or rent.
 import Crossly
 
 let plotId = "plotId_example" // String | 
+let createWorldPropertyPlotShowroomRequest = CreateWorldPropertyPlotShowroomRequest(showroomId: "showroomId_example") // CreateWorldPropertyPlotShowroomRequest | 
 
 // Stand one of your showrooms on a plot you own or rent.
-WorldAPI.createWorldPropertyPlotShowroom(plotId: plotId) { (response, error) in
+WorldAPI.createWorldPropertyPlotShowroom(plotId: plotId, createWorldPropertyPlotShowroomRequest: createWorldPropertyPlotShowroomRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4587,6 +4865,7 @@ WorldAPI.createWorldPropertyPlotShowroom(plotId: plotId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String** |  | 
+ **createWorldPropertyPlotShowroomRequest** | **CreateWorldPropertyPlotShowroomRequest** |  | 
 
 ### Return type
 
@@ -4598,14 +4877,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPropertyTrespassed**
 ```swift
-    open class func createWorldPropertyTrespassed(completion: @escaping (_ data: ListWorldPropertyTrespassedResponse?, _ error: Error?) -> Void)
+    open class func createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest: CreateWorldPropertyTrespassedRequest, completion: @escaping (_ data: ListWorldPropertyTrespassedResponse?, _ error: Error?) -> Void)
 ```
 
 Ban someone owner-wide or from one showroom.
@@ -4615,9 +4894,10 @@ Ban someone owner-wide or from one showroom.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldPropertyTrespassedRequest = CreateWorldPropertyTrespassedRequest(scope: "scope_example", userId: "userId_example", handle: "handle_example", showroomId: "showroomId_example", reason: "reason_example") // CreateWorldPropertyTrespassedRequest | 
 
 // Ban someone owner-wide or from one showroom.
-WorldAPI.createWorldPropertyTrespassed() { (response, error) in
+WorldAPI.createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest: createWorldPropertyTrespassedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4630,7 +4910,10 @@ WorldAPI.createWorldPropertyTrespassed() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPropertyTrespassedRequest** | **CreateWorldPropertyTrespassedRequest** |  | 
 
 ### Return type
 
@@ -4642,14 +4925,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpace**
 ```swift
-    open class func createWorldSpace(completion: @escaping (_ data: CreateWorldSpaceResponse?, _ error: Error?) -> Void)
+    open class func createWorldSpace(createWorldSpaceRequest: CreateWorldSpaceRequest, completion: @escaping (_ data: CreateWorldSpaceResponse?, _ error: Error?) -> Void)
 ```
 
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
@@ -4659,9 +4942,10 @@ Open a Space (sellers only, at most two): slug, name, venue, optional membership
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldSpaceRequest = CreateWorldSpaceRequest(slug: "slug_example", name: "name_example", venue: "venue_example", membership: "membership_example", about: "about_example") // CreateWorldSpaceRequest | 
 
 // Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
-WorldAPI.createWorldSpace() { (response, error) in
+WorldAPI.createWorldSpace(createWorldSpaceRequest: createWorldSpaceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4674,7 +4958,10 @@ WorldAPI.createWorldSpace() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldSpaceRequest** | **CreateWorldSpaceRequest** |  | 
 
 ### Return type
 
@@ -4686,14 +4973,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceEvent**
 ```swift
-    open class func createWorldSpaceEvent(slug: String, completion: @escaping (_ data: CreateWorldSpaceEventResponse?, _ error: Error?) -> Void)
+    open class func createWorldSpaceEvent(slug: String, createWorldSpaceEventRequest: CreateWorldSpaceEventRequest, completion: @escaping (_ data: CreateWorldSpaceEventResponse?, _ error: Error?) -> Void)
 ```
 
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
@@ -4704,9 +4991,10 @@ As host or co-host, put an event on: title, kind, optional about, ISO start and 
 import Crossly
 
 let slug = "slug_example" // String | 
+let createWorldSpaceEventRequest = CreateWorldSpaceEventRequest(title: "title_example", kind: "kind_example", startsAt: "startsAt_example", endsAt: "endsAt_example", about: "about_example", clubOnly: false) // CreateWorldSpaceEventRequest | 
 
 // As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
-WorldAPI.createWorldSpaceEvent(slug: slug) { (response, error) in
+WorldAPI.createWorldSpaceEvent(slug: slug, createWorldSpaceEventRequest: createWorldSpaceEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4723,6 +5011,7 @@ WorldAPI.createWorldSpaceEvent(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createWorldSpaceEventRequest** | **CreateWorldSpaceEventRequest** |  | 
 
 ### Return type
 
@@ -4734,14 +5023,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceEventRsvp**
 ```swift
-    open class func createWorldSpaceEventRsvp(slug: String, id: String, completion: @escaping (_ data: CreateWorldSpaceEventRsvpResponse?, _ error: Error?) -> Void)
+    open class func createWorldSpaceEventRsvp(slug: String, id: String, createWorldSpaceEventRsvpRequest: CreateWorldSpaceEventRsvpRequest, completion: @escaping (_ data: CreateWorldSpaceEventRsvpResponse?, _ error: Error?) -> Void)
 ```
 
 Say whether you are going to an event.
@@ -4753,9 +5042,10 @@ import Crossly
 
 let slug = "slug_example" // String | 
 let id = "id_example" // String | 
+let createWorldSpaceEventRsvpRequest = CreateWorldSpaceEventRsvpRequest(going: false) // CreateWorldSpaceEventRsvpRequest | 
 
 // Say whether you are going to an event.
-WorldAPI.createWorldSpaceEventRsvp(slug: slug, id: id) { (response, error) in
+WorldAPI.createWorldSpaceEventRsvp(slug: slug, id: id, createWorldSpaceEventRsvpRequest: createWorldSpaceEventRsvpRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4773,6 +5063,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
  **id** | **String** |  | 
+ **createWorldSpaceEventRsvpRequest** | **CreateWorldSpaceEventRsvpRequest** |  | 
 
 ### Return type
 
@@ -4784,14 +5075,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceInvite**
 ```swift
-    open class func createWorldSpaceInvite(slug: String, completion: @escaping (_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)
+    open class func createWorldSpaceInvite(slug: String, userIdRequest: UserIdRequest, completion: @escaping (_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)
 ```
 
 Invite somebody (userId) to a Space.
@@ -4802,9 +5093,10 @@ Invite somebody (userId) to a Space.
 import Crossly
 
 let slug = "slug_example" // String | 
+let userIdRequest = UserIdRequest(userId: "userId_example") // UserIdRequest | 
 
 // Invite somebody (userId) to a Space.
-WorldAPI.createWorldSpaceInvite(slug: slug) { (response, error) in
+WorldAPI.createWorldSpaceInvite(slug: slug, userIdRequest: userIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4821,6 +5113,7 @@ WorldAPI.createWorldSpaceInvite(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **userIdRequest** | **UserIdRequest** |  | 
 
 ### Return type
 
@@ -4832,7 +5125,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4935,7 +5228,7 @@ Name | Type | Description  | Notes
 
 # **createWorldSpaceRequestByUserId**
 ```swift
-    open class func createWorldSpaceRequestByUserId(slug: String, userId: String, completion: @escaping (_ data: CreateWorldSpaceRequestByUserIdResponse?, _ error: Error?) -> Void)
+    open class func createWorldSpaceRequestByUserId(slug: String, userId: String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest, completion: @escaping (_ data: CreateWorldSpaceRequestByUserIdResponse?, _ error: Error?) -> Void)
 ```
 
 As host or co-host, accept or turn down a request to join.
@@ -4947,9 +5240,10 @@ import Crossly
 
 let slug = "slug_example" // String | 
 let userId = "userId_example" // String | 
+let createWorldSpaceRequestByUserIdRequest = CreateWorldSpaceRequestByUserIdRequest(accept: false) // CreateWorldSpaceRequestByUserIdRequest | 
 
 // As host or co-host, accept or turn down a request to join.
-WorldAPI.createWorldSpaceRequestByUserId(slug: slug, userId: userId) { (response, error) in
+WorldAPI.createWorldSpaceRequestByUserId(slug: slug, userId: userId, createWorldSpaceRequestByUserIdRequest: createWorldSpaceRequestByUserIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4967,6 +5261,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
  **userId** | **String** |  | 
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest** |  | 
 
 ### Return type
 
@@ -4978,14 +5273,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceRole**
 ```swift
-    open class func createWorldSpaceRole(slug: String, completion: @escaping (_ data: CreateWorldSpaceRoleResponse?, _ error: Error?) -> Void)
+    open class func createWorldSpaceRole(slug: String, createWorldSpaceRoleRequest: CreateWorldSpaceRoleRequest, completion: @escaping (_ data: CreateWorldSpaceRoleResponse?, _ error: Error?) -> Void)
 ```
 
 As host, make a member a co-host or back to a member.
@@ -4996,9 +5291,10 @@ As host, make a member a co-host or back to a member.
 import Crossly
 
 let slug = "slug_example" // String | 
+let createWorldSpaceRoleRequest = CreateWorldSpaceRoleRequest(userId: "userId_example", role: "role_example") // CreateWorldSpaceRoleRequest | 
 
 // As host, make a member a co-host or back to a member.
-WorldAPI.createWorldSpaceRole(slug: slug) { (response, error) in
+WorldAPI.createWorldSpaceRole(slug: slug, createWorldSpaceRoleRequest: createWorldSpaceRoleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5015,6 +5311,7 @@ WorldAPI.createWorldSpaceRole(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createWorldSpaceRoleRequest** | **CreateWorldSpaceRoleRequest** |  | 
 
 ### Return type
 
@@ -5026,14 +5323,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffApplicationDecide**
 ```swift
-    open class func createWorldStaffApplicationDecide(id: String, completion: @escaping (_ data: CreateWorldStaffApplicationDecideResponse?, _ error: Error?) -> Void)
+    open class func createWorldStaffApplicationDecide(id: String, createWorldStaffApplicationDecideRequest: CreateWorldStaffApplicationDecideRequest, completion: @escaping (_ data: CreateWorldStaffApplicationDecideResponse?, _ error: Error?) -> Void)
 ```
 
 Accept or decline an application.
@@ -5044,9 +5341,10 @@ Accept or decline an application.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldStaffApplicationDecideRequest = CreateWorldStaffApplicationDecideRequest(decision: "decision_example") // CreateWorldStaffApplicationDecideRequest | 
 
 // Accept or decline an application.
-WorldAPI.createWorldStaffApplicationDecide(id: id) { (response, error) in
+WorldAPI.createWorldStaffApplicationDecide(id: id, createWorldStaffApplicationDecideRequest: createWorldStaffApplicationDecideRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5063,6 +5361,7 @@ WorldAPI.createWorldStaffApplicationDecide(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldStaffApplicationDecideRequest** | **CreateWorldStaffApplicationDecideRequest** |  | 
 
 ### Return type
 
@@ -5074,14 +5373,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffAssignmentRateWorker**
 ```swift
-    open class func createWorldStaffAssignmentRateWorker(id: String, completion: @escaping (_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)
+    open class func createWorldStaffAssignmentRateWorker(id: String, createWorldStaffAssignmentRateWorkerRequest: CreateWorldStaffAssignmentRateWorkerRequest, completion: @escaping (_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)
 ```
 
 Rate the worker of one of your seats.
@@ -5092,9 +5391,10 @@ Rate the worker of one of your seats.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldStaffAssignmentRateWorkerRequest = CreateWorldStaffAssignmentRateWorkerRequest(reliability: 123, skill: 123, conduct: 123, comment: "comment_example") // CreateWorldStaffAssignmentRateWorkerRequest | 
 
 // Rate the worker of one of your seats.
-WorldAPI.createWorldStaffAssignmentRateWorker(id: id) { (response, error) in
+WorldAPI.createWorldStaffAssignmentRateWorker(id: id, createWorldStaffAssignmentRateWorkerRequest: createWorldStaffAssignmentRateWorkerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5111,6 +5411,7 @@ WorldAPI.createWorldStaffAssignmentRateWorker(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldStaffAssignmentRateWorkerRequest** | **CreateWorldStaffAssignmentRateWorkerRequest** |  | 
 
 ### Return type
 
@@ -5122,14 +5423,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffPosting**
 ```swift
-    open class func createWorldStaffPosting(completion: @escaping (_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)
+    open class func createWorldStaffPosting(createWorldStaffPostingRequest: CreateWorldStaffPostingRequest, completion: @escaping (_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)
 ```
 
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
@@ -5139,9 +5440,10 @@ Post a job: a showroom, stall or convention, pay, recurrence and rules.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldStaffPostingRequest = CreateWorldStaffPostingRequest(targetKind: "targetKind_example", targetId: "targetId_example", role: "role_example", title: "title_example", visibility: "visibility_example", pay: CreateWorldStaffPostingRequestPay(rail: "rail_example", basis: "basis_example", cents: 123, bps: 123), timezone: "timezone_example", recurrence: CreateWorldStaffPostingRequestRecurrence(freq: "freq_example", days: [123], until: "until_example", count: 123), startsAt: "startsAt_example", endsAt: "endsAt_example", maxStaff: 123, description: "description_example", whitelist: CreateWorldStaffPostingRequestWhitelist(mode: "mode_example", userIds: ["userIds_example"]), blacklist: ["blacklist_example"], minWorkerRep: 123, requiredBadges: ["requiredBadges_example"], autoApprove: CreateWorldStaffPostingRequestAutoApprove(minRep: 123, teamMembers: false, previousWorkers: false), breaks: WorldStaffPostingResponseDataBreaks(everyMinutes: 123, minutes: 123, paid: false), checkIn: WorldStaffPostingResponseDataCheckIn(graceMinutes: 123, presenceRatio: 123, requireCheckIn: false), noShow: PenaltyRepStrikesToBlock(penaltyRep: 123, strikesToBlock: 123), notes: "notes_example") // CreateWorldStaffPostingRequest | 
 
 // Post a job: a showroom, stall or convention, pay, recurrence and rules.
-WorldAPI.createWorldStaffPosting() { (response, error) in
+WorldAPI.createWorldStaffPosting(createWorldStaffPostingRequest: createWorldStaffPostingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5154,7 +5456,10 @@ WorldAPI.createWorldStaffPosting() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest** |  | 
 
 ### Return type
 
@@ -5166,14 +5471,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffPostingStatus**
 ```swift
-    open class func createWorldStaffPostingStatus(id: String, completion: @escaping (_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)
+    open class func createWorldStaffPostingStatus(id: String, createWorldStaffPostingStatusRequest: CreateWorldStaffPostingStatusRequest, completion: @escaping (_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)
 ```
 
 Open, pause or close a posting.
@@ -5184,9 +5489,10 @@ Open, pause or close a posting.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldStaffPostingStatusRequest = CreateWorldStaffPostingStatusRequest(status: "status_example") // CreateWorldStaffPostingStatusRequest | 
 
 // Open, pause or close a posting.
-WorldAPI.createWorldStaffPostingStatus(id: id) { (response, error) in
+WorldAPI.createWorldStaffPostingStatus(id: id, createWorldStaffPostingStatusRequest: createWorldStaffPostingStatusRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5203,6 +5509,7 @@ WorldAPI.createWorldStaffPostingStatus(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldStaffPostingStatusRequest** | **CreateWorldStaffPostingStatusRequest** |  | 
 
 ### Return type
 
@@ -5214,17 +5521,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStreetOwnedUpkeepPay**
 ```swift
-    open class func createWorldStreetOwnedUpkeepPay(id: String, completion: @escaping (_ data: CreateWorldStreetOwnedUpkeepPayResponse?, _ error: Error?) -> Void)
+    open class func createWorldStreetOwnedUpkeepPay(id: String, createWorldStreetOwnedUpkeepPayRequest: CreateWorldStreetOwnedUpkeepPayRequest, completion: @escaping (_ data: CreateWorldStreetOwnedUpkeepPayResponse?, _ error: Error?) -> Void)
 ```
 
-Pay your street's upkeep forward.
+Pay your store's street upkeep forward.
 
 ### Example
 ```swift
@@ -5232,9 +5539,10 @@ Pay your street's upkeep forward.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldStreetOwnedUpkeepPayRequest = CreateWorldStreetOwnedUpkeepPayRequest(weeks: 123, rail: "rail_example") // CreateWorldStreetOwnedUpkeepPayRequest | 
 
-// Pay your street's upkeep forward.
-WorldAPI.createWorldStreetOwnedUpkeepPay(id: id) { (response, error) in
+// Pay your store's street upkeep forward.
+WorldAPI.createWorldStreetOwnedUpkeepPay(id: id, createWorldStreetOwnedUpkeepPayRequest: createWorldStreetOwnedUpkeepPayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5251,6 +5559,7 @@ WorldAPI.createWorldStreetOwnedUpkeepPay(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldStreetOwnedUpkeepPayRequest** | **CreateWorldStreetOwnedUpkeepPayRequest** |  | 
 
 ### Return type
 
@@ -5262,7 +5571,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5317,7 +5626,7 @@ Name | Type | Description  | Notes
 
 # **createWorldWorkAssignmentRateEmployer**
 ```swift
-    open class func createWorldWorkAssignmentRateEmployer(id: String, completion: @escaping (_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)
+    open class func createWorldWorkAssignmentRateEmployer(id: String, createWorldWorkAssignmentRateEmployerRequest: CreateWorldWorkAssignmentRateEmployerRequest, completion: @escaping (_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)
 ```
 
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
@@ -5328,9 +5637,10 @@ Rate the employer of a public-job shift you worked: paid on time, job as describ
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldWorkAssignmentRateEmployerRequest = CreateWorldWorkAssignmentRateEmployerRequest(paidOnTime: 123, accurate: 123, conduct: 123, comment: "comment_example") // CreateWorldWorkAssignmentRateEmployerRequest | 
 
 // Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
-WorldAPI.createWorldWorkAssignmentRateEmployer(id: id) { (response, error) in
+WorldAPI.createWorldWorkAssignmentRateEmployer(id: id, createWorldWorkAssignmentRateEmployerRequest: createWorldWorkAssignmentRateEmployerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5347,6 +5657,7 @@ WorldAPI.createWorldWorkAssignmentRateEmployer(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldWorkAssignmentRateEmployerRequest** | **CreateWorldWorkAssignmentRateEmployerRequest** |  | 
 
 ### Return type
 
@@ -5358,14 +5669,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldWorkPostingApply**
 ```swift
-    open class func createWorldWorkPostingApply(id: String, completion: @escaping (_ data: CreateWorldWorkPostingApplyResponse?, _ error: Error?) -> Void)
+    open class func createWorldWorkPostingApply(id: String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = nil, completion: @escaping (_ data: CreateWorldWorkPostingApplyResponse?, _ error: Error?) -> Void)
 ```
 
 Apply for a job.
@@ -5376,9 +5687,10 @@ Apply for a job.
 import Crossly
 
 let id = "id_example" // String | 
+let createVideoRequestDeclineRequest = CreateVideoRequestDeclineRequest(note: "note_example") // CreateVideoRequestDeclineRequest |  (optional)
 
 // Apply for a job.
-WorldAPI.createWorldWorkPostingApply(id: id) { (response, error) in
+WorldAPI.createWorldWorkPostingApply(id: id, createVideoRequestDeclineRequest: createVideoRequestDeclineRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5395,6 +5707,7 @@ WorldAPI.createWorldWorkPostingApply(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest** |  | [optional] 
 
 ### Return type
 
@@ -5406,7 +5719,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5565,7 +5878,7 @@ Name | Type | Description  | Notes
 
 # **deleteSpatialSceneNode**
 ```swift
-    open class func deleteSpatialSceneNode(id: String, completion: @escaping (_ data: DeleteSpatialSceneNodeResponse?, _ error: Error?) -> Void)
+    open class func deleteSpatialSceneNode(id: String, deleteSpatialSceneNodeRequest: DeleteSpatialSceneNodeRequest, completion: @escaping (_ data: DeleteSpatialSceneNodeResponse?, _ error: Error?) -> Void)
 ```
 
 Remove units (by id, up to 500) from one of your warehouse rooms.
@@ -5576,9 +5889,10 @@ Remove units (by id, up to 500) from one of your warehouse rooms.
 import Crossly
 
 let id = "id_example" // String | 
+let deleteSpatialSceneNodeRequest = DeleteSpatialSceneNodeRequest(nodeIds: ["nodeIds_example"]) // DeleteSpatialSceneNodeRequest | 
 
 // Remove units (by id, up to 500) from one of your warehouse rooms.
-WorldAPI.deleteSpatialSceneNode(id: id) { (response, error) in
+WorldAPI.deleteSpatialSceneNode(id: id, deleteSpatialSceneNodeRequest: deleteSpatialSceneNodeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5595,6 +5909,7 @@ WorldAPI.deleteSpatialSceneNode(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **deleteSpatialSceneNodeRequest** | **DeleteSpatialSceneNodeRequest** |  | 
 
 ### Return type
 
@@ -5606,14 +5921,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteSpatialSceneWarehouseStock**
 ```swift
-    open class func deleteSpatialSceneWarehouseStock(id: String, completion: @escaping (_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)
+    open class func deleteSpatialSceneWarehouseStock(id: String, deleteSpatialSceneWarehouseStockRequest: DeleteSpatialSceneWarehouseStockRequest, completion: @escaping (_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)
 ```
 
 Take an inventory item (or unit) off its rack.
@@ -5624,9 +5939,10 @@ Take an inventory item (or unit) off its rack.
 import Crossly
 
 let id = "id_example" // String | 
+let deleteSpatialSceneWarehouseStockRequest = DeleteSpatialSceneWarehouseStockRequest(inventoryItemId: "inventoryItemId_example", inventoryUnitId: "inventoryUnitId_example") // DeleteSpatialSceneWarehouseStockRequest | 
 
 // Take an inventory item (or unit) off its rack.
-WorldAPI.deleteSpatialSceneWarehouseStock(id: id) { (response, error) in
+WorldAPI.deleteSpatialSceneWarehouseStock(id: id, deleteSpatialSceneWarehouseStockRequest: deleteSpatialSceneWarehouseStockRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5643,6 +5959,7 @@ WorldAPI.deleteSpatialSceneWarehouseStock(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **deleteSpatialSceneWarehouseStockRequest** | **DeleteSpatialSceneWarehouseStockRequest** |  | 
 
 ### Return type
 
@@ -5654,7 +5971,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5855,7 +6172,7 @@ Name | Type | Description  | Notes
 
 # **deleteWorldGamePackage**
 ```swift
-    open class func deleteWorldGamePackage(id: String, completion: @escaping (_ data: DeleteWorldGamePackageResponse?, _ error: Error?) -> Void)
+    open class func deleteWorldGamePackage(id: String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = nil, completion: @escaping (_ data: DeleteWorldGamePackageResponse?, _ error: Error?) -> Void)
 ```
 
 Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
@@ -5866,9 +6183,10 @@ Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 import Crossly
 
 let id = "id_example" // String | 
+let deleteWorldExperienceRequest = DeleteWorldExperienceRequest(confirmName: "confirmName_example") // DeleteWorldExperienceRequest |  (optional)
 
 // Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
-WorldAPI.deleteWorldGamePackage(id: id) { (response, error) in
+WorldAPI.deleteWorldGamePackage(id: id, deleteWorldExperienceRequest: deleteWorldExperienceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5885,6 +6203,7 @@ WorldAPI.deleteWorldGamePackage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest** |  | [optional] 
 
 ### Return type
 
@@ -5896,7 +6215,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6345,7 +6664,7 @@ Name | Type | Description  | Notes
 
 # **deleteWorldPropertyTrespassed**
 ```swift
-    open class func deleteWorldPropertyTrespassed(userId: String, completion: @escaping (_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)
+    open class func deleteWorldPropertyTrespassed(userId: String, place: String, completion: @escaping (_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)
 ```
 
 Lift a ban.
@@ -6356,9 +6675,10 @@ Lift a ban.
 import Crossly
 
 let userId = "userId_example" // String | 
+let place = "place_example" // String | 
 
 // Lift a ban.
-WorldAPI.deleteWorldPropertyTrespassed(userId: userId) { (response, error) in
+WorldAPI.deleteWorldPropertyTrespassed(userId: userId, place: place) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6375,6 +6695,7 @@ WorldAPI.deleteWorldPropertyTrespassed(userId: userId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **userId** | **String** |  | 
+ **place** | **String** |  | 
 
 ### Return type
 
@@ -8599,7 +8920,7 @@ Name | Type | Description  | Notes
 
 # **getWorldGamePackageStat**
 ```swift
-    open class func getWorldGamePackageStat(id: String, completion: @escaping (_ data: GetWorldGamePackageStatResponse?, _ error: Error?) -> Void)
+    open class func getWorldGamePackageStat(id: String, days: Double? = nil, completion: @escaping (_ data: GetWorldGamePackageStatResponse?, _ error: Error?) -> Void)
 ```
 
 Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
@@ -8610,9 +8931,10 @@ Play stats for one of your Classic games: 30-day totals, the daily series the la
 import Crossly
 
 let id = "id_example" // String | 
+let days = 987 // Double |  (optional)
 
 // Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
-WorldAPI.getWorldGamePackageStat(id: id) { (response, error) in
+WorldAPI.getWorldGamePackageStat(id: id, days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -8629,6 +8951,7 @@ WorldAPI.getWorldGamePackageStat(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -8695,7 +9018,7 @@ Name | Type | Description  | Notes
 
 # **getWorldGameTemplate**
 ```swift
-    open class func getWorldGameTemplate(kind: String, completion: @escaping (_ data: GetWorldGameTemplateResponse?, _ error: Error?) -> Void)
+    open class func getWorldGameTemplate(kind: String, id: String? = nil, name: String? = nil, completion: @escaping (_ data: GetWorldGameTemplateResponse?, _ error: Error?) -> Void)
 ```
 
 A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
@@ -8706,9 +9029,11 @@ A fresh game package from a template (table, arena, object; collection is an NFT
 import Crossly
 
 let kind = "kind_example" // String | 
+let id = "id_example" // String |  (optional)
+let name = "name_example" // String |  (optional)
 
 // A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
-WorldAPI.getWorldGameTemplate(kind: kind) { (response, error) in
+WorldAPI.getWorldGameTemplate(kind: kind, id: id, name: name) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -8725,6 +9050,8 @@ WorldAPI.getWorldGameTemplate(kind: kind) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **String** |  | 
+ **id** | **String** |  | [optional] 
+ **name** | **String** |  | [optional] 
 
 ### Return type
 
@@ -10179,6 +10506,106 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getWorldStand**
+```swift
+    open class func getWorldStand(kind: String, id: String, storefrontId: UUID? = nil, completion: @escaping (_ data: GetWorldStandResponse?, _ error: Error?) -> Void)
+```
+
+The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let kind = "kind_example" // String | 
+let id = "id_example" // String | 
+let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
+
+// The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+WorldAPI.getWorldStand(kind: kind, id: id, storefrontId: storefrontId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | 
+ **id** | **String** |  | 
+ **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getWorldStandShop**
+```swift
+    open class func getWorldStandShop(storefrontId: UUID? = nil, completion: @escaping (_ data: GetWorldStandResponse?, _ error: Error?) -> Void)
+```
+
+The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
+
+// The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+WorldAPI.getWorldStandShop(storefrontId: storefrontId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getWorldStreetFund**
 ```swift
     open class func getWorldStreetFund(slug: String, completion: @escaping (_ data: GetWorldStreetFundResponse?, _ error: Error?) -> Void)
@@ -10232,7 +10659,7 @@ Name | Type | Description  | Notes
     open class func getWorldStreetOwned(id: String, completion: @escaping (_ data: GetWorldStreetOwnedResponse?, _ error: Error?) -> Void)
 ```
 
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 
 ### Example
 ```swift
@@ -10241,7 +10668,7 @@ import Crossly
 
 let id = "id_example" // String | 
 
-// A street you own: tenants, applications, upkeep, look, fund.
+// A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 WorldAPI.getWorldStreetOwned(id: id) { (response, error) in
     guard error == nil else {
         print(error)
@@ -10417,7 +10844,7 @@ This endpoint does not need any parameter.
 
 # **getWorldVenueQuote**
 ```swift
-    open class func getWorldVenueQuote(id: String, completion: @escaping (_ data: GetWorldVenueQuoteResponse?, _ error: Error?) -> Void)
+    open class func getWorldVenueQuote(id: String, startsOn: String, endsOn: String, completion: @escaping (_ data: GetWorldVenueQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
@@ -10428,9 +10855,11 @@ What a hall costs for those days (startsOn, endsOn), the full-refund date, and w
 import Crossly
 
 let id = "id_example" // String | 
+let startsOn = "startsOn_example" // String | 
+let endsOn = "endsOn_example" // String | 
 
 // What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
-WorldAPI.getWorldVenueQuote(id: id) { (response, error) in
+WorldAPI.getWorldVenueQuote(id: id, startsOn: startsOn, endsOn: endsOn) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10447,6 +10876,8 @@ WorldAPI.getWorldVenueQuote(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **startsOn** | **String** |  | 
+ **endsOn** | **String** |  | 
 
 ### Return type
 
@@ -10685,7 +11116,7 @@ This endpoint does not need any parameter.
 
 # **listShowroomItemSearch**
 ```swift
-    open class func listShowroomItemSearch(id: String, storefrontId: UUID? = nil, completion: @escaping (_ data: ListShowroomItemSearchResponse?, _ error: Error?) -> Void)
+    open class func listShowroomItemSearch(id: String, storefrontId: UUID? = nil, q: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, listed: Listed_listShowroomItemSearch? = nil, completion: @escaping (_ data: ListShowroomItemSearchResponse?, _ error: Error?) -> Void)
 ```
 
 Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
@@ -10697,9 +11128,14 @@ import Crossly
 
 let id = "id_example" // String | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
+let q = "q_example" // String |  (optional)
+let brand = "brand_example" // String |  (optional)
+let category = "category_example" // String |  (optional)
+let condition = "condition_example" // String |  (optional)
+let listed = "listed_example" // String |  (optional)
 
 // Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
-WorldAPI.listShowroomItemSearch(id: id, storefrontId: storefrontId) { (response, error) in
+WorldAPI.listShowroomItemSearch(id: id, storefrontId: storefrontId, q: q, brand: brand, category: category, condition: condition, listed: listed) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10717,6 +11153,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
+ **q** | **String** |  | [optional] 
+ **brand** | **String** |  | [optional] 
+ **category** | **String** |  | [optional] 
+ **condition** | **String** |  | [optional] 
+ **listed** | **String** |  | [optional] 
 
 ### Return type
 
@@ -10875,7 +11316,7 @@ Name | Type | Description  | Notes
 
 # **listSpatialSceneWarehouseUnplaced**
 ```swift
-    open class func listSpatialSceneWarehouseUnplaced(id: String, completion: @escaping (_ data: ListSpatialSceneWarehouseUnplacedResponse?, _ error: Error?) -> Void)
+    open class func listSpatialSceneWarehouseUnplaced(id: String, q: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListSpatialSceneWarehouseUnplacedResponse?, _ error: Error?) -> Void)
 ```
 
 Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
@@ -10886,9 +11327,11 @@ Stock not yet on a shelf in a warehouse room you can arrange (q filters by title
 import Crossly
 
 let id = "id_example" // String | 
+let q = "q_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
-WorldAPI.listSpatialSceneWarehouseUnplaced(id: id) { (response, error) in
+WorldAPI.listSpatialSceneWarehouseUnplaced(id: id, q: q, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10905,6 +11348,8 @@ WorldAPI.listSpatialSceneWarehouseUnplaced(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **q** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -11425,7 +11870,7 @@ Name | Type | Description  | Notes
 
 # **listWorldConventionMessages**
 ```swift
-    open class func listWorldConventionMessages(id: String, completion: @escaping (_ data: ListWorldConventionMessagesResponse?, _ error: Error?) -> Void)
+    open class func listWorldConventionMessages(id: String, with: String? = nil, completion: @escaping (_ data: ListWorldConventionMessagesResponse?, _ error: Error?) -> Void)
 ```
 
 Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
@@ -11436,9 +11881,10 @@ Convention messages you may read: the organiser all of them (?with=<userId> for 
 import Crossly
 
 let id = "id_example" // String | 
+let with = "with_example" // String |  (optional)
 
 // Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
-WorldAPI.listWorldConventionMessages(id: id) { (response, error) in
+WorldAPI.listWorldConventionMessages(id: id, with: with) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11455,6 +11901,7 @@ WorldAPI.listWorldConventionMessages(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **with** | **String** |  | [optional] 
 
 ### Return type
 
@@ -11835,7 +12282,7 @@ This endpoint does not need any parameter.
 
 # **listWorldDecorMarket**
 ```swift
-    open class func listWorldDecorMarket(completion: @escaping (_ data: ListWorldDecorMarketResponse?, _ error: Error?) -> Void)
+    open class func listWorldDecorMarket(pair: String? = nil, completion: @escaping (_ data: ListWorldDecorMarketResponse?, _ error: Error?) -> Void)
 ```
 
 Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
@@ -11845,9 +12292,10 @@ Decor copies other people are reselling (asks in COSM); optional pair filter. Re
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let pair = "pair_example" // String |  (optional)
 
 // Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
-WorldAPI.listWorldDecorMarket() { (response, error) in
+WorldAPI.listWorldDecorMarket(pair: pair) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11860,7 +12308,10 @@ WorldAPI.listWorldDecorMarket() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pair** | **String** |  | [optional] 
 
 ### Return type
 
@@ -12547,7 +12998,7 @@ Name | Type | Description  | Notes
 
 # **listWorldJobBoard**
 ```swift
-    open class func listWorldJobBoard(completion: @escaping (_ data: ListWorldJobBoardResponse?, _ error: Error?) -> Void)
+    open class func listWorldJobBoard(role: Role_listWorldJobBoard? = nil, rail: Rail_listWorldJobBoard? = nil, basis: Basis_listWorldJobBoard? = nil, place: Place_listWorldJobBoard? = nil, minPayCents: Double? = nil, minEmployerRep: Double? = nil, after: String? = nil, before: String? = nil, q: String? = nil, sort: Sort_listWorldJobBoard? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldJobBoardResponse?, _ error: Error?) -> Void)
 ```
 
 The public Job Board, filterable.
@@ -12557,9 +13008,20 @@ The public Job Board, filterable.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let role = "role_example" // String |  (optional)
+let rail = "rail_example" // String |  (optional)
+let basis = "basis_example" // String |  (optional)
+let place = "place_example" // String |  (optional)
+let minPayCents = 987 // Double |  (optional)
+let minEmployerRep = 987 // Double |  (optional)
+let after = "after_example" // String |  (optional)
+let before = "before_example" // String |  (optional)
+let q = "q_example" // String |  (optional)
+let sort = "sort_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // The public Job Board, filterable.
-WorldAPI.listWorldJobBoard() { (response, error) in
+WorldAPI.listWorldJobBoard(role: role, rail: rail, basis: basis, place: place, minPayCents: minPayCents, minEmployerRep: minEmployerRep, after: after, before: before, q: q, sort: sort, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -12572,7 +13034,20 @@ WorldAPI.listWorldJobBoard() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **role** | **String** |  | [optional] 
+ **rail** | **String** |  | [optional] 
+ **basis** | **String** |  | [optional] 
+ **place** | **String** |  | [optional] 
+ **minPayCents** | **Double** |  | [optional] 
+ **minEmployerRep** | **Double** |  | [optional] 
+ **after** | **String** |  | [optional] 
+ **before** | **String** |  | [optional] 
+ **q** | **String** |  | [optional] 
+ **sort** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -12635,7 +13110,7 @@ This endpoint does not need any parameter.
 
 # **listWorldMarket**
 ```swift
-    open class func listWorldMarket(completion: @escaping (_ data: ListWorldMarketResponse?, _ error: Error?) -> Void)
+    open class func listWorldMarket(kind: Kind_listWorldMarket? = nil, mode: Mode_listWorldMarket? = nil, street: String? = nil, theme: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, size: Size_listWorldMarket? = nil, traffic: Traffic_listWorldMarket? = nil, sort: Sort_listWorldMarket? = nil, offset: Double? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldMarketResponse?, _ error: Error?) -> Void)
 ```
 
 Plots and streets for sale or rent in the Worlds Market.
@@ -12645,9 +13120,20 @@ Plots and streets for sale or rent in the Worlds Market.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let kind = "kind_example" // String |  (optional)
+let mode = "mode_example" // String |  (optional)
+let street = "street_example" // String |  (optional)
+let theme = "theme_example" // String |  (optional)
+let minPrice = 987 // Double |  (optional)
+let maxPrice = 987 // Double |  (optional)
+let size = "size_example" // String |  (optional)
+let traffic = "traffic_example" // String |  (optional)
+let sort = "sort_example" // String |  (optional)
+let offset = 987 // Double |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Plots and streets for sale or rent in the Worlds Market.
-WorldAPI.listWorldMarket() { (response, error) in
+WorldAPI.listWorldMarket(kind: kind, mode: mode, street: street, theme: theme, minPrice: minPrice, maxPrice: maxPrice, size: size, traffic: traffic, sort: sort, offset: offset, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -12660,7 +13146,20 @@ WorldAPI.listWorldMarket() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | [optional] 
+ **mode** | **String** |  | [optional] 
+ **street** | **String** |  | [optional] 
+ **theme** | **String** |  | [optional] 
+ **minPrice** | **Double** |  | [optional] 
+ **maxPrice** | **Double** |  | [optional] 
+ **size** | **String** |  | [optional] 
+ **traffic** | **String** |  | [optional] 
+ **sort** | **String** |  | [optional] 
+ **offset** | **Double** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -13107,7 +13606,7 @@ Name | Type | Description  | Notes
 
 # **listWorldPromoted**
 ```swift
-    open class func listWorldPromoted(completion: @escaping (_ data: ListWorldPromotedResponse?, _ error: Error?) -> Void)
+    open class func listWorldPromoted(kind: Kind_listWorldPromoted? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldPromotedResponse?, _ error: Error?) -> Void)
 ```
 
 Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
@@ -13117,9 +13616,11 @@ Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let kind = "kind_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
-WorldAPI.listWorldPromoted() { (response, error) in
+WorldAPI.listWorldPromoted(kind: kind, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -13132,7 +13633,11 @@ WorldAPI.listWorldPromoted() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -13327,7 +13832,7 @@ This endpoint does not need any parameter.
 
 # **listWorldProvenance**
 ```swift
-    open class func listWorldProvenance(completion: @escaping (_ data: ListWorldProvenanceResponse?, _ error: Error?) -> Void)
+    open class func listWorldProvenance(listingIds: String? = nil, completion: @escaping (_ data: ListWorldProvenanceResponse?, _ error: Error?) -> Void)
 ```
 
 Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
@@ -13337,9 +13842,10 @@ Provenance trails: where in Crossly World your purchases were found, newest firs
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let listingIds = "listingIds_example" // String |  (optional)
 
 // Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
-WorldAPI.listWorldProvenance() { (response, error) in
+WorldAPI.listWorldProvenance(listingIds: listingIds) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -13352,7 +13858,10 @@ WorldAPI.listWorldProvenance() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listingIds** | **String** |  | [optional] 
 
 ### Return type
 
@@ -13551,7 +14060,7 @@ This endpoint does not need any parameter.
 
 # **listWorldSpaces**
 ```swift
-    open class func listWorldSpaces(completion: @escaping (_ data: ListWorldSpacesResponse?, _ error: Error?) -> Void)
+    open class func listWorldSpaces(venue: Venue_listWorldSpaces? = nil, completion: @escaping (_ data: ListWorldSpacesResponse?, _ error: Error?) -> Void)
 ```
 
 The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
@@ -13561,9 +14070,10 @@ The Spaces directory: seller-hosted clubs with a venue, members and events (opti
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let venue = "venue_example" // String |  (optional)
 
 // The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
-WorldAPI.listWorldSpaces() { (response, error) in
+WorldAPI.listWorldSpaces(venue: venue) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -13576,7 +14086,10 @@ WorldAPI.listWorldSpaces() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **venue** | **String** |  | [optional] 
 
 ### Return type
 
@@ -13595,7 +14108,7 @@ This endpoint does not need any parameter.
 
 # **listWorldStaffApplicants**
 ```swift
-    open class func listWorldStaffApplicants(completion: @escaping (_ data: ListWorldStaffApplicantsResponse?, _ error: Error?) -> Void)
+    open class func listWorldStaffApplicants(postingId: String? = nil, completion: @escaping (_ data: ListWorldStaffApplicantsResponse?, _ error: Error?) -> Void)
 ```
 
 Who applied to your postings, with their worker reputation.
@@ -13605,9 +14118,10 @@ Who applied to your postings, with their worker reputation.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let postingId = "postingId_example" // String |  (optional)
 
 // Who applied to your postings, with their worker reputation.
-WorldAPI.listWorldStaffApplicants() { (response, error) in
+WorldAPI.listWorldStaffApplicants(postingId: postingId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -13620,7 +14134,10 @@ WorldAPI.listWorldStaffApplicants() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postingId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -13991,7 +14508,7 @@ This endpoint does not need any parameter.
 
 # **listWorldVenues**
 ```swift
-    open class func listWorldVenues(completion: @escaping (_ data: ListWorldVenuesResponse?, _ error: Error?) -> Void)
+    open class func listWorldVenues(from: String? = nil, to: String? = nil, completion: @escaping (_ data: ListWorldVenuesResponse?, _ error: Error?) -> Void)
 ```
 
 The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
@@ -14001,9 +14518,11 @@ The Convention Center halls for rent: size, floor, booths, price per day, and th
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
 
 // The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
-WorldAPI.listWorldVenues() { (response, error) in
+WorldAPI.listWorldVenues(from: from, to: to) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14016,7 +14535,11 @@ WorldAPI.listWorldVenues() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
 
 ### Return type
 
@@ -14035,7 +14558,7 @@ This endpoint does not need any parameter.
 
 # **updateShowroom**
 ```swift
-    open class func updateShowroom(storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)
+    open class func updateShowroom(updateShowroomRequest: UpdateShowroomRequest, storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)
 ```
 
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
@@ -14045,10 +14568,11 @@ Replace the whole showroom layout (room, fixtures, placements, settings). Valida
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateShowroomRequest = UpdateShowroomRequest(room: UpdateShowroomRequestRoom(name: "name_example", size: "size_example", ceiling: 123, look: UpdateShowroomRequestRoomLook(theme: "theme_example", wall: "wall_example", floor: "floor_example", coveColour: "coveColour_example", coveIntensity: 123, shopfront: "shopfront_example", shopfrontColour: "shopfrontColour_example", facade: "facade_example", signStyle: "signStyle_example", signFont: "signFont_example", windowMood: "windowMood_example"), props: [GetShowroomResponseDataRoomProps(model: "model_example", position: [123], rotationY: 123, scale: 123, itemId: "itemId_example")]), fixtures: [UpdateShowroomRequestFixtures(id: "id_example", display: "display_example", label: "label_example", hidden: false, position: [123], rotation: 123, units: 123, holder: "holder_example")], placements: [UpdateShowroomRequestPlacements(fixtureId: "fixtureId_example", unit: 123, slot: 123, itemId: "itemId_example", unitId: "unitId_example")], settings: UpdateShowroomRequestSettings(visibility: "visibility_example", openToAll: false, groupBy: [UpdateShowroomRequestSettingsGroupByItem()], sortBy: [UpdateShowroomRequestSettingsSortByItem()], overlay: "overlay_example", autoIncludeInventory: false, hours: UpdateShowroom2ResponseDataSettingsHours(tz: "tz_example", windows: ["TODO"])), expectedVersion: "expectedVersion_example") // UpdateShowroomRequest | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
 
 // Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
-WorldAPI.updateShowroom(storefrontId: storefrontId) { (response, error) in
+WorldAPI.updateShowroom(updateShowroomRequest: updateShowroomRequest, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14064,6 +14588,7 @@ WorldAPI.updateShowroom(storefrontId: storefrontId) { (response, error) in
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroomRequest** | **UpdateShowroomRequest** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -14076,14 +14601,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroom2**
 ```swift
-    open class func updateShowroom2(storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)
+    open class func updateShowroom2(updateShowroom2Request: UpdateShowroom2Request, storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)
 ```
 
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
@@ -14093,10 +14618,11 @@ Apply showroom ops in order, all or nothing: place, move, remove, fill (from a c
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateShowroom2Request = UpdateShowroom2Request(ops: [UpdateShowroom2RequestOpsItem(fixtureId: "fixtureId_example", unit: 123, slot: 123, itemId: "itemId_example", op: "op_example", replace: false, unitId: "unitId_example", filter: "TODO", sort: "TODO", mode: "mode_example", by: "by_example", dir: "dir_example", fixture: "TODO", patch: "TODO", room: "TODO", settings: "TODO")], expectedVersion: "expectedVersion_example") // UpdateShowroom2Request | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
 
 // Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
-WorldAPI.updateShowroom2(storefrontId: storefrontId) { (response, error) in
+WorldAPI.updateShowroom2(updateShowroom2Request: updateShowroom2Request, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14112,6 +14638,7 @@ WorldAPI.updateShowroom2(storefrontId: storefrontId) { (response, error) in
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroom2Request** | **UpdateShowroom2Request** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -14124,14 +14651,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroom3**
 ```swift
-    open class func updateShowroom3(id: String, storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)
+    open class func updateShowroom3(id: String, updateShowroom2Request: UpdateShowroom2Request, storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)
 ```
 
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
@@ -14142,10 +14669,11 @@ Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v
 import Crossly
 
 let id = "id_example" // String | 
+let updateShowroom2Request = UpdateShowroom2Request(ops: [UpdateShowroom2RequestOpsItem(fixtureId: "fixtureId_example", unit: 123, slot: 123, itemId: "itemId_example", op: "op_example", replace: false, unitId: "unitId_example", filter: "TODO", sort: "TODO", mode: "mode_example", by: "by_example", dir: "dir_example", fixture: "TODO", patch: "TODO", room: "TODO", settings: "TODO")], expectedVersion: "expectedVersion_example") // UpdateShowroom2Request | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
 
 // Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
-WorldAPI.updateShowroom3(id: id, storefrontId: storefrontId) { (response, error) in
+WorldAPI.updateShowroom3(id: id, updateShowroom2Request: updateShowroom2Request, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14162,6 +14690,7 @@ WorldAPI.updateShowroom3(id: id, storefrontId: storefrontId) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateShowroom2Request** | **UpdateShowroom2Request** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -14174,14 +14703,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroomById**
 ```swift
-    open class func updateShowroomById(id: String, storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)
+    open class func updateShowroomById(id: String, updateShowroomRequest: UpdateShowroomRequest, storefrontId: UUID? = nil, completion: @escaping (_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)
 ```
 
 Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
@@ -14192,10 +14721,11 @@ Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 
 import Crossly
 
 let id = "id_example" // String | 
+let updateShowroomRequest = UpdateShowroomRequest(room: UpdateShowroomRequestRoom(name: "name_example", size: "size_example", ceiling: 123, look: UpdateShowroomRequestRoomLook(theme: "theme_example", wall: "wall_example", floor: "floor_example", coveColour: "coveColour_example", coveIntensity: 123, shopfront: "shopfront_example", shopfrontColour: "shopfrontColour_example", facade: "facade_example", signStyle: "signStyle_example", signFont: "signFont_example", windowMood: "windowMood_example"), props: [GetShowroomResponseDataRoomProps(model: "model_example", position: [123], rotationY: 123, scale: 123, itemId: "itemId_example")]), fixtures: [UpdateShowroomRequestFixtures(id: "id_example", display: "display_example", label: "label_example", hidden: false, position: [123], rotation: 123, units: 123, holder: "holder_example")], placements: [UpdateShowroomRequestPlacements(fixtureId: "fixtureId_example", unit: 123, slot: 123, itemId: "itemId_example", unitId: "unitId_example")], settings: UpdateShowroomRequestSettings(visibility: "visibility_example", openToAll: false, groupBy: [UpdateShowroomRequestSettingsGroupByItem()], sortBy: [UpdateShowroomRequestSettingsSortByItem()], overlay: "overlay_example", autoIncludeInventory: false, hours: UpdateShowroom2ResponseDataSettingsHours(tz: "tz_example", windows: ["TODO"])), expectedVersion: "expectedVersion_example") // UpdateShowroomRequest | 
 let storefrontId = 987 // UUID | Which store (else X-Storefront-Id, else your default store). (optional)
 
 // Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
-WorldAPI.updateShowroomById(id: id, storefrontId: storefrontId) { (response, error) in
+WorldAPI.updateShowroomById(id: id, updateShowroomRequest: updateShowroomRequest, storefrontId: storefrontId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14212,6 +14742,7 @@ WorldAPI.updateShowroomById(id: id, storefrontId: storefrontId) { (response, err
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateShowroomRequest** | **UpdateShowroomRequest** |  | 
  **storefrontId** | **UUID** | Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -14224,7 +14755,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14279,7 +14810,7 @@ Name | Type | Description  | Notes
 
 # **updateSpatialSceneNode**
 ```swift
-    open class func updateSpatialSceneNode(id: String, nodeId: String, completion: @escaping (_ data: UpdateSpatialSceneNodeResponse?, _ error: Error?) -> Void)
+    open class func updateSpatialSceneNode(id: String, nodeId: String, updateSpatialSceneNodeRequest: UpdateSpatialSceneNodeRequest, completion: @escaping (_ data: UpdateSpatialSceneNodeResponse?, _ error: Error?) -> Void)
 ```
 
 Move a rack in one of your warehouse rooms (position in metres).
@@ -14291,9 +14822,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let nodeId = "nodeId_example" // String | 
+let updateSpatialSceneNodeRequest = UpdateSpatialSceneNodeRequest(position: [123]) // UpdateSpatialSceneNodeRequest | 
 
 // Move a rack in one of your warehouse rooms (position in metres).
-WorldAPI.updateSpatialSceneNode(id: id, nodeId: nodeId) { (response, error) in
+WorldAPI.updateSpatialSceneNode(id: id, nodeId: nodeId, updateSpatialSceneNodeRequest: updateSpatialSceneNodeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14311,6 +14843,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **nodeId** | **String** |  | 
+ **updateSpatialSceneNodeRequest** | **UpdateSpatialSceneNodeRequest** |  | 
 
 ### Return type
 
@@ -14322,14 +14855,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneSetting**
 ```swift
-    open class func updateSpatialSceneSetting(id: String, completion: @escaping (_ data: SpatialSceneResponse?, _ error: Error?) -> Void)
+    open class func updateSpatialSceneSetting(id: String, updateSpatialSceneSettingRequest: UpdateSpatialSceneSettingRequest? = nil, completion: @escaping (_ data: SpatialSceneResponse?, _ error: Error?) -> Void)
 ```
 
 How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
@@ -14340,9 +14873,10 @@ How one of your rooms is laid out and lit: grouping and sort keys, theme, overla
 import Crossly
 
 let id = "id_example" // String | 
+let updateSpatialSceneSettingRequest = UpdateSpatialSceneSettingRequest(groupBy: ["groupBy_example"], sortBy: ["sortBy_example"], theme: "theme_example", overlay: "overlay_example", camera: UpdateSpatialSceneSettingRequestCamera(position: [123], target: [123])) // UpdateSpatialSceneSettingRequest |  (optional)
 
 // How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
-WorldAPI.updateSpatialSceneSetting(id: id) { (response, error) in
+WorldAPI.updateSpatialSceneSetting(id: id, updateSpatialSceneSettingRequest: updateSpatialSceneSettingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14359,6 +14893,7 @@ WorldAPI.updateSpatialSceneSetting(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateSpatialSceneSettingRequest** | **UpdateSpatialSceneSettingRequest** |  | [optional] 
 
 ### Return type
 
@@ -14370,14 +14905,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneShopLayout**
 ```swift
-    open class func updateSpatialSceneShopLayout(id: String, completion: @escaping (_ data: UpdateSpatialSceneShopLayoutResponse?, _ error: Error?) -> Void)
+    open class func updateSpatialSceneShopLayout(id: String, updateSpatialSceneShopLayoutRequest: UpdateSpatialSceneShopLayoutRequest, completion: @escaping (_ data: UpdateSpatialSceneShopLayoutResponse?, _ error: Error?) -> Void)
 ```
 
 Save your shop room's sections and displays (validated server-side; the response is the stored layout).
@@ -14388,9 +14923,10 @@ Save your shop room's sections and displays (validated server-side; the response
 import Crossly
 
 let id = "id_example" // String | 
+let updateSpatialSceneShopLayoutRequest = UpdateSpatialSceneShopLayoutRequest(layout: "TODO") // UpdateSpatialSceneShopLayoutRequest | 
 
 // Save your shop room's sections and displays (validated server-side; the response is the stored layout).
-WorldAPI.updateSpatialSceneShopLayout(id: id) { (response, error) in
+WorldAPI.updateSpatialSceneShopLayout(id: id, updateSpatialSceneShopLayoutRequest: updateSpatialSceneShopLayoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14407,6 +14943,7 @@ WorldAPI.updateSpatialSceneShopLayout(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateSpatialSceneShopLayoutRequest** | **UpdateSpatialSceneShopLayoutRequest** |  | 
 
 ### Return type
 
@@ -14418,14 +14955,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneWindow**
 ```swift
-    open class func updateSpatialSceneWindow(id: String, completion: @escaping (_ data: UpdateSpatialSceneWindowResponse?, _ error: Error?) -> Void)
+    open class func updateSpatialSceneWindow(id: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest, completion: @escaping (_ data: UpdateSpatialSceneWindowResponse?, _ error: Error?) -> Void)
 ```
 
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
@@ -14436,9 +14973,10 @@ Choose up to three of your live Crossly listings for the street window of your s
 import Crossly
 
 let id = "id_example" // String | 
+let updateBrandDropListingRequest = UpdateBrandDropListingRequest(listingIds: ["listingIds_example"]) // UpdateBrandDropListingRequest | 
 
 // Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
-WorldAPI.updateSpatialSceneWindow(id: id) { (response, error) in
+WorldAPI.updateSpatialSceneWindow(id: id, updateBrandDropListingRequest: updateBrandDropListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14455,6 +14993,7 @@ WorldAPI.updateSpatialSceneWindow(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | 
 
 ### Return type
 
@@ -14466,7 +15005,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14521,7 +15060,7 @@ Name | Type | Description  | Notes
 
 # **updateSpatialStreetOwned**
 ```swift
-    open class func updateSpatialStreetOwned(id: String, completion: @escaping (_ data: SpatialStreetResponse?, _ error: Error?) -> Void)
+    open class func updateSpatialStreetOwned(id: String, updateSpatialStreetOwnedRequest: UpdateSpatialStreetOwnedRequest, completion: @escaping (_ data: SpatialStreetResponse?, _ error: Error?) -> Void)
 ```
 
 Who may open a shop on a street you own (open, apply or invite).
@@ -14532,9 +15071,10 @@ Who may open a shop on a street you own (open, apply or invite).
 import Crossly
 
 let id = "id_example" // String | 
+let updateSpatialStreetOwnedRequest = UpdateSpatialStreetOwnedRequest(admission: "admission_example") // UpdateSpatialStreetOwnedRequest | 
 
 // Who may open a shop on a street you own (open, apply or invite).
-WorldAPI.updateSpatialStreetOwned(id: id) { (response, error) in
+WorldAPI.updateSpatialStreetOwned(id: id, updateSpatialStreetOwnedRequest: updateSpatialStreetOwnedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14551,6 +15091,7 @@ WorldAPI.updateSpatialStreetOwned(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateSpatialStreetOwnedRequest** | **UpdateSpatialStreetOwnedRequest** |  | 
 
 ### Return type
 
@@ -14562,14 +15103,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldAttendant**
 ```swift
-    open class func updateWorldAttendant(completion: @escaping (_ data: UpdateWorldAttendantResponse?, _ error: Error?) -> Void)
+    open class func updateWorldAttendant(updateWorldAttendantRequest: UpdateWorldAttendantRequest, completion: @escaping (_ data: UpdateWorldAttendantResponse?, _ error: Error?) -> Void)
 ```
 
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
@@ -14579,9 +15120,10 @@ Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldAttendantRequest = UpdateWorldAttendantRequest(name: "name_example", brain: "brain_example", enabled: false, appearance: UpdateWorldAttendantRequestAppearance(avatarModel: "avatarModel_example", outfit: "outfit_example", colours: GetWorldAttendantResponseDataAttendantAppearanceColours(primary: "primary_example", accent: "accent_example")), personality: GetWorldAttendantResponseDataAttendantPersonality(tone: "tone_example", verbosity: "verbosity_example", greeting: "greeting_example", catchphrases: ["catchphrases_example"]), knowledge: UpdateWorldAttendantRequestKnowledge(listings: false, policies: false, faqs: [UpdateWorldAttendantRequestKnowledgeFaqs(q: "q_example", a: "a_example")]), languages: [UpdateWorldAttendantRequestLanguagesItem()], hours: UpdateWorldAttendantRequestHours(timezone: "timezone_example", days: UpdateWorldAttendantRequestHoursDays(_0: OpenClose(_open: "_open_example", close: "close_example"), _1: nil, _2: nil, _3: nil, _4: nil, _5: nil, _6: nil)), allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions(answer: false, offers: GetWorldAttendantResponseDataAttendantAllowedActionsOffers(enabled: false, maxDiscountBps: 123), holds: GetWorldAttendantResponseDataAttendantAllowedActionsHolds(enabled: false, minutes: 123), handoff: false), showroomIds: ["showroomIds_example"]) // UpdateWorldAttendantRequest | 
 
 // Create or replace your AI attendant (BYOK: switching it on needs your AI key).
-WorldAPI.updateWorldAttendant() { (response, error) in
+WorldAPI.updateWorldAttendant(updateWorldAttendantRequest: updateWorldAttendantRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14594,7 +15136,10 @@ WorldAPI.updateWorldAttendant() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAttendantRequest** | **UpdateWorldAttendantRequest** |  | 
 
 ### Return type
 
@@ -14606,14 +15151,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldAvatarIdentity**
 ```swift
-    open class func updateWorldAvatarIdentity(completion: @escaping (_ data: UpdateWorldAvatarIdentityResponse?, _ error: Error?) -> Void)
+    open class func updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest: UpdateWorldAvatarIdentityRequest? = nil, completion: @escaping (_ data: UpdateWorldAvatarIdentityResponse?, _ error: Error?) -> Void)
 ```
 
 Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
@@ -14623,9 +15168,10 @@ Choose named or anonymous. Rooms you are already in keep the old answer until yo
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldAvatarIdentityRequest = UpdateWorldAvatarIdentityRequest(choice: "choice_example") // UpdateWorldAvatarIdentityRequest |  (optional)
 
 // Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
-WorldAPI.updateWorldAvatarIdentity() { (response, error) in
+WorldAPI.updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest: updateWorldAvatarIdentityRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14638,7 +15184,10 @@ WorldAPI.updateWorldAvatarIdentity() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarIdentityRequest** | **UpdateWorldAvatarIdentityRequest** |  | [optional] 
 
 ### Return type
 
@@ -14650,14 +15199,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldAvatarLook**
 ```swift
-    open class func updateWorldAvatarLook(completion: @escaping (_ data: UpdateWorldAvatarLookResponse?, _ error: Error?) -> Void)
+    open class func updateWorldAvatarLook(updateWorldAvatarLookRequest: UpdateWorldAvatarLookRequest? = nil, completion: @escaping (_ data: UpdateWorldAvatarLookResponse?, _ error: Error?) -> Void)
 ```
 
 Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
@@ -14667,9 +15216,10 @@ Save your world look to the account, so every device starts from it. look: null 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldAvatarLookRequest = UpdateWorldAvatarLookRequest(look: "TODO", appearance: "TODO") // UpdateWorldAvatarLookRequest |  (optional)
 
 // Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
-WorldAPI.updateWorldAvatarLook() { (response, error) in
+WorldAPI.updateWorldAvatarLook(updateWorldAvatarLookRequest: updateWorldAvatarLookRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14682,7 +15232,10 @@ WorldAPI.updateWorldAvatarLook() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarLookRequest** | **UpdateWorldAvatarLookRequest** |  | [optional] 
 
 ### Return type
 
@@ -14694,7 +15247,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14745,7 +15298,7 @@ This endpoint does not need any parameter.
 
 # **updateWorldCapabilityWear**
 ```swift
-    open class func updateWorldCapabilityWear(completion: @escaping (_ data: GetWorldCapabilityWearResponse?, _ error: Error?) -> Void)
+    open class func updateWorldCapabilityWear(updateWorldCapabilityWearRequest: UpdateWorldCapabilityWearRequest? = nil, completion: @escaping (_ data: GetWorldCapabilityWearResponse?, _ error: Error?) -> Void)
 ```
 
 Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
@@ -14755,9 +15308,10 @@ Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldCapabilityWearRequest = UpdateWorldCapabilityWearRequest(slot: "slot_example", refId: "refId_example") // UpdateWorldCapabilityWearRequest |  (optional)
 
 // Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
-WorldAPI.updateWorldCapabilityWear() { (response, error) in
+WorldAPI.updateWorldCapabilityWear(updateWorldCapabilityWearRequest: updateWorldCapabilityWearRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14770,7 +15324,10 @@ WorldAPI.updateWorldCapabilityWear() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldCapabilityWearRequest** | **UpdateWorldCapabilityWearRequest** |  | [optional] 
 
 ### Return type
 
@@ -14782,7 +15339,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14839,7 +15396,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldControl**
 ```swift
-    open class func updateWorldControl(completion: @escaping (_ data: GetWorldControlResponse?, _ error: Error?) -> Void)
+    open class func updateWorldControl(updateWorldControlRequest: UpdateWorldControlRequest? = nil, completion: @escaping (_ data: GetWorldControlResponse?, _ error: Error?) -> Void)
 ```
 
 Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
@@ -14849,9 +15406,10 @@ Save your world controls settings to the account (any subset of prefs; out-of-ra
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldControlRequest = UpdateWorldControlRequest(prefs: "TODO", tutorialSeen: false) // UpdateWorldControlRequest |  (optional)
 
 // Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
-WorldAPI.updateWorldControl() { (response, error) in
+WorldAPI.updateWorldControl(updateWorldControlRequest: updateWorldControlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14864,7 +15422,10 @@ WorldAPI.updateWorldControl() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldControlRequest** | **UpdateWorldControlRequest** |  | [optional] 
 
 ### Return type
 
@@ -14876,14 +15437,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldConventionHall**
 ```swift
-    open class func updateWorldConventionHall(id: String, completion: @escaping (_ data: UpdateWorldConventionHallResponse?, _ error: Error?) -> Void)
+    open class func updateWorldConventionHall(id: String, updateWorldConventionHallRequest: UpdateWorldConventionHallRequest? = nil, completion: @escaping (_ data: UpdateWorldConventionHallResponse?, _ error: Error?) -> Void)
 ```
 
 Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
@@ -14894,9 +15455,10 @@ Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisl
 import Crossly
 
 let id = "id_example" // String | 
+let updateWorldConventionHallRequest = UpdateWorldConventionHallRequest(doc: "TODO", expectedVersion: 123) // UpdateWorldConventionHallRequest |  (optional)
 
 // Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
-WorldAPI.updateWorldConventionHall(id: id) { (response, error) in
+WorldAPI.updateWorldConventionHall(id: id, updateWorldConventionHallRequest: updateWorldConventionHallRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14913,6 +15475,7 @@ WorldAPI.updateWorldConventionHall(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWorldConventionHallRequest** | **UpdateWorldConventionHallRequest** |  | [optional] 
 
 ### Return type
 
@@ -14924,14 +15487,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldConventionMyBooth**
 ```swift
-    open class func updateWorldConventionMyBooth(id: String, completion: @escaping (_ data: UpdateWorldConventionMyBoothResponse?, _ error: Error?) -> Void)
+    open class func updateWorldConventionMyBooth(id: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = nil, completion: @escaping (_ data: UpdateWorldConventionMyBoothResponse?, _ error: Error?) -> Void)
 ```
 
 Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
@@ -14942,9 +15505,10 @@ Pick what your booth shows: { listingIds } — any of your live listings, up to 
 import Crossly
 
 let id = "id_example" // String | 
+let updateBrandDropListingRequest = UpdateBrandDropListingRequest(listingIds: ["listingIds_example"]) // UpdateBrandDropListingRequest |  (optional)
 
 // Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
-WorldAPI.updateWorldConventionMyBooth(id: id) { (response, error) in
+WorldAPI.updateWorldConventionMyBooth(id: id, updateBrandDropListingRequest: updateBrandDropListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14961,6 +15525,7 @@ WorldAPI.updateWorldConventionMyBooth(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | [optional] 
 
 ### Return type
 
@@ -14972,14 +15537,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldConventionStatus**
 ```swift
-    open class func updateWorldConventionStatus(id: String, completion: @escaping (_ data: UpdateWorldConventionStatusResponse?, _ error: Error?) -> Void)
+    open class func updateWorldConventionStatus(id: String, updateWorldConventionStatusRequest: UpdateWorldConventionStatusRequest? = nil, completion: @escaping (_ data: UpdateWorldConventionStatusResponse?, _ error: Error?) -> Void)
 ```
 
 Open, start, end or cancel a convention you host.
@@ -14990,9 +15555,10 @@ Open, start, end or cancel a convention you host.
 import Crossly
 
 let id = "id_example" // String | 
+let updateWorldConventionStatusRequest = UpdateWorldConventionStatusRequest(status: "status_example") // UpdateWorldConventionStatusRequest |  (optional)
 
 // Open, start, end or cancel a convention you host.
-WorldAPI.updateWorldConventionStatus(id: id) { (response, error) in
+WorldAPI.updateWorldConventionStatus(id: id, updateWorldConventionStatusRequest: updateWorldConventionStatusRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15009,6 +15575,7 @@ WorldAPI.updateWorldConventionStatus(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWorldConventionStatusRequest** | **UpdateWorldConventionStatusRequest** |  | [optional] 
 
 ### Return type
 
@@ -15020,14 +15587,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldCosmDesignChainAutoUnlock**
 ```swift
-    open class func updateWorldCosmDesignChainAutoUnlock(id: String, completion: @escaping (_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)
+    open class func updateWorldCosmDesignChainAutoUnlock(id: String, enabledRequest: EnabledRequest? = nil, completion: @escaping (_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)
 ```
 
 Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
@@ -15038,9 +15605,10 @@ Opt one of your COSM designs in or out of the free chain unlock it earns when po
 import Crossly
 
 let id = "id_example" // String | 
+let enabledRequest = EnabledRequest(enabled: false) // EnabledRequest |  (optional)
 
 // Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
-WorldAPI.updateWorldCosmDesignChainAutoUnlock(id: id) { (response, error) in
+WorldAPI.updateWorldCosmDesignChainAutoUnlock(id: id, enabledRequest: enabledRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15057,6 +15625,7 @@ WorldAPI.updateWorldCosmDesignChainAutoUnlock(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **enabledRequest** | **EnabledRequest** |  | [optional] 
 
 ### Return type
 
@@ -15068,7 +15637,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15123,7 +15692,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldFitValueShare**
 ```swift
-    open class func updateWorldFitValueShare(completion: @escaping (_ data: UpdateWorldFitValueShareResponse?, _ error: Error?) -> Void)
+    open class func updateWorldFitValueShare(updateWorldFitValueShareRequest: UpdateWorldFitValueShareRequest? = nil, completion: @escaping (_ data: UpdateWorldFitValueShareResponse?, _ error: Error?) -> Void)
 ```
 
 Whether people in a room can see what your outfit is worth.
@@ -15133,9 +15702,10 @@ Whether people in a room can see what your outfit is worth.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldFitValueShareRequest = UpdateWorldFitValueShareRequest(share: false) // UpdateWorldFitValueShareRequest |  (optional)
 
 // Whether people in a room can see what your outfit is worth.
-WorldAPI.updateWorldFitValueShare() { (response, error) in
+WorldAPI.updateWorldFitValueShare(updateWorldFitValueShareRequest: updateWorldFitValueShareRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15148,7 +15718,10 @@ WorldAPI.updateWorldFitValueShare() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFitValueShareRequest** | **UpdateWorldFitValueShareRequest** |  | [optional] 
 
 ### Return type
 
@@ -15160,14 +15733,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldHome**
 ```swift
-    open class func updateWorldHome(completion: @escaping (_ data: WorldHomeResponse?, _ error: Error?) -> Void)
+    open class func updateWorldHome(updateWorldHomeRequest: UpdateWorldHomeRequest? = nil, completion: @escaping (_ data: WorldHomeResponse?, _ error: Error?) -> Void)
 ```
 
 Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
@@ -15177,9 +15750,10 @@ Your home: privacy (open, friends, private), theme, and wall, floor and mood dec
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldHomeRequest = UpdateWorldHomeRequest(privacy: "privacy_example", theme: "theme_example", decor: UpdateWorldHomeRequestDecor(wall: "wall_example", floor: "floor_example", mood: "mood_example")) // UpdateWorldHomeRequest |  (optional)
 
 // Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
-WorldAPI.updateWorldHome() { (response, error) in
+WorldAPI.updateWorldHome(updateWorldHomeRequest: updateWorldHomeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15192,7 +15766,10 @@ WorldAPI.updateWorldHome() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeRequest** | **UpdateWorldHomeRequest** |  | [optional] 
 
 ### Return type
 
@@ -15204,7 +15781,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15259,7 +15836,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldHomeLayout**
 ```swift
-    open class func updateWorldHomeLayout(completion: @escaping (_ data: WorldHomeResponse?, _ error: Error?) -> Void)
+    open class func updateWorldHomeLayout(updateWorldHomeLayoutRequest: UpdateWorldHomeLayoutRequest? = nil, completion: @escaping (_ data: WorldHomeResponse?, _ error: Error?) -> Void)
 ```
 
 Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
@@ -15269,9 +15846,10 @@ Arrange your home: the full layout (up to 200 pieces you own), validated server-
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldHomeLayoutRequest = UpdateWorldHomeLayoutRequest(layout: ["TODO"]) // UpdateWorldHomeLayoutRequest |  (optional)
 
 // Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
-WorldAPI.updateWorldHomeLayout() { (response, error) in
+WorldAPI.updateWorldHomeLayout(updateWorldHomeLayoutRequest: updateWorldHomeLayoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15284,7 +15862,10 @@ WorldAPI.updateWorldHomeLayout() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest** |  | [optional] 
 
 ### Return type
 
@@ -15296,14 +15877,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldHomeLayoutBySlug**
 ```swift
-    open class func updateWorldHomeLayoutBySlug(slug: String, completion: @escaping (_ data: WorldHomeResponse?, _ error: Error?) -> Void)
+    open class func updateWorldHomeLayoutBySlug(slug: String, updateWorldHomeLayoutRequest: UpdateWorldHomeLayoutRequest? = nil, completion: @escaping (_ data: WorldHomeResponse?, _ error: Error?) -> Void)
 ```
 
 Rearrange a home you co-build (never adding the owner bought pieces).
@@ -15314,9 +15895,10 @@ Rearrange a home you co-build (never adding the owner bought pieces).
 import Crossly
 
 let slug = "slug_example" // String | 
+let updateWorldHomeLayoutRequest = UpdateWorldHomeLayoutRequest(layout: ["TODO"]) // UpdateWorldHomeLayoutRequest |  (optional)
 
 // Rearrange a home you co-build (never adding the owner bought pieces).
-WorldAPI.updateWorldHomeLayoutBySlug(slug: slug) { (response, error) in
+WorldAPI.updateWorldHomeLayoutBySlug(slug: slug, updateWorldHomeLayoutRequest: updateWorldHomeLayoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15333,6 +15915,7 @@ WorldAPI.updateWorldHomeLayoutBySlug(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest** |  | [optional] 
 
 ### Return type
 
@@ -15344,14 +15927,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldInteractiveDesignDraft**
 ```swift
-    open class func updateWorldInteractiveDesignDraft(id: String, completion: @escaping (_ data: UpdateWorldInteractiveDesignDraftResponse?, _ error: Error?) -> Void)
+    open class func updateWorldInteractiveDesignDraft(id: String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = nil, completion: @escaping (_ data: UpdateWorldInteractiveDesignDraftResponse?, _ error: Error?) -> Void)
 ```
 
 Save the draft MML source (up to 64 KB); the response carries its static check.
@@ -15362,9 +15945,10 @@ Save the draft MML source (up to 64 KB); the response carries its static check.
 import Crossly
 
 let id = "id_example" // String | 
+let updateWorldInteractiveDesignDraftRequest = UpdateWorldInteractiveDesignDraftRequest(source: "source_example") // UpdateWorldInteractiveDesignDraftRequest |  (optional)
 
 // Save the draft MML source (up to 64 KB); the response carries its static check.
-WorldAPI.updateWorldInteractiveDesignDraft(id: id) { (response, error) in
+WorldAPI.updateWorldInteractiveDesignDraft(id: id, updateWorldInteractiveDesignDraftRequest: updateWorldInteractiveDesignDraftRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15381,6 +15965,7 @@ WorldAPI.updateWorldInteractiveDesignDraft(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest** |  | [optional] 
 
 ### Return type
 
@@ -15392,14 +15977,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldListingHoldersOnly**
 ```swift
-    open class func updateWorldListingHoldersOnly(id: String, completion: @escaping (_ data: UpdateWorldListingHoldersOnlyResponse?, _ error: Error?) -> Void)
+    open class func updateWorldListingHoldersOnly(id: String, enabledRequest: EnabledRequest? = nil, completion: @escaping (_ data: UpdateWorldListingHoldersOnlyResponse?, _ error: Error?) -> Void)
 ```
 
 Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
@@ -15410,9 +15995,10 @@ Reserve one of your listings for holders of a collection you declared a holders_
 import Crossly
 
 let id = "id_example" // String | 
+let enabledRequest = EnabledRequest(enabled: false) // EnabledRequest |  (optional)
 
 // Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
-WorldAPI.updateWorldListingHoldersOnly(id: id) { (response, error) in
+WorldAPI.updateWorldListingHoldersOnly(id: id, enabledRequest: enabledRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15429,6 +16015,7 @@ WorldAPI.updateWorldListingHoldersOnly(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **enabledRequest** | **EnabledRequest** |  | [optional] 
 
 ### Return type
 
@@ -15440,7 +16027,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15545,7 +16132,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldPropertyPlotPhoto**
 ```swift
-    open class func updateWorldPropertyPlotPhoto(plotId: String, completion: @escaping (_ data: UpdateWorldPropertyPlotPhotoResponse?, _ error: Error?) -> Void)
+    open class func updateWorldPropertyPlotPhoto(plotId: String, updateWorldPropertyPlotPhotoRequest: UpdateWorldPropertyPlotPhotoRequest, completion: @escaping (_ data: UpdateWorldPropertyPlotPhotoResponse?, _ error: Error?) -> Void)
 ```
 
 Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
@@ -15556,9 +16143,10 @@ Store a plot's photo: an image of its frontage you uploaded through POST .../pho
 import Crossly
 
 let plotId = "plotId_example" // String | 
+let updateWorldPropertyPlotPhotoRequest = UpdateWorldPropertyPlotPhotoRequest(url: "url_example", buildKey: "buildKey_example", source: "source_example") // UpdateWorldPropertyPlotPhotoRequest | 
 
 // Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
-WorldAPI.updateWorldPropertyPlotPhoto(plotId: plotId) { (response, error) in
+WorldAPI.updateWorldPropertyPlotPhoto(plotId: plotId, updateWorldPropertyPlotPhotoRequest: updateWorldPropertyPlotPhotoRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15575,6 +16163,7 @@ WorldAPI.updateWorldPropertyPlotPhoto(plotId: plotId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String** |  | 
+ **updateWorldPropertyPlotPhotoRequest** | **UpdateWorldPropertyPlotPhotoRequest** |  | 
 
 ### Return type
 
@@ -15586,14 +16175,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldPropertyRenting**
 ```swift
-    open class func updateWorldPropertyRenting(leaseId: String, completion: @escaping (_ data: UpdateWorldPropertyRentingResponse?, _ error: Error?) -> Void)
+    open class func updateWorldPropertyRenting(leaseId: String, updateWorldPropertyRentingRequest: UpdateWorldPropertyRentingRequest, completion: @escaping (_ data: UpdateWorldPropertyRentingResponse?, _ error: Error?) -> Void)
 ```
 
 Turn weekly autopay on or off (card leases).
@@ -15604,9 +16193,10 @@ Turn weekly autopay on or off (card leases).
 import Crossly
 
 let leaseId = "leaseId_example" // String | 
+let updateWorldPropertyRentingRequest = UpdateWorldPropertyRentingRequest(autopay: false) // UpdateWorldPropertyRentingRequest | 
 
 // Turn weekly autopay on or off (card leases).
-WorldAPI.updateWorldPropertyRenting(leaseId: leaseId) { (response, error) in
+WorldAPI.updateWorldPropertyRenting(leaseId: leaseId, updateWorldPropertyRentingRequest: updateWorldPropertyRentingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15623,6 +16213,7 @@ WorldAPI.updateWorldPropertyRenting(leaseId: leaseId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **leaseId** | **String** |  | 
+ **updateWorldPropertyRentingRequest** | **UpdateWorldPropertyRentingRequest** |  | 
 
 ### Return type
 
@@ -15634,7 +16225,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15737,7 +16328,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldSpace**
 ```swift
-    open class func updateWorldSpace(slug: String, completion: @escaping (_ data: UpdateWorldSpaceResponse?, _ error: Error?) -> Void)
+    open class func updateWorldSpace(slug: String, updateWorldSpaceRequest: UpdateWorldSpaceRequest, completion: @escaping (_ data: UpdateWorldSpaceResponse?, _ error: Error?) -> Void)
 ```
 
 As host, change a Space name, about or membership.
@@ -15748,9 +16339,10 @@ As host, change a Space name, about or membership.
 import Crossly
 
 let slug = "slug_example" // String | 
+let updateWorldSpaceRequest = UpdateWorldSpaceRequest(name: "name_example", about: "about_example", membership: "membership_example") // UpdateWorldSpaceRequest | 
 
 // As host, change a Space name, about or membership.
-WorldAPI.updateWorldSpace(slug: slug) { (response, error) in
+WorldAPI.updateWorldSpace(slug: slug, updateWorldSpaceRequest: updateWorldSpaceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15767,6 +16359,7 @@ WorldAPI.updateWorldSpace(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **updateWorldSpaceRequest** | **UpdateWorldSpaceRequest** |  | 
 
 ### Return type
 
@@ -15778,7 +16371,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15833,7 +16426,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldStaffPosting**
 ```swift
-    open class func updateWorldStaffPosting(id: String, completion: @escaping (_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)
+    open class func updateWorldStaffPosting(id: String, createWorldStaffPostingRequest: CreateWorldStaffPostingRequest, completion: @escaping (_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)
 ```
 
 Replace a posting; its future unstaffed shifts are re-made.
@@ -15844,9 +16437,10 @@ Replace a posting; its future unstaffed shifts are re-made.
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldStaffPostingRequest = CreateWorldStaffPostingRequest(targetKind: "targetKind_example", targetId: "targetId_example", role: "role_example", title: "title_example", visibility: "visibility_example", pay: CreateWorldStaffPostingRequestPay(rail: "rail_example", basis: "basis_example", cents: 123, bps: 123), timezone: "timezone_example", recurrence: CreateWorldStaffPostingRequestRecurrence(freq: "freq_example", days: [123], until: "until_example", count: 123), startsAt: "startsAt_example", endsAt: "endsAt_example", maxStaff: 123, description: "description_example", whitelist: CreateWorldStaffPostingRequestWhitelist(mode: "mode_example", userIds: ["userIds_example"]), blacklist: ["blacklist_example"], minWorkerRep: 123, requiredBadges: ["requiredBadges_example"], autoApprove: CreateWorldStaffPostingRequestAutoApprove(minRep: 123, teamMembers: false, previousWorkers: false), breaks: WorldStaffPostingResponseDataBreaks(everyMinutes: 123, minutes: 123, paid: false), checkIn: WorldStaffPostingResponseDataCheckIn(graceMinutes: 123, presenceRatio: 123, requireCheckIn: false), noShow: PenaltyRepStrikesToBlock(penaltyRep: 123, strikesToBlock: 123), notes: "notes_example") // CreateWorldStaffPostingRequest | 
 
 // Replace a posting; its future unstaffed shifts are re-made.
-WorldAPI.updateWorldStaffPosting(id: id) { (response, error) in
+WorldAPI.updateWorldStaffPosting(id: id, createWorldStaffPostingRequest: createWorldStaffPostingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15863,6 +16457,7 @@ WorldAPI.updateWorldStaffPosting(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest** |  | 
 
 ### Return type
 
@@ -15874,7 +16469,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15929,10 +16524,10 @@ Name | Type | Description  | Notes
 
 # **updateWorldStreetOwnedTheme**
 ```swift
-    open class func updateWorldStreetOwnedTheme(id: String, completion: @escaping (_ data: UpdateWorldStreetOwnedThemeResponse?, _ error: Error?) -> Void)
+    open class func updateWorldStreetOwnedTheme(id: String, updateWorldStreetOwnedThemeRequest: UpdateWorldStreetOwnedThemeRequest, completion: @escaping (_ data: UpdateWorldStreetOwnedThemeResponse?, _ error: Error?) -> Void)
 ```
 
-Set your street's theme.
+Set your store's street theme.
 
 ### Example
 ```swift
@@ -15940,9 +16535,10 @@ Set your street's theme.
 import Crossly
 
 let id = "id_example" // String | 
+let updateWorldStreetOwnedThemeRequest = UpdateWorldStreetOwnedThemeRequest(theme: "theme_example") // UpdateWorldStreetOwnedThemeRequest | 
 
-// Set your street's theme.
-WorldAPI.updateWorldStreetOwnedTheme(id: id) { (response, error) in
+// Set your store's street theme.
+WorldAPI.updateWorldStreetOwnedTheme(id: id, updateWorldStreetOwnedThemeRequest: updateWorldStreetOwnedThemeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15959,6 +16555,7 @@ WorldAPI.updateWorldStreetOwnedTheme(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateWorldStreetOwnedThemeRequest** | **UpdateWorldStreetOwnedThemeRequest** |  | 
 
 ### Return type
 
@@ -15970,7 +16567,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

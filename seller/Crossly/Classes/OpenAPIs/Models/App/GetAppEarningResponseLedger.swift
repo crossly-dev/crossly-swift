@@ -19,9 +19,11 @@ public struct GetAppEarningResponseLedger: Codable, JSONEncodable, Hashable {
     public var bps: Double?
     public var status: String
     public var saleId: String?
+    /** The store the row belongs to (drizzle/1320); null while the app waits for a store. */
+    public var storefrontId: String?
     public var createdAt: Date
 
-    public init(id: String, kind: String, amountCents: Double, basisCents: Double? = nil, bps: Double? = nil, status: String, saleId: String? = nil, createdAt: Date) {
+    public init(id: String, kind: String, amountCents: Double, basisCents: Double? = nil, bps: Double? = nil, status: String, saleId: String? = nil, storefrontId: String? = nil, createdAt: Date) {
         self.id = id
         self.kind = kind
         self.amountCents = amountCents
@@ -29,6 +31,7 @@ public struct GetAppEarningResponseLedger: Codable, JSONEncodable, Hashable {
         self.bps = bps
         self.status = status
         self.saleId = saleId
+        self.storefrontId = storefrontId
         self.createdAt = createdAt
     }
 
@@ -40,6 +43,7 @@ public struct GetAppEarningResponseLedger: Codable, JSONEncodable, Hashable {
         case bps
         case status
         case saleId
+        case storefrontId
         case createdAt
     }
 
@@ -54,6 +58,7 @@ public struct GetAppEarningResponseLedger: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(bps, forKey: .bps)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(saleId, forKey: .saleId)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(createdAt, forKey: .createdAt)
     }
 }

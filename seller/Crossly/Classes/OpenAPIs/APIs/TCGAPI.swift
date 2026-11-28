@@ -16,12 +16,13 @@ open class TCGAPI {
      Open a 1v1 challenge with one of your decks; another player joins it.
      
      - parameter game: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgChallenge(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgChallengeWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgChallenge(game: String, deckIdRequest: DeckIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgChallengeWithRequestBuilder(game: game, deckIdRequest: deckIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - returns: RequestBuilder<TcgResponse> 
      */
-    open class func createTcgChallengeWithRequestBuilder(game: String) -> RequestBuilder<TcgResponse> {
+    open class func createTcgChallengeWithRequestBuilder(game: String, deckIdRequest: DeckIdRequest? = nil) -> RequestBuilder<TcgResponse> {
         var localVariablePath = "/v1/tcg/{game}/challenges"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deckIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -65,12 +67,13 @@ open class TCGAPI {
      Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
      
      - parameter game: (path)  
+     - parameter createTcgDeckRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgDeck(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgDeckResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgDeckWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgDeck(game: String, createTcgDeckRequest: CreateTcgDeckRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgDeckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgDeckWithRequestBuilder(game: game, createTcgDeckRequest: createTcgDeckRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,15 +90,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter createTcgDeckRequest: (body)  (optional)
      - returns: RequestBuilder<CreateTcgDeckResponse> 
      */
-    open class func createTcgDeckWithRequestBuilder(game: String) -> RequestBuilder<CreateTcgDeckResponse> {
+    open class func createTcgDeckWithRequestBuilder(game: String, createTcgDeckRequest: CreateTcgDeckRequest? = nil) -> RequestBuilder<CreateTcgDeckResponse> {
         var localVariablePath = "/v1/tcg/{game}/decks"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgDeckRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -114,12 +118,13 @@ open class TCGAPI {
      Make one move: { action } as listed in the match's legal moves. The engine checks it.
      
      - parameter id: (path)  
+     - parameter createTcgMatchActRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgMatchAct(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgMatchActWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createTcgMatchAct(id: String, createTcgMatchActRequest: CreateTcgMatchActRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgMatchActWithRequestBuilder(id: id, createTcgMatchActRequest: createTcgMatchActRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -136,15 +141,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createTcgMatchActRequest: (body)  (optional)
      - returns: RequestBuilder<TcgResponse> 
      */
-    open class func createTcgMatchActWithRequestBuilder(id: String) -> RequestBuilder<TcgResponse> {
+    open class func createTcgMatchActWithRequestBuilder(id: String, createTcgMatchActRequest: CreateTcgMatchActRequest? = nil) -> RequestBuilder<TcgResponse> {
         var localVariablePath = "/v1/tcg/matches/{id}/act"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgMatchActRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -163,12 +169,13 @@ open class TCGAPI {
      Join an open 1v1 challenge with one of your decks.
      
      - parameter id: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgMatchJoin(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgMatchJoinWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createTcgMatchJoin(id: String, deckIdRequest: DeckIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgMatchJoinWithRequestBuilder(id: id, deckIdRequest: deckIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -185,15 +192,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - returns: RequestBuilder<TcgResponse> 
      */
-    open class func createTcgMatchJoinWithRequestBuilder(id: String) -> RequestBuilder<TcgResponse> {
+    open class func createTcgMatchJoinWithRequestBuilder(id: String, deckIdRequest: DeckIdRequest? = nil) -> RequestBuilder<TcgResponse> {
         var localVariablePath = "/v1/tcg/matches/{id}/join"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deckIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -261,12 +269,13 @@ open class TCGAPI {
      Start a practice match against the house bot with one of your decks.
      
      - parameter game: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgPractice(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgPracticeWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgPractice(game: String, deckIdRequest: DeckIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgPracticeWithRequestBuilder(game: game, deckIdRequest: deckIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -283,15 +292,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - returns: RequestBuilder<TcgResponse> 
      */
-    open class func createTcgPracticeWithRequestBuilder(game: String) -> RequestBuilder<TcgResponse> {
+    open class func createTcgPracticeWithRequestBuilder(game: String, deckIdRequest: DeckIdRequest? = nil) -> RequestBuilder<TcgResponse> {
         var localVariablePath = "/v1/tcg/{game}/practice"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deckIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -310,12 +320,13 @@ open class TCGAPI {
      Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
      
      - parameter game: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgQueue(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgQueueResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgQueueWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgQueue(game: String, deckIdRequest: DeckIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgQueueResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgQueueWithRequestBuilder(game: game, deckIdRequest: deckIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -332,15 +343,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - returns: RequestBuilder<CreateTcgQueueResponse> 
      */
-    open class func createTcgQueueWithRequestBuilder(game: String) -> RequestBuilder<CreateTcgQueueResponse> {
+    open class func createTcgQueueWithRequestBuilder(game: String, deckIdRequest: DeckIdRequest? = nil) -> RequestBuilder<CreateTcgQueueResponse> {
         var localVariablePath = "/v1/tcg/{game}/queue"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deckIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -359,12 +371,13 @@ open class TCGAPI {
      Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
      
      - parameter game: (path)  
+     - parameter createTcgStarterRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgStarter(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgStarterWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgStarter(game: String, createTcgStarterRequest: CreateTcgStarterRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgStarterWithRequestBuilder(game: game, createTcgStarterRequest: createTcgStarterRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -381,15 +394,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter createTcgStarterRequest: (body)  (optional)
      - returns: RequestBuilder<CreateTcgStarterResponse> 
      */
-    open class func createTcgStarterWithRequestBuilder(game: String) -> RequestBuilder<CreateTcgStarterResponse> {
+    open class func createTcgStarterWithRequestBuilder(game: String, createTcgStarterRequest: CreateTcgStarterRequest? = nil) -> RequestBuilder<CreateTcgStarterResponse> {
         var localVariablePath = "/v1/tcg/{game}/starter"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgStarterRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -408,12 +422,13 @@ open class TCGAPI {
      Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
      
      - parameter game: (path)  
+     - parameter createTcgTableRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgTable(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgTableWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgTable(game: String, createTcgTableRequest: CreateTcgTableRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgTableWithRequestBuilder(game: game, createTcgTableRequest: createTcgTableRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -430,15 +445,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter createTcgTableRequest: (body)  (optional)
      - returns: RequestBuilder<TcgResponse> 
      */
-    open class func createTcgTableWithRequestBuilder(game: String) -> RequestBuilder<TcgResponse> {
+    open class func createTcgTableWithRequestBuilder(game: String, createTcgTableRequest: CreateTcgTableRequest? = nil) -> RequestBuilder<TcgResponse> {
         var localVariablePath = "/v1/tcg/{game}/table"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgTableRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -457,12 +473,13 @@ open class TCGAPI {
      Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
      
      - parameter game: (path)  
+     - parameter createTcgTournamentRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgTournament(game: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgTournamentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgTournamentWithRequestBuilder(game: game).execute(apiResponseQueue) { result in
+    open class func createTcgTournament(game: String, createTcgTournamentRequest: CreateTcgTournamentRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgTournamentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgTournamentWithRequestBuilder(game: game, createTcgTournamentRequest: createTcgTournamentRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -479,15 +496,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter game: (path)  
+     - parameter createTcgTournamentRequest: (body)  (optional)
      - returns: RequestBuilder<CreateTcgTournamentResponse> 
      */
-    open class func createTcgTournamentWithRequestBuilder(game: String) -> RequestBuilder<CreateTcgTournamentResponse> {
+    open class func createTcgTournamentWithRequestBuilder(game: String, createTcgTournamentRequest: CreateTcgTournamentRequest? = nil) -> RequestBuilder<CreateTcgTournamentResponse> {
         var localVariablePath = "/v1/tcg/{game}/tournaments"
         let gamePreEscape = "\(APIHelper.mapValueToPathItem(game))"
         let gamePostEscape = gamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{game}", with: gamePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgTournamentRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -555,12 +573,13 @@ open class TCGAPI {
      Enter a tournament with an owned, legal deck before it starts.
      
      - parameter id: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgTournamentRegister(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgTournamentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgTournamentRegisterWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createTcgTournamentRegister(id: String, deckIdRequest: DeckIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: TcgTournamentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgTournamentRegisterWithRequestBuilder(id: id, deckIdRequest: deckIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -577,15 +596,16 @@ open class TCGAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter deckIdRequest: (body)  (optional)
      - returns: RequestBuilder<TcgTournamentResponse> 
      */
-    open class func createTcgTournamentRegisterWithRequestBuilder(id: String) -> RequestBuilder<TcgTournamentResponse> {
+    open class func createTcgTournamentRegisterWithRequestBuilder(id: String, deckIdRequest: DeckIdRequest? = nil) -> RequestBuilder<TcgTournamentResponse> {
         var localVariablePath = "/v1/tcg/tournaments/{id}/register"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deckIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

@@ -12,9 +12,7 @@ import AnyCodable
 
 public struct PenaltyRepStrikesToBlock: Codable, JSONEncodable, Hashable {
 
-    /** Tenths of a star taken off the worker's reputation for a no-show. */
     public var penaltyRep: Double
-    /** After this many no-shows for this employer, the worker is put on the posting's blacklist. 0 = never. */
     public var strikesToBlock: Double
 
     public init(penaltyRep: Double, strikesToBlock: Double) {

@@ -14,8 +14,8 @@ public struct BuyerCompanyResponseDataMembers: Codable, JSONEncodable, Hashable 
 
     public enum Role: String, Codable, CaseIterable {
         case buyer = "buyer"
-        case viewer = "viewer"
         case owner = "owner"
+        case viewer = "viewer"
         case accountsPayable = "accounts_payable"
     }
     public var id: String

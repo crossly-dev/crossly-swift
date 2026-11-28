@@ -150,12 +150,13 @@ open class AccountAPI {
     /**
      Confirm again a deletion paused because the account was in use.
      
+     - parameter createAccountReconfirmDeletionRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAccountReconfirmDeletion(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAccountReconfirmDeletionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAccountReconfirmDeletionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAccountReconfirmDeletion(createAccountReconfirmDeletionRequest: CreateAccountReconfirmDeletionRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAccountReconfirmDeletionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAccountReconfirmDeletionWithRequestBuilder(createAccountReconfirmDeletionRequest: createAccountReconfirmDeletionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -171,12 +172,13 @@ open class AccountAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAccountReconfirmDeletionRequest: (body)  (optional)
      - returns: RequestBuilder<CreateAccountReconfirmDeletionResponse> 
      */
-    open class func createAccountReconfirmDeletionWithRequestBuilder() -> RequestBuilder<CreateAccountReconfirmDeletionResponse> {
+    open class func createAccountReconfirmDeletionWithRequestBuilder(createAccountReconfirmDeletionRequest: CreateAccountReconfirmDeletionRequest? = nil) -> RequestBuilder<CreateAccountReconfirmDeletionResponse> {
         let localVariablePath = "/v1/account/reconfirm-deletion"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAccountReconfirmDeletionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -194,12 +196,13 @@ open class AccountAPI {
     /**
      Schedule account deletion after a grace period. Requires confirmEmail.
      
+     - parameter createAccountRequestDeletionRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAccountRequestDeletion(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAccountRequestDeletionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAccountRequestDeletionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAccountRequestDeletion(createAccountRequestDeletionRequest: CreateAccountRequestDeletionRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAccountRequestDeletionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAccountRequestDeletionWithRequestBuilder(createAccountRequestDeletionRequest: createAccountRequestDeletionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -215,12 +218,13 @@ open class AccountAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAccountRequestDeletionRequest: (body)  (optional)
      - returns: RequestBuilder<CreateAccountRequestDeletionResponse> 
      */
-    open class func createAccountRequestDeletionWithRequestBuilder() -> RequestBuilder<CreateAccountRequestDeletionResponse> {
+    open class func createAccountRequestDeletionWithRequestBuilder(createAccountRequestDeletionRequest: CreateAccountRequestDeletionRequest? = nil) -> RequestBuilder<CreateAccountRequestDeletionResponse> {
         let localVariablePath = "/v1/account/request-deletion"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAccountRequestDeletionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -231,6 +235,52 @@ open class AccountAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateAccountRequestDeletionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sign out several sessions at once.
+     
+     - parameter createAuthSessionSignOutRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAuthSessionSignOut(createAuthSessionSignOutRequest: CreateAuthSessionSignOutRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAuthSessionSignOutResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAuthSessionSignOutWithRequestBuilder(createAuthSessionSignOutRequest: createAuthSessionSignOutRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sign out several sessions at once.
+     - POST /v1/auth/sessions/sign-out
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createAuthSessionSignOutRequest: (body)  
+     - returns: RequestBuilder<CreateAuthSessionSignOutResponse> 
+     */
+    open class func createAuthSessionSignOutWithRequestBuilder(createAuthSessionSignOutRequest: CreateAuthSessionSignOutRequest) -> RequestBuilder<CreateAuthSessionSignOutResponse> {
+        let localVariablePath = "/v1/auth/sessions/sign-out"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAuthSessionSignOutRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAuthSessionSignOutResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -511,6 +561,94 @@ open class AccountAPI {
     }
 
     /**
+     Which notifications reach you, per event and channel (email, push, in-app).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAccountNotificationPreference(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAccountNotificationPreferenceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAccountNotificationPreferenceWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Which notifications reach you, per event and channel (email, push, in-app).
+     - GET /v1/account/notification-preferences
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAccountNotificationPreferenceResponse> 
+     */
+    open class func getAccountNotificationPreferenceWithRequestBuilder() -> RequestBuilder<GetAccountNotificationPreferenceResponse> {
+        let localVariablePath = "/v1/account/notification-preferences"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAccountNotificationPreferenceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     How you sign in (Atlas): linked providers, password, passkeys, two-step.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAccountSignInIdentity(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAccountSignInIdentityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAccountSignInIdentityWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     How you sign in (Atlas): linked providers, password, passkeys, two-step.
+     - GET /v1/account/sign-in-identity
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAccountSignInIdentityResponse> 
+     */
+    open class func getAccountSignInIdentityWithRequestBuilder() -> RequestBuilder<GetAccountSignInIdentityResponse> {
+        let localVariablePath = "/v1/account/sign-in-identity"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAccountSignInIdentityResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Identity check — authenticated user + PAT scopes + account state.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -600,14 +738,42 @@ open class AccountAPI {
     }
 
     /**
-     List active browser auth sessions.
+     * enum for parameter status
+     */
+    public enum Status_listAuthSessions: String, CaseIterable {
+        case active = "active"
+        case expired = "expired"
+        case all = "all"
+    }
+
+    /**
+     * enum for parameter deviceType
+     */
+    public enum DeviceType_listAuthSessions: String, CaseIterable {
+        case all = "all"
+        case desktop = "desktop"
+        case mobile = "mobile"
+        case tablet = "tablet"
+        case app = "app"
+        case unknown = "unknown"
+    }
+
+    /**
+     List, search and filter your sign-in sessions.
      
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter deviceType: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listAuthSessions(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAuthSessionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listAuthSessionsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listAuthSessions(q: String? = nil, status: Status_listAuthSessions? = nil, deviceType: DeviceType_listAuthSessions? = nil, from: String? = nil, to: String? = nil, page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAuthSessionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listAuthSessionsWithRequestBuilder(q: q, status: status, deviceType: deviceType, from: from, to: to, page: page, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -618,19 +784,35 @@ open class AccountAPI {
     }
 
     /**
-     List active browser auth sessions.
+     List, search and filter your sign-in sessions.
      - GET /v1/auth/sessions
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter deviceType: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListAuthSessionsResponse> 
      */
-    open class func listAuthSessionsWithRequestBuilder() -> RequestBuilder<ListAuthSessionsResponse> {
+    open class func listAuthSessionsWithRequestBuilder(q: String? = nil, status: Status_listAuthSessions? = nil, deviceType: DeviceType_listAuthSessions? = nil, from: String? = nil, to: String? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListAuthSessionsResponse> {
         let localVariablePath = "/v1/auth/sessions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "deviceType": deviceType?.encodeToJSON(),
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -644,7 +826,7 @@ open class AccountAPI {
     }
 
     /**
-     List third-party OAuth apps with access to this account.
+     List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -662,7 +844,7 @@ open class AccountAPI {
     }
 
     /**
-     List third-party OAuth apps with access to this account.
+     List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
      - GET /v1/connected-apps
      - BASIC:
        - type: http
@@ -685,5 +867,51 @@ open class AccountAPI {
         let localVariableRequestBuilder: RequestBuilder<ListConnectedAppsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Turn notifications on or off per event and channel (email, push, in-app).
+     
+     - parameter updateAccountNotificationPreferenceRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest: UpdateAccountNotificationPreferenceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAccountNotificationPreferenceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAccountNotificationPreferenceWithRequestBuilder(updateAccountNotificationPreferenceRequest: updateAccountNotificationPreferenceRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Turn notifications on or off per event and channel (email, push, in-app).
+     - PUT /v1/account/notification-preferences
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateAccountNotificationPreferenceRequest: (body)  
+     - returns: RequestBuilder<GetAccountNotificationPreferenceResponse> 
+     */
+    open class func updateAccountNotificationPreferenceWithRequestBuilder(updateAccountNotificationPreferenceRequest: UpdateAccountNotificationPreferenceRequest) -> RequestBuilder<GetAccountNotificationPreferenceResponse> {
+        let localVariablePath = "/v1/account/notification-preferences"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAccountNotificationPreferenceRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAccountNotificationPreferenceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

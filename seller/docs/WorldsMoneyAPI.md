@@ -76,7 +76,7 @@ This endpoint does not need any parameter.
 
 # **createWorldExperienceDropTable**
 ```swift
-    open class func createWorldExperienceDropTable(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceDropTableResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceDropTable(experienceId: String, createWorldExperienceDropTableRequest: CreateWorldExperienceDropTableRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceDropTableResponse?, _ error: Error?) -> Void)
 ```
 
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
@@ -87,9 +87,10 @@ Declare a drop table for a paid random item: cosmetic or in-experience outcomes 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceDropTableRequest = CreateWorldExperienceDropTableRequest(name: "name_example", entries: ["TODO"]) // CreateWorldExperienceDropTableRequest |  (optional)
 
 // Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
-WorldsMoneyAPI.createWorldExperienceDropTable(experienceId: experienceId) { (response, error) in
+WorldsMoneyAPI.createWorldExperienceDropTable(experienceId: experienceId, createWorldExperienceDropTableRequest: createWorldExperienceDropTableRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -106,6 +107,7 @@ WorldsMoneyAPI.createWorldExperienceDropTable(experienceId: experienceId) { (res
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceDropTableRequest** | **CreateWorldExperienceDropTableRequest** |  | [optional] 
 
 ### Return type
 
@@ -117,14 +119,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceProduct**
 ```swift
-    open class func createWorldExperienceProduct(experienceId: String, completion: @escaping (_ data: WorldExperienceProductResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceProduct(experienceId: String, createWorldExperienceProductRequest: CreateWorldExperienceProductRequest? = nil, completion: @escaping (_ data: WorldExperienceProductResponse?, _ error: Error?) -> Void)
 ```
 
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
@@ -135,9 +137,10 @@ Create a product: price 50-100,000 cents (a private server may be free), optiona
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceProductRequest = CreateWorldExperienceProductRequest(kind: "kind_example", name: "name_example", priceCents: 123, description: "description_example", iconUrl: "iconUrl_example", regionalPrices: "TODO", placeId: "placeId_example", paidRandom: false, dropTableId: "dropTableId_example", hourlyLimit: 123, active: false, tradeable: false) // CreateWorldExperienceProductRequest |  (optional)
 
 // Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
-WorldsMoneyAPI.createWorldExperienceProduct(experienceId: experienceId) { (response, error) in
+WorldsMoneyAPI.createWorldExperienceProduct(experienceId: experienceId, createWorldExperienceProductRequest: createWorldExperienceProductRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -154,6 +157,7 @@ WorldsMoneyAPI.createWorldExperienceProduct(experienceId: experienceId) { (respo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceProductRequest** | **CreateWorldExperienceProductRequest** |  | [optional] 
 
 ### Return type
 
@@ -165,7 +169,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -222,7 +226,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePurchase**
 ```swift
-    open class func createWorldExperiencePurchase(experienceId: String, completion: @escaping (_ data: CreateWorldExperiencePurchaseResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePurchase(experienceId: String, createWorldExperiencePurchaseRequest: CreateWorldExperiencePurchaseRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePurchaseResponse?, _ error: Error?) -> Void)
 ```
 
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
@@ -233,9 +237,10 @@ Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPa
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperiencePurchaseRequest = CreateWorldExperiencePurchaseRequest(productId: "productId_example") // CreateWorldExperiencePurchaseRequest |  (optional)
 
 // Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
-WorldsMoneyAPI.createWorldExperiencePurchase(experienceId: experienceId) { (response, error) in
+WorldsMoneyAPI.createWorldExperiencePurchase(experienceId: experienceId, createWorldExperiencePurchaseRequest: createWorldExperiencePurchaseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -252,6 +257,7 @@ WorldsMoneyAPI.createWorldExperiencePurchase(experienceId: experienceId) { (resp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperiencePurchaseRequest** | **CreateWorldExperiencePurchaseRequest** |  | [optional] 
 
 ### Return type
 
@@ -263,7 +269,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -832,7 +838,7 @@ This endpoint does not need any parameter.
 
 # **listWorldEarningLedger**
 ```swift
-    open class func listWorldEarningLedger(completion: @escaping (_ data: ListWorldEarningLedgerResponse?, _ error: Error?) -> Void)
+    open class func listWorldEarningLedger(cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldEarningLedgerResponse?, _ error: Error?) -> Void)
 ```
 
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
@@ -842,9 +848,11 @@ Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Your creator ledger, newest first: every earning and reversal. Cursor-paged.
-WorldsMoneyAPI.listWorldEarningLedger() { (response, error) in
+WorldsMoneyAPI.listWorldEarningLedger(cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -857,7 +865,11 @@ WorldsMoneyAPI.listWorldEarningLedger() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1016,7 +1028,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceReceipts**
 ```swift
-    open class func listWorldExperienceReceipts(experienceId: String, completion: @escaping (_ data: ListWorldExperienceReceiptsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceReceipts(experienceId: String, cursor: String? = nil, limit: Double? = nil, since: String? = nil, completion: @escaping (_ data: ListWorldExperienceReceiptsResponse?, _ error: Error?) -> Void)
 ```
 
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
@@ -1027,9 +1039,12 @@ Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let since = "since_example" // String |  (optional)
 
 // Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
-WorldsMoneyAPI.listWorldExperienceReceipts(experienceId: experienceId) { (response, error) in
+WorldsMoneyAPI.listWorldExperienceReceipts(experienceId: experienceId, cursor: cursor, limit: limit, since: since) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1046,6 +1061,9 @@ WorldsMoneyAPI.listWorldExperienceReceipts(experienceId: experienceId) { (respon
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **since** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1108,7 +1126,7 @@ This endpoint does not need any parameter.
 
 # **updateWorldExperienceProduct**
 ```swift
-    open class func updateWorldExperienceProduct(experienceId: String, productId: String, completion: @escaping (_ data: WorldExperienceProductResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceProduct(experienceId: String, productId: String, updateWorldExperienceProductRequest: UpdateWorldExperienceProductRequest? = nil, completion: @escaping (_ data: WorldExperienceProductResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
@@ -1120,9 +1138,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let productId = "productId_example" // String | 
+let updateWorldExperienceProductRequest = UpdateWorldExperienceProductRequest(kind: "kind_example", name: "name_example", description: "description_example", iconUrl: "iconUrl_example", priceCents: 123, regionalPrices: "TODO", placeId: "placeId_example", paidRandom: false, hourlyLimit: 123, active: false, tradeable: false, dropTableId: "dropTableId_example") // UpdateWorldExperienceProductRequest |  (optional)
 
 // Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
-WorldsMoneyAPI.updateWorldExperienceProduct(experienceId: experienceId, productId: productId) { (response, error) in
+WorldsMoneyAPI.updateWorldExperienceProduct(experienceId: experienceId, productId: productId, updateWorldExperienceProductRequest: updateWorldExperienceProductRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1140,6 +1159,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **productId** | **String** |  | 
+ **updateWorldExperienceProductRequest** | **UpdateWorldExperienceProductRequest** |  | [optional] 
 
 ### Return type
 
@@ -1151,7 +1171,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

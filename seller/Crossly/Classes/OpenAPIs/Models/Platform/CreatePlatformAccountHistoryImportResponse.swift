@@ -13,21 +13,28 @@ import AnyCodable
 public struct CreatePlatformAccountHistoryImportResponse: Codable, JSONEncodable, Hashable {
 
     public var pendingAccounts: Double
+    /** The account rows the window was saved on (user_platform_accounts / platform_connections ids). */
+    public var accountIds: [String]?
     public var ledgerFired: Bool
     public var listingsFired: Bool
+    public var messagesFired: Bool?
     public var ok: Bool
 
-    public init(pendingAccounts: Double, ledgerFired: Bool, listingsFired: Bool, ok: Bool) {
+    public init(pendingAccounts: Double, accountIds: [String]? = nil, ledgerFired: Bool, listingsFired: Bool, messagesFired: Bool? = nil, ok: Bool) {
         self.pendingAccounts = pendingAccounts
+        self.accountIds = accountIds
         self.ledgerFired = ledgerFired
         self.listingsFired = listingsFired
+        self.messagesFired = messagesFired
         self.ok = ok
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case pendingAccounts
+        case accountIds
         case ledgerFired
         case listingsFired
+        case messagesFired
         case ok
     }
 
@@ -36,8 +43,10 @@ public struct CreatePlatformAccountHistoryImportResponse: Codable, JSONEncodable
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(pendingAccounts, forKey: .pendingAccounts)
+        try container.encodeIfPresent(accountIds, forKey: .accountIds)
         try container.encode(ledgerFired, forKey: .ledgerFired)
         try container.encode(listingsFired, forKey: .listingsFired)
+        try container.encodeIfPresent(messagesFired, forKey: .messagesFired)
         try container.encode(ok, forKey: .ok)
     }
 }

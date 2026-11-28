@@ -32,8 +32,10 @@ public struct ListBillingAppAllowancesItem: Codable, JSONEncodable, Hashable {
     public var limitPeriod: LimitPeriod
     /** Monthly period: ISO instant the count resets (the plan's month boundary); null otherwise. */
     public var resetsAt: String?
+    /** Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked. */
+    public var storeUsed: Double?
 
-    public init(label: String, appId: String, appName: String, limit: Double, used: Double, remaining: Double, platforms: [String], limitMode: LimitMode, limitPeriod: LimitPeriod, resetsAt: String? = nil) {
+    public init(label: String, appId: String, appName: String, limit: Double, used: Double, remaining: Double, platforms: [String], limitMode: LimitMode, limitPeriod: LimitPeriod, resetsAt: String? = nil, storeUsed: Double? = nil) {
         self.label = label
         self.appId = appId
         self.appName = appName
@@ -44,6 +46,7 @@ public struct ListBillingAppAllowancesItem: Codable, JSONEncodable, Hashable {
         self.limitMode = limitMode
         self.limitPeriod = limitPeriod
         self.resetsAt = resetsAt
+        self.storeUsed = storeUsed
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -57,6 +60,7 @@ public struct ListBillingAppAllowancesItem: Codable, JSONEncodable, Hashable {
         case limitMode
         case limitPeriod
         case resetsAt
+        case storeUsed
     }
 
     // Encodable protocol methods
@@ -73,6 +77,7 @@ public struct ListBillingAppAllowancesItem: Codable, JSONEncodable, Hashable {
         try container.encode(limitMode, forKey: .limitMode)
         try container.encode(limitPeriod, forKey: .limitPeriod)
         try container.encodeIfPresent(resetsAt, forKey: .resetsAt)
+        try container.encodeIfPresent(storeUsed, forKey: .storeUsed)
     }
 }
 

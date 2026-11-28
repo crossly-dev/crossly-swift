@@ -14,13 +14,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerChainAutoUnlockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerChainAutoUnlock(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerChainAutoUnlockWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest: CreateCosmDesignerChainAutoUnlockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerChainAutoUnlockWithRequestBuilder(createCosmDesignerChainAutoUnlockRequest: createCosmDesignerChainAutoUnlockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,13 +36,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerChainAutoUnlockRequest: (body)  
      - returns: RequestBuilder<CreateCosmDesignerChainAutoUnlockResponse> 
      */
-    open class func createCosmDesignerChainAutoUnlockWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateCosmDesignerChainAutoUnlockResponse> {
+    open class func createCosmDesignerChainAutoUnlockWithRequestBuilder(createCosmDesignerChainAutoUnlockRequest: CreateCosmDesignerChainAutoUnlockRequest) -> RequestBuilder<CreateCosmDesignerChainAutoUnlockResponse> {
         let localVariablePath = "/v1/cosm/designer/chain-auto-unlock"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerChainAutoUnlockRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,13 +59,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerChainUnlockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerChainUnlock(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerChainUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerChainUnlockWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerChainUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerChainUnlockWithRequestBuilder(createCosmDesignerChainUnlockRequest: createCosmDesignerChainUnlockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -81,13 +81,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerChainUnlockRequest: (body)  
      - returns: RequestBuilder<CreateCosmDesignerChainUnlockResponse> 
      */
-    open class func createCosmDesignerChainUnlockWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateCosmDesignerChainUnlockResponse> {
+    open class func createCosmDesignerChainUnlockWithRequestBuilder(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) -> RequestBuilder<CreateCosmDesignerChainUnlockResponse> {
         let localVariablePath = "/v1/cosm/designer/chain-unlock"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerChainUnlockRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -104,13 +104,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerMaterialiseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerMaterialise(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerMaterialiseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerMaterialiseWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest: CreateCosmDesignerMaterialiseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerMaterialiseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerMaterialiseWithRequestBuilder(createCosmDesignerMaterialiseRequest: createCosmDesignerMaterialiseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -126,13 +126,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerMaterialiseRequest: (body)  
      - returns: RequestBuilder<CreateCosmDesignerMaterialiseResponse> 
      */
-    open class func createCosmDesignerMaterialiseWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateCosmDesignerMaterialiseResponse> {
+    open class func createCosmDesignerMaterialiseWithRequestBuilder(createCosmDesignerMaterialiseRequest: CreateCosmDesignerMaterialiseRequest) -> RequestBuilder<CreateCosmDesignerMaterialiseResponse> {
         let localVariablePath = "/v1/cosm/designer/materialise"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerMaterialiseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -149,13 +149,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerMaterialiseConfirmRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerMaterialiseConfirm(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerMaterialiseConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerMaterialiseConfirmWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest: CreateCosmDesignerMaterialiseConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerMaterialiseConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerMaterialiseConfirmWithRequestBuilder(createCosmDesignerMaterialiseConfirmRequest: createCosmDesignerMaterialiseConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -171,13 +171,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerMaterialiseConfirmRequest: (body)  
      - returns: RequestBuilder<CreateCosmDesignerMaterialiseConfirmResponse> 
      */
-    open class func createCosmDesignerMaterialiseConfirmWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateCosmDesignerMaterialiseConfirmResponse> {
+    open class func createCosmDesignerMaterialiseConfirmWithRequestBuilder(createCosmDesignerMaterialiseConfirmRequest: CreateCosmDesignerMaterialiseConfirmRequest) -> RequestBuilder<CreateCosmDesignerMaterialiseConfirmResponse> {
         let localVariablePath = "/v1/cosm/designer/materialise/confirm"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerMaterialiseConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -194,13 +194,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerMaterialiseReleaseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerMaterialiseRelease(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldJobShiftReleaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerMaterialiseReleaseWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest: CreateCosmDesignerMaterialiseReleaseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldJobShiftReleaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerMaterialiseReleaseWithRequestBuilder(createCosmDesignerMaterialiseReleaseRequest: createCosmDesignerMaterialiseReleaseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -216,13 +216,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerMaterialiseReleaseRequest: (body)  
      - returns: RequestBuilder<CreateWorldJobShiftReleaseResponse> 
      */
-    open class func createCosmDesignerMaterialiseReleaseWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateWorldJobShiftReleaseResponse> {
+    open class func createCosmDesignerMaterialiseReleaseWithRequestBuilder(createCosmDesignerMaterialiseReleaseRequest: CreateCosmDesignerMaterialiseReleaseRequest) -> RequestBuilder<CreateWorldJobShiftReleaseResponse> {
         let localVariablePath = "/v1/cosm/designer/materialise/release"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerMaterialiseReleaseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -239,13 +239,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerChainUnlockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerSubmitForReview(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerSubmitForReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerSubmitForReviewWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerSubmitForReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerSubmitForReviewWithRequestBuilder(createCosmDesignerChainUnlockRequest: createCosmDesignerChainUnlockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -261,13 +261,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerChainUnlockRequest: (body)  
      - returns: RequestBuilder<CreateCosmDesignerSubmitForReviewResponse> 
      */
-    open class func createCosmDesignerSubmitForReviewWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateCosmDesignerSubmitForReviewResponse> {
+    open class func createCosmDesignerSubmitForReviewWithRequestBuilder(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) -> RequestBuilder<CreateCosmDesignerSubmitForReviewResponse> {
         let localVariablePath = "/v1/cosm/designer/submit-for-review"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerChainUnlockRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -284,13 +284,13 @@ open class DefaultAPI {
 
     /**
 
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerTermRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmDesignerTerm(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerTermResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmDesignerTermWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createCosmDesignerTerm(createCosmDesignerTermRequest: CreateCosmDesignerTermRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerTermResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmDesignerTermWithRequestBuilder(createCosmDesignerTermRequest: createCosmDesignerTermRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -306,13 +306,13 @@ open class DefaultAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createCosmDesignerTermRequest: (body)  
      - returns: RequestBuilder<CreateCosmDesignerTermResponse> 
      */
-    open class func createCosmDesignerTermWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateCosmDesignerTermResponse> {
+    open class func createCosmDesignerTermWithRequestBuilder(createCosmDesignerTermRequest: CreateCosmDesignerTermRequest) -> RequestBuilder<CreateCosmDesignerTermResponse> {
         let localVariablePath = "/v1/cosm/designer/terms"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmDesignerTermRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

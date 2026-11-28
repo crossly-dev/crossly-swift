@@ -18,6 +18,7 @@ public struct GetCreatorTemplateResponseData: Codable, JSONEncodable, Hashable {
         case model = "model"
         case decor = "decor"
         case interactive = "interactive"
+        case cardGame = "card_game"
     }
     public var format: Format
     public var files: [PathText]

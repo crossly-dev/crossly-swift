@@ -16,12 +16,13 @@ open class WorldsHttpAPI {
      Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
      
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceHttpDomainRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperienceHttpDomain(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceHttpDomainResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperienceHttpDomainWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func createWorldExperienceHttpDomain(experienceId: String, createWorldExperienceHttpDomainRequest: CreateWorldExperienceHttpDomainRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceHttpDomainResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperienceHttpDomainWithRequestBuilder(experienceId: experienceId, createWorldExperienceHttpDomainRequest: createWorldExperienceHttpDomainRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class WorldsHttpAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceHttpDomainRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperienceHttpDomainResponse> 
      */
-    open class func createWorldExperienceHttpDomainWithRequestBuilder(experienceId: String) -> RequestBuilder<CreateWorldExperienceHttpDomainResponse> {
+    open class func createWorldExperienceHttpDomainWithRequestBuilder(experienceId: String, createWorldExperienceHttpDomainRequest: CreateWorldExperienceHttpDomainRequest? = nil) -> RequestBuilder<CreateWorldExperienceHttpDomainResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/http/domains"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperienceHttpDomainRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -223,12 +225,13 @@ open class WorldsHttpAPI {
      
      - parameter experienceId: (path)  
      - parameter name: (path)  
+     - parameter updateWorldExperienceHttpSecretRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceHttpSecret(experienceId: String, name: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceHttpSecretResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceHttpSecretWithRequestBuilder(experienceId: experienceId, name: name).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceHttpSecret(experienceId: String, name: String, updateWorldExperienceHttpSecretRequest: UpdateWorldExperienceHttpSecretRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceHttpSecretResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceHttpSecretWithRequestBuilder(experienceId: experienceId, name: name, updateWorldExperienceHttpSecretRequest: updateWorldExperienceHttpSecretRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -246,9 +249,10 @@ open class WorldsHttpAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter name: (path)  
+     - parameter updateWorldExperienceHttpSecretRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldExperienceHttpSecretResponse> 
      */
-    open class func updateWorldExperienceHttpSecretWithRequestBuilder(experienceId: String, name: String) -> RequestBuilder<UpdateWorldExperienceHttpSecretResponse> {
+    open class func updateWorldExperienceHttpSecretWithRequestBuilder(experienceId: String, name: String, updateWorldExperienceHttpSecretRequest: UpdateWorldExperienceHttpSecretRequest? = nil) -> RequestBuilder<UpdateWorldExperienceHttpSecretResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/http/secrets/{name}"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -257,7 +261,7 @@ open class WorldsHttpAPI {
         let namePostEscape = namePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{name}", with: namePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldExperienceHttpSecretRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

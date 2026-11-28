@@ -15,13 +15,13 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
     public var id: String
     public var createdAt: Date
     public var status: String
+    public var variantId: String?
     public var quantity: Double
     public var condition: String?
     public var grading: CreateBulkBatchItemResponseGrading?
     public var costBasisCents: Double?
     public var title: String?
     public var listingId: String?
-    public var variantId: String?
     public var batchId: String
     public var error: String?
     public var position: Double
@@ -45,17 +45,17 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
     public var magicDraftId: String?
     public var scanCaptureId: String?
 
-    public init(id: String, createdAt: Date, status: String, quantity: Double, condition: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, costBasisCents: Double? = nil, title: String? = nil, listingId: String? = nil, variantId: String? = nil, batchId: String, error: String? = nil, position: Double, identifyRoute: String? = nil, sourceImageUrl: String, imageUrls: [String], cellRegion: CreateBulkBatchItemResponseCellRegion? = nil, cropUrl: String? = nil, backImageUrl: String? = nil, backCropUrl: String? = nil, anchorKind: String? = nil, anchorValue: String? = nil, skuId: String? = nil, confidence: Double? = nil, priceSuggestedCents: Double? = nil, priceCents: Double? = nil, priceBasis: String? = nil, priceSampleSize: Double? = nil, matchSource: String? = nil, magicRunId: String? = nil, magicDraftId: String? = nil, scanCaptureId: String? = nil) {
+    public init(id: String, createdAt: Date, status: String, variantId: String? = nil, quantity: Double, condition: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, costBasisCents: Double? = nil, title: String? = nil, listingId: String? = nil, batchId: String, error: String? = nil, position: Double, identifyRoute: String? = nil, sourceImageUrl: String, imageUrls: [String], cellRegion: CreateBulkBatchItemResponseCellRegion? = nil, cropUrl: String? = nil, backImageUrl: String? = nil, backCropUrl: String? = nil, anchorKind: String? = nil, anchorValue: String? = nil, skuId: String? = nil, confidence: Double? = nil, priceSuggestedCents: Double? = nil, priceCents: Double? = nil, priceBasis: String? = nil, priceSampleSize: Double? = nil, matchSource: String? = nil, magicRunId: String? = nil, magicDraftId: String? = nil, scanCaptureId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.status = status
+        self.variantId = variantId
         self.quantity = quantity
         self.condition = condition
         self.grading = grading
         self.costBasisCents = costBasisCents
         self.title = title
         self.listingId = listingId
-        self.variantId = variantId
         self.batchId = batchId
         self.error = error
         self.position = position
@@ -84,13 +84,13 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
         case id
         case createdAt
         case status
+        case variantId
         case quantity
         case condition
         case grading
         case costBasisCents
         case title
         case listingId
-        case variantId
         case batchId
         case error
         case position
@@ -122,13 +122,13 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(variantId, forKey: .variantId)
         try container.encode(quantity, forKey: .quantity)
         try container.encodeIfPresent(condition, forKey: .condition)
         try container.encodeIfPresent(grading, forKey: .grading)
         try container.encodeIfPresent(costBasisCents, forKey: .costBasisCents)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(listingId, forKey: .listingId)
-        try container.encodeIfPresent(variantId, forKey: .variantId)
         try container.encode(batchId, forKey: .batchId)
         try container.encodeIfPresent(error, forKey: .error)
         try container.encode(position, forKey: .position)

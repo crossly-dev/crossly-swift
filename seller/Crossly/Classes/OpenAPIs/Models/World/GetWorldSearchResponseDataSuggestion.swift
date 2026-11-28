@@ -24,8 +24,8 @@ public struct GetWorldSearchResponseDataSuggestion: Codable, JSONEncodable, Hash
     public enum Genre: String, Codable, CaseIterable {
         case shopping = "shopping"
         case other = "other"
-        case strategy = "strategy"
         case social = "social"
+        case strategy = "strategy"
         case hangout = "hangout"
         case simulation = "simulation"
         case obby = "obby"

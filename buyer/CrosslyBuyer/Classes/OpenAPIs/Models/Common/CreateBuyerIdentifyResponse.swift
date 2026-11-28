@@ -13,10 +13,10 @@ import AnyCodable
 public struct CreateBuyerIdentifyResponse: Codable, JSONEncodable, Hashable {
 
     public enum Tier: String, Codable, CaseIterable {
+        case vision = "vision"
         case _none = "none"
         case identifier = "identifier"
         case visual = "visual"
-        case vision = "vision"
     }
     public enum Verdict: String, Codable, CaseIterable {
         case crosslyBest = "crossly_best"

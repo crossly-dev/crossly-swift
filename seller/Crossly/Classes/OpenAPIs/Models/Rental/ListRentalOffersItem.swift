@@ -12,6 +12,7 @@ import AnyCodable
 
 public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
 
+    public var policy: GetRentalPolicyResponseData?
     public var slug: String
     public var listingId: String
     public var title: String
@@ -19,9 +20,9 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
     public var active: Bool
+    public var storefrontId: String?
     public var quantity: Double
     public var platformListingId: String
-    public var storefrontId: String?
     public var options: [String: AnyCodable]
     public var sellerUserId: String
     public var depositCents: Double
@@ -35,7 +36,8 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
     public var blackoutRanges: [StartEnd]
     public var returnPolicy: String?
 
-    public init(slug: String, listingId: String, title: String, imageUrl: String, createdAt: String, updatedAt: String, active: Bool, quantity: Double, platformListingId: String, storefrontId: String? = nil, options: [String: AnyCodable], sellerUserId: String, depositCents: Double, minDays: Double, maxDays: Double, dailyCents: Double, weeklyCents: Double? = nil, bufferDays: Double, rentOnly: Bool, requireApproval: Bool, blackoutRanges: [StartEnd], returnPolicy: String? = nil) {
+    public init(policy: GetRentalPolicyResponseData? = nil, slug: String, listingId: String, title: String, imageUrl: String, createdAt: String, updatedAt: String, active: Bool, storefrontId: String? = nil, quantity: Double, platformListingId: String, options: [String: AnyCodable], sellerUserId: String, depositCents: Double, minDays: Double, maxDays: Double, dailyCents: Double, weeklyCents: Double? = nil, bufferDays: Double, rentOnly: Bool, requireApproval: Bool, blackoutRanges: [StartEnd], returnPolicy: String? = nil) {
+        self.policy = policy
         self.slug = slug
         self.listingId = listingId
         self.title = title
@@ -43,9 +45,9 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.active = active
+        self.storefrontId = storefrontId
         self.quantity = quantity
         self.platformListingId = platformListingId
-        self.storefrontId = storefrontId
         self.options = options
         self.sellerUserId = sellerUserId
         self.depositCents = depositCents
@@ -61,6 +63,7 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case policy
         case slug
         case listingId
         case title
@@ -68,9 +71,9 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
         case createdAt
         case updatedAt
         case active
+        case storefrontId
         case quantity
         case platformListingId
-        case storefrontId
         case options
         case sellerUserId
         case depositCents
@@ -89,6 +92,7 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(policy, forKey: .policy)
         try container.encode(slug, forKey: .slug)
         try container.encode(listingId, forKey: .listingId)
         try container.encode(title, forKey: .title)
@@ -96,9 +100,9 @@ public struct ListRentalOffersItem: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(active, forKey: .active)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(quantity, forKey: .quantity)
         try container.encode(platformListingId, forKey: .platformListingId)
-        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(options, forKey: .options)
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encode(depositCents, forKey: .depositCents)

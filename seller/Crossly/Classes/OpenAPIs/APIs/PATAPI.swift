@@ -15,12 +15,13 @@ open class PATAPI {
     /**
      Mint a new PAT. Full token returned ONCE — store it on the client.
      
+     - parameter createPatRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createPat(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePatResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createPatWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createPat(createPatRequest: CreatePatRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePatResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPatWithRequestBuilder(createPatRequest: createPatRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class PATAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createPatRequest: (body)  
      - returns: RequestBuilder<CreatePatResponse> 
      */
-    open class func createPatWithRequestBuilder() -> RequestBuilder<CreatePatResponse> {
+    open class func createPatWithRequestBuilder(createPatRequest: CreatePatRequest) -> RequestBuilder<CreatePatResponse> {
         let localVariablePath = "/v1/pat"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPatRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -150,7 +152,7 @@ open class PATAPI {
     }
 
     /**
-     List the caller's PATs (preview only).
+     List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -168,7 +170,7 @@ open class PATAPI {
     }
 
     /**
-     List the caller's PATs (preview only).
+     List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
      - GET /v1/pat
      - BASIC:
        - type: http

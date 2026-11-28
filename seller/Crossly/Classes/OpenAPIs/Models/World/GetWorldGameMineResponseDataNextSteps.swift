@@ -27,6 +27,7 @@ public struct GetWorldGameMineResponseDataNextSteps: Codable, JSONEncodable, Has
         case rewards = "rewards"
         case access = "access"
         case places = "places"
+        case localization = "localization"
         case versions = "versions"
         case assets = "assets"
         case safety = "safety"

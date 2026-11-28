@@ -19,14 +19,16 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
     public var platform: String
     public var status: String
     public var notes: String?
+    public var storefrontId: String?
     public var source: String?
     public var quantity: Double
+    public var assigneeMemberId: String?
     public var inventoryItemId: String?
     public var listingId: String?
     public var platformListingId: String?
-    public var storefrontId: String?
     public var handlingTimeDays: Double?
     public var platformOrderId: String?
+    public var orderNumber: String?
     public var reportedByAppId: String?
     public var buyerUsername: String?
     public var pickupPoint: [String: AnyCodable]?
@@ -66,6 +68,7 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
     public var oversoldBy: Double
     public var lastStatusCheckAt: Date?
     public var lastChatCheckAt: Date?
+    public var lastTrackingCheckAt: Date?
     public var isDisputed: Bool
     public var disputeReason: String?
     public var disputePlatformCaseId: String?
@@ -88,7 +91,7 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
     public var platformConfirmedAt: Date?
     public var deletedAt: Date?
 
-    public init(id: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, status: String, notes: String? = nil, source: String? = nil, quantity: Double, inventoryItemId: String? = nil, listingId: String? = nil, platformListingId: String? = nil, storefrontId: String? = nil, handlingTimeDays: Double? = nil, platformOrderId: String? = nil, reportedByAppId: String? = nil, buyerUsername: String? = nil, pickupPoint: [String: AnyCodable]? = nil, consolidationId: String? = nil, dutiesCents: Double, dutiesRefundedAt: Date? = nil, salesChannel: String, channelLocationId: String? = nil, channel: String, invoiceId: String? = nil, buyerCompanyId: String? = nil, packagePresetId: String? = nil, carrier: String? = nil, service: String? = nil, trackingNumber: String? = nil, easypostShipmentId: String? = nil, easypostTrackerId: String? = nil, easypostRateId: String? = nil, shippingLabelUrl: String? = nil, labelPurchasedAt: Date? = nil, shippedAt: Date? = nil, estimatedDelivery: String? = nil, deliveredAt: Date? = nil, carrierStatus: String? = nil, carrierStatusDetail: String? = nil, trackingHistory: [GetOrderResponseTrackingHistory]? = nil, deliveryLocation: String? = nil, deliverySignature: String? = nil, trackingSubmittedAt: Date? = nil, trackingSubmitStatus: String? = nil, labelCost: String? = nil, costOfGoods: String? = nil, requestedCarrier: String? = nil, requestedService: String? = nil, shipByAt: Date? = nil, shipByAlertedAt: Date? = nil, oversoldBy: Double, lastStatusCheckAt: Date? = nil, lastChatCheckAt: Date? = nil, isDisputed: Bool, disputeReason: String? = nil, disputePlatformCaseId: String? = nil, disputeResolvedAt: Date? = nil, refundAmount: String? = nil, refundReason: String? = nil, refundPlatformId: String? = nil, refundedAt: Date? = nil, cancelledAt: Date? = nil, cancellationReason: String? = nil, arrivalConditionRequestedAt: Date? = nil, arrivalConditionSubmittedAt: Date? = nil, arrivalConditionDeclinedAt: Date? = nil, deliveryPhotoUrl: String? = nil, deliveryPhotoSource: String? = nil, purchaseOrderRef: String? = nil, arrivalConditionPhotos: [String], buyerEmail: String? = nil, fulfillmentMethod: String, platformConfirmedAt: Date? = nil, deletedAt: Date? = nil) {
+    public init(id: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, status: String, notes: String? = nil, storefrontId: String? = nil, source: String? = nil, quantity: Double, assigneeMemberId: String? = nil, inventoryItemId: String? = nil, listingId: String? = nil, platformListingId: String? = nil, handlingTimeDays: Double? = nil, platformOrderId: String? = nil, orderNumber: String? = nil, reportedByAppId: String? = nil, buyerUsername: String? = nil, pickupPoint: [String: AnyCodable]? = nil, consolidationId: String? = nil, dutiesCents: Double, dutiesRefundedAt: Date? = nil, salesChannel: String, channelLocationId: String? = nil, channel: String, invoiceId: String? = nil, buyerCompanyId: String? = nil, packagePresetId: String? = nil, carrier: String? = nil, service: String? = nil, trackingNumber: String? = nil, easypostShipmentId: String? = nil, easypostTrackerId: String? = nil, easypostRateId: String? = nil, shippingLabelUrl: String? = nil, labelPurchasedAt: Date? = nil, shippedAt: Date? = nil, estimatedDelivery: String? = nil, deliveredAt: Date? = nil, carrierStatus: String? = nil, carrierStatusDetail: String? = nil, trackingHistory: [GetOrderResponseTrackingHistory]? = nil, deliveryLocation: String? = nil, deliverySignature: String? = nil, trackingSubmittedAt: Date? = nil, trackingSubmitStatus: String? = nil, labelCost: String? = nil, costOfGoods: String? = nil, requestedCarrier: String? = nil, requestedService: String? = nil, shipByAt: Date? = nil, shipByAlertedAt: Date? = nil, oversoldBy: Double, lastStatusCheckAt: Date? = nil, lastChatCheckAt: Date? = nil, lastTrackingCheckAt: Date? = nil, isDisputed: Bool, disputeReason: String? = nil, disputePlatformCaseId: String? = nil, disputeResolvedAt: Date? = nil, refundAmount: String? = nil, refundReason: String? = nil, refundPlatformId: String? = nil, refundedAt: Date? = nil, cancelledAt: Date? = nil, cancellationReason: String? = nil, arrivalConditionRequestedAt: Date? = nil, arrivalConditionSubmittedAt: Date? = nil, arrivalConditionDeclinedAt: Date? = nil, deliveryPhotoUrl: String? = nil, deliveryPhotoSource: String? = nil, purchaseOrderRef: String? = nil, arrivalConditionPhotos: [String], buyerEmail: String? = nil, fulfillmentMethod: String, platformConfirmedAt: Date? = nil, deletedAt: Date? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -96,14 +99,16 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
         self.platform = platform
         self.status = status
         self.notes = notes
+        self.storefrontId = storefrontId
         self.source = source
         self.quantity = quantity
+        self.assigneeMemberId = assigneeMemberId
         self.inventoryItemId = inventoryItemId
         self.listingId = listingId
         self.platformListingId = platformListingId
-        self.storefrontId = storefrontId
         self.handlingTimeDays = handlingTimeDays
         self.platformOrderId = platformOrderId
+        self.orderNumber = orderNumber
         self.reportedByAppId = reportedByAppId
         self.buyerUsername = buyerUsername
         self.pickupPoint = pickupPoint
@@ -143,6 +148,7 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
         self.oversoldBy = oversoldBy
         self.lastStatusCheckAt = lastStatusCheckAt
         self.lastChatCheckAt = lastChatCheckAt
+        self.lastTrackingCheckAt = lastTrackingCheckAt
         self.isDisputed = isDisputed
         self.disputeReason = disputeReason
         self.disputePlatformCaseId = disputePlatformCaseId
@@ -174,14 +180,16 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
         case platform
         case status
         case notes
+        case storefrontId
         case source
         case quantity
+        case assigneeMemberId
         case inventoryItemId
         case listingId
         case platformListingId
-        case storefrontId
         case handlingTimeDays
         case platformOrderId
+        case orderNumber
         case reportedByAppId
         case buyerUsername
         case pickupPoint
@@ -221,6 +229,7 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
         case oversoldBy
         case lastStatusCheckAt
         case lastChatCheckAt
+        case lastTrackingCheckAt
         case isDisputed
         case disputeReason
         case disputePlatformCaseId
@@ -255,14 +264,16 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
         try container.encode(platform, forKey: .platform)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encodeIfPresent(source, forKey: .source)
         try container.encode(quantity, forKey: .quantity)
+        try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
         try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
         try container.encodeIfPresent(listingId, forKey: .listingId)
         try container.encodeIfPresent(platformListingId, forKey: .platformListingId)
-        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encodeIfPresent(handlingTimeDays, forKey: .handlingTimeDays)
         try container.encodeIfPresent(platformOrderId, forKey: .platformOrderId)
+        try container.encodeIfPresent(orderNumber, forKey: .orderNumber)
         try container.encodeIfPresent(reportedByAppId, forKey: .reportedByAppId)
         try container.encodeIfPresent(buyerUsername, forKey: .buyerUsername)
         try container.encodeIfPresent(pickupPoint, forKey: .pickupPoint)
@@ -302,6 +313,7 @@ public struct UpdateOrderResponse: Codable, JSONEncodable, Hashable {
         try container.encode(oversoldBy, forKey: .oversoldBy)
         try container.encodeIfPresent(lastStatusCheckAt, forKey: .lastStatusCheckAt)
         try container.encodeIfPresent(lastChatCheckAt, forKey: .lastChatCheckAt)
+        try container.encodeIfPresent(lastTrackingCheckAt, forKey: .lastTrackingCheckAt)
         try container.encode(isDisputed, forKey: .isDisputed)
         try container.encodeIfPresent(disputeReason, forKey: .disputeReason)
         try container.encodeIfPresent(disputePlatformCaseId, forKey: .disputePlatformCaseId)

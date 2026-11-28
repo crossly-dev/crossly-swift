@@ -29,24 +29,24 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
     public var createdAt: String
     public var description: String?
     public var status: Status
-    public var title: String
     public var storefrontId: String?
-    public var endsAt: String
     public var role: String
+    public var title: String
+    public var endsAt: String
     public var target: WorldStaffPostingResponseDataTarget
     public var startsAt: String
     public var timezone: String
     public var visibility: Visibility
     public var recurrence: WorldStaffPostingResponseDataRecurrence
+    public var checkIn: WorldStaffPostingResponseDataCheckIn
     public var breaks: WorldStaffPostingResponseDataBreaks?
     public var pay: WorldStaffPostingResponseDataPay
-    public var checkIn: WorldStaffPostingResponseDataCheckIn
     public var noShow: PenaltyRepStrikesToBlock
     public var minWorkerRep: Double?
     public var requiredBadges: [String]
     public var maxStaff: Double
 
-    public init(employer: GetWorldWorkMineResponseDataOpenJobsEmployer, nextShift: GetWorldWorkMineResponseDataOpenJobsNextShift? = nil, openSeats: Double, myApplication: GetWorldWorkMineResponseDataOpenJobsMyApplication? = nil, id: String, createdAt: String, description: String? = nil, status: Status, title: String, storefrontId: String? = nil, endsAt: String, role: String, target: WorldStaffPostingResponseDataTarget, startsAt: String, timezone: String, visibility: Visibility, recurrence: WorldStaffPostingResponseDataRecurrence, breaks: WorldStaffPostingResponseDataBreaks? = nil, pay: WorldStaffPostingResponseDataPay, checkIn: WorldStaffPostingResponseDataCheckIn, noShow: PenaltyRepStrikesToBlock, minWorkerRep: Double? = nil, requiredBadges: [String], maxStaff: Double) {
+    public init(employer: GetWorldWorkMineResponseDataOpenJobsEmployer, nextShift: GetWorldWorkMineResponseDataOpenJobsNextShift? = nil, openSeats: Double, myApplication: GetWorldWorkMineResponseDataOpenJobsMyApplication? = nil, id: String, createdAt: String, description: String? = nil, status: Status, storefrontId: String? = nil, role: String, title: String, endsAt: String, target: WorldStaffPostingResponseDataTarget, startsAt: String, timezone: String, visibility: Visibility, recurrence: WorldStaffPostingResponseDataRecurrence, checkIn: WorldStaffPostingResponseDataCheckIn, breaks: WorldStaffPostingResponseDataBreaks? = nil, pay: WorldStaffPostingResponseDataPay, noShow: PenaltyRepStrikesToBlock, minWorkerRep: Double? = nil, requiredBadges: [String], maxStaff: Double) {
         self.employer = employer
         self.nextShift = nextShift
         self.openSeats = openSeats
@@ -55,18 +55,18 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         self.createdAt = createdAt
         self.description = description
         self.status = status
-        self.title = title
         self.storefrontId = storefrontId
-        self.endsAt = endsAt
         self.role = role
+        self.title = title
+        self.endsAt = endsAt
         self.target = target
         self.startsAt = startsAt
         self.timezone = timezone
         self.visibility = visibility
         self.recurrence = recurrence
+        self.checkIn = checkIn
         self.breaks = breaks
         self.pay = pay
-        self.checkIn = checkIn
         self.noShow = noShow
         self.minWorkerRep = minWorkerRep
         self.requiredBadges = requiredBadges
@@ -82,18 +82,18 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         case createdAt
         case description
         case status
-        case title
         case storefrontId
-        case endsAt
         case role
+        case title
+        case endsAt
         case target
         case startsAt
         case timezone
         case visibility
         case recurrence
+        case checkIn
         case breaks
         case pay
-        case checkIn
         case noShow
         case minWorkerRep
         case requiredBadges
@@ -112,18 +112,18 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         try container.encode(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encode(status, forKey: .status)
-        try container.encode(title, forKey: .title)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
-        try container.encode(endsAt, forKey: .endsAt)
         try container.encode(role, forKey: .role)
+        try container.encode(title, forKey: .title)
+        try container.encode(endsAt, forKey: .endsAt)
         try container.encode(target, forKey: .target)
         try container.encode(startsAt, forKey: .startsAt)
         try container.encode(timezone, forKey: .timezone)
         try container.encode(visibility, forKey: .visibility)
         try container.encode(recurrence, forKey: .recurrence)
+        try container.encode(checkIn, forKey: .checkIn)
         try container.encodeIfPresent(breaks, forKey: .breaks)
         try container.encode(pay, forKey: .pay)
-        try container.encode(checkIn, forKey: .checkIn)
         try container.encode(noShow, forKey: .noShow)
         try container.encodeIfPresent(minWorkerRep, forKey: .minWorkerRep)
         try container.encode(requiredBadges, forKey: .requiredBadges)

@@ -21,8 +21,8 @@ public struct GetVaultMarketOptionChainResponseRowsCall: Codable, JSONEncodable,
         case weekly = "weekly"
     }
     public enum Status: String, Codable, CaseIterable {
-        case _open = "open"
         case expired = "expired"
+        case _open = "open"
         case delisted = "delisted"
         case settled = "settled"
         case frozen = "frozen"

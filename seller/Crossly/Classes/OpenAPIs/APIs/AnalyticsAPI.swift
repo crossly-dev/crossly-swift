@@ -206,12 +206,13 @@ open class AnalyticsAPI {
     /**
      Monthly P&L + per-platform breakdown for a calendar year.
      
+     - parameter year: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getAnalyticBookkeeping(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticBookkeepingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getAnalyticBookkeepingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getAnalyticBookkeeping(year: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticBookkeepingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticBookkeepingWithRequestBuilder(year: year).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -227,14 +228,18 @@ open class AnalyticsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter year: (query)  (optional)
      - returns: RequestBuilder<GetAnalyticBookkeepingResponse> 
      */
-    open class func getAnalyticBookkeepingWithRequestBuilder() -> RequestBuilder<GetAnalyticBookkeepingResponse> {
+    open class func getAnalyticBookkeepingWithRequestBuilder(year: Double? = nil) -> RequestBuilder<GetAnalyticBookkeepingResponse> {
         let localVariablePath = "/v1/analytics/bookkeeping"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "year": year?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -366,14 +371,30 @@ open class AnalyticsAPI {
     }
 
     /**
+     * enum for parameter range
+     */
+    public enum ModelRange_getAnalyticDashboard: String, CaseIterable {
+        case custom = "custom"
+        case _7d = "7d"
+        case _30d = "30d"
+        case _90d = "90d"
+        case _1y = "1y"
+    }
+
+    /**
      Composite dashboard: KPIs + breakdowns + recent activity.
      
+     - parameter range: (query)  (optional)
+     - parameter startDate: (query)  (optional)
+     - parameter endDate: (query)  (optional)
+     - parameter labels: (query)  (optional)
+     - parameter tz: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getAnalyticDashboard(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticDashboardResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getAnalyticDashboardWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getAnalyticDashboard(range: ModelRange_getAnalyticDashboard? = nil, startDate: String? = nil, endDate: String? = nil, labels: String? = nil, tz: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticDashboardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticDashboardWithRequestBuilder(range: range, startDate: startDate, endDate: endDate, labels: labels, tz: tz).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -389,14 +410,26 @@ open class AnalyticsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter range: (query)  (optional)
+     - parameter startDate: (query)  (optional)
+     - parameter endDate: (query)  (optional)
+     - parameter labels: (query)  (optional)
+     - parameter tz: (query)  (optional)
      - returns: RequestBuilder<GetAnalyticDashboardResponse> 
      */
-    open class func getAnalyticDashboardWithRequestBuilder() -> RequestBuilder<GetAnalyticDashboardResponse> {
+    open class func getAnalyticDashboardWithRequestBuilder(range: ModelRange_getAnalyticDashboard? = nil, startDate: String? = nil, endDate: String? = nil, labels: String? = nil, tz: String? = nil) -> RequestBuilder<GetAnalyticDashboardResponse> {
         let localVariablePath = "/v1/analytics/dashboard"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "range": range?.encodeToJSON(),
+            "startDate": startDate?.encodeToJSON(),
+            "endDate": endDate?.encodeToJSON(),
+            "labels": labels?.encodeToJSON(),
+            "tz": tz?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -638,14 +671,40 @@ open class AnalyticsAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_getAnalyticItem: String, CaseIterable {
+        case platform = "platform"
+        case netprofit = "netProfit"
+        case costofgoods = "costOfGoods"
+        case saleprice = "salePrice"
+        case detectedat = "detectedAt"
+        case itemtitle = "itemTitle"
+        case daystosell = "daysToSell"
+        case margin = "margin"
+    }
+
+    /**
+     * enum for parameter sortOrder
+     */
+    public enum SortOrder_getAnalyticItem: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
      Per-item P&L for sold inventory.
      
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter sortBy: (query)  (optional)
+     - parameter sortOrder: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getAnalyticItem(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getAnalyticItemWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getAnalyticItem(page: Double? = nil, limit: Double? = nil, sortBy: SortBy_getAnalyticItem? = nil, sortOrder: SortOrder_getAnalyticItem? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticItemWithRequestBuilder(page: page, limit: limit, sortBy: sortBy, sortOrder: sortOrder).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -661,14 +720,24 @@ open class AnalyticsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter sortBy: (query)  (optional)
+     - parameter sortOrder: (query)  (optional)
      - returns: RequestBuilder<GetAnalyticItemResponse> 
      */
-    open class func getAnalyticItemWithRequestBuilder() -> RequestBuilder<GetAnalyticItemResponse> {
+    open class func getAnalyticItemWithRequestBuilder(page: Double? = nil, limit: Double? = nil, sortBy: SortBy_getAnalyticItem? = nil, sortOrder: SortOrder_getAnalyticItem? = nil) -> RequestBuilder<GetAnalyticItemResponse> {
         let localVariablePath = "/v1/analytics/items"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "sortBy": sortBy?.encodeToJSON(),
+            "sortOrder": sortOrder?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

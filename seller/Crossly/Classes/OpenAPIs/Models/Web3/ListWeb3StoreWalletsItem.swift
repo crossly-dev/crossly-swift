@@ -27,8 +27,10 @@ public struct ListWeb3StoreWalletsItem: Codable, JSONEncodable, Hashable {
     public var isDefault: Bool
     /** 1187: a sync of this wallet adds new NFTs to this store's inventory. */
     public var autoImport: Bool
+    /** 1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network's). */
+    public var marketplaces: [ListWeb3StoreWalletsItemMarketplacesItem]
 
-    public init(walletId: String, family: Family, address: String, label: String? = nil, verifiedAt: String? = nil, linkedAt: String, linkedByUserId: String? = nil, isDefault: Bool, autoImport: Bool) {
+    public init(walletId: String, family: Family, address: String, label: String? = nil, verifiedAt: String? = nil, linkedAt: String, linkedByUserId: String? = nil, isDefault: Bool, autoImport: Bool, marketplaces: [ListWeb3StoreWalletsItemMarketplacesItem]) {
         self.walletId = walletId
         self.family = family
         self.address = address
@@ -38,6 +40,7 @@ public struct ListWeb3StoreWalletsItem: Codable, JSONEncodable, Hashable {
         self.linkedByUserId = linkedByUserId
         self.isDefault = isDefault
         self.autoImport = autoImport
+        self.marketplaces = marketplaces
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -50,6 +53,7 @@ public struct ListWeb3StoreWalletsItem: Codable, JSONEncodable, Hashable {
         case linkedByUserId
         case isDefault
         case autoImport
+        case marketplaces
     }
 
     // Encodable protocol methods
@@ -65,6 +69,7 @@ public struct ListWeb3StoreWalletsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(linkedByUserId, forKey: .linkedByUserId)
         try container.encode(isDefault, forKey: .isDefault)
         try container.encode(autoImport, forKey: .autoImport)
+        try container.encode(marketplaces, forKey: .marketplaces)
     }
 }
 

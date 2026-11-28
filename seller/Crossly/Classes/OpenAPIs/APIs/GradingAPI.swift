@@ -16,12 +16,13 @@ open class GradingAPI {
      Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
      
      - parameter id: (path)  
+     - parameter createGradingRunReserveRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGradingRunReserve(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGradingRunReserveWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createGradingRunReserve(id: String, createGradingRunReserveRequest: CreateGradingRunReserveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGradingRunReserveWithRequestBuilder(id: id, createGradingRunReserveRequest: createGradingRunReserveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class GradingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createGradingRunReserveRequest: (body)  (optional)
      - returns: RequestBuilder<IdResponse> 
      */
-    open class func createGradingRunReserveWithRequestBuilder(id: String) -> RequestBuilder<IdResponse> {
+    open class func createGradingRunReserveWithRequestBuilder(id: String, createGradingRunReserveRequest: CreateGradingRunReserveRequest? = nil) -> RequestBuilder<IdResponse> {
         var localVariablePath = "/v1/grading/runs/{id}/reserve"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGradingRunReserveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -114,12 +116,13 @@ open class GradingAPI {
      Say you mailed a charged card to the hub, with optional tracking.
      
      - parameter id: (path)  
+     - parameter createGradingSubmissionShippedRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGradingSubmissionShipped(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGradingSubmissionShippedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createGradingSubmissionShipped(id: String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGradingSubmissionShippedWithRequestBuilder(id: id, createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -136,15 +139,16 @@ open class GradingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createGradingSubmissionShippedRequest: (body)  (optional)
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func createGradingSubmissionShippedWithRequestBuilder(id: String) -> RequestBuilder<OkResponse> {
+    open class func createGradingSubmissionShippedWithRequestBuilder(id: String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = nil) -> RequestBuilder<OkResponse> {
         var localVariablePath = "/v1/grading/submissions/{id}/shipped"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGradingSubmissionShippedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -162,12 +166,13 @@ open class GradingAPI {
     /**
      Look a cert number up with its grader. found=false when the grader has no record.
      
+     - parameter createGradingVerifyCertRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGradingVerifyCert(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGradingVerifyCertResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGradingVerifyCertWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createGradingVerifyCert(createGradingVerifyCertRequest: CreateGradingVerifyCertRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGradingVerifyCertResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGradingVerifyCertWithRequestBuilder(createGradingVerifyCertRequest: createGradingVerifyCertRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -183,12 +188,13 @@ open class GradingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createGradingVerifyCertRequest: (body)  (optional)
      - returns: RequestBuilder<CreateGradingVerifyCertResponse> 
      */
-    open class func createGradingVerifyCertWithRequestBuilder() -> RequestBuilder<CreateGradingVerifyCertResponse> {
+    open class func createGradingVerifyCertWithRequestBuilder(createGradingVerifyCertRequest: CreateGradingVerifyCertRequest? = nil) -> RequestBuilder<CreateGradingVerifyCertResponse> {
         let localVariablePath = "/v1/grading/verify-cert"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGradingVerifyCertRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -206,12 +212,13 @@ open class GradingAPI {
     /**
      Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
      
+     - parameter createVaultMarketGradingOrderRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradingOrder(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketGradingOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradingOrderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradingOrder(createVaultMarketGradingOrderRequest: CreateVaultMarketGradingOrderRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketGradingOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradingOrderWithRequestBuilder(createVaultMarketGradingOrderRequest: createVaultMarketGradingOrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -227,12 +234,13 @@ open class GradingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketGradingOrderRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketGradingOrderResponse> 
      */
-    open class func createVaultMarketGradingOrderWithRequestBuilder() -> RequestBuilder<CreateVaultMarketGradingOrderResponse> {
+    open class func createVaultMarketGradingOrderWithRequestBuilder(createVaultMarketGradingOrderRequest: CreateVaultMarketGradingOrderRequest? = nil) -> RequestBuilder<CreateVaultMarketGradingOrderResponse> {
         let localVariablePath = "/v1/vault-markets/grading/orders"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketGradingOrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -300,12 +308,13 @@ open class GradingAPI {
      Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
      
      - parameter id: (path)  
+     - parameter createVaultMarketGradingOrderPayRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradingOrderPay(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketGradingOrderPayResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradingOrderPayWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradingOrderPay(id: String, createVaultMarketGradingOrderPayRequest: CreateVaultMarketGradingOrderPayRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketGradingOrderPayResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradingOrderPayWithRequestBuilder(id: id, createVaultMarketGradingOrderPayRequest: createVaultMarketGradingOrderPayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -322,15 +331,16 @@ open class GradingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketGradingOrderPayRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketGradingOrderPayResponse> 
      */
-    open class func createVaultMarketGradingOrderPayWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketGradingOrderPayResponse> {
+    open class func createVaultMarketGradingOrderPayWithRequestBuilder(id: String, createVaultMarketGradingOrderPayRequest: CreateVaultMarketGradingOrderPayRequest? = nil) -> RequestBuilder<CreateVaultMarketGradingOrderPayResponse> {
         var localVariablePath = "/v1/vault-markets/grading/orders/{id}/pay"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketGradingOrderPayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -349,12 +359,13 @@ open class GradingAPI {
      After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
      
      - parameter id: (path)  
+     - parameter createVaultMarketGradingOrderPayConfirmRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradingOrderPayConfirm(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StatusResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradingOrderPayConfirmWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradingOrderPayConfirm(id: String, createVaultMarketGradingOrderPayConfirmRequest: CreateVaultMarketGradingOrderPayConfirmRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StatusResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradingOrderPayConfirmWithRequestBuilder(id: id, createVaultMarketGradingOrderPayConfirmRequest: createVaultMarketGradingOrderPayConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -371,15 +382,16 @@ open class GradingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketGradingOrderPayConfirmRequest: (body)  (optional)
      - returns: RequestBuilder<StatusResponse> 
      */
-    open class func createVaultMarketGradingOrderPayConfirmWithRequestBuilder(id: String) -> RequestBuilder<StatusResponse> {
+    open class func createVaultMarketGradingOrderPayConfirmWithRequestBuilder(id: String, createVaultMarketGradingOrderPayConfirmRequest: CreateVaultMarketGradingOrderPayConfirmRequest? = nil) -> RequestBuilder<StatusResponse> {
         var localVariablePath = "/v1/vault-markets/grading/orders/{id}/pay/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketGradingOrderPayConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -434,6 +446,50 @@ open class GradingAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetGradingPriceBookResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getGradingSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetGradingSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getGradingSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     - GET /v1/grading/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetGradingSettingResponse> 
+     */
+    open class func getGradingSettingWithRequestBuilder() -> RequestBuilder<GetGradingSettingResponse> {
+        let localVariablePath = "/v1/grading/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetGradingSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -686,12 +742,13 @@ open class GradingAPI {
     /**
      What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
      
+     - parameter q: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketGradingCandidates(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradingCandidatesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketGradingCandidatesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketGradingCandidates(q: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradingCandidatesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketGradingCandidatesWithRequestBuilder(q: q).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -707,14 +764,18 @@ open class GradingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradingCandidatesResponse> 
      */
-    open class func listVaultMarketGradingCandidatesWithRequestBuilder() -> RequestBuilder<ListVaultMarketGradingCandidatesResponse> {
+    open class func listVaultMarketGradingCandidatesWithRequestBuilder(q: String? = nil) -> RequestBuilder<ListVaultMarketGradingCandidatesResponse> {
         let localVariablePath = "/v1/vault-markets/grading/candidates"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -728,14 +789,47 @@ open class GradingAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listVaultMarketGradingOrders: String, CaseIterable {
+        case draft = "draft"
+        case grading = "grading"
+        case cancelled = "cancelled"
+        case paid = "paid"
+        case received = "received"
+        case graded = "graded"
+        case returned = "returned"
+        case shippedToGrader = "shipped_to_grader"
+    }
+
+    /**
+     * enum for parameter active
+     */
+    public enum Active_listVaultMarketGradingOrders: String, CaseIterable {
+        case _0 = "0"
+        case _1 = "1"
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
      
+     - parameter status: (query)  (optional)
+     - parameter active: (query)  (optional)
+     - parameter grader: (query)  (optional)
+     - parameter tier: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketGradingOrders(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradingOrdersResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketGradingOrdersWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketGradingOrders(status: Status_listVaultMarketGradingOrders? = nil, active: Active_listVaultMarketGradingOrders? = nil, grader: String? = nil, tier: String? = nil, q: String? = nil, from: String? = nil, to: String? = nil, limit: Double? = nil, offset: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradingOrdersResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketGradingOrdersWithRequestBuilder(status: status, active: active, grader: grader, tier: tier, q: q, from: from, to: to, limit: limit, offset: offset).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -751,14 +845,34 @@ open class GradingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter active: (query)  (optional)
+     - parameter grader: (query)  (optional)
+     - parameter tier: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradingOrdersResponse> 
      */
-    open class func listVaultMarketGradingOrdersWithRequestBuilder() -> RequestBuilder<ListVaultMarketGradingOrdersResponse> {
+    open class func listVaultMarketGradingOrdersWithRequestBuilder(status: Status_listVaultMarketGradingOrders? = nil, active: Active_listVaultMarketGradingOrders? = nil, grader: String? = nil, tier: String? = nil, q: String? = nil, from: String? = nil, to: String? = nil, limit: Double? = nil, offset: Double? = nil) -> RequestBuilder<ListVaultMarketGradingOrdersResponse> {
         let localVariablePath = "/v1/vault-markets/grading/orders"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "active": active?.encodeToJSON(),
+            "grader": grader?.encodeToJSON(),
+            "tier": tier?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "offset": offset?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -769,5 +883,51 @@ open class GradingAPI {
         let localVariableRequestBuilder: RequestBuilder<ListVaultMarketGradingOrdersResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+     
+     - parameter updateGradingSettingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateGradingSetting(updateGradingSettingRequest: UpdateGradingSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetGradingSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateGradingSettingWithRequestBuilder(updateGradingSettingRequest: updateGradingSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+     - PUT /v1/grading/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateGradingSettingRequest: (body)  (optional)
+     - returns: RequestBuilder<GetGradingSettingResponse> 
+     */
+    open class func updateGradingSettingWithRequestBuilder(updateGradingSettingRequest: UpdateGradingSettingRequest? = nil) -> RequestBuilder<GetGradingSettingResponse> {
+        let localVariablePath = "/v1/grading/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateGradingSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetGradingSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

@@ -1318,7 +1318,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketBlock**
 ```swift
-    open class func createVaultMarketBlock(completion: @escaping (_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketBlock(createVaultMarketBlockRequest: CreateVaultMarketBlockRequest, completion: @escaping (_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)
 ```
 
 Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
@@ -1328,9 +1328,10 @@ Place a block buy for an entity: one order booked to the first sub-account in `p
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketBlockRequest = CreateVaultMarketBlockRequest(entityId: "entityId_example", order: CreateVaultMarketBlockRequestOrder(quantity: 123, side: "side_example", bookKey: "bookKey_example", expiresAt: "expiresAt_example", type: "type_example", tif: "tif_example", clientOrderId: "clientOrderId_example", limitCents: 123, postOnly: false, stopCents: 123, displayQuantity: 123, algo: "algo_example", algoEndsAt: "algoEndsAt_example"), plan: [CreateVaultMarketBlockRequestPlan(subaccountId: "subaccountId_example", quantity: 123)], note: "note_example") // CreateVaultMarketBlockRequest | 
 
 // Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
-VaultMarketsAPI.createVaultMarketBlock() { (response, error) in
+VaultMarketsAPI.createVaultMarketBlock(createVaultMarketBlockRequest: createVaultMarketBlockRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1343,7 +1344,10 @@ VaultMarketsAPI.createVaultMarketBlock() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketBlockRequest** | **CreateVaultMarketBlockRequest** |  | 
 
 ### Return type
 
@@ -1355,7 +1359,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1682,7 +1686,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketDcmLink**
 ```swift
-    open class func createVaultMarketDcmLink(completion: @escaping (_ data: CreateVaultMarketDcmLinkResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketDcmLink(createVaultMarketDcmLinkRequest: CreateVaultMarketDcmLinkRequest, completion: @escaping (_ data: CreateVaultMarketDcmLinkResponse?, _ error: Error?) -> Void)
 ```
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
@@ -1692,9 +1696,10 @@ Link a partner exchange account to your account (or to a firm sub-account you ma
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketDcmLinkRequest = CreateVaultMarketDcmLinkRequest(accountRef: "accountRef_example", code: "code_example", subaccountId: "subaccountId_example") // CreateVaultMarketDcmLinkRequest | 
 
 // Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
-VaultMarketsAPI.createVaultMarketDcmLink() { (response, error) in
+VaultMarketsAPI.createVaultMarketDcmLink(createVaultMarketDcmLinkRequest: createVaultMarketDcmLinkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1707,7 +1712,10 @@ VaultMarketsAPI.createVaultMarketDcmLink() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmLinkRequest** | **CreateVaultMarketDcmLinkRequest** |  | 
 
 ### Return type
 
@@ -1719,14 +1727,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketDcmUnlink**
 ```swift
-    open class func createVaultMarketDcmUnlink(completion: @escaping (_ data: CreateVaultMarketDcmUnlinkResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest: CreateVaultMarketDcmUnlinkRequest? = nil, completion: @escaping (_ data: CreateVaultMarketDcmUnlinkResponse?, _ error: Error?) -> Void)
 ```
 
 Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
@@ -1736,9 +1744,10 @@ Unlink the partner exchange account from your account (or the firm sub-account `
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketDcmUnlinkRequest = CreateVaultMarketDcmUnlinkRequest(subaccountId: "subaccountId_example") // CreateVaultMarketDcmUnlinkRequest |  (optional)
 
 // Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
-VaultMarketsAPI.createVaultMarketDcmUnlink() { (response, error) in
+VaultMarketsAPI.createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest: createVaultMarketDcmUnlinkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1751,7 +1760,10 @@ VaultMarketsAPI.createVaultMarketDcmUnlink() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmUnlinkRequest** | **CreateVaultMarketDcmUnlinkRequest** |  | [optional] 
 
 ### Return type
 
@@ -1763,7 +1775,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2082,7 +2094,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketEntity**
 ```swift
-    open class func createVaultMarketEntity(completion: @escaping (_ data: CreateVaultMarketEntityResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketEntity(createVaultMarketEntityRequest: CreateVaultMarketEntityRequest, completion: @escaping (_ data: CreateVaultMarketEntityResponse?, _ error: Error?) -> Void)
 ```
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
@@ -2092,9 +2104,10 @@ Open an entity account: you become its admin and the custodian partner starts KY
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketEntityRequest = CreateVaultMarketEntityRequest(legalName: "legalName_example", entityType: "entityType_example", jurisdiction: "jurisdiction_example", lei: "lei_example", taxClassification: "taxClassification_example") // CreateVaultMarketEntityRequest | 
 
 // Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
-VaultMarketsAPI.createVaultMarketEntity() { (response, error) in
+VaultMarketsAPI.createVaultMarketEntity(createVaultMarketEntityRequest: createVaultMarketEntityRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2107,7 +2120,10 @@ VaultMarketsAPI.createVaultMarketEntity() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketEntityRequest** | **CreateVaultMarketEntityRequest** |  | 
 
 ### Return type
 
@@ -2119,7 +2135,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2174,7 +2190,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketEntityHalt**
 ```swift
-    open class func createVaultMarketEntityHalt(id: String, completion: @escaping (_ data: CreateVaultMarketEntityHaltResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketEntityHalt(id: String, createVaultMarketEntityHaltRequest: CreateVaultMarketEntityHaltRequest, completion: @escaping (_ data: CreateVaultMarketEntityHaltResponse?, _ error: Error?) -> Void)
 ```
 
 Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
@@ -2185,9 +2201,10 @@ Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketEntityHaltRequest = CreateVaultMarketEntityHaltRequest(reason: "reason_example", subaccountId: "subaccountId_example") // CreateVaultMarketEntityHaltRequest | 
 
 // Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
-VaultMarketsAPI.createVaultMarketEntityHalt(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketEntityHalt(id: id, createVaultMarketEntityHaltRequest: createVaultMarketEntityHaltRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2204,6 +2221,7 @@ VaultMarketsAPI.createVaultMarketEntityHalt(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketEntityHaltRequest** | **CreateVaultMarketEntityHaltRequest** |  | 
 
 ### Return type
 
@@ -2215,7 +2233,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2272,7 +2290,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketEntityInvitation**
 ```swift
-    open class func createVaultMarketEntityInvitation(id: String, completion: @escaping (_ data: GetVaultMarketEntityResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketEntityInvitation(id: String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest, completion: @escaping (_ data: GetVaultMarketEntityResponse?, _ error: Error?) -> Void)
 ```
 
 Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
@@ -2283,9 +2301,10 @@ Accept or decline an invitation (`accept`). Trading, admin and risk roles need a
 import Crossly
 
 let id = "id_example" // String | 
+let createWorldSpaceRequestByUserIdRequest = CreateWorldSpaceRequestByUserIdRequest(accept: false) // CreateWorldSpaceRequestByUserIdRequest | 
 
 // Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
-VaultMarketsAPI.createVaultMarketEntityInvitation(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketEntityInvitation(id: id, createWorldSpaceRequestByUserIdRequest: createWorldSpaceRequestByUserIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2302,6 +2321,7 @@ VaultMarketsAPI.createVaultMarketEntityInvitation(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest** |  | 
 
 ### Return type
 
@@ -2313,7 +2333,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2368,7 +2388,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketEntityMember**
 ```swift
-    open class func createVaultMarketEntityMember(id: String, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketEntityMember(id: String, createVaultMarketEntityMemberRequest: CreateVaultMarketEntityMemberRequest, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
@@ -2379,9 +2399,10 @@ Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a v
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketEntityMemberRequest = CreateVaultMarketEntityMemberRequest(email: "email_example", role: "role_example", limits: CreateVaultMarketEntityMemberRequestLimits(maxOrderNotionalCents: 123, maxUnitsPerKey: 123, maxGrossCents: 123, maxNetCents: 123, maxLeverageX100: 123), subaccountIds: ["subaccountIds_example"]) // CreateVaultMarketEntityMemberRequest | 
 
 // Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
-VaultMarketsAPI.createVaultMarketEntityMember(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketEntityMember(id: id, createVaultMarketEntityMemberRequest: createVaultMarketEntityMemberRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2398,6 +2419,7 @@ VaultMarketsAPI.createVaultMarketEntityMember(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketEntityMemberRequest** | **CreateVaultMarketEntityMemberRequest** |  | 
 
 ### Return type
 
@@ -2409,14 +2431,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketEntitySubaccount**
 ```swift
-    open class func createVaultMarketEntitySubaccount(id: String, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketEntitySubaccount(id: String, createVaultMarketEntitySubaccountRequest: CreateVaultMarketEntitySubaccountRequest, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
@@ -2427,9 +2449,10 @@ Admin: open a sub-account once the custodian approved the entity; its limits are
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketEntitySubaccountRequest = CreateVaultMarketEntitySubaccountRequest(name: "name_example", strategyTag: "strategyTag_example", limits: CreateVaultMarketEntityMemberRequestLimits(maxOrderNotionalCents: 123, maxUnitsPerKey: 123, maxGrossCents: 123, maxNetCents: 123, maxLeverageX100: 123)) // CreateVaultMarketEntitySubaccountRequest | 
 
 // Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
-VaultMarketsAPI.createVaultMarketEntitySubaccount(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketEntitySubaccount(id: id, createVaultMarketEntitySubaccountRequest: createVaultMarketEntitySubaccountRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2446,6 +2469,7 @@ VaultMarketsAPI.createVaultMarketEntitySubaccount(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketEntitySubaccountRequest** | **CreateVaultMarketEntitySubaccountRequest** |  | 
 
 ### Return type
 
@@ -2457,7 +2481,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2746,7 +2770,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketGradeToVault**
 ```swift
-    open class func createVaultMarketGradeToVault(completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest: CreateVaultMarketGradeToVaultRequest? = nil, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
 ```
 
 Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
@@ -2756,9 +2780,10 @@ Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketGradeToVaultRequest = CreateVaultMarketGradeToVaultRequest(source: "source_example", inventoryItemId: "inventoryItemId_example", vaultItemId: "vaultItemId_example", runId: "runId_example", declaredValueCents: 123, targetPriceCents: 123, prescreen: false, missMode: "missMode_example") // CreateVaultMarketGradeToVaultRequest |  (optional)
 
 // Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
-VaultMarketsAPI.createVaultMarketGradeToVault() { (response, error) in
+VaultMarketsAPI.createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest: createVaultMarketGradeToVaultRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2771,7 +2796,10 @@ VaultMarketsAPI.createVaultMarketGradeToVault() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradeToVaultRequest** | **CreateVaultMarketGradeToVaultRequest** |  | [optional] 
 
 ### Return type
 
@@ -2783,14 +2811,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradeToVaultBook**
 ```swift
-    open class func createVaultMarketGradeToVaultBook(id: String, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradeToVaultBook(id: String, createVaultMarketGradeToVaultBookRequest: CreateVaultMarketGradeToVaultBookRequest? = nil, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
 ```
 
 Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
@@ -2801,9 +2829,10 @@ Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 na
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketGradeToVaultBookRequest = CreateVaultMarketGradeToVaultBookRequest(runId: "runId_example", declaredValueCents: 123, prescreen: false, missMode: "missMode_example") // CreateVaultMarketGradeToVaultBookRequest |  (optional)
 
 // Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
-VaultMarketsAPI.createVaultMarketGradeToVaultBook(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketGradeToVaultBook(id: id, createVaultMarketGradeToVaultBookRequest: createVaultMarketGradeToVaultBookRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2820,6 +2849,7 @@ VaultMarketsAPI.createVaultMarketGradeToVaultBook(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketGradeToVaultBookRequest** | **CreateVaultMarketGradeToVaultBookRequest** |  | [optional] 
 
 ### Return type
 
@@ -2831,7 +2861,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2934,7 +2964,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketGradeToVaultList**
 ```swift
-    open class func createVaultMarketGradeToVaultList(id: String, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradeToVaultList(id: String, createVaultMarketGradeToVaultListRequest: CreateVaultMarketGradeToVaultListRequest? = nil, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
 ```
 
 Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
@@ -2945,9 +2975,10 @@ Confirm the price for the grade the unit came back with (`confirm: true`, `grade
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketGradeToVaultListRequest = CreateVaultMarketGradeToVaultListRequest(priceCents: 123, gradeKey: "gradeKey_example", confirm: false) // CreateVaultMarketGradeToVaultListRequest |  (optional)
 
 // Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
-VaultMarketsAPI.createVaultMarketGradeToVaultList(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketGradeToVaultList(id: id, createVaultMarketGradeToVaultListRequest: createVaultMarketGradeToVaultListRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2964,6 +2995,7 @@ VaultMarketsAPI.createVaultMarketGradeToVaultList(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketGradeToVaultListRequest** | **CreateVaultMarketGradeToVaultListRequest** |  | [optional] 
 
 ### Return type
 
@@ -2975,14 +3007,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradeToVaultShipped**
 ```swift
-    open class func createVaultMarketGradeToVaultShipped(id: String, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradeToVaultShipped(id: String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = nil, completion: @escaping (_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)
 ```
 
 You mailed the card to the grading hub (an inventory card, once its run locked).
@@ -2993,9 +3025,10 @@ You mailed the card to the grading hub (an inventory card, once its run locked).
 import Crossly
 
 let id = "id_example" // String | 
+let createGradingSubmissionShippedRequest = CreateGradingSubmissionShippedRequest(tracking: "tracking_example") // CreateGradingSubmissionShippedRequest |  (optional)
 
 // You mailed the card to the grading hub (an inventory card, once its run locked).
-VaultMarketsAPI.createVaultMarketGradeToVaultShipped(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketGradeToVaultShipped(id: id, createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3012,6 +3045,7 @@ VaultMarketsAPI.createVaultMarketGradeToVaultShipped(id: id) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest** |  | [optional] 
 
 ### Return type
 
@@ -3023,7 +3057,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4900,7 +4934,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketOptionCombo**
 ```swift
-    open class func createVaultMarketOptionCombo(completion: @escaping (_ data: CreateVaultMarketOptionComboResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketOptionCombo(createVaultMarketOptionComboRequest: CreateVaultMarketOptionComboRequest, completion: @escaping (_ data: CreateVaultMarketOptionComboResponse?, _ error: Error?) -> Void)
 ```
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
@@ -4910,9 +4944,10 @@ Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketOptionComboRequest = CreateVaultMarketOptionComboRequest(legs: [CreateVaultMarketOptionComboRequestLegs(contractId: "contractId_example", side: "side_example", ratio: 123)], quantity: 123, limitNetCents: 123, strategy: "strategy_example", tif: "tif_example", expiresAt: "expiresAt_example", postOnly: false, clientOrderId: "clientOrderId_example", subaccountId: "subaccountId_example") // CreateVaultMarketOptionComboRequest | 
 
 // Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
-VaultMarketsAPI.createVaultMarketOptionCombo() { (response, error) in
+VaultMarketsAPI.createVaultMarketOptionCombo(createVaultMarketOptionComboRequest: createVaultMarketOptionComboRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4925,7 +4960,10 @@ VaultMarketsAPI.createVaultMarketOptionCombo() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionComboRequest** | **CreateVaultMarketOptionComboRequest** |  | 
 
 ### Return type
 
@@ -4937,7 +4975,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5228,7 +5266,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketOptionCoveredCall**
 ```swift
-    open class func createVaultMarketOptionCoveredCall(completion: @escaping (_ data: CreateVaultMarketOptionCoveredCallResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest: CreateVaultMarketOptionCoveredCallRequest, completion: @escaping (_ data: CreateVaultMarketOptionCoveredCallResponse?, _ error: Error?) -> Void)
 ```
 
 Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
@@ -5238,9 +5276,10 @@ Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketOptionCoveredCallRequest = CreateVaultMarketOptionCoveredCallRequest(vaultItemId: "vaultItemId_example", contractId: "contractId_example", quantity: 123, quoteMode: "quoteMode_example", priceCents: 123, iv: 123, tif: "tif_example", expiresAt: "expiresAt_example", termsVersion: "termsVersion_example") // CreateVaultMarketOptionCoveredCallRequest | 
 
 // Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
-VaultMarketsAPI.createVaultMarketOptionCoveredCall() { (response, error) in
+VaultMarketsAPI.createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest: createVaultMarketOptionCoveredCallRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5253,7 +5292,10 @@ VaultMarketsAPI.createVaultMarketOptionCoveredCall() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionCoveredCallRequest** | **CreateVaultMarketOptionCoveredCallRequest** |  | 
 
 ### Return type
 
@@ -5265,7 +5307,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5452,7 +5494,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketOptionOrder**
 ```swift
-    open class func createVaultMarketOptionOrder(completion: @escaping (_ data: CreateVaultMarketOptionOrderResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest: CreateVaultMarketOptionOrderRequest, completion: @escaping (_ data: CreateVaultMarketOptionOrderResponse?, _ error: Error?) -> Void)
 ```
 
 Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
@@ -5462,9 +5504,10 @@ Place an options order: `contractId`, `side`, `quantity` in contracts (three dec
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketOptionOrderRequest = CreateVaultMarketOptionOrderRequest(contractId: "contractId_example", side: "side_example", quantity: 123, quoteMode: "quoteMode_example", priceCents: 123, iv: 123, subaccountId: "subaccountId_example", tif: "tif_example", postOnly: false, expiresAt: "expiresAt_example", clientOrderId: "clientOrderId_example", termsVersion: "termsVersion_example") // CreateVaultMarketOptionOrderRequest | 
 
 // Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
-VaultMarketsAPI.createVaultMarketOptionOrder() { (response, error) in
+VaultMarketsAPI.createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest: createVaultMarketOptionOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5477,7 +5520,10 @@ VaultMarketsAPI.createVaultMarketOptionOrder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionOrderRequest** | **CreateVaultMarketOptionOrderRequest** |  | 
 
 ### Return type
 
@@ -5489,7 +5535,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5724,7 +5770,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketOptionQuote**
 ```swift
-    open class func createVaultMarketOptionQuote(completion: @escaping (_ data: CreateVaultMarketOptionQuoteResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest: CreateVaultMarketOptionQuoteRequest, completion: @escaping (_ data: CreateVaultMarketOptionQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
@@ -5734,9 +5780,10 @@ Price a ticket without placing it: give a price per contract or an implied vol (
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketOptionQuoteRequest = CreateVaultMarketOptionQuoteRequest(contractId: "contractId_example", side: "side_example", quantity: 123, quoteMode: "quoteMode_example", priceCents: 123, iv: 123, subaccountId: "subaccountId_example") // CreateVaultMarketOptionQuoteRequest | 
 
 // Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
-VaultMarketsAPI.createVaultMarketOptionQuote() { (response, error) in
+VaultMarketsAPI.createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest: createVaultMarketOptionQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5749,7 +5796,10 @@ VaultMarketsAPI.createVaultMarketOptionQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionQuoteRequest** | **CreateVaultMarketOptionQuoteRequest** |  | 
 
 ### Return type
 
@@ -5761,7 +5811,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6004,7 +6054,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketOptionRoll**
 ```swift
-    open class func createVaultMarketOptionRoll(completion: @escaping (_ data: CreateVaultMarketOptionRollResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketOptionRoll(createVaultMarketOptionRollRequest: CreateVaultMarketOptionRollRequest, completion: @escaping (_ data: CreateVaultMarketOptionRollResponse?, _ error: Error?) -> Void)
 ```
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
@@ -6014,9 +6064,10 @@ Roll a position to another contract as one strategy order at one net price (+ yo
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketOptionRollRequest = CreateVaultMarketOptionRollRequest(fromContractId: "fromContractId_example", toContractId: "toContractId_example", limitNetCents: 123, quantity: 123, tif: "tif_example", expiresAt: "expiresAt_example", subaccountId: "subaccountId_example", practice: false) // CreateVaultMarketOptionRollRequest | 
 
 // Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
-VaultMarketsAPI.createVaultMarketOptionRoll() { (response, error) in
+VaultMarketsAPI.createVaultMarketOptionRoll(createVaultMarketOptionRollRequest: createVaultMarketOptionRollRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6029,7 +6080,10 @@ VaultMarketsAPI.createVaultMarketOptionRoll() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionRollRequest** | **CreateVaultMarketOptionRollRequest** |  | 
 
 ### Return type
 
@@ -6041,7 +6095,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6188,7 +6242,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketP2pLoanRefiAuction**
 ```swift
-    open class func createVaultMarketP2pLoanRefiAuction(id: String, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketP2pLoanRefiAuction(id: String, createVaultMarketP2pLoanRefiAuctionRequest: CreateVaultMarketP2pLoanRefiAuctionRequest? = nil, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
 ```
 
 Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
@@ -6199,9 +6253,10 @@ Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-7
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketP2pLoanRefiAuctionRequest = CreateVaultMarketP2pLoanRefiAuctionRequest(startAprBps: 123, hours: 123) // CreateVaultMarketP2pLoanRefiAuctionRequest |  (optional)
 
 // Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
-VaultMarketsAPI.createVaultMarketP2pLoanRefiAuction(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketP2pLoanRefiAuction(id: id, createVaultMarketP2pLoanRefiAuctionRequest: createVaultMarketP2pLoanRefiAuctionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6218,6 +6273,7 @@ VaultMarketsAPI.createVaultMarketP2pLoanRefiAuction(id: id) { (response, error) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketP2pLoanRefiAuctionRequest** | **CreateVaultMarketP2pLoanRefiAuctionRequest** |  | [optional] 
 
 ### Return type
 
@@ -6229,7 +6285,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6284,7 +6340,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketP2pLoanRefinance**
 ```swift
-    open class func createVaultMarketP2pLoanRefinance(id: String, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketP2pLoanRefinance(id: String, createVaultMarketP2pLoanRefinanceRequest: CreateVaultMarketP2pLoanRefinanceRequest? = nil, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
 ```
 
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
@@ -6295,9 +6351,10 @@ Take over a loan in a refinancing auction (a lender call or a borrower search fo
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketP2pLoanRefinanceRequest = CreateVaultMarketP2pLoanRefinanceRequest(requestId: "requestId_example", maxPayoffCents: 123) // CreateVaultMarketP2pLoanRefinanceRequest |  (optional)
 
 // Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
-VaultMarketsAPI.createVaultMarketP2pLoanRefinance(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketP2pLoanRefinance(id: id, createVaultMarketP2pLoanRefinanceRequest: createVaultMarketP2pLoanRefinanceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6314,6 +6371,7 @@ VaultMarketsAPI.createVaultMarketP2pLoanRefinance(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketP2pLoanRefinanceRequest** | **CreateVaultMarketP2pLoanRefinanceRequest** |  | [optional] 
 
 ### Return type
 
@@ -6325,14 +6383,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pLoanRepay**
 ```swift
-    open class func createVaultMarketP2pLoanRepay(id: String, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketP2pLoanRepay(id: String, createVaultMarketP2pLoanRepayRequest: CreateVaultMarketP2pLoanRepayRequest? = nil, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
 ```
 
 Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
@@ -6343,9 +6401,10 @@ Borrower: repay from your custodian account to the lender. Without `amountCents`
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketP2pLoanRepayRequest = CreateVaultMarketP2pLoanRepayRequest(requestId: "requestId_example", amountCents: 123) // CreateVaultMarketP2pLoanRepayRequest |  (optional)
 
 // Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
-VaultMarketsAPI.createVaultMarketP2pLoanRepay(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketP2pLoanRepay(id: id, createVaultMarketP2pLoanRepayRequest: createVaultMarketP2pLoanRepayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6362,6 +6421,7 @@ VaultMarketsAPI.createVaultMarketP2pLoanRepay(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketP2pLoanRepayRequest** | **CreateVaultMarketP2pLoanRepayRequest** |  | [optional] 
 
 ### Return type
 
@@ -6373,14 +6433,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pOffer**
 ```swift
-    open class func createVaultMarketP2pOffer(completion: @escaping (_ data: ListVaultMarketP2pOffersItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest: CreateVaultMarketP2pOfferRequest, completion: @escaping (_ data: ListVaultMarketP2pOffersItem?, _ error: Error?) -> Void)
 ```
 
 Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
@@ -6390,9 +6450,10 @@ Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bo
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketP2pOfferRequest = CreateVaultMarketP2pOfferRequest(principalCents: 123, aprBps: 123, bookKey: "bookKey_example", vaultItemId: "vaultItemId_example", maxLoans: 123, expiresInDays: 123, note: "note_example") // CreateVaultMarketP2pOfferRequest | 
 
 // Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
-VaultMarketsAPI.createVaultMarketP2pOffer() { (response, error) in
+VaultMarketsAPI.createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest: createVaultMarketP2pOfferRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6405,7 +6466,10 @@ VaultMarketsAPI.createVaultMarketP2pOffer() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketP2pOfferRequest** | **CreateVaultMarketP2pOfferRequest** |  | 
 
 ### Return type
 
@@ -6417,7 +6481,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6472,7 +6536,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketP2pOfferTake**
 ```swift
-    open class func createVaultMarketP2pOfferTake(id: String, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketP2pOfferTake(id: String, createVaultMarketP2pOfferTakeRequest: CreateVaultMarketP2pOfferTakeRequest, completion: @escaping (_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)
 ```
 
 Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
@@ -6483,9 +6547,10 @@ Borrow: take an offer against one of your stored vault units (`vaultItemId`). Th
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketP2pOfferTakeRequest = CreateVaultMarketP2pOfferTakeRequest(vaultItemId: "vaultItemId_example", requestId: "requestId_example") // CreateVaultMarketP2pOfferTakeRequest | 
 
 // Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
-VaultMarketsAPI.createVaultMarketP2pOfferTake(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketP2pOfferTake(id: id, createVaultMarketP2pOfferTakeRequest: createVaultMarketP2pOfferTakeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6502,6 +6567,7 @@ VaultMarketsAPI.createVaultMarketP2pOfferTake(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketP2pOfferTakeRequest** | **CreateVaultMarketP2pOfferTakeRequest** |  | 
 
 ### Return type
 
@@ -6513,7 +6579,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6880,7 +6946,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketPortfolioMarginEnroll**
 ```swift
-    open class func createVaultMarketPortfolioMarginEnroll(completion: @escaping (_ data: CreateVaultMarketPortfolioMarginEnrollResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest, completion: @escaping (_ data: CreateVaultMarketPortfolioMarginEnrollResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
@@ -6890,9 +6956,10 @@ Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketPortfolioMarginLeaveRequest = CreateVaultMarketPortfolioMarginLeaveRequest(subaccountId: "subaccountId_example") // CreateVaultMarketPortfolioMarginLeaveRequest | 
 
 // Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
-VaultMarketsAPI.createVaultMarketPortfolioMarginEnroll() { (response, error) in
+VaultMarketsAPI.createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest: createVaultMarketPortfolioMarginLeaveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6905,7 +6972,10 @@ VaultMarketsAPI.createVaultMarketPortfolioMarginEnroll() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest** |  | 
 
 ### Return type
 
@@ -6917,14 +6987,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketPortfolioMarginLeave**
 ```swift
-    open class func createVaultMarketPortfolioMarginLeave(completion: @escaping (_ data: CreateVaultMarketPortfolioMarginLeaveResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest, completion: @escaping (_ data: CreateVaultMarketPortfolioMarginLeaveResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
@@ -6934,9 +7004,10 @@ Admin: take a firm sub-account off portfolio margin. Each position is then held 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketPortfolioMarginLeaveRequest = CreateVaultMarketPortfolioMarginLeaveRequest(subaccountId: "subaccountId_example") // CreateVaultMarketPortfolioMarginLeaveRequest | 
 
 // Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
-VaultMarketsAPI.createVaultMarketPortfolioMarginLeave() { (response, error) in
+VaultMarketsAPI.createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest: createVaultMarketPortfolioMarginLeaveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6949,7 +7020,10 @@ VaultMarketsAPI.createVaultMarketPortfolioMarginLeave() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest** |  | 
 
 ### Return type
 
@@ -6961,7 +7035,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8696,7 +8770,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketProOrder**
 ```swift
-    open class func createVaultMarketProOrder(completion: @escaping (_ data: CreateVaultMarketProOrderResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketProOrder(createVaultMarketProOrderRequest: CreateVaultMarketProOrderRequest, completion: @escaping (_ data: CreateVaultMarketProOrderResponse?, _ error: Error?) -> Void)
 ```
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
@@ -8706,9 +8780,10 @@ Place an order on a vault book: limit, market (protected, IOC), stop or stop-lim
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketProOrderRequest = CreateVaultMarketProOrderRequest(bookKey: "bookKey_example", side: "side_example", quantity: 123, type: "type_example", tif: "tif_example", limitCents: 123, stopCents: 123, postOnly: false, displayQuantity: 123, expiresAt: "expiresAt_example", algo: "algo_example", algoEndsAt: "algoEndsAt_example", funding: "funding_example", stripePaymentMethodId: "stripePaymentMethodId_example", clientOrderId: "clientOrderId_example", subaccountId: "subaccountId_example") // CreateVaultMarketProOrderRequest | 
 
 // Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
-VaultMarketsAPI.createVaultMarketProOrder() { (response, error) in
+VaultMarketsAPI.createVaultMarketProOrder(createVaultMarketProOrderRequest: createVaultMarketProOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -8721,7 +8796,10 @@ VaultMarketsAPI.createVaultMarketProOrder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderRequest** | **CreateVaultMarketProOrderRequest** |  | 
 
 ### Return type
 
@@ -8733,7 +8811,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8788,7 +8866,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketProOrderCancelAll**
 ```swift
-    open class func createVaultMarketProOrderCancelAll(completion: @escaping (_ data: CreateVaultMarketProOrderCancelAllResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest: CreateVaultMarketProOrderCancelAllRequest? = nil, completion: @escaping (_ data: CreateVaultMarketProOrderCancelAllResponse?, _ error: Error?) -> Void)
 ```
 
 Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
@@ -8798,9 +8876,10 @@ Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketProOrderCancelAllRequest = CreateVaultMarketProOrderCancelAllRequest(bookKey: "bookKey_example") // CreateVaultMarketProOrderCancelAllRequest |  (optional)
 
 // Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
-VaultMarketsAPI.createVaultMarketProOrderCancelAll() { (response, error) in
+VaultMarketsAPI.createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest: createVaultMarketProOrderCancelAllRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -8813,7 +8892,10 @@ VaultMarketsAPI.createVaultMarketProOrderCancelAll() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderCancelAllRequest** | **CreateVaultMarketProOrderCancelAllRequest** |  | [optional] 
 
 ### Return type
 
@@ -8825,7 +8907,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9480,7 +9562,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketShareAutoInvest**
 ```swift
-    open class func createVaultMarketShareAutoInvest(completion: @escaping (_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest: CreateVaultMarketShareAutoInvestRequest, completion: @escaping (_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)
 ```
 
 Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
@@ -9490,9 +9572,10 @@ Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `series
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketShareAutoInvestRequest = CreateVaultMarketShareAutoInvestRequest(amountCents: 123, every: "every_example", seriesIds: ["seriesIds_example"], targets: [SeriesIdWeightBps(seriesId: "seriesId_example", weightBps: 123)], basketId: "TODO", maxPremiumBps: 123, rebalance: false, practice: false, startAt: "TODO", requestId: "TODO") // CreateVaultMarketShareAutoInvestRequest | 
 
 // Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
-VaultMarketsAPI.createVaultMarketShareAutoInvest() { (response, error) in
+VaultMarketsAPI.createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest: createVaultMarketShareAutoInvestRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -9505,7 +9588,10 @@ VaultMarketsAPI.createVaultMarketShareAutoInvest() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareAutoInvestRequest** | **CreateVaultMarketShareAutoInvestRequest** |  | 
 
 ### Return type
 
@@ -9517,7 +9603,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9572,7 +9658,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketShareAutoInvestUpdate**
 ```swift
-    open class func createVaultMarketShareAutoInvestUpdate(id: String, completion: @escaping (_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareAutoInvestUpdate(id: String, createVaultMarketShareAutoInvestUpdateRequest: CreateVaultMarketShareAutoInvestUpdateRequest, completion: @escaping (_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)
 ```
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
@@ -9583,9 +9669,10 @@ Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `s
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareAutoInvestUpdateRequest = CreateVaultMarketShareAutoInvestUpdateRequest(amountCents: 123, every: "every_example", seriesIds: ["seriesIds_example"], targets: [SeriesIdWeightBps(seriesId: "seriesId_example", weightBps: 123)], maxPremiumBps: 123, rebalance: false, status: "status_example") // CreateVaultMarketShareAutoInvestUpdateRequest | 
 
 // Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
-VaultMarketsAPI.createVaultMarketShareAutoInvestUpdate(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareAutoInvestUpdate(id: id, createVaultMarketShareAutoInvestUpdateRequest: createVaultMarketShareAutoInvestUpdateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -9602,6 +9689,7 @@ VaultMarketsAPI.createVaultMarketShareAutoInvestUpdate(id: id) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareAutoInvestUpdateRequest** | **CreateVaultMarketShareAutoInvestUpdateRequest** |  | 
 
 ### Return type
 
@@ -9613,14 +9701,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareBasketBuy**
 ```swift
-    open class func createVaultMarketShareBasketBuy(id: String, completion: @escaping (_ data: CreateVaultMarketShareBasketBuyResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareBasketBuy(id: String, createVaultMarketShareBasketBuyRequest: CreateVaultMarketShareBasketBuyRequest, completion: @escaping (_ data: CreateVaultMarketShareBasketBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
@@ -9631,9 +9719,10 @@ Buy a basket once: `amountCents` split by its live weights into whole shares of 
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareBasketBuyRequest = CreateVaultMarketShareBasketBuyRequest(amountCents: 123, practice: false, maxPremiumBps: 123, requestId: "TODO") // CreateVaultMarketShareBasketBuyRequest | 
 
 // Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
-VaultMarketsAPI.createVaultMarketShareBasketBuy(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareBasketBuy(id: id, createVaultMarketShareBasketBuyRequest: createVaultMarketShareBasketBuyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -9650,6 +9739,7 @@ VaultMarketsAPI.createVaultMarketShareBasketBuy(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareBasketBuyRequest** | **CreateVaultMarketShareBasketBuyRequest** |  | 
 
 ### Return type
 
@@ -9661,7 +9751,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9716,7 +9806,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketShareBuyoutVote**
 ```swift
-    open class func createVaultMarketShareBuyoutVote(id: String, completion: @escaping (_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareBuyoutVote(id: String, createVaultMarketShareBuyoutVoteRequest: CreateVaultMarketShareBuyoutVoteRequest, completion: @escaping (_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)
 ```
 
 Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
@@ -9727,9 +9817,10 @@ Vote `yes` or `no` on a buyout with the shares you held when the vote opened. Yo
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareBuyoutVoteRequest = CreateVaultMarketShareBuyoutVoteRequest(choice: "choice_example") // CreateVaultMarketShareBuyoutVoteRequest | 
 
 // Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
-VaultMarketsAPI.createVaultMarketShareBuyoutVote(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareBuyoutVote(id: id, createVaultMarketShareBuyoutVoteRequest: createVaultMarketShareBuyoutVoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -9746,6 +9837,7 @@ VaultMarketsAPI.createVaultMarketShareBuyoutVote(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareBuyoutVoteRequest** | **CreateVaultMarketShareBuyoutVoteRequest** |  | 
 
 ### Return type
 
@@ -9757,7 +9849,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -10000,7 +10092,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketShareInvestor**
 ```swift
-    open class func createVaultMarketShareInvestor(completion: @escaping (_ data: GetVaultMarketShareInvestorResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest: CreateVaultMarketShareInvestorRequest, completion: @escaping (_ data: GetVaultMarketShareInvestorResponse?, _ error: Error?) -> Void)
 ```
 
 Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
@@ -10010,9 +10102,10 @@ Open or update your investor account at the venue: accept the current investor t
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketShareInvestorRequest = CreateVaultMarketShareInvestorRequest(acceptTerms: "acceptTerms_example", accredited: false, annualIncomeCents: 123, netWorthCents: 123) // CreateVaultMarketShareInvestorRequest | 
 
 // Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
-VaultMarketsAPI.createVaultMarketShareInvestor() { (response, error) in
+VaultMarketsAPI.createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest: createVaultMarketShareInvestorRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10025,7 +10118,10 @@ VaultMarketsAPI.createVaultMarketShareInvestor() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareInvestorRequest** | **CreateVaultMarketShareInvestorRequest** |  | 
 
 ### Return type
 
@@ -10037,7 +10133,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -10184,7 +10280,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketSharePaperSeryOrder**
 ```swift
-    open class func createVaultMarketSharePaperSeryOrder(id: String, completion: @escaping (_ data: CreateVaultMarketSharePaperSeryOrderResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketSharePaperSeryOrder(id: String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest, completion: @escaping (_ data: CreateVaultMarketSharePaperSeryOrderResponse?, _ error: Error?) -> Void)
 ```
 
 Place a practice order (play money) with the same rules as the real share book.
@@ -10195,9 +10291,10 @@ Place a practice order (play money) with the same rules as the real share book.
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryOrderRequest = CreateVaultMarketShareSeryOrderRequest(side: "side_example", type: "type_example", tif: "tif_example", shares: 123, amountCents: 123, limitCents: 123, expiresAt: "TODO", postOnly: false, requestId: "TODO", jointVaultId: "TODO") // CreateVaultMarketShareSeryOrderRequest | 
 
 // Place a practice order (play money) with the same rules as the real share book.
-VaultMarketsAPI.createVaultMarketSharePaperSeryOrder(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketSharePaperSeryOrder(id: id, createVaultMarketShareSeryOrderRequest: createVaultMarketShareSeryOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10214,6 +10311,7 @@ VaultMarketsAPI.createVaultMarketSharePaperSeryOrder(id: id) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest** |  | 
 
 ### Return type
 
@@ -10225,14 +10323,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSharePaperSerySubscribe**
 ```swift
-    open class func createVaultMarketSharePaperSerySubscribe(id: String, completion: @escaping (_ data: GetVaultMarketSharePaperResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketSharePaperSerySubscribe(id: String, createVaultMarketSharePaperSerySubscribeRequest: CreateVaultMarketSharePaperSerySubscribeRequest, completion: @escaping (_ data: GetVaultMarketSharePaperResponse?, _ error: Error?) -> Void)
 ```
 
 Subscribe with play money to a practice series’ offering.
@@ -10243,9 +10341,10 @@ Subscribe with play money to a practice series’ offering.
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketSharePaperSerySubscribeRequest = CreateVaultMarketSharePaperSerySubscribeRequest(shares: 123) // CreateVaultMarketSharePaperSerySubscribeRequest | 
 
 // Subscribe with play money to a practice series’ offering.
-VaultMarketsAPI.createVaultMarketSharePaperSerySubscribe(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketSharePaperSerySubscribe(id: id, createVaultMarketSharePaperSerySubscribeRequest: createVaultMarketSharePaperSerySubscribeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10262,6 +10361,7 @@ VaultMarketsAPI.createVaultMarketSharePaperSerySubscribe(id: id) { (response, er
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketSharePaperSerySubscribeRequest** | **CreateVaultMarketSharePaperSerySubscribeRequest** |  | 
 
 ### Return type
 
@@ -10273,14 +10373,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareRoomHide**
 ```swift
-    open class func createVaultMarketShareRoomHide(id: String, completion: @escaping (_ data: CreateVaultMarketShareRoomHideResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareRoomHide(id: String, reasonRequest: ReasonRequest, completion: @escaping (_ data: CreateVaultMarketShareRoomHideResponse?, _ error: Error?) -> Void)
 ```
 
 Take down one of your own holder-room posts (`reason`).
@@ -10291,9 +10391,10 @@ Take down one of your own holder-room posts (`reason`).
 import Crossly
 
 let id = "id_example" // String | 
+let reasonRequest = ReasonRequest(reason: "reason_example") // ReasonRequest | 
 
 // Take down one of your own holder-room posts (`reason`).
-VaultMarketsAPI.createVaultMarketShareRoomHide(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareRoomHide(id: id, reasonRequest: reasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10310,6 +10411,7 @@ VaultMarketsAPI.createVaultMarketShareRoomHide(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -10321,14 +10423,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSery**
 ```swift
-    open class func createVaultMarketShareSery(completion: @escaping (_ data: ListVaultMarketShareSeriesItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSery(createVaultMarketShareSeryRequest: CreateVaultMarketShareSeryRequest, completion: @escaping (_ data: ListVaultMarketShareSeriesItem?, _ error: Error?) -> Void)
 ```
 
 Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
@@ -10338,9 +10440,10 @@ Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `re
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketShareSeryRequest = CreateVaultMarketShareSeryRequest(vaultItemId: "vaultItemId_example", retainedShares: 123, minRaiseShares: 123, days: 123, reserveCents: 123, requestId: "TODO") // CreateVaultMarketShareSeryRequest | 
 
 // Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
-VaultMarketsAPI.createVaultMarketShareSery() { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSery(createVaultMarketShareSeryRequest: createVaultMarketShareSeryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10353,7 +10456,10 @@ VaultMarketsAPI.createVaultMarketShareSery() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareSeryRequest** | **CreateVaultMarketShareSeryRequest** |  | 
 
 ### Return type
 
@@ -10365,14 +10471,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryBuyout**
 ```swift
-    open class func createVaultMarketShareSeryBuyout(id: String, completion: @escaping (_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryBuyout(id: String, createVaultMarketShareSeryBuyoutRequest: CreateVaultMarketShareSeryBuyoutRequest, completion: @escaping (_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)
 ```
 
 Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
@@ -10383,9 +10489,10 @@ Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escr
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryBuyoutRequest = CreateVaultMarketShareSeryBuyoutRequest(offerCents: 123, requestId: "TODO") // CreateVaultMarketShareSeryBuyoutRequest | 
 
 // Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
-VaultMarketsAPI.createVaultMarketShareSeryBuyout(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryBuyout(id: id, createVaultMarketShareSeryBuyoutRequest: createVaultMarketShareSeryBuyoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10402,6 +10509,7 @@ VaultMarketsAPI.createVaultMarketShareSeryBuyout(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryBuyoutRequest** | **CreateVaultMarketShareSeryBuyoutRequest** |  | 
 
 ### Return type
 
@@ -10413,14 +10521,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryGift**
 ```swift
-    open class func createVaultMarketShareSeryGift(id: String, completion: @escaping (_ data: ListVaultMarketShareGiftsItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryGift(id: String, createVaultMarketShareSeryGiftRequest: CreateVaultMarketShareSeryGiftRequest, completion: @escaping (_ data: ListVaultMarketShareGiftsItem?, _ error: Error?) -> Void)
 ```
 
 Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
@@ -10431,9 +10539,10 @@ Give whole `shares` of a series to someone (`to`: their @handle, email or user i
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryGiftRequest = CreateVaultMarketShareSeryGiftRequest(to: "to_example", shares: 123, message: "message_example", requestId: "TODO") // CreateVaultMarketShareSeryGiftRequest | 
 
 // Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
-VaultMarketsAPI.createVaultMarketShareSeryGift(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryGift(id: id, createVaultMarketShareSeryGiftRequest: createVaultMarketShareSeryGiftRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10450,6 +10559,7 @@ VaultMarketsAPI.createVaultMarketShareSeryGift(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryGiftRequest** | **CreateVaultMarketShareSeryGiftRequest** |  | 
 
 ### Return type
 
@@ -10461,14 +10571,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryOrder**
 ```swift
-    open class func createVaultMarketShareSeryOrder(id: String, completion: @escaping (_ data: ListVaultMarketShareOrdersItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryOrder(id: String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest, completion: @escaping (_ data: ListVaultMarketShareOrdersItem?, _ error: Error?) -> Void)
 ```
 
 Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
@@ -10479,9 +10589,10 @@ Place an order on a series’ share book: `side`, `type` limit or market (immedi
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryOrderRequest = CreateVaultMarketShareSeryOrderRequest(side: "side_example", type: "type_example", tif: "tif_example", shares: 123, amountCents: 123, limitCents: 123, expiresAt: "TODO", postOnly: false, requestId: "TODO", jointVaultId: "TODO") // CreateVaultMarketShareSeryOrderRequest | 
 
 // Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
-VaultMarketsAPI.createVaultMarketShareSeryOrder(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryOrder(id: id, createVaultMarketShareSeryOrderRequest: createVaultMarketShareSeryOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10498,6 +10609,7 @@ VaultMarketsAPI.createVaultMarketShareSeryOrder(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest** |  | 
 
 ### Return type
 
@@ -10509,14 +10621,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryRecombine**
 ```swift
-    open class func createVaultMarketShareSeryRecombine(id: String, completion: @escaping (_ data: CreateVaultMarketShareSeryRecombineResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryRecombine(id: String, createVaultMarketShareSeryRecombineRequest: CreateVaultMarketShareSeryRecombineRequest? = nil, completion: @escaping (_ data: CreateVaultMarketShareSeryRecombineResponse?, _ error: Error?) -> Void)
 ```
 
 You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
@@ -10527,9 +10639,10 @@ You hold every share: take the item back whole. With `withdraw`, it ships home a
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryRecombineRequest = CreateVaultMarketShareSeryRecombineRequest(withdraw: CreateVaultMarketShareSeryRecombineRequestWithdraw(speed: "speed_example")) // CreateVaultMarketShareSeryRecombineRequest |  (optional)
 
 // You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
-VaultMarketsAPI.createVaultMarketShareSeryRecombine(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryRecombine(id: id, createVaultMarketShareSeryRecombineRequest: createVaultMarketShareSeryRecombineRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10546,6 +10659,7 @@ VaultMarketsAPI.createVaultMarketShareSeryRecombine(id: id) { (response, error) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryRecombineRequest** | **CreateVaultMarketShareSeryRecombineRequest** |  | [optional] 
 
 ### Return type
 
@@ -10557,14 +10671,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryRoom**
 ```swift
-    open class func createVaultMarketShareSeryRoom(id: String, completion: @escaping (_ data: CreateVaultMarketShareSeryRoomResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryRoom(id: String, bodyRequest: BodyRequest, completion: @escaping (_ data: CreateVaultMarketShareSeryRoomResponse?, _ error: Error?) -> Void)
 ```
 
 Post in the holder room (shareholders only), up to 1,000 characters.
@@ -10575,9 +10689,10 @@ Post in the holder room (shareholders only), up to 1,000 characters.
 import Crossly
 
 let id = "id_example" // String | 
+let bodyRequest = BodyRequest(body: "body_example") // BodyRequest | 
 
 // Post in the holder room (shareholders only), up to 1,000 characters.
-VaultMarketsAPI.createVaultMarketShareSeryRoom(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryRoom(id: id, bodyRequest: bodyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10594,6 +10709,7 @@ VaultMarketsAPI.createVaultMarketShareSeryRoom(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **bodyRequest** | **BodyRequest** |  | 
 
 ### Return type
 
@@ -10605,14 +10721,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSerySubscribe**
 ```swift
-    open class func createVaultMarketShareSerySubscribe(id: String, completion: @escaping (_ data: ListVaultMarketShareSubscriptionsItem?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSerySubscribe(id: String, createVaultMarketShareSerySubscribeRequest: CreateVaultMarketShareSerySubscribeRequest, completion: @escaping (_ data: ListVaultMarketShareSubscriptionsItem?, _ error: Error?) -> Void)
 ```
 
 Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
@@ -10623,9 +10739,10 @@ Subscribe for whole `shares` in an open offering at its fixed price. The money g
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSerySubscribeRequest = CreateVaultMarketShareSerySubscribeRequest(shares: 123, requestId: "TODO", jointVaultId: "TODO") // CreateVaultMarketShareSerySubscribeRequest | 
 
 // Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
-VaultMarketsAPI.createVaultMarketShareSerySubscribe(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSerySubscribe(id: id, createVaultMarketShareSerySubscribeRequest: createVaultMarketShareSerySubscribeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10642,6 +10759,7 @@ VaultMarketsAPI.createVaultMarketShareSerySubscribe(id: id) { (response, error) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSerySubscribeRequest** | **CreateVaultMarketShareSerySubscribeRequest** |  | 
 
 ### Return type
 
@@ -10653,14 +10771,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryUnwatch**
 ```swift
-    open class func createVaultMarketShareSeryUnwatch(id: String, completion: @escaping (_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryUnwatch(id: String, createVaultMarketShareSeryUnwatchRequest: CreateVaultMarketShareSeryUnwatchRequest? = nil, completion: @escaping (_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)
 ```
 
 Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
@@ -10671,9 +10789,10 @@ Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitl
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryUnwatchRequest = CreateVaultMarketShareSeryUnwatchRequest(kind: "kind_example") // CreateVaultMarketShareSeryUnwatchRequest |  (optional)
 
 // Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
-VaultMarketsAPI.createVaultMarketShareSeryUnwatch(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryUnwatch(id: id, createVaultMarketShareSeryUnwatchRequest: createVaultMarketShareSeryUnwatchRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10690,6 +10809,7 @@ VaultMarketsAPI.createVaultMarketShareSeryUnwatch(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryUnwatchRequest** | **CreateVaultMarketShareSeryUnwatchRequest** |  | [optional] 
 
 ### Return type
 
@@ -10701,14 +10821,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryUpdate**
 ```swift
-    open class func createVaultMarketShareSeryUpdate(id: String, completion: @escaping (_ data: IdResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryUpdate(id: String, createVaultMarketShareSeryUpdateRequest: CreateVaultMarketShareSeryUpdateRequest, completion: @escaping (_ data: IdResponse?, _ error: Error?) -> Void)
 ```
 
 Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
@@ -10719,9 +10839,10 @@ Post an update on your own item’s series (you are its originator): `kind` stor
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryUpdateRequest = CreateVaultMarketShareSeryUpdateRequest(kind: "kind_example", title: "title_example", body: "body_example", mediaUrl: "TODO", holdersOnly: false) // CreateVaultMarketShareSeryUpdateRequest | 
 
 // Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
-VaultMarketsAPI.createVaultMarketShareSeryUpdate(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryUpdate(id: id, createVaultMarketShareSeryUpdateRequest: createVaultMarketShareSeryUpdateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10738,6 +10859,7 @@ VaultMarketsAPI.createVaultMarketShareSeryUpdate(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryUpdateRequest** | **CreateVaultMarketShareSeryUpdateRequest** |  | 
 
 ### Return type
 
@@ -10749,14 +10871,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryWatch**
 ```swift
-    open class func createVaultMarketShareSeryWatch(id: String, completion: @escaping (_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareSeryWatch(id: String, createVaultMarketShareSeryWatchRequest: CreateVaultMarketShareSeryWatchRequest, completion: @escaping (_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)
 ```
 
 Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
@@ -10767,9 +10889,10 @@ Ask to be told about a drop (`kind` notify: when your early access opens and whe
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareSeryWatchRequest = CreateVaultMarketShareSeryWatchRequest(kind: "kind_example", shares: 123) // CreateVaultMarketShareSeryWatchRequest | 
 
 // Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
-VaultMarketsAPI.createVaultMarketShareSeryWatch(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareSeryWatch(id: id, createVaultMarketShareSeryWatchRequest: createVaultMarketShareSeryWatchRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10786,6 +10909,7 @@ VaultMarketsAPI.createVaultMarketShareSeryWatch(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareSeryWatchRequest** | **CreateVaultMarketShareSeryWatchRequest** |  | 
 
 ### Return type
 
@@ -10797,7 +10921,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -10900,7 +11024,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketShareViewingBook**
 ```swift
-    open class func createVaultMarketShareViewingBook(id: String, completion: @escaping (_ data: CreateVaultMarketShareViewingBookResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketShareViewingBook(id: String, createVaultMarketShareViewingBookRequest: CreateVaultMarketShareViewingBookRequest? = nil, completion: @escaping (_ data: CreateVaultMarketShareViewingBookResponse?, _ error: Error?) -> Void)
 ```
 
 Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
@@ -10911,9 +11035,10 @@ Book a place on a viewing day (shareholders only), with up to the day’s `guest
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketShareViewingBookRequest = CreateVaultMarketShareViewingBookRequest(guests: 123) // CreateVaultMarketShareViewingBookRequest |  (optional)
 
 // Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
-VaultMarketsAPI.createVaultMarketShareViewingBook(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketShareViewingBook(id: id, createVaultMarketShareViewingBookRequest: createVaultMarketShareViewingBookRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -10930,6 +11055,7 @@ VaultMarketsAPI.createVaultMarketShareViewingBook(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketShareViewingBookRequest** | **CreateVaultMarketShareViewingBookRequest** |  | [optional] 
 
 ### Return type
 
@@ -10941,7 +11067,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -11040,7 +11166,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketSupplyBatchLabel**
 ```swift
-    open class func createVaultMarketSupplyBatchLabel(id: String, completion: @escaping (_ data: GetVaultMarketSupplyBatchResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketSupplyBatchLabel(id: String, createVaultMarketSupplyBatchLabelRequest: CreateVaultMarketSupplyBatchLabelRequest? = nil, completion: @escaping (_ data: GetVaultMarketSupplyBatchResponse?, _ error: Error?) -> Void)
 ```
 
 Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
@@ -11051,9 +11177,10 @@ Buy a box's prepaid label again after it failed (for example once a ship-from ad
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketSupplyBatchLabelRequest = CreateVaultMarketSupplyBatchLabelRequest(parcel: CreateVaultMarketSupplyBatchLabelRequestParcel(lengthIn: 123, widthIn: 123, heightIn: 123, weightOz: 123)) // CreateVaultMarketSupplyBatchLabelRequest |  (optional)
 
 // Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
-VaultMarketsAPI.createVaultMarketSupplyBatchLabel(id: id) { (response, error) in
+VaultMarketsAPI.createVaultMarketSupplyBatchLabel(id: id, createVaultMarketSupplyBatchLabelRequest: createVaultMarketSupplyBatchLabelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11070,6 +11197,7 @@ VaultMarketsAPI.createVaultMarketSupplyBatchLabel(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketSupplyBatchLabelRequest** | **CreateVaultMarketSupplyBatchLabelRequest** |  | [optional] 
 
 ### Return type
 
@@ -11081,7 +11209,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -11136,7 +11264,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketSupplySend**
 ```swift
-    open class func createVaultMarketSupplySend(completion: @escaping (_ data: CreateVaultMarketSupplySendResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketSupplySend(createVaultMarketSupplySendRequest: CreateVaultMarketSupplySendRequest, completion: @escaping (_ data: CreateVaultMarketSupplySendResponse?, _ error: Error?) -> Void)
 ```
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
@@ -11146,9 +11274,10 @@ Send inventory items matched to a catalogue variant to the vault as one box: eac
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketSupplySendRequest = CreateVaultMarketSupplySendRequest(items: [CreateVaultMarketSupplySendRequestItems(inventoryItemId: "inventoryItemId_example", condition: "condition_example", gradeKey: "gradeKey_example")], autoListBps: 123, lendWhenIdle: false, parcel: CreateVaultMarketSupplyBatchLabelRequestParcel(lengthIn: 123, widthIn: 123, heightIn: 123, weightOz: 123)) // CreateVaultMarketSupplySendRequest | 
 
 // Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
-VaultMarketsAPI.createVaultMarketSupplySend() { (response, error) in
+VaultMarketsAPI.createVaultMarketSupplySend(createVaultMarketSupplySendRequest: createVaultMarketSupplySendRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11161,7 +11290,10 @@ VaultMarketsAPI.createVaultMarketSupplySend() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendRequest** | **CreateVaultMarketSupplySendRequest** |  | 
 
 ### Return type
 
@@ -11173,14 +11305,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSupplySendIn**
 ```swift
-    open class func createVaultMarketSupplySendIn(completion: @escaping (_ data: CreateVaultMarketSupplySendInResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest: CreateVaultMarketSupplySendInRequest, completion: @escaping (_ data: CreateVaultMarketSupplySendInResponse?, _ error: Error?) -> Void)
 ```
 
 Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
@@ -11190,9 +11322,10 @@ Send inventory items to the vault: `method: label` (one box on a prepaid label) 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketSupplySendInRequest = CreateVaultMarketSupplySendInRequest(items: [CreateVaultMarketSupplySendInRequestItems(inventoryItemId: "inventoryItemId_example", declaredValueCents: 123)], method: "method_example", partnerId: "partnerId_example", insured: false, parcel: CreateVaultMarketSupplyBatchLabelRequestParcel(lengthIn: 123, widthIn: 123, heightIn: 123, weightOz: 123)) // CreateVaultMarketSupplySendInRequest | 
 
 // Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
-VaultMarketsAPI.createVaultMarketSupplySendIn() { (response, error) in
+VaultMarketsAPI.createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest: createVaultMarketSupplySendInRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11205,7 +11338,10 @@ VaultMarketsAPI.createVaultMarketSupplySendIn() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendInRequest** | **CreateVaultMarketSupplySendInRequest** |  | 
 
 ### Return type
 
@@ -11217,7 +11353,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -11644,7 +11780,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketValuationStatement**
 ```swift
-    open class func createVaultMarketValuationStatement(completion: @escaping (_ data: CreateVaultMarketValuationStatementResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest: CreateVaultMarketValuationStatementRequest, completion: @escaping (_ data: CreateVaultMarketValuationStatementResponse?, _ error: Error?) -> Void)
 ```
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
@@ -11654,9 +11790,10 @@ Issue an insurance or appraisal statement for a day: frozen with the sha256 of i
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketValuationStatementRequest = CreateVaultMarketValuationStatementRequest(purpose: "purpose_example", asOf: "TODO", subaccountId: "TODO", preparedFor: "TODO", policyRef: "TODO") // CreateVaultMarketValuationStatementRequest | 
 
 // Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
-VaultMarketsAPI.createVaultMarketValuationStatement() { (response, error) in
+VaultMarketsAPI.createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest: createVaultMarketValuationStatementRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11669,7 +11806,10 @@ VaultMarketsAPI.createVaultMarketValuationStatement() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketValuationStatementRequest** | **CreateVaultMarketValuationStatementRequest** |  | 
 
 ### Return type
 
@@ -11681,7 +11821,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -11732,7 +11872,7 @@ This endpoint does not need any parameter.
 
 # **createVaultMarketWidgetToken**
 ```swift
-    open class func createVaultMarketWidgetToken(completion: @escaping (_ data: CreateVaultMarketWidgetTokenResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest: CreateVaultMarketWidgetTokenRequest? = nil, completion: @escaping (_ data: CreateVaultMarketWidgetTokenResponse?, _ error: Error?) -> Void)
 ```
 
 Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
@@ -11742,9 +11882,10 @@ Mint a widget token for one phone (`deviceName`, `installId`); minting again wit
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketWidgetTokenRequest = CreateVaultMarketWidgetTokenRequest(deviceName: "deviceName_example", installId: "installId_example") // CreateVaultMarketWidgetTokenRequest |  (optional)
 
 // Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
-VaultMarketsAPI.createVaultMarketWidgetToken() { (response, error) in
+VaultMarketsAPI.createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest: createVaultMarketWidgetTokenRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11757,7 +11898,10 @@ VaultMarketsAPI.createVaultMarketWidgetToken() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketWidgetTokenRequest** | **CreateVaultMarketWidgetTokenRequest** |  | [optional] 
 
 ### Return type
 
@@ -11769,14 +11913,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenConfirm**
 ```swift
-    open class func createVaultReceiptTokenConfirm(id: String, completion: @escaping (_ data: CreateVaultReceiptTokenConfirmResponse?, _ error: Error?) -> Void)
+    open class func createVaultReceiptTokenConfirm(id: String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = nil, completion: @escaping (_ data: CreateVaultReceiptTokenConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
@@ -11787,9 +11931,10 @@ After your wallet sent the export: read the chain and mark the token live once i
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultReceiptTokenConfirmRequest = CreateVaultReceiptTokenConfirmRequest(signature: "signature_example") // CreateVaultReceiptTokenConfirmRequest |  (optional)
 
 // After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
-VaultMarketsAPI.createVaultReceiptTokenConfirm(id: id) { (response, error) in
+VaultMarketsAPI.createVaultReceiptTokenConfirm(id: id, createVaultReceiptTokenConfirmRequest: createVaultReceiptTokenConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11806,6 +11951,7 @@ VaultMarketsAPI.createVaultReceiptTokenConfirm(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest** |  | [optional] 
 
 ### Return type
 
@@ -11817,14 +11963,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenExport**
 ```swift
-    open class func createVaultReceiptTokenExport(completion: @escaping (_ data: CreateVaultReceiptTokenExportResponse?, _ error: Error?) -> Void)
+    open class func createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest: CreateVaultReceiptTokenExportRequest, completion: @escaping (_ data: CreateVaultReceiptTokenExportResponse?, _ error: Error?) -> Void)
 ```
 
 Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
@@ -11834,9 +11980,10 @@ Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana w
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultReceiptTokenExportRequest = CreateVaultReceiptTokenExportRequest(vaultItemId: "vaultItemId_example", wallet: "wallet_example", acceptTerms: "acceptTerms_example") // CreateVaultReceiptTokenExportRequest | 
 
 // Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
-VaultMarketsAPI.createVaultReceiptTokenExport() { (response, error) in
+VaultMarketsAPI.createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest: createVaultReceiptTokenExportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11849,7 +11996,10 @@ VaultMarketsAPI.createVaultReceiptTokenExport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenExportRequest** | **CreateVaultReceiptTokenExportRequest** |  | 
 
 ### Return type
 
@@ -11861,14 +12011,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenRedeem**
 ```swift
-    open class func createVaultReceiptTokenRedeem(id: String, completion: @escaping (_ data: CreateVaultReceiptTokenRedeemResponse?, _ error: Error?) -> Void)
+    open class func createVaultReceiptTokenRedeem(id: String, createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest, completion: @escaping (_ data: CreateVaultReceiptTokenRedeemResponse?, _ error: Error?) -> Void)
 ```
 
 Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
@@ -11879,9 +12029,10 @@ Redeem a receipt token held in one of your verified Solana wallets (`wallet`): r
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultReceiptTokenRedeemRequest = CreateVaultReceiptTokenRedeemRequest(wallet: "wallet_example") // CreateVaultReceiptTokenRedeemRequest | 
 
 // Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
-VaultMarketsAPI.createVaultReceiptTokenRedeem(id: id) { (response, error) in
+VaultMarketsAPI.createVaultReceiptTokenRedeem(id: id, createVaultReceiptTokenRedeemRequest: createVaultReceiptTokenRedeemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11898,6 +12049,7 @@ VaultMarketsAPI.createVaultReceiptTokenRedeem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest** |  | 
 
 ### Return type
 
@@ -11909,14 +12061,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenRedeemConfirm**
 ```swift
-    open class func createVaultReceiptTokenRedeemConfirm(id: String, completion: @escaping (_ data: CreateVaultReceiptTokenRedeemConfirmResponse?, _ error: Error?) -> Void)
+    open class func createVaultReceiptTokenRedeemConfirm(id: String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = nil, completion: @escaping (_ data: CreateVaultReceiptTokenRedeemConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
@@ -11927,9 +12079,10 @@ After your wallet sent the redeem: read the chain; once the token is burned the 
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultReceiptTokenConfirmRequest = CreateVaultReceiptTokenConfirmRequest(signature: "signature_example") // CreateVaultReceiptTokenConfirmRequest |  (optional)
 
 // After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
-VaultMarketsAPI.createVaultReceiptTokenRedeemConfirm(id: id) { (response, error) in
+VaultMarketsAPI.createVaultReceiptTokenRedeemConfirm(id: id, createVaultReceiptTokenConfirmRequest: createVaultReceiptTokenConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11946,6 +12099,7 @@ VaultMarketsAPI.createVaultReceiptTokenRedeemConfirm(id: id) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest** |  | [optional] 
 
 ### Return type
 
@@ -11957,14 +12111,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenWalletAllow**
 ```swift
-    open class func createVaultReceiptTokenWalletAllow(completion: @escaping (_ data: CreateVaultReceiptTokenWalletAllowResponse?, _ error: Error?) -> Void)
+    open class func createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest, completion: @escaping (_ data: CreateVaultReceiptTokenWalletAllowResponse?, _ error: Error?) -> Void)
 ```
 
 Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
@@ -11974,9 +12128,10 @@ Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-li
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultReceiptTokenRedeemRequest = CreateVaultReceiptTokenRedeemRequest(wallet: "wallet_example") // CreateVaultReceiptTokenRedeemRequest | 
 
 // Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
-VaultMarketsAPI.createVaultReceiptTokenWalletAllow() { (response, error) in
+VaultMarketsAPI.createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest: createVaultReceiptTokenRedeemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11989,7 +12144,10 @@ VaultMarketsAPI.createVaultReceiptTokenWalletAllow() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest** |  | 
 
 ### Return type
 
@@ -12001,7 +12159,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15750,7 +15908,7 @@ Name | Type | Description  | Notes
 
 # **getVaultMarketIndexFeedFunding**
 ```swift
-    open class func getVaultMarketIndexFeedFunding(slug: String, completion: @escaping (_ data: GetVaultMarketIndexFeedFundingResponse?, _ error: Error?) -> Void)
+    open class func getVaultMarketIndexFeedFunding(slug: String, premiumBps: Double, interestBps: Double? = nil, completion: @escaping (_ data: GetVaultMarketIndexFeedFundingResponse?, _ error: Error?) -> Void)
 ```
 
 Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
@@ -15761,9 +15919,11 @@ Reference funding for a perpetual-style future on the index: your premium `premi
 import Crossly
 
 let slug = "slug_example" // String | 
+let premiumBps = 987 // Double | 
+let interestBps = 987 // Double |  (optional)
 
 // Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
-VaultMarketsAPI.getVaultMarketIndexFeedFunding(slug: slug) { (response, error) in
+VaultMarketsAPI.getVaultMarketIndexFeedFunding(slug: slug, premiumBps: premiumBps, interestBps: interestBps) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15780,6 +15940,8 @@ VaultMarketsAPI.getVaultMarketIndexFeedFunding(slug: slug) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **premiumBps** | **Double** |  | 
+ **interestBps** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -15798,7 +15960,7 @@ Name | Type | Description  | Notes
 
 # **getVaultMarketIndexFeedSettlement**
 ```swift
-    open class func getVaultMarketIndexFeedSettlement(slug: String, completion: @escaping (_ data: GetVaultMarketIndexFeedSettlementResponse?, _ error: Error?) -> Void)
+    open class func getVaultMarketIndexFeedSettlement(slug: String, days: Double? = nil, completion: @escaping (_ data: GetVaultMarketIndexFeedSettlementResponse?, _ error: Error?) -> Void)
 ```
 
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
@@ -15809,9 +15971,10 @@ The frozen 7-day TWAP settlement series for a licensed index (written once a day
 import Crossly
 
 let slug = "slug_example" // String | 
+let days = 987 // Double |  (optional)
 
 // The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
-VaultMarketsAPI.getVaultMarketIndexFeedSettlement(slug: slug) { (response, error) in
+VaultMarketsAPI.getVaultMarketIndexFeedSettlement(slug: slug, days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15828,6 +15991,7 @@ VaultMarketsAPI.getVaultMarketIndexFeedSettlement(slug: slug) { (response, error
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -19548,7 +19712,7 @@ This endpoint does not need any parameter.
 
 # **getVaultMarketPredictionStream**
 ```swift
-    open class func getVaultMarketPredictionStream(completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+    open class func getVaultMarketPredictionStream(markets: String, completion: @escaping (_ data: String?, _ error: Error?) -> Void)
 ```
 
 A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
@@ -19558,9 +19722,10 @@ A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let markets = "markets_example" // String | 
 
 // A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
-VaultMarketsAPI.getVaultMarketPredictionStream() { (response, error) in
+VaultMarketsAPI.getVaultMarketPredictionStream(markets: markets) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -19573,7 +19738,10 @@ VaultMarketsAPI.getVaultMarketPredictionStream() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **String** |  | 
 
 ### Return type
 
@@ -19952,7 +20120,7 @@ This endpoint does not need any parameter.
 
 # **getVaultMarketProStream**
 ```swift
-    open class func getVaultMarketProStream(completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+    open class func getVaultMarketProStream(bookKey: String, completion: @escaping (_ data: String?, _ error: Error?) -> Void)
 ```
 
 A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
@@ -19962,9 +20130,10 @@ A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let bookKey = "bookKey_example" // String | 
 
 // A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
-VaultMarketsAPI.getVaultMarketProStream() { (response, error) in
+VaultMarketsAPI.getVaultMarketProStream(bookKey: bookKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -19977,7 +20146,10 @@ VaultMarketsAPI.getVaultMarketProStream() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bookKey** | **String** |  | 
 
 ### Return type
 
@@ -24454,7 +24626,7 @@ This endpoint does not need any parameter.
 
 # **listVaultMarketGradeToVault**
 ```swift
-    open class func listVaultMarketGradeToVault(completion: @escaping (_ data: ListVaultMarketGradeToVaultResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketGradeToVault(live: Live_listVaultMarketGradeToVault? = nil, completion: @escaping (_ data: ListVaultMarketGradeToVaultResponse?, _ error: Error?) -> Void)
 ```
 
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
@@ -24464,9 +24636,10 @@ Your Grade to Vault flows, newest first, each brought up to date: its step, the 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let live = "live_example" // String |  (optional)
 
 // Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
-VaultMarketsAPI.listVaultMarketGradeToVault() { (response, error) in
+VaultMarketsAPI.listVaultMarketGradeToVault(live: live) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -24479,7 +24652,10 @@ VaultMarketsAPI.listVaultMarketGradeToVault() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **String** |  | [optional] 
 
 ### Return type
 
@@ -26814,7 +26990,7 @@ This endpoint does not need any parameter.
 
 # **listVaultMarketPartnerFinder**
 ```swift
-    open class func listVaultMarketPartnerFinder(completion: @escaping (_ data: ListVaultMarketPartnerFinderResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketPartnerFinder(postalCode: String? = nil, service: Service_listVaultMarketPartnerFinder? = nil, completion: @escaping (_ data: ListVaultMarketPartnerFinderResponse?, _ error: Error?) -> Void)
 ```
 
 Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
@@ -26824,9 +27000,11 @@ Vault drop-off partners near a `postalCode`, optionally offering a `service`: ad
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let postalCode = "postalCode_example" // String |  (optional)
+let service = "service_example" // String |  (optional)
 
 // Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
-VaultMarketsAPI.listVaultMarketPartnerFinder() { (response, error) in
+VaultMarketsAPI.listVaultMarketPartnerFinder(postalCode: postalCode, service: service) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -26839,7 +27017,11 @@ VaultMarketsAPI.listVaultMarketPartnerFinder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postalCode** | **String** |  | [optional] 
+ **service** | **String** |  | [optional] 
 
 ### Return type
 
@@ -29090,7 +29272,7 @@ This endpoint does not need any parameter.
 
 # **listVaultMarketSupplyDeclaredValues**
 ```swift
-    open class func listVaultMarketSupplyDeclaredValues(completion: @escaping (_ data: ListVaultMarketSupplyDeclaredValuesResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketSupplyDeclaredValues(inventoryItemIds: String? = nil, completion: @escaping (_ data: ListVaultMarketSupplyDeclaredValuesResponse?, _ error: Error?) -> Void)
 ```
 
 What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
@@ -29100,9 +29282,10 @@ What each item's declared value starts at, by your insurance rule (market, cost 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let inventoryItemIds = "inventoryItemIds_example" // String |  (optional)
 
 // What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
-VaultMarketsAPI.listVaultMarketSupplyDeclaredValues() { (response, error) in
+VaultMarketsAPI.listVaultMarketSupplyDeclaredValues(inventoryItemIds: inventoryItemIds) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -29115,7 +29298,10 @@ VaultMarketsAPI.listVaultMarketSupplyDeclaredValues() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String** |  | [optional] 
 
 ### Return type
 
@@ -29134,7 +29320,7 @@ This endpoint does not need any parameter.
 
 # **listVaultMarketSupplyDeposits**
 ```swift
-    open class func listVaultMarketSupplyDeposits(completion: @escaping (_ data: ListVaultMarketSupplyDepositsResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketSupplyDeposits(inventoryItemIds: String? = nil, completion: @escaping (_ data: ListVaultMarketSupplyDepositsResponse?, _ error: Error?) -> Void)
 ```
 
 Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
@@ -29144,9 +29330,10 @@ Your units sent to the vault, newest first, each with its state and its key's In
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let inventoryItemIds = "inventoryItemIds_example" // String |  (optional)
 
 // Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
-VaultMarketsAPI.listVaultMarketSupplyDeposits() { (response, error) in
+VaultMarketsAPI.listVaultMarketSupplyDeposits(inventoryItemIds: inventoryItemIds) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -29159,7 +29346,10 @@ VaultMarketsAPI.listVaultMarketSupplyDeposits() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String** |  | [optional] 
 
 ### Return type
 
@@ -29178,7 +29368,7 @@ This endpoint does not need any parameter.
 
 # **listVaultMarketSupplyEligibility**
 ```swift
-    open class func listVaultMarketSupplyEligibility(completion: @escaping (_ data: ListVaultMarketSupplyEligibilityResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketSupplyEligibility(inventoryItemIds: String? = nil, listingId: String? = nil, completion: @escaping (_ data: ListVaultMarketSupplyEligibilityResponse?, _ error: Error?) -> Void)
 ```
 
 Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
@@ -29188,9 +29378,11 @@ Can these inventory items (`inventoryItemIds`, comma-separated, or every item li
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let inventoryItemIds = "inventoryItemIds_example" // String |  (optional)
+let listingId = "listingId_example" // String |  (optional)
 
 // Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
-VaultMarketsAPI.listVaultMarketSupplyEligibility() { (response, error) in
+VaultMarketsAPI.listVaultMarketSupplyEligibility(inventoryItemIds: inventoryItemIds, listingId: listingId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -29203,7 +29395,11 @@ VaultMarketsAPI.listVaultMarketSupplyEligibility() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String** |  | [optional] 
+ **listingId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -29838,7 +30034,7 @@ This endpoint does not need any parameter.
 
 # **updateVaultMarketAutoBuy**
 ```swift
-    open class func updateVaultMarketAutoBuy(completion: @escaping (_ data: UpdateVaultMarketAutoBuyResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest: UpdateVaultMarketAutoBuyRequest, completion: @escaping (_ data: UpdateVaultMarketAutoBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
@@ -29848,9 +30044,10 @@ Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateVaultMarketAutoBuyRequest = UpdateVaultMarketAutoBuyRequest(shareBps: 123, wants: [UpdateVaultMarketAutoBuyRequestWants(bookKey: "bookKey_example", maxPriceCents: 123)]) // UpdateVaultMarketAutoBuyRequest | 
 
 // Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
-VaultMarketsAPI.updateVaultMarketAutoBuy() { (response, error) in
+VaultMarketsAPI.updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest: updateVaultMarketAutoBuyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -29863,7 +30060,10 @@ VaultMarketsAPI.updateVaultMarketAutoBuy() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketAutoBuyRequest** | **UpdateVaultMarketAutoBuyRequest** |  | 
 
 ### Return type
 
@@ -29875,14 +30075,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketBlockAllocation**
 ```swift
-    open class func updateVaultMarketBlockAllocation(orderId: String, completion: @escaping (_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)
+    open class func updateVaultMarketBlockAllocation(orderId: String, updateVaultMarketBlockAllocationRequest: UpdateVaultMarketBlockAllocationRequest, completion: @escaping (_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)
 ```
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
@@ -29893,9 +30093,10 @@ Post-trade allocation: set or replace the plan for a buy you placed for one of t
 import Crossly
 
 let orderId = "orderId_example" // String | 
+let updateVaultMarketBlockAllocationRequest = UpdateVaultMarketBlockAllocationRequest(plan: [CreateVaultMarketBlockRequestPlan(subaccountId: "subaccountId_example", quantity: 123)]) // UpdateVaultMarketBlockAllocationRequest | 
 
 // Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
-VaultMarketsAPI.updateVaultMarketBlockAllocation(orderId: orderId) { (response, error) in
+VaultMarketsAPI.updateVaultMarketBlockAllocation(orderId: orderId, updateVaultMarketBlockAllocationRequest: updateVaultMarketBlockAllocationRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -29912,6 +30113,7 @@ VaultMarketsAPI.updateVaultMarketBlockAllocation(orderId: orderId) { (response, 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String** |  | 
+ **updateVaultMarketBlockAllocationRequest** | **UpdateVaultMarketBlockAllocationRequest** |  | 
 
 ### Return type
 
@@ -29923,7 +30125,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -30066,7 +30268,7 @@ Name | Type | Description  | Notes
 
 # **updateVaultMarketEntityMember**
 ```swift
-    open class func updateVaultMarketEntityMember(id: String, memberId: String, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketEntityMember(id: String, memberId: String, updateVaultMarketEntityMemberRequest: UpdateVaultMarketEntityMemberRequest? = nil, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
@@ -30078,9 +30280,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let memberId = "memberId_example" // String | 
+let updateVaultMarketEntityMemberRequest = UpdateVaultMarketEntityMemberRequest(role: "role_example", limits: CreateVaultMarketEntityMemberRequestLimits(maxOrderNotionalCents: 123, maxUnitsPerKey: 123, maxGrossCents: 123, maxNetCents: 123, maxLeverageX100: 123), subaccountIds: ["subaccountIds_example"]) // UpdateVaultMarketEntityMemberRequest |  (optional)
 
 // Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
-VaultMarketsAPI.updateVaultMarketEntityMember(id: id, memberId: memberId) { (response, error) in
+VaultMarketsAPI.updateVaultMarketEntityMember(id: id, memberId: memberId, updateVaultMarketEntityMemberRequest: updateVaultMarketEntityMemberRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -30098,6 +30301,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **memberId** | **String** |  | 
+ **updateVaultMarketEntityMemberRequest** | **UpdateVaultMarketEntityMemberRequest** |  | [optional] 
 
 ### Return type
 
@@ -30109,14 +30313,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketEntitySubaccountLimit**
 ```swift
-    open class func updateVaultMarketEntitySubaccountLimit(id: String, subId: String, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketEntitySubaccountLimit(id: String, subId: String, updateVaultMarketEntitySubaccountLimitRequest: UpdateVaultMarketEntitySubaccountLimitRequest, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
@@ -30128,9 +30332,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let subId = "subId_example" // String | 
+let updateVaultMarketEntitySubaccountLimitRequest = UpdateVaultMarketEntitySubaccountLimitRequest(limits: CreateVaultMarketEntityMemberRequestLimits(maxOrderNotionalCents: 123, maxUnitsPerKey: 123, maxGrossCents: 123, maxNetCents: 123, maxLeverageX100: 123)) // UpdateVaultMarketEntitySubaccountLimitRequest | 
 
 // Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
-VaultMarketsAPI.updateVaultMarketEntitySubaccountLimit(id: id, subId: subId) { (response, error) in
+VaultMarketsAPI.updateVaultMarketEntitySubaccountLimit(id: id, subId: subId, updateVaultMarketEntitySubaccountLimitRequest: updateVaultMarketEntitySubaccountLimitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -30148,6 +30353,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **subId** | **String** |  | 
+ **updateVaultMarketEntitySubaccountLimitRequest** | **UpdateVaultMarketEntitySubaccountLimitRequest** |  | 
 
 ### Return type
 
@@ -30159,14 +30365,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketEntityUsdElection**
 ```swift
-    open class func updateVaultMarketEntityUsdElection(id: String, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketEntityUsdElection(id: String, updateVaultMarketEntityUsdElectionRequest: UpdateVaultMarketEntityUsdElectionRequest, completion: @escaping (_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)
 ```
 
 Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
@@ -30177,9 +30383,10 @@ Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collater
 import Crossly
 
 let id = "id_example" // String | 
+let updateVaultMarketEntityUsdElectionRequest = UpdateVaultMarketEntityUsdElectionRequest(usdOnly: false) // UpdateVaultMarketEntityUsdElectionRequest | 
 
 // Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
-VaultMarketsAPI.updateVaultMarketEntityUsdElection(id: id) { (response, error) in
+VaultMarketsAPI.updateVaultMarketEntityUsdElection(id: id, updateVaultMarketEntityUsdElectionRequest: updateVaultMarketEntityUsdElectionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -30196,6 +30403,7 @@ VaultMarketsAPI.updateVaultMarketEntityUsdElection(id: id) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateVaultMarketEntityUsdElectionRequest** | **UpdateVaultMarketEntityUsdElectionRequest** |  | 
 
 ### Return type
 
@@ -30207,7 +30415,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -30398,7 +30606,7 @@ Name | Type | Description  | Notes
 
 # **updateVaultMarketItemSellFrom**
 ```swift
-    open class func updateVaultMarketItemSellFrom(inventoryItemId: String, completion: @escaping (_ data: GetVaultMarketItemLocationResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketItemSellFrom(inventoryItemId: String, updateVaultMarketItemSellFromRequest: UpdateVaultMarketItemSellFromRequest, completion: @escaping (_ data: GetVaultMarketItemLocationResponse?, _ error: Error?) -> Void)
 ```
 
 Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
@@ -30409,9 +30617,10 @@ Set which unit a sale of this item ships first: `vault_first`, `warehouse_first`
 import Crossly
 
 let inventoryItemId = "inventoryItemId_example" // String | 
+let updateVaultMarketItemSellFromRequest = UpdateVaultMarketItemSellFromRequest(sellFrom: "sellFrom_example") // UpdateVaultMarketItemSellFromRequest | 
 
 // Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
-VaultMarketsAPI.updateVaultMarketItemSellFrom(inventoryItemId: inventoryItemId) { (response, error) in
+VaultMarketsAPI.updateVaultMarketItemSellFrom(inventoryItemId: inventoryItemId, updateVaultMarketItemSellFromRequest: updateVaultMarketItemSellFromRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -30428,6 +30637,7 @@ VaultMarketsAPI.updateVaultMarketItemSellFrom(inventoryItemId: inventoryItemId) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **String** |  | 
+ **updateVaultMarketItemSellFromRequest** | **UpdateVaultMarketItemSellFromRequest** |  | 
 
 ### Return type
 
@@ -30439,7 +30649,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -30710,7 +30920,7 @@ This endpoint does not need any parameter.
 
 # **updateVaultMarketPartnerMe**
 ```swift
-    open class func updateVaultMarketPartnerMe(completion: @escaping (_ data: UpdateVaultMarketPartnerMeResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest: UpdateVaultMarketPartnerMeRequest? = nil, completion: @escaping (_ data: UpdateVaultMarketPartnerMeResponse?, _ error: Error?) -> Void)
 ```
 
 Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
@@ -30720,9 +30930,10 @@ Your drop-off partnership's finder profile: postal code, opening hours, services
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateVaultMarketPartnerMeRequest = UpdateVaultMarketPartnerMeRequest(postalCode: "postalCode_example", hours: "TODO", services: [UpdateVaultMarketPartnerMeRequestServicesItem()], listed: false) // UpdateVaultMarketPartnerMeRequest |  (optional)
 
 // Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
-VaultMarketsAPI.updateVaultMarketPartnerMe() { (response, error) in
+VaultMarketsAPI.updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest: updateVaultMarketPartnerMeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -30735,7 +30946,10 @@ VaultMarketsAPI.updateVaultMarketPartnerMe() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketPartnerMeRequest** | **UpdateVaultMarketPartnerMeRequest** |  | [optional] 
 
 ### Return type
 
@@ -30747,7 +30961,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -31126,7 +31340,7 @@ Name | Type | Description  | Notes
 
 # **updateVaultMarketSetting**
 ```swift
-    open class func updateVaultMarketSetting(completion: @escaping (_ data: GetVaultMarketSettingResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketSetting(updateVaultMarketSettingRequest: UpdateVaultMarketSettingRequest? = nil, completion: @escaping (_ data: GetVaultMarketSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Change your vault defaults; send only the fields you change.
@@ -31136,9 +31350,10 @@ Change your vault defaults; send only the fields you change.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateVaultMarketSettingRequest = UpdateVaultMarketSettingRequest(sellFromDefault: "sellFromDefault_example", suggestNewInventory: false, insuranceRule: "insuranceRule_example", defaultGradingTier: "defaultGradingTier_example") // UpdateVaultMarketSettingRequest |  (optional)
 
 // Change your vault defaults; send only the fields you change.
-VaultMarketsAPI.updateVaultMarketSetting() { (response, error) in
+VaultMarketsAPI.updateVaultMarketSetting(updateVaultMarketSettingRequest: updateVaultMarketSettingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -31151,7 +31366,10 @@ VaultMarketsAPI.updateVaultMarketSetting() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketSettingRequest** | **UpdateVaultMarketSettingRequest** |  | [optional] 
 
 ### Return type
 
@@ -31163,7 +31381,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -31218,7 +31436,7 @@ Name | Type | Description  | Notes
 
 # **updateVaultMarketSupplyDeposit**
 ```swift
-    open class func updateVaultMarketSupplyDeposit(id: String, completion: @escaping (_ data: UpdateVaultMarketSupplyDepositResponse?, _ error: Error?) -> Void)
+    open class func updateVaultMarketSupplyDeposit(id: String, updateVaultMarketSupplyDepositRequest: UpdateVaultMarketSupplyDepositRequest, completion: @escaping (_ data: UpdateVaultMarketSupplyDepositResponse?, _ error: Error?) -> Void)
 ```
 
 Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
@@ -31229,9 +31447,10 @@ Change a deposit's toggles: `autoListBps` (list at that share of the mark once s
 import Crossly
 
 let id = "id_example" // String | 
+let updateVaultMarketSupplyDepositRequest = UpdateVaultMarketSupplyDepositRequest(autoListBps: 123, lendWhenIdle: false) // UpdateVaultMarketSupplyDepositRequest | 
 
 // Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
-VaultMarketsAPI.updateVaultMarketSupplyDeposit(id: id) { (response, error) in
+VaultMarketsAPI.updateVaultMarketSupplyDeposit(id: id, updateVaultMarketSupplyDepositRequest: updateVaultMarketSupplyDepositRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -31248,6 +31467,7 @@ VaultMarketsAPI.updateVaultMarketSupplyDeposit(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateVaultMarketSupplyDepositRequest** | **UpdateVaultMarketSupplyDepositRequest** |  | 
 
 ### Return type
 
@@ -31259,7 +31479,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

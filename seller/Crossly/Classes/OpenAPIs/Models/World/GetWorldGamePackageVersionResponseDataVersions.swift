@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetWorldGamePackageVersionResponseDataVersions: Codable, JSONEncodable, Hashable {
 
     public enum State: String, Codable, CaseIterable {
-        case pending = "pending"
         case draft = "draft"
+        case pending = "pending"
         case cancelled = "cancelled"
         case rejected = "rejected"
         case approved = "approved"

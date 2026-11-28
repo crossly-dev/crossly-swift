@@ -14,8 +14,8 @@ public struct GetWorldGameByGameResponseDataStore: Codable, JSONEncodable, Hasha
 
     public enum Kind: String, Codable, CaseIterable {
         case product = "product"
-        case subscription = "subscription"
         case pass = "pass"
+        case subscription = "subscription"
         case privateServer = "private_server"
         case paidAccess = "paid_access"
     }

@@ -15,12 +15,13 @@ open class AccountsAPI {
     /**
      Connect a new platform account (kicks off OAuth or extension handshake).
      
+     - parameter createAccountRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAccount(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAccountResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAccountWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAccount(createAccountRequest: CreateAccountRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAccountResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAccountWithRequestBuilder(createAccountRequest: createAccountRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class AccountsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAccountRequest: (body)  
      - returns: RequestBuilder<CreateAccountResponse> 
      */
-    open class func createAccountWithRequestBuilder() -> RequestBuilder<CreateAccountResponse> {
+    open class func createAccountWithRequestBuilder(createAccountRequest: CreateAccountRequest) -> RequestBuilder<CreateAccountResponse> {
         let localVariablePath = "/v1/accounts"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAccountRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class AccountsAPI {
     /**
      Connect CardNexus with a personal API key (validated live before it is stored).
      
+     - parameter updateWeb3MarketplaceKeyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createConnectionCardnexusApiKey(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionCardnexusApiKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createConnectionCardnexusApiKeyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createConnectionCardnexusApiKey(updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionCardnexusApiKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionCardnexusApiKeyWithRequestBuilder(updateWeb3MarketplaceKeyRequest: updateWeb3MarketplaceKeyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class AccountsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWeb3MarketplaceKeyRequest: (body)  
      - returns: RequestBuilder<CreateConnectionCardnexusApiKeyResponse> 
      */
-    open class func createConnectionCardnexusApiKeyWithRequestBuilder() -> RequestBuilder<CreateConnectionCardnexusApiKeyResponse> {
+    open class func createConnectionCardnexusApiKeyWithRequestBuilder(updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) -> RequestBuilder<CreateConnectionCardnexusApiKeyResponse> {
         let localVariablePath = "/v1/connections/cardnexus/api-key"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWeb3MarketplaceKeyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -101,14 +105,15 @@ open class AccountsAPI {
     }
 
     /**
-     Add an IMAP mailbox connection.
+     Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
      
+     - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createConnectionEmailImap(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionEmailImapResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createConnectionEmailImapWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createConnectionEmailCheck(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionEmailCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionEmailCheckWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -119,17 +124,67 @@ open class AccountsAPI {
     }
 
     /**
-     Add an IMAP mailbox connection.
+     Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+     - POST /v1/connections/email/{id}/check
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateConnectionEmailCheckResponse> 
+     */
+    open class func createConnectionEmailCheckWithRequestBuilder(id: UUID) -> RequestBuilder<CreateConnectionEmailCheckResponse> {
+        var localVariablePath = "/v1/connections/email/{id}/check"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateConnectionEmailCheckResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
+     
+     - parameter createConnectionEmailImapRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createConnectionEmailImap(createConnectionEmailImapRequest: CreateConnectionEmailImapRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionEmailImapResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionEmailImapWithRequestBuilder(createConnectionEmailImapRequest: createConnectionEmailImapRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
      - POST /v1/connections/email/imap
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createConnectionEmailImapRequest: (body)  
      - returns: RequestBuilder<CreateConnectionEmailImapResponse> 
      */
-    open class func createConnectionEmailImapWithRequestBuilder() -> RequestBuilder<CreateConnectionEmailImapResponse> {
+    open class func createConnectionEmailImapWithRequestBuilder(createConnectionEmailImapRequest: CreateConnectionEmailImapRequest) -> RequestBuilder<CreateConnectionEmailImapResponse> {
         let localVariablePath = "/v1/connections/email/imap"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createConnectionEmailImapRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -145,14 +200,15 @@ open class AccountsAPI {
     }
 
     /**
-     Validate IMAP credentials without persisting.
+     Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
      
+     - parameter createConnectionEmailImapTestRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createConnectionEmailImapTest(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionEmailImapTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createConnectionEmailImapTestWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createConnectionEmailImapTest(createConnectionEmailImapTestRequest: CreateConnectionEmailImapTestRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionEmailImapTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionEmailImapTestWithRequestBuilder(createConnectionEmailImapTestRequest: createConnectionEmailImapTestRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -163,17 +219,18 @@ open class AccountsAPI {
     }
 
     /**
-     Validate IMAP credentials without persisting.
+     Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
      - POST /v1/connections/email/imap/test
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createConnectionEmailImapTestRequest: (body)  
      - returns: RequestBuilder<CreateConnectionEmailImapTestResponse> 
      */
-    open class func createConnectionEmailImapTestWithRequestBuilder() -> RequestBuilder<CreateConnectionEmailImapTestResponse> {
+    open class func createConnectionEmailImapTestWithRequestBuilder(createConnectionEmailImapTestRequest: CreateConnectionEmailImapTestRequest) -> RequestBuilder<CreateConnectionEmailImapTestResponse> {
         let localVariablePath = "/v1/connections/email/imap/test"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createConnectionEmailImapTestRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -235,15 +292,15 @@ open class AccountsAPI {
     }
 
     /**
-     Express interest in a request_only platform.
+     Let this store (X-Storefront-Id) use one of your marketplace accounts.
      
-     - parameter platform: (path)  
+     - parameter createConnectionStoreAttachRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createConnectionRequest(platform: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createConnectionRequestWithRequestBuilder(platform: platform).execute(apiResponseQueue) { result in
+    open class func createConnectionStoreAttach(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionStoreAttachResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionStoreAttachWithRequestBuilder(createConnectionStoreAttachRequest: createConnectionStoreAttachRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -254,21 +311,18 @@ open class AccountsAPI {
     }
 
     /**
-     Express interest in a request_only platform.
-     - POST /v1/connections/{platform}/request
+     Let this store (X-Storefront-Id) use one of your marketplace accounts.
+     - POST /v1/connections/stores/attach
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter platform: (path)  
-     - returns: RequestBuilder<OkResponse> 
+     - parameter createConnectionStoreAttachRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateConnectionStoreAttachResponse> 
      */
-    open class func createConnectionRequestWithRequestBuilder(platform: String) -> RequestBuilder<OkResponse> {
-        var localVariablePath = "/v1/connections/{platform}/request"
-        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
-        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+    open class func createConnectionStoreAttachWithRequestBuilder(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = nil) -> RequestBuilder<CreateConnectionStoreAttachResponse> {
+        let localVariablePath = "/v1/connections/stores/attach"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createConnectionStoreAttachRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -278,7 +332,99 @@ open class AccountsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateConnectionStoreAttachResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Let several of your stores use a marketplace account at once.
+     
+     - parameter createConnectionStoreCopyRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createConnectionStoreCopy(createConnectionStoreCopyRequest: CreateConnectionStoreCopyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionStoreCopyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionStoreCopyWithRequestBuilder(createConnectionStoreCopyRequest: createConnectionStoreCopyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Let several of your stores use a marketplace account at once.
+     - POST /v1/connections/stores/copy
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createConnectionStoreCopyRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateConnectionStoreCopyResponse> 
+     */
+    open class func createConnectionStoreCopyWithRequestBuilder(createConnectionStoreCopyRequest: CreateConnectionStoreCopyRequest? = nil) -> RequestBuilder<CreateConnectionStoreCopyResponse> {
+        let localVariablePath = "/v1/connections/stores/copy"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createConnectionStoreCopyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateConnectionStoreCopyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Stop this store using a marketplace account. The account stays connected for your other stores.
+     
+     - parameter createConnectionStoreAttachRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createConnectionStoreDetach(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionStoreDetachResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionStoreDetachWithRequestBuilder(createConnectionStoreAttachRequest: createConnectionStoreAttachRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Stop this store using a marketplace account. The account stays connected for your other stores.
+     - POST /v1/connections/stores/detach
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createConnectionStoreAttachRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateConnectionStoreDetachResponse> 
+     */
+    open class func createConnectionStoreDetachWithRequestBuilder(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = nil) -> RequestBuilder<CreateConnectionStoreDetachResponse> {
+        let localVariablePath = "/v1/connections/stores/detach"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createConnectionStoreAttachRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateConnectionStoreDetachResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -287,12 +433,13 @@ open class AccountsAPI {
      Revive or initiate connection for a cookie platform.
      
      - parameter platform: (path)  
+     - parameter createPlatformAccountConnectRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createPlatformAccountConnect(platform: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePlatformAccountConnectResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createPlatformAccountConnectWithRequestBuilder(platform: platform).execute(apiResponseQueue) { result in
+    open class func createPlatformAccountConnect(platform: String, createPlatformAccountConnectRequest: CreatePlatformAccountConnectRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePlatformAccountConnectResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPlatformAccountConnectWithRequestBuilder(platform: platform, createPlatformAccountConnectRequest: createPlatformAccountConnectRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -309,15 +456,16 @@ open class AccountsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter platform: (path)  
+     - parameter createPlatformAccountConnectRequest: (body)  (optional)
      - returns: RequestBuilder<CreatePlatformAccountConnectResponse> 
      */
-    open class func createPlatformAccountConnectWithRequestBuilder(platform: String) -> RequestBuilder<CreatePlatformAccountConnectResponse> {
+    open class func createPlatformAccountConnectWithRequestBuilder(platform: String, createPlatformAccountConnectRequest: CreatePlatformAccountConnectRequest? = nil) -> RequestBuilder<CreatePlatformAccountConnectResponse> {
         var localVariablePath = "/v1/platform-accounts/{platform}/connect"
         let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPlatformAccountConnectRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -382,7 +530,7 @@ open class AccountsAPI {
     }
 
     /**
-     Set how far back to backfill order history + active listings for a platform, and run it now.
+     Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
      
      - parameter platform: (path)  
      - parameter createPlatformAccountHistoryImportRequest: (body)  
@@ -402,7 +550,7 @@ open class AccountsAPI {
     }
 
     /**
-     Set how far back to backfill order history + active listings for a platform, and run it now.
+     Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
      - POST /v1/platform-accounts/{platform}/history-import
      - BASIC:
        - type: http
@@ -575,14 +723,63 @@ open class AccountsAPI {
     }
 
     /**
-     Remove an IMAP mailbox connection.
+     Disconnect an email connection.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteConnectionEmailImap(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteConnectionEmail(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteConnectionEmailWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect an email connection.
+     - DELETE /v1/connections/email/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteConnectionEmailResponse> 
+     */
+    open class func deleteConnectionEmailWithRequestBuilder(id: UUID) -> RequestBuilder<DeleteConnectionEmailResponse> {
+        var localVariablePath = "/v1/connections/email/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteConnectionEmailResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect an email connection.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteConnectionEmailImap(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteConnectionEmailImapWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -594,15 +791,15 @@ open class AccountsAPI {
     }
 
     /**
-     Remove an IMAP mailbox connection.
+     Disconnect an email connection.
      - DELETE /v1/connections/email/imap/{id}
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<SuccessResponse> 
+     - returns: RequestBuilder<DeleteConnectionEmailResponse> 
      */
-    open class func deleteConnectionEmailImapWithRequestBuilder(id: UUID) -> RequestBuilder<SuccessResponse> {
+    open class func deleteConnectionEmailImapWithRequestBuilder(id: UUID) -> RequestBuilder<DeleteConnectionEmailResponse> {
         var localVariablePath = "/v1/connections/email/imap/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -618,20 +815,21 @@ open class AccountsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<SuccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteConnectionEmailResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
-     List IMAP and email-OAuth connections.
+     Remove your own developer app for a marketplace; the connections it authorized are switched off.
      
+     - parameter platform: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getConnectionEmail(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getConnectionEmailWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func deleteConnectionOwnApp(platform: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteConnectionOwnAppResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteConnectionOwnAppWithRequestBuilder(platform: platform).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -642,15 +840,117 @@ open class AccountsAPI {
     }
 
     /**
-     List IMAP and email-OAuth connections.
-     - GET /v1/connections/email
+     Remove your own developer app for a marketplace; the connections it authorized are switched off.
+     - DELETE /v1/connections/own-apps/{platform}
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - returns: RequestBuilder<DeleteConnectionOwnAppResponse> 
+     */
+    open class func deleteConnectionOwnAppWithRequestBuilder(platform: String) -> RequestBuilder<DeleteConnectionOwnAppResponse> {
+        var localVariablePath = "/v1/connections/own-apps/{platform}"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteConnectionOwnAppResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
+     
+     - parameter accountId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getChannelAccountHistoryImport(accountId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetChannelAccountHistoryImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getChannelAccountHistoryImportWithRequestBuilder(accountId: accountId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
+     - GET /v1/channel-accounts/{accountId}/history-import
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path)  
+     - returns: RequestBuilder<GetChannelAccountHistoryImportResponse> 
+     */
+    open class func getChannelAccountHistoryImportWithRequestBuilder(accountId: UUID) -> RequestBuilder<GetChannelAccountHistoryImportResponse> {
+        var localVariablePath = "/v1/channel-accounts/{accountId}/history-import"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetChannelAccountHistoryImportResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getConnectionEmail(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getConnectionEmailWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
+     - GET /v1/connections/email/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
      - returns: RequestBuilder<GetConnectionEmailResponse> 
      */
-    open class func getConnectionEmailWithRequestBuilder() -> RequestBuilder<GetConnectionEmailResponse> {
-        let localVariablePath = "/v1/connections/email"
+    open class func getConnectionEmailWithRequestBuilder(id: UUID) -> RequestBuilder<GetConnectionEmailResponse> {
+        var localVariablePath = "/v1/connections/email/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -767,6 +1067,50 @@ open class AccountsAPI {
     }
 
     /**
+     Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getConnectionStore(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetConnectionStoreResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getConnectionStoreWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+     - GET /v1/connections/stores
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetConnectionStoreResponse> 
+     */
+    open class func getConnectionStoreWithRequestBuilder() -> RequestBuilder<GetConnectionStoreResponse> {
+        let localVariablePath = "/v1/connections/stores"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetConnectionStoreResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Return the OAuth authorize URL for an API-track platform.
      
      - parameter platform: (path)  
@@ -791,7 +1135,7 @@ open class AccountsAPI {
     /**
      Return the OAuth authorize URL for an API-track platform.
      - GET /v1/oauth/{platform}/init
-     - Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.
+     - Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart (and CardNexus before its approval link) returns `{ status: \"own_credentials\", connectWith, docsUrl, message }`: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
@@ -916,6 +1260,192 @@ open class AccountsAPI {
     }
 
     /**
+     List email connections (mailboxes Crossly reads marketplace email from).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listConnectionEmail(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listConnectionEmailWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List email connections (mailboxes Crossly reads marketplace email from).
+     - GET /v1/connections/email
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListConnectionEmailResponse> 
+     */
+    open class func listConnectionEmailWithRequestBuilder() -> RequestBuilder<ListConnectionEmailResponse> {
+        let localVariablePath = "/v1/connections/email"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListConnectionEmailResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter type
+     */
+    public enum ModelType_listConnectionEmailEmails: String, CaseIterable {
+        case sale = "sale"
+        case offer = "offer"
+        case shipped = "shipped"
+        case delist = "delist"
+        case label = "label"
+        case message = "message"
+        case cancel = "cancel"
+        case payout = "payout"
+        case notice = "notice"
+    }
+
+    /**
+     * enum for parameter match
+     */
+    public enum Match_listConnectionEmailEmails: String, CaseIterable {
+        case matched = "matched"
+        case unmatched = "unmatched"
+    }
+
+    /**
+     An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+     
+     - parameter id: (path)  
+     - parameter q: (query)  (optional)
+     - parameter platform: (query)  (optional)
+     - parameter type: (query)  (optional)
+     - parameter match: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 25)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listConnectionEmailEmails(id: UUID, q: String? = nil, platform: String? = nil, type: ModelType_listConnectionEmailEmails? = nil, match: Match_listConnectionEmailEmails? = nil, from: Date? = nil, to: Date? = nil, cursor: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListConnectionEmailEmailsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listConnectionEmailEmailsWithRequestBuilder(id: id, q: q, platform: platform, type: type, match: match, from: from, to: to, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+     - GET /v1/connections/email/{id}/emails
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter q: (query)  (optional)
+     - parameter platform: (query)  (optional)
+     - parameter type: (query)  (optional)
+     - parameter match: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: RequestBuilder<ListConnectionEmailEmailsResponse> 
+     */
+    open class func listConnectionEmailEmailsWithRequestBuilder(id: UUID, q: String? = nil, platform: String? = nil, type: ModelType_listConnectionEmailEmails? = nil, match: Match_listConnectionEmailEmails? = nil, from: Date? = nil, to: Date? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<ListConnectionEmailEmailsResponse> {
+        var localVariablePath = "/v1/connections/email/{id}/emails"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "platform": platform?.encodeToJSON(),
+            "type": type?.encodeToJSON(),
+            "match": match?.encodeToJSON(),
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "cursor": cursor?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListConnectionEmailEmailsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List the marketplaces you can connect with your own developer app, and what you've saved.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listConnectionOwnApps(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListConnectionOwnAppsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listConnectionOwnAppsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List the marketplaces you can connect with your own developer app, and what you've saved.
+     - GET /v1/connections/own-apps
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListConnectionOwnAppsResponse> 
+     */
+    open class func listConnectionOwnAppsWithRequestBuilder() -> RequestBuilder<ListConnectionOwnAppsResponse> {
+        let localVariablePath = "/v1/connections/own-apps"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListConnectionOwnAppsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List eBay and Etsy accounts with whether Crossly manages their policies.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -961,7 +1491,7 @@ open class AccountsAPI {
     }
 
     /**
-     List OAuth-connected API platforms.
+     List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -979,7 +1509,7 @@ open class AccountsAPI {
     }
 
     /**
-     List OAuth-connected API platforms.
+     List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
      - GET /v1/connections
      - BASIC:
        - type: http
@@ -1005,15 +1535,14 @@ open class AccountsAPI {
     }
 
     /**
-     Edit an IMAP mailbox connection.
+     List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
      
-     - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateConnectionEmailImap(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateConnectionEmailImapWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func listPlatforms(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPlatformsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listPlatformsWithRequestBuilder().execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1024,19 +1553,15 @@ open class AccountsAPI {
     }
 
     /**
-     Edit an IMAP mailbox connection.
-     - PATCH /v1/connections/email/imap/{id}
+     List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+     - GET /v1/platforms
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter id: (path)  
-     - returns: RequestBuilder<SuccessResponse> 
+     - returns: RequestBuilder<ListPlatformsResponse> 
      */
-    open class func updateConnectionEmailImapWithRequestBuilder(id: UUID) -> RequestBuilder<SuccessResponse> {
-        var localVariablePath = "/v1/connections/email/imap/{id}"
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+    open class func listPlatformsWithRequestBuilder() -> RequestBuilder<ListPlatformsResponse> {
+        let localVariablePath = "/v1/platforms"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -1048,21 +1573,226 @@ open class AccountsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<SuccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListPlatformsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+     
+     - parameter accountId: (path)  
+     - parameter updateChannelAccountHistoryImportRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateChannelAccountHistoryImport(accountId: UUID, updateChannelAccountHistoryImportRequest: UpdateChannelAccountHistoryImportRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateChannelAccountHistoryImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateChannelAccountHistoryImportWithRequestBuilder(accountId: accountId, updateChannelAccountHistoryImportRequest: updateChannelAccountHistoryImportRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+     - PUT /v1/channel-accounts/{accountId}/history-import
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path)  
+     - parameter updateChannelAccountHistoryImportRequest: (body)  
+     - returns: RequestBuilder<UpdateChannelAccountHistoryImportResponse> 
+     */
+    open class func updateChannelAccountHistoryImportWithRequestBuilder(accountId: UUID, updateChannelAccountHistoryImportRequest: UpdateChannelAccountHistoryImportRequest) -> RequestBuilder<UpdateChannelAccountHistoryImportResponse> {
+        var localVariablePath = "/v1/channel-accounts/{accountId}/history-import"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateChannelAccountHistoryImportRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateChannelAccountHistoryImportResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+     
+     - parameter id: (path)  
+     - parameter updateConnectionEmailImapRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateConnectionEmail(id: UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateConnectionEmailWithRequestBuilder(id: id, updateConnectionEmailImapRequest: updateConnectionEmailImapRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+     - PATCH /v1/connections/email/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateConnectionEmailImapRequest: (body)  
+     - returns: RequestBuilder<UpdateConnectionEmailResponse> 
+     */
+    open class func updateConnectionEmailWithRequestBuilder(id: UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) -> RequestBuilder<UpdateConnectionEmailResponse> {
+        var localVariablePath = "/v1/connections/email/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateConnectionEmailImapRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateConnectionEmailResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+     
+     - parameter id: (path)  
+     - parameter updateConnectionEmailImapRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateConnectionEmailImap(id: UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateConnectionEmailResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateConnectionEmailImapWithRequestBuilder(id: id, updateConnectionEmailImapRequest: updateConnectionEmailImapRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+     - PATCH /v1/connections/email/imap/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateConnectionEmailImapRequest: (body)  
+     - returns: RequestBuilder<UpdateConnectionEmailResponse> 
+     */
+    open class func updateConnectionEmailImapWithRequestBuilder(id: UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) -> RequestBuilder<UpdateConnectionEmailResponse> {
+        var localVariablePath = "/v1/connections/email/imap/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateConnectionEmailImapRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateConnectionEmailResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Save your own developer app for a marketplace (client id, secret and any required parameters).
+     
+     - parameter platform: (path)  
+     - parameter updateConnectionOwnAppRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateConnectionOwnApp(platform: String, updateConnectionOwnAppRequest: UpdateConnectionOwnAppRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateConnectionOwnAppResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateConnectionOwnAppWithRequestBuilder(platform: platform, updateConnectionOwnAppRequest: updateConnectionOwnAppRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save your own developer app for a marketplace (client id, secret and any required parameters).
+     - PUT /v1/connections/own-apps/{platform}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - parameter updateConnectionOwnAppRequest: (body)  
+     - returns: RequestBuilder<UpdateConnectionOwnAppResponse> 
+     */
+    open class func updateConnectionOwnAppWithRequestBuilder(platform: String, updateConnectionOwnAppRequest: UpdateConnectionOwnAppRequest) -> RequestBuilder<UpdateConnectionOwnAppResponse> {
+        var localVariablePath = "/v1/connections/own-apps/{platform}"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateConnectionOwnAppRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateConnectionOwnAppResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
      Turn Crossly policy management on or off for one eBay or Etsy account.
      
      - parameter connectionId: (path)  
+     - parameter updateConnectionPolicyManagementRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateConnectionPolicyManagement(connectionId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListConnectionPolicyManagementItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateConnectionPolicyManagementWithRequestBuilder(connectionId: connectionId).execute(apiResponseQueue) { result in
+    open class func updateConnectionPolicyManagement(connectionId: String, updateConnectionPolicyManagementRequest: UpdateConnectionPolicyManagementRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListConnectionPolicyManagementItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateConnectionPolicyManagementWithRequestBuilder(connectionId: connectionId, updateConnectionPolicyManagementRequest: updateConnectionPolicyManagementRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1080,15 +1810,16 @@ open class AccountsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter connectionId: (path)  
+     - parameter updateConnectionPolicyManagementRequest: (body)  
      - returns: RequestBuilder<ListConnectionPolicyManagementItem> 
      */
-    open class func updateConnectionPolicyManagementWithRequestBuilder(connectionId: String) -> RequestBuilder<ListConnectionPolicyManagementItem> {
+    open class func updateConnectionPolicyManagementWithRequestBuilder(connectionId: String, updateConnectionPolicyManagementRequest: UpdateConnectionPolicyManagementRequest) -> RequestBuilder<ListConnectionPolicyManagementItem> {
         var localVariablePath = "/v1/connections/policy-management/{connectionId}"
         let connectionIdPreEscape = "\(APIHelper.mapValueToPathItem(connectionId))"
         let connectionIdPostEscape = connectionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{connectionId}", with: connectionIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateConnectionPolicyManagementRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1107,13 +1838,14 @@ open class AccountsAPI {
      Update per-platform connection preferences.
      
      - parameter platform: (path)  
+     - parameter updatePlatformPreferenceRequest: (body)  
      - parameter connectionId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updatePlatformPreference(platform: String, connectionId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdatePlatformPreferenceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updatePlatformPreferenceWithRequestBuilder(platform: platform, connectionId: connectionId).execute(apiResponseQueue) { result in
+    open class func updatePlatformPreference(platform: String, updatePlatformPreferenceRequest: UpdatePlatformPreferenceRequest, connectionId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdatePlatformPreferenceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePlatformPreferenceWithRequestBuilder(platform: platform, updatePlatformPreferenceRequest: updatePlatformPreferenceRequest, connectionId: connectionId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1130,16 +1862,17 @@ open class AccountsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter platform: (path)  
+     - parameter updatePlatformPreferenceRequest: (body)  
      - parameter connectionId: (query)  (optional)
      - returns: RequestBuilder<UpdatePlatformPreferenceResponse> 
      */
-    open class func updatePlatformPreferenceWithRequestBuilder(platform: String, connectionId: UUID? = nil) -> RequestBuilder<UpdatePlatformPreferenceResponse> {
+    open class func updatePlatformPreferenceWithRequestBuilder(platform: String, updatePlatformPreferenceRequest: UpdatePlatformPreferenceRequest, connectionId: UUID? = nil) -> RequestBuilder<UpdatePlatformPreferenceResponse> {
         var localVariablePath = "/v1/platforms/{platform}/preferences"
         let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updatePlatformPreferenceRequest)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([

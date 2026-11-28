@@ -14,9 +14,9 @@ public struct UpdateSpatialSceneShopLayoutResponseDataShell: Codable, JSONEncoda
 
     public enum Size: String, Codable, CaseIterable {
         case auto = "auto"
+        case compact = "compact"
         case standard = "standard"
         case large = "large"
-        case compact = "compact"
         case flagship = "flagship"
     }
     public var size: Size

@@ -14,9 +14,9 @@ public struct UpdateShowroom2ResponseDataRoom: Codable, JSONEncodable, Hashable 
 
     public enum Size: String, Codable, CaseIterable {
         case auto = "auto"
+        case compact = "compact"
         case standard = "standard"
         case large = "large"
-        case compact = "compact"
         case flagship = "flagship"
     }
     public var name: String

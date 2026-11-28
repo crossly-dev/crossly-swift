@@ -30,7 +30,7 @@ public struct GetGroupBuyResponseData: Codable, JSONEncodable, Hashable {
     public var msLeft: Double
     public var opensToAllAt: String?
     public var basePriceCents: Double
-    public var tiers: [GetGroupBuyResponseDataTiers]
+    public var tiers: [MinQtyPriceCents]
     public var progress: [GetGroupBuyResponseDataProgress]
     public var goalQty: Double
     public var minQtyToProceed: Double
@@ -52,7 +52,7 @@ public struct GetGroupBuyResponseData: Codable, JSONEncodable, Hashable {
     public var next: GetGroupBuyResponseDataNext?
     public var minimumMet: Bool
 
-    public init(revenueAtCurrentCents: Double, revenueAtGoalCents: Double, linkToken: String? = nil, participants: [GetGroupBuyResponseDataParticipants], events: [GetGroupBuyResponseDataEvents], id: String, slug: String? = nil, title: String? = nil, listingTitle: String? = nil, description: String? = nil, imageUrl: String? = nil, status: String, closedReason: String? = nil, createdAt: String, endsAt: String, msLeft: Double, opensToAllAt: String? = nil, basePriceCents: Double, tiers: [GetGroupBuyResponseDataTiers], progress: [GetGroupBuyResponseDataProgress], goalQty: Double, minQtyToProceed: Double, perBuyerMax: Double, maxQty: Double, paymentMode: String, goalMiss: String, extendDays: Double, extended: Bool, visibility: String, visibilityTierId: String? = nil, placement: GetGroupBuyResponseDataPlacement, shareCopy: String? = nil, shareImageUrl: String? = nil, committedQty: Double, buyers: Double, currentPriceCents: Double, finalPriceCents: Double? = nil, next: GetGroupBuyResponseDataNext? = nil, minimumMet: Bool) {
+    public init(revenueAtCurrentCents: Double, revenueAtGoalCents: Double, linkToken: String? = nil, participants: [GetGroupBuyResponseDataParticipants], events: [GetGroupBuyResponseDataEvents], id: String, slug: String? = nil, title: String? = nil, listingTitle: String? = nil, description: String? = nil, imageUrl: String? = nil, status: String, closedReason: String? = nil, createdAt: String, endsAt: String, msLeft: Double, opensToAllAt: String? = nil, basePriceCents: Double, tiers: [MinQtyPriceCents], progress: [GetGroupBuyResponseDataProgress], goalQty: Double, minQtyToProceed: Double, perBuyerMax: Double, maxQty: Double, paymentMode: String, goalMiss: String, extendDays: Double, extended: Bool, visibility: String, visibilityTierId: String? = nil, placement: GetGroupBuyResponseDataPlacement, shareCopy: String? = nil, shareImageUrl: String? = nil, committedQty: Double, buyers: Double, currentPriceCents: Double, finalPriceCents: Double? = nil, next: GetGroupBuyResponseDataNext? = nil, minimumMet: Bool) {
         self.revenueAtCurrentCents = revenueAtCurrentCents
         self.revenueAtGoalCents = revenueAtGoalCents
         self.linkToken = linkToken

@@ -15,6 +15,7 @@ public struct CreatePlatformAccountRefreshStatusResponseResults: Codable, JSONEn
     public var id: String
     public var platform: String
     public var status: String
+    /** A probe ran and the platform answered (false: no healthcheck action, archived, or the call never got through). */
     public var checked: Bool
 
     public init(id: String, platform: String, status: String, checked: Bool) {

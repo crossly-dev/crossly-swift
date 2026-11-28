@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct GetNetworkPoolResponse: Codable, JSONEncodable, Hashable {
 
-    public var member: GetNetworkPoolResponseMember
+    public var member: GetNetworkPoolResponseMember?
 
-    public init(member: GetNetworkPoolResponseMember) {
+    public init(member: GetNetworkPoolResponseMember? = nil) {
         self.member = member
     }
 
@@ -26,7 +26,7 @@ public struct GetNetworkPoolResponse: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(member, forKey: .member)
+        try container.encodeIfPresent(member, forKey: .member)
     }
 }
 

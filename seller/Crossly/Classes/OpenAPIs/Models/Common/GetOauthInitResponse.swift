@@ -15,14 +15,17 @@ public struct GetOauthInitResponse: Codable, JSONEncodable, Hashable {
     public var url: String?
     public var oneShot: Bool?
     public var status: String?
-    public var requestUrl: String?
+    /** Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog. */
+    public var connectWith: String?
+    public var docsUrl: String?
     public var message: String?
 
-    public init(url: String? = nil, oneShot: Bool? = nil, status: String? = nil, requestUrl: String? = nil, message: String? = nil) {
+    public init(url: String? = nil, oneShot: Bool? = nil, status: String? = nil, connectWith: String? = nil, docsUrl: String? = nil, message: String? = nil) {
         self.url = url
         self.oneShot = oneShot
         self.status = status
-        self.requestUrl = requestUrl
+        self.connectWith = connectWith
+        self.docsUrl = docsUrl
         self.message = message
     }
 
@@ -30,7 +33,8 @@ public struct GetOauthInitResponse: Codable, JSONEncodable, Hashable {
         case url
         case oneShot
         case status
-        case requestUrl
+        case connectWith
+        case docsUrl
         case message
     }
 
@@ -41,7 +45,8 @@ public struct GetOauthInitResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(url, forKey: .url)
         try container.encodeIfPresent(oneShot, forKey: .oneShot)
         try container.encodeIfPresent(status, forKey: .status)
-        try container.encodeIfPresent(requestUrl, forKey: .requestUrl)
+        try container.encodeIfPresent(connectWith, forKey: .connectWith)
+        try container.encodeIfPresent(docsUrl, forKey: .docsUrl)
         try container.encodeIfPresent(message, forKey: .message)
     }
 }

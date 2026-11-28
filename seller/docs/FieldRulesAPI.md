@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **createFieldRule**
 ```swift
-    open class func createFieldRule(completion: @escaping (_ data: ListFieldRulesItem?, _ error: Error?) -> Void)
+    open class func createFieldRule(createFieldRuleRequest: CreateFieldRuleRequest, completion: @escaping (_ data: ListFieldRulesItem?, _ error: Error?) -> Void)
 ```
 
 Create a per-channel field rule.
@@ -25,9 +25,10 @@ Create a per-channel field rule.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFieldRuleRequest = CreateFieldRuleRequest(name: "name_example", platform: "platform_example", target: "target_example", actions: [CreateFieldRuleRequestActionsItem(type: "type_example", value: "value_example", template: "template_example", separator: "separator_example", find: "find_example", replace: "replace_example", mode: "mode_example", caseSensitive: false, pattern: "pattern_example", group: 123, onNoMatch: "onNoMatch_example", entries: ["TODO"], match: "match_example", fallback: "fallback_example", max: 123, ellipsis: false)], accountSlot: 123, position: 123, enabled: false, targetKey: "targetKey_example", conditions: CreateFieldRuleRequestConditions(match: "match_example", items: [CreateFieldRuleRequestConditionsItems(field: "field_example", op: "op_example", value: "TODO", valueMax: 123)]), stopAfter: false) // CreateFieldRuleRequest | 
 
 // Create a per-channel field rule.
-FieldRulesAPI.createFieldRule() { (response, error) in
+FieldRulesAPI.createFieldRule(createFieldRuleRequest: createFieldRuleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,7 +41,10 @@ FieldRulesAPI.createFieldRule() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleRequest** | **CreateFieldRuleRequest** |  | 
 
 ### Return type
 
@@ -52,14 +56,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFieldRulePreview**
 ```swift
-    open class func createFieldRulePreview(completion: @escaping (_ data: CreateFieldRulePreviewResponse?, _ error: Error?) -> Void)
+    open class func createFieldRulePreview(createFieldRulePreviewRequest: CreateFieldRulePreviewRequest, completion: @escaping (_ data: CreateFieldRulePreviewResponse?, _ error: Error?) -> Void)
 ```
 
 Preview field-rule output for a listing on one channel.
@@ -69,9 +73,10 @@ Preview field-rule output for a listing on one channel.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFieldRulePreviewRequest = CreateFieldRulePreviewRequest(platform: "platform_example", accountSlot: 123, listingId: "listingId_example", sample: "TODO", rules: [CreateFieldRulePreviewRequestRules(name: "name_example", platform: "platform_example", target: "target_example", actions: ["TODO"], accountSlot: 123, position: 123, enabled: false, targetKey: "targetKey_example", conditions: CreateFieldRulePreviewRequestRulesConditions(match: "match_example", items: ["TODO"]), stopAfter: false)]) // CreateFieldRulePreviewRequest | 
 
 // Preview field-rule output for a listing on one channel.
-FieldRulesAPI.createFieldRulePreview() { (response, error) in
+FieldRulesAPI.createFieldRulePreview(createFieldRulePreviewRequest: createFieldRulePreviewRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -84,7 +89,10 @@ FieldRulesAPI.createFieldRulePreview() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRulePreviewRequest** | **CreateFieldRulePreviewRequest** |  | 
 
 ### Return type
 
@@ -96,14 +104,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFieldRuleReorder**
 ```swift
-    open class func createFieldRuleReorder(completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
+    open class func createFieldRuleReorder(createFieldRuleReorderRequest: CreateFieldRuleReorderRequest, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
 Set the run order of several field rules.
@@ -113,9 +121,10 @@ Set the run order of several field rules.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFieldRuleReorderRequest = CreateFieldRuleReorderRequest(order: [CreateFieldRuleReorderRequestOrder(id: "id_example", position: 123)]) // CreateFieldRuleReorderRequest | 
 
 // Set the run order of several field rules.
-FieldRulesAPI.createFieldRuleReorder() { (response, error) in
+FieldRulesAPI.createFieldRuleReorder(createFieldRuleReorderRequest: createFieldRuleReorderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -128,7 +137,10 @@ FieldRulesAPI.createFieldRuleReorder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleReorderRequest** | **CreateFieldRuleReorderRequest** |  | 
 
 ### Return type
 
@@ -140,7 +152,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -291,7 +303,7 @@ Name | Type | Description  | Notes
 
 # **updateFieldRule**
 ```swift
-    open class func updateFieldRule(id: UUID, completion: @escaping (_ data: ListFieldRulesItem?, _ error: Error?) -> Void)
+    open class func updateFieldRule(id: UUID, updateFieldRuleRequest: UpdateFieldRuleRequest, completion: @escaping (_ data: ListFieldRulesItem?, _ error: Error?) -> Void)
 ```
 
 Update a field rule.
@@ -302,9 +314,10 @@ Update a field rule.
 import Crossly
 
 let id = 987 // UUID | 
+let updateFieldRuleRequest = UpdateFieldRuleRequest(name: "name_example", accountSlot: 123, position: 123, enabled: false, target: "target_example", targetKey: "targetKey_example", conditions: CreateFieldRuleRequestConditions(match: "match_example", items: [CreateFieldRuleRequestConditionsItems(field: "field_example", op: "op_example", value: "TODO", valueMax: 123)]), actions: [UpdateFieldRuleRequestActionsItem(type: "type_example", value: "value_example", template: "template_example", separator: "separator_example", find: "find_example", replace: "replace_example", mode: "mode_example", caseSensitive: false, pattern: "pattern_example", group: 123, onNoMatch: "onNoMatch_example", entries: ["TODO"], match: "match_example", fallback: "fallback_example", max: 123, ellipsis: false)], stopAfter: false) // UpdateFieldRuleRequest | 
 
 // Update a field rule.
-FieldRulesAPI.updateFieldRule(id: id) { (response, error) in
+FieldRulesAPI.updateFieldRule(id: id, updateFieldRuleRequest: updateFieldRuleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -321,6 +334,7 @@ FieldRulesAPI.updateFieldRule(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateFieldRuleRequest** | **UpdateFieldRuleRequest** |  | 
 
 ### Return type
 
@@ -332,7 +346,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

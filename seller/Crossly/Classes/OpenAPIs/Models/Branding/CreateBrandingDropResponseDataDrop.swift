@@ -49,10 +49,13 @@ public struct CreateBrandingDropResponseDataDrop: Codable, JSONEncodable, Hashab
     /** The dutch price right now, else the configured price. */
     public var currentPriceCents: Double?
     public var href: String
+    public var linkedGroupBuy: ListBrandingDropsItemLinkedGroupBuy?
+    /** E5: the drop's Crossly listings with their stock now; only set by getSellerDrop. */
+    public var restockListings: [[String: AnyCodable]]?
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, name: String, description: String? = nil, coverImageUrl: String? = nil, storefrontId: String? = nil, status: String, phase: Phase, format: String, placements: [String], announceAt: String? = nil, countdownAt: String? = nil, dropAt: String, endsAt: String? = nil, pausedAt: String? = nil, timezone: String? = nil, liveStreamId: String? = nil, eventId: String? = nil, spatialDropId: String? = nil, featuredStatus: String? = nil, partnerId: String? = nil, reviewNote: String? = nil, config: CreateBrandingDropResponseDataDropConfig, waves: [[String: AnyCodable]], counts: ListBrandingDropsItemCounts, unitsAvailable: Double? = nil, currentPriceCents: Double? = nil, href: String, createdAt: String, updatedAt: String) {
+    public init(id: String, name: String, description: String? = nil, coverImageUrl: String? = nil, storefrontId: String? = nil, status: String, phase: Phase, format: String, placements: [String], announceAt: String? = nil, countdownAt: String? = nil, dropAt: String, endsAt: String? = nil, pausedAt: String? = nil, timezone: String? = nil, liveStreamId: String? = nil, eventId: String? = nil, spatialDropId: String? = nil, featuredStatus: String? = nil, partnerId: String? = nil, reviewNote: String? = nil, config: CreateBrandingDropResponseDataDropConfig, waves: [[String: AnyCodable]], counts: ListBrandingDropsItemCounts, unitsAvailable: Double? = nil, currentPriceCents: Double? = nil, href: String, linkedGroupBuy: ListBrandingDropsItemLinkedGroupBuy? = nil, restockListings: [[String: AnyCodable]]? = nil, createdAt: String, updatedAt: String) {
         self.id = id
         self.name = name
         self.description = description
@@ -80,6 +83,8 @@ public struct CreateBrandingDropResponseDataDrop: Codable, JSONEncodable, Hashab
         self.unitsAvailable = unitsAvailable
         self.currentPriceCents = currentPriceCents
         self.href = href
+        self.linkedGroupBuy = linkedGroupBuy
+        self.restockListings = restockListings
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -112,6 +117,8 @@ public struct CreateBrandingDropResponseDataDrop: Codable, JSONEncodable, Hashab
         case unitsAvailable
         case currentPriceCents
         case href
+        case linkedGroupBuy
+        case restockListings
         case createdAt
         case updatedAt
     }
@@ -147,6 +154,8 @@ public struct CreateBrandingDropResponseDataDrop: Codable, JSONEncodable, Hashab
         try container.encodeIfPresent(unitsAvailable, forKey: .unitsAvailable)
         try container.encodeIfPresent(currentPriceCents, forKey: .currentPriceCents)
         try container.encode(href, forKey: .href)
+        try container.encodeIfPresent(linkedGroupBuy, forKey: .linkedGroupBuy)
+        try container.encodeIfPresent(restockListings, forKey: .restockListings)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
     }

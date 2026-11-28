@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **createBuyerCheckout**
 ```swift
-    open class func createBuyerCheckout(completion: @escaping (_ data: CreateBuyerCheckoutResponse?, _ error: Error?) -> Void)
+    open class func createBuyerCheckout(createBuyerCheckoutRequest: CreateBuyerCheckoutRequest, completion: @escaping (_ data: CreateBuyerCheckoutResponse?, _ error: Error?) -> Void)
 ```
 
 Buy a listing without being present.
@@ -23,9 +23,10 @@ An Idempotency-Key header is REQUIRED — this endpoint refuses without one, bec
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerCheckoutRequest = CreateBuyerCheckoutRequest(listingSlug: "listingSlug_example", paymentMethodId: "paymentMethodId_example", listingVariantId: "listingVariantId_example", quantity: "TODO", authentication: "authentication_example", protectionPlanId: "protectionPlanId_example", gift: CreateBuyerCheckoutRequestGift(recipientName: "recipientName_example", recipientEmail: "recipientEmail_example", message: "message_example", teaserAt: "teaserAt_example", senderName: "senderName_example"), shipTo: CreateBuyerCheckoutRequestShipTo(name: "name_example", street1: "street1_example", city: "city_example", street2: "street2_example", state: "state_example", zip: "zip_example", country: "country_example", phone: "phone_example"), localPickup: false, shippingServiceId: "shippingServiceId_example", pickupPoint: CreateBuyerCheckoutRequestPickupPoint(carrier: "carrier_example", id: "id_example", name: "name_example", address: CreateBuyerCheckoutRequestPickupPointAddress(line1: "line1_example", city: "city_example", state: "state_example", zip: "zip_example", country: "country_example", line2: "line2_example"), distanceMi: 123, hours: "hours_example"), maxTotalCents: "TODO", payInCurrency: "payInCurrency_example") // CreateBuyerCheckoutRequest | 
 
 // Buy a listing without being present.
-BuyerCheckoutAPI.createBuyerCheckout() { (response, error) in
+BuyerCheckoutAPI.createBuyerCheckout(createBuyerCheckoutRequest: createBuyerCheckoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -38,7 +39,10 @@ BuyerCheckoutAPI.createBuyerCheckout() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCheckoutRequest** | **CreateBuyerCheckoutRequest** |  | 
 
 ### Return type
 
@@ -50,7 +54,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -103,7 +107,7 @@ This endpoint does not need any parameter.
 
 # **updateBuyerCheckoutControl**
 ```swift
-    open class func updateBuyerCheckoutControl(completion: @escaping (_ data: GetBuyerCheckoutControlResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest: UpdateBuyerCheckoutControlRequest, completion: @escaping (_ data: GetBuyerCheckoutControlResponse?, _ error: Error?) -> Void)
 ```
 
 Switch this key on for spending, and set its limits.
@@ -115,9 +119,10 @@ A key can only ever raise or lower ITS OWN limits, and only if the token already
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let updateBuyerCheckoutControlRequest = UpdateBuyerCheckoutControlRequest(enabled: false, dailyLimitCents: 123, perOrderLimitCents: 123, maxUnitsPerListingPerDay: 123) // UpdateBuyerCheckoutControlRequest | 
 
 // Switch this key on for spending, and set its limits.
-BuyerCheckoutAPI.updateBuyerCheckoutControl() { (response, error) in
+BuyerCheckoutAPI.updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest: updateBuyerCheckoutControlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -130,7 +135,10 @@ BuyerCheckoutAPI.updateBuyerCheckoutControl() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCheckoutControlRequest** | **UpdateBuyerCheckoutControlRequest** |  | 
 
 ### Return type
 
@@ -142,7 +150,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

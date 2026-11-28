@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct CreateWorldSpaceEventRsvpResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: CreateWorldSpaceEventRsvpResponseData
+    public var data: CreateWorldSpaceEventRsvpRequest
 
-    public init(data: CreateWorldSpaceEventRsvpResponseData) {
+    public init(data: CreateWorldSpaceEventRsvpRequest) {
         self.data = data
     }
 

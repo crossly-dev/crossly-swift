@@ -24,8 +24,18 @@ public struct ListConnectedAppsItem: Codable, JSONEncodable, Hashable {
     public var developerEmail: String
     /** The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free. */
     public var revShareBps: Double?
+    /** Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store. */
+    public var publisherName: String?
+    /** \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog. */
+    public var tagline: String?
+    public var slug: String?
+    public var listed: Bool
+    public var verified: Bool
+    public var supportUrl: String?
+    public var privacyUrl: String?
+    public var termsUrl: String?
 
-    public init(grantId: String, scopes: [String], connectedAt: Date, lastUsedAt: Date? = nil, appId: String, appName: String, appDescription: String? = nil, homepageUrl: String? = nil, developerName: String? = nil, developerEmail: String, revShareBps: Double? = nil) {
+    public init(grantId: String, scopes: [String], connectedAt: Date, lastUsedAt: Date? = nil, appId: String, appName: String, appDescription: String? = nil, homepageUrl: String? = nil, developerName: String? = nil, developerEmail: String, revShareBps: Double? = nil, publisherName: String? = nil, tagline: String? = nil, slug: String? = nil, listed: Bool, verified: Bool, supportUrl: String? = nil, privacyUrl: String? = nil, termsUrl: String? = nil) {
         self.grantId = grantId
         self.scopes = scopes
         self.connectedAt = connectedAt
@@ -37,6 +47,14 @@ public struct ListConnectedAppsItem: Codable, JSONEncodable, Hashable {
         self.developerName = developerName
         self.developerEmail = developerEmail
         self.revShareBps = revShareBps
+        self.publisherName = publisherName
+        self.tagline = tagline
+        self.slug = slug
+        self.listed = listed
+        self.verified = verified
+        self.supportUrl = supportUrl
+        self.privacyUrl = privacyUrl
+        self.termsUrl = termsUrl
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -51,6 +69,14 @@ public struct ListConnectedAppsItem: Codable, JSONEncodable, Hashable {
         case developerName
         case developerEmail
         case revShareBps
+        case publisherName
+        case tagline
+        case slug
+        case listed
+        case verified
+        case supportUrl
+        case privacyUrl
+        case termsUrl
     }
 
     // Encodable protocol methods
@@ -68,6 +94,14 @@ public struct ListConnectedAppsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(developerName, forKey: .developerName)
         try container.encode(developerEmail, forKey: .developerEmail)
         try container.encodeIfPresent(revShareBps, forKey: .revShareBps)
+        try container.encodeIfPresent(publisherName, forKey: .publisherName)
+        try container.encodeIfPresent(tagline, forKey: .tagline)
+        try container.encodeIfPresent(slug, forKey: .slug)
+        try container.encode(listed, forKey: .listed)
+        try container.encode(verified, forKey: .verified)
+        try container.encodeIfPresent(supportUrl, forKey: .supportUrl)
+        try container.encodeIfPresent(privacyUrl, forKey: .privacyUrl)
+        try container.encodeIfPresent(termsUrl, forKey: .termsUrl)
     }
 }
 

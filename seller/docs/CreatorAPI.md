@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **createCreatorExperienceKey**
 ```swift
-    open class func createCreatorExperienceKey(completion: @escaping (_ data: CreateCreatorExperienceKeyResponse?, _ error: Error?) -> Void)
+    open class func createCreatorExperienceKey(createCreatorExperienceKeyRequest: CreateCreatorExperienceKeyRequest? = nil, completion: @escaping (_ data: CreateCreatorExperienceKeyResponse?, _ error: Error?) -> Void)
 ```
 
 Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
@@ -23,9 +23,10 @@ Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCreatorExperienceKeyRequest = CreateCreatorExperienceKeyRequest(name: "name_example", scopes: ["scopes_example"], ipAllowlist: ["ipAllowlist_example"], experienceIds: ["experienceIds_example"], environment: "environment_example", expiresInDays: 123) // CreateCreatorExperienceKeyRequest |  (optional)
 
 // Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
-CreatorAPI.createCreatorExperienceKey() { (response, error) in
+CreatorAPI.createCreatorExperienceKey(createCreatorExperienceKeyRequest: createCreatorExperienceKeyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -38,7 +39,10 @@ CreatorAPI.createCreatorExperienceKey() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorExperienceKeyRequest** | **CreateCreatorExperienceKeyRequest** |  | [optional] 
 
 ### Return type
 
@@ -50,14 +54,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorExperienceKeyRotate**
 ```swift
-    open class func createCreatorExperienceKeyRotate(id: String, completion: @escaping (_ data: CreateCreatorExperienceKeyRotateResponse?, _ error: Error?) -> Void)
+    open class func createCreatorExperienceKeyRotate(id: String, createCreatorExperienceKeyRotateRequest: CreateCreatorExperienceKeyRotateRequest? = nil, completion: @escaping (_ data: CreateCreatorExperienceKeyRotateResponse?, _ error: Error?) -> Void)
 ```
 
 Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
@@ -68,9 +72,10 @@ Rotate a key: a replacement with the same settings (its token shown ONCE); the o
 import Crossly
 
 let id = "id_example" // String | 
+let createCreatorExperienceKeyRotateRequest = CreateCreatorExperienceKeyRotateRequest(overlapHours: 123) // CreateCreatorExperienceKeyRotateRequest |  (optional)
 
 // Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
-CreatorAPI.createCreatorExperienceKeyRotate(id: id) { (response, error) in
+CreatorAPI.createCreatorExperienceKeyRotate(id: id, createCreatorExperienceKeyRotateRequest: createCreatorExperienceKeyRotateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -87,6 +92,7 @@ CreatorAPI.createCreatorExperienceKeyRotate(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createCreatorExperienceKeyRotateRequest** | **CreateCreatorExperienceKeyRotateRequest** |  | [optional] 
 
 ### Return type
 
@@ -98,7 +104,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -197,7 +203,7 @@ This endpoint does not need any parameter.
 
 # **listCreatorExperienceKeys**
 ```swift
-    open class func listCreatorExperienceKeys(completion: @escaping (_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)
+    open class func listCreatorExperienceKeys(includeRevoked: IncludeRevoked_listCreatorExperienceKeys? = nil, experienceId: String? = nil, completion: @escaping (_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)
 ```
 
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
@@ -207,9 +213,11 @@ Your experience API keys, newest first (never the secret). ?includeRevoked=true 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let includeRevoked = "includeRevoked_example" // String |  (optional)
+let experienceId = "experienceId_example" // String |  (optional)
 
 // Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
-CreatorAPI.listCreatorExperienceKeys() { (response, error) in
+CreatorAPI.listCreatorExperienceKeys(includeRevoked: includeRevoked, experienceId: experienceId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -222,7 +230,11 @@ CreatorAPI.listCreatorExperienceKeys() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeRevoked** | **String** |  | [optional] 
+ **experienceId** | **String** |  | [optional] 
 
 ### Return type
 

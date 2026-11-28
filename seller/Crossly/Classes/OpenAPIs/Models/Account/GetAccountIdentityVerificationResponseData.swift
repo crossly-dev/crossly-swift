@@ -14,9 +14,9 @@ public struct GetAccountIdentityVerificationResponseData: Codable, JSONEncodable
 
     public enum Status: String, Codable, CaseIterable {
         case verified = "verified"
+        case processing = "processing"
         case unverified = "unverified"
         case requiresInput = "requires_input"
-        case processing = "processing"
         case canceled = "canceled"
     }
     public var status: Status

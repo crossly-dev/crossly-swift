@@ -28,8 +28,8 @@ public struct ListStallMineItem: Codable, JSONEncodable, Hashable {
         case bucks = "bucks"
     }
     public enum BoothKind: String, Codable, CaseIterable {
-        case booth = "booth"
         case cart = "cart"
+        case booth = "booth"
         case pavilion = "pavilion"
     }
     public var stats: ListStallMineItemStats

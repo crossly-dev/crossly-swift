@@ -19,8 +19,11 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
     public var ownerUserId: String
     public var storefrontId: String?
     public var memberUserId: String
+    public var spendingCapCents: Double?
+    public var limits: [String: AnyCodable]
+    public var updatedByUserId: String?
 
-    public init(id: String, createdAt: Date, revokedAt: Date? = nil, scopes: [String], ownerUserId: String, storefrontId: String? = nil, memberUserId: String) {
+    public init(id: String, createdAt: Date, revokedAt: Date? = nil, scopes: [String], ownerUserId: String, storefrontId: String? = nil, memberUserId: String, spendingCapCents: Double? = nil, limits: [String: AnyCodable], updatedByUserId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.revokedAt = revokedAt
@@ -28,6 +31,9 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
         self.ownerUserId = ownerUserId
         self.storefrontId = storefrontId
         self.memberUserId = memberUserId
+        self.spendingCapCents = spendingCapCents
+        self.limits = limits
+        self.updatedByUserId = updatedByUserId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -38,6 +44,9 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
         case ownerUserId
         case storefrontId
         case memberUserId
+        case spendingCapCents
+        case limits
+        case updatedByUserId
     }
 
     // Encodable protocol methods
@@ -51,6 +60,9 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
         try container.encode(ownerUserId, forKey: .ownerUserId)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(memberUserId, forKey: .memberUserId)
+        try container.encodeIfPresent(spendingCapCents, forKey: .spendingCapCents)
+        try container.encode(limits, forKey: .limits)
+        try container.encodeIfPresent(updatedByUserId, forKey: .updatedByUserId)
     }
 }
 

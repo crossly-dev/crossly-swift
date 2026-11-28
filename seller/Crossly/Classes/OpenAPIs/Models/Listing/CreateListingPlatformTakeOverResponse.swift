@@ -17,8 +17,8 @@ public struct CreateListingPlatformTakeOverResponse: Codable, JSONEncodable, Has
         case direct = "direct"
     }
     public enum EbayModel: String, Codable, CaseIterable {
-        case trading = "trading"
         case unknown = "unknown"
+        case trading = "trading"
         case inventoryOwn = "inventory_own"
         case inventoryForeign = "inventory_foreign"
     }

@@ -46,9 +46,11 @@ public struct ListVaultMarketHoldingsItem: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
     public var deposit: ListVaultMarketHoldingsItemDeposit?
+    /** The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units. */
+    public var inventoryItemId: String?
     public var actions: ListVaultMarketHoldingsItemActions
 
-    public init(id: String, status: String, situation: String, past: Bool, source: String, name: String? = nil, imageUrl: String? = nil, variantLabel: String? = nil, condition: String, gradeKey: String? = nil, bookKey: String? = nil, location: String? = nil, valueCents: Double? = nil, valueSource: ValueSource, markCents: Double? = nil, lastSaleCents: Double? = nil, declaredValueCents: Double? = nil, insuredValueCents: Double? = nil, storageAccruedCents: Double, askPriceCents: Double? = nil, earlyWithdrawFeeCents: Double, withdrawSpeed: String? = nil, withdrawTracking: String? = nil, receivedAt: String? = nil, createdAt: String, updatedAt: String, deposit: ListVaultMarketHoldingsItemDeposit? = nil, actions: ListVaultMarketHoldingsItemActions) {
+    public init(id: String, status: String, situation: String, past: Bool, source: String, name: String? = nil, imageUrl: String? = nil, variantLabel: String? = nil, condition: String, gradeKey: String? = nil, bookKey: String? = nil, location: String? = nil, valueCents: Double? = nil, valueSource: ValueSource, markCents: Double? = nil, lastSaleCents: Double? = nil, declaredValueCents: Double? = nil, insuredValueCents: Double? = nil, storageAccruedCents: Double, askPriceCents: Double? = nil, earlyWithdrawFeeCents: Double, withdrawSpeed: String? = nil, withdrawTracking: String? = nil, receivedAt: String? = nil, createdAt: String, updatedAt: String, deposit: ListVaultMarketHoldingsItemDeposit? = nil, inventoryItemId: String? = nil, actions: ListVaultMarketHoldingsItemActions) {
         self.id = id
         self.status = status
         self.situation = situation
@@ -76,6 +78,7 @@ public struct ListVaultMarketHoldingsItem: Codable, JSONEncodable, Hashable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.deposit = deposit
+        self.inventoryItemId = inventoryItemId
         self.actions = actions
     }
 
@@ -107,6 +110,7 @@ public struct ListVaultMarketHoldingsItem: Codable, JSONEncodable, Hashable {
         case createdAt
         case updatedAt
         case deposit
+        case inventoryItemId
         case actions
     }
 
@@ -141,6 +145,7 @@ public struct ListVaultMarketHoldingsItem: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(deposit, forKey: .deposit)
+        try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
         try container.encode(actions, forKey: .actions)
     }
 }

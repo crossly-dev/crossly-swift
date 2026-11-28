@@ -17,6 +17,7 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
     public var userId: String
     public var status: String
     public var notes: String?
+    public var assigneeMemberId: String?
     public var refundAmount: String?
     public var orderId: String
     public var reason: String?
@@ -30,12 +31,13 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
     public var restockedAt: Date?
     public var disputeCaseId: String?
 
-    public init(id: String, createdAt: Date, userId: String, status: String, notes: String? = nil, refundAmount: String? = nil, orderId: String, reason: String? = nil, receivedAt: Date? = nil, restockedToInventoryItemId: String? = nil, requestedAt: Date, inspectedAt: Date? = nil, inspectedUnitId: String? = nil, inspectedIdentifier: String? = nil, identityCheck: String, restockedAt: Date? = nil, disputeCaseId: String? = nil) {
+    public init(id: String, createdAt: Date, userId: String, status: String, notes: String? = nil, assigneeMemberId: String? = nil, refundAmount: String? = nil, orderId: String, reason: String? = nil, receivedAt: Date? = nil, restockedToInventoryItemId: String? = nil, requestedAt: Date, inspectedAt: Date? = nil, inspectedUnitId: String? = nil, inspectedIdentifier: String? = nil, identityCheck: String, restockedAt: Date? = nil, disputeCaseId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
         self.status = status
         self.notes = notes
+        self.assigneeMemberId = assigneeMemberId
         self.refundAmount = refundAmount
         self.orderId = orderId
         self.reason = reason
@@ -56,6 +58,7 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         case userId
         case status
         case notes
+        case assigneeMemberId
         case refundAmount
         case orderId
         case reason
@@ -79,6 +82,7 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         try container.encode(userId, forKey: .userId)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
         try container.encodeIfPresent(refundAmount, forKey: .refundAmount)
         try container.encode(orderId, forKey: .orderId)
         try container.encodeIfPresent(reason, forKey: .reason)

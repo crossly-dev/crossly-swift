@@ -12,45 +12,104 @@ import AnyCodable
 
 public struct CreateWebhookResponse: Codable, JSONEncodable, Hashable {
 
-    public var secret: String
+    public enum Kind: String, Codable, CaseIterable {
+        case json = "json"
+        case teams = "teams"
+        case discord = "discord"
+        case slack = "slack"
+        case telegram = "telegram"
+        case googleChat = "google_chat"
+        case mattermost = "mattermost"
+        case zapier = "zapier"
+    }
+    public var secret: String?
     public var id: String
+    public var name: String?
     public var createdAt: Date
     public var description: String?
+    public var storefrontId: String?
+    public var kind: Kind
+    public var enabled: Bool
+    public var consecutiveFailures: Double
+    public var lastError: String?
+    public var lastErrorAt: Date?
     public var events: [String]
     public var url: String
-    public var enabled: Bool
+    public var lastDeliveryAt: Date?
+    public var oauthAppId: String?
+    public var destination: [String: AnyCodable]
+    public var eventDelivery: Bool
+    public var hasBotToken: Bool
+    /** json: the custom header NAMES (values are credentials and never leave the api). */
+    public var headerNames: [String]
 
-    public init(secret: String, id: String, createdAt: Date, description: String? = nil, events: [String], url: String, enabled: Bool) {
+    public init(secret: String? = nil, id: String, name: String? = nil, createdAt: Date, description: String? = nil, storefrontId: String? = nil, kind: Kind, enabled: Bool, consecutiveFailures: Double, lastError: String? = nil, lastErrorAt: Date? = nil, events: [String], url: String, lastDeliveryAt: Date? = nil, oauthAppId: String? = nil, destination: [String: AnyCodable], eventDelivery: Bool, hasBotToken: Bool, headerNames: [String]) {
         self.secret = secret
         self.id = id
+        self.name = name
         self.createdAt = createdAt
         self.description = description
+        self.storefrontId = storefrontId
+        self.kind = kind
+        self.enabled = enabled
+        self.consecutiveFailures = consecutiveFailures
+        self.lastError = lastError
+        self.lastErrorAt = lastErrorAt
         self.events = events
         self.url = url
-        self.enabled = enabled
+        self.lastDeliveryAt = lastDeliveryAt
+        self.oauthAppId = oauthAppId
+        self.destination = destination
+        self.eventDelivery = eventDelivery
+        self.hasBotToken = hasBotToken
+        self.headerNames = headerNames
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case secret
         case id
+        case name
         case createdAt
         case description
+        case storefrontId
+        case kind
+        case enabled
+        case consecutiveFailures
+        case lastError
+        case lastErrorAt
         case events
         case url
-        case enabled
+        case lastDeliveryAt
+        case oauthAppId
+        case destination
+        case eventDelivery
+        case hasBotToken
+        case headerNames
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(secret, forKey: .secret)
+        try container.encodeIfPresent(secret, forKey: .secret)
         try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(name, forKey: .name)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(description, forKey: .description)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encode(kind, forKey: .kind)
+        try container.encode(enabled, forKey: .enabled)
+        try container.encode(consecutiveFailures, forKey: .consecutiveFailures)
+        try container.encodeIfPresent(lastError, forKey: .lastError)
+        try container.encodeIfPresent(lastErrorAt, forKey: .lastErrorAt)
         try container.encode(events, forKey: .events)
         try container.encode(url, forKey: .url)
-        try container.encode(enabled, forKey: .enabled)
+        try container.encodeIfPresent(lastDeliveryAt, forKey: .lastDeliveryAt)
+        try container.encodeIfPresent(oauthAppId, forKey: .oauthAppId)
+        try container.encode(destination, forKey: .destination)
+        try container.encode(eventDelivery, forKey: .eventDelivery)
+        try container.encode(hasBotToken, forKey: .hasBotToken)
+        try container.encode(headerNames, forKey: .headerNames)
     }
 }
 

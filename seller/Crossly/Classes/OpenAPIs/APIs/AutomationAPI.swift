@@ -62,14 +62,15 @@ open class AutomationAPI {
     /**
      Import one or more rules from recipe JSON (single or bundle).
      
+     - parameter createAutomationRuleImportRequest: (body)  
      - parameter activate: (query)  (optional, default to false)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func createAutomationRuleImport(activate: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAutomationRuleImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAutomationRuleImportWithRequestBuilder(activate: activate).execute(apiResponseQueue) { result in
+    open class func createAutomationRuleImport(createAutomationRuleImportRequest: CreateAutomationRuleImportRequest, activate: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAutomationRuleImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAutomationRuleImportWithRequestBuilder(createAutomationRuleImportRequest: createAutomationRuleImportRequest, activate: activate).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -86,14 +87,15 @@ open class AutomationAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAutomationRuleImportRequest: (body)  
      - parameter activate: (query)  (optional, default to false)
      - returns: RequestBuilder<CreateAutomationRuleImportResponse> 
      */
     @available(*, deprecated, message: "This operation is deprecated.")
-    open class func createAutomationRuleImportWithRequestBuilder(activate: Bool? = nil) -> RequestBuilder<CreateAutomationRuleImportResponse> {
+    open class func createAutomationRuleImportWithRequestBuilder(createAutomationRuleImportRequest: CreateAutomationRuleImportRequest, activate: Bool? = nil) -> RequestBuilder<CreateAutomationRuleImportResponse> {
         let localVariablePath = "/v1/automation/rules/import"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAutomationRuleImportRequest)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -218,13 +220,14 @@ open class AutomationAPI {
     /**
      Dry-run validate one or more recipes against the live catalog.
      
+     - parameter createAutomationRuleValidateRecipeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func createAutomationRuleValidateRecipe(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAutomationRuleValidateRecipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAutomationRuleValidateRecipeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAutomationRuleValidateRecipe(createAutomationRuleValidateRecipeRequest: CreateAutomationRuleValidateRecipeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAutomationRuleValidateRecipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAutomationRuleValidateRecipeWithRequestBuilder(createAutomationRuleValidateRecipeRequest: createAutomationRuleValidateRecipeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -241,13 +244,14 @@ open class AutomationAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAutomationRuleValidateRecipeRequest: (body)  
      - returns: RequestBuilder<CreateAutomationRuleValidateRecipeResponse> 
      */
     @available(*, deprecated, message: "This operation is deprecated.")
-    open class func createAutomationRuleValidateRecipeWithRequestBuilder() -> RequestBuilder<CreateAutomationRuleValidateRecipeResponse> {
+    open class func createAutomationRuleValidateRecipeWithRequestBuilder(createAutomationRuleValidateRecipeRequest: CreateAutomationRuleValidateRecipeRequest) -> RequestBuilder<CreateAutomationRuleValidateRecipeResponse> {
         let localVariablePath = "/v1/automation/rules/validate-recipe"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAutomationRuleValidateRecipeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -361,6 +365,52 @@ open class AutomationAPI {
     }
 
     /**
+     Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \"ask\" records each change for approval instead of applying it.
+     
+     - parameter createRepricingAssignmentRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createRepricingAssignment(createRepricingAssignmentRequest: CreateRepricingAssignmentRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRepricingAssignmentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createRepricingAssignmentWithRequestBuilder(createRepricingAssignmentRequest: createRepricingAssignmentRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \"ask\" records each change for approval instead of applying it.
+     - POST /v1/repricing/assignments
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createRepricingAssignmentRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateRepricingAssignmentResponse> 
+     */
+    open class func createRepricingAssignmentWithRequestBuilder(createRepricingAssignmentRequest: CreateRepricingAssignmentRequest? = nil) -> RequestBuilder<CreateRepricingAssignmentResponse> {
+        let localVariablePath = "/v1/repricing/assignments"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createRepricingAssignmentRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateRepricingAssignmentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Delete an automation rule.
      
      - parameter id: (path)  
@@ -408,6 +458,55 @@ open class AutomationAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteRepricingAssignment(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteStoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteRepricingAssignmentWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+     - DELETE /v1/repricing/assignments/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteStoryResponse> 
+     */
+    open class func deleteRepricingAssignmentWithRequestBuilder(id: String) -> RequestBuilder<DeleteStoryResponse> {
+        var localVariablePath = "/v1/repricing/assignments/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteStoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -608,6 +707,50 @@ open class AutomationAPI {
     }
 
     /**
+     The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getRepricingStrategy(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetRepricingStrategyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getRepricingStrategyWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+     - GET /v1/repricing/strategies
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetRepricingStrategyResponse> 
+     */
+    open class func getRepricingStrategyWithRequestBuilder() -> RequestBuilder<GetRepricingStrategyResponse> {
+        let localVariablePath = "/v1/repricing/strategies"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetRepricingStrategyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List automation rules.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -713,14 +856,25 @@ open class AutomationAPI {
     }
 
     /**
+     * enum for parameter pending
+     */
+    public enum Pending_listRepriceEvents: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      Reprice decisions, newest first: applied, held at a floor, or pending approval (pending=true for only those waiting).
      
+     - parameter pending: (query)  (optional)
+     - parameter listingId: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listRepriceEvents(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListRepriceEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listRepriceEventsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listRepriceEvents(pending: Pending_listRepriceEvents? = nil, listingId: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListRepriceEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listRepriceEventsWithRequestBuilder(pending: pending, listingId: listingId, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -736,10 +890,62 @@ open class AutomationAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter pending: (query)  (optional)
+     - parameter listingId: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListRepriceEventsResponse> 
      */
-    open class func listRepriceEventsWithRequestBuilder() -> RequestBuilder<ListRepriceEventsResponse> {
+    open class func listRepriceEventsWithRequestBuilder(pending: Pending_listRepriceEvents? = nil, listingId: String? = nil, limit: Double? = nil) -> RequestBuilder<ListRepriceEventsResponse> {
         let localVariablePath = "/v1/reprice-events"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "pending": pending?.encodeToJSON(),
+            "listingId": listingId?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListRepriceEventsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listRepricingAssignments(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListRepricingAssignmentsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listRepricingAssignmentsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+     - GET /v1/repricing/assignments
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListRepricingAssignmentsResponse> 
+     */
+    open class func listRepricingAssignmentsWithRequestBuilder() -> RequestBuilder<ListRepricingAssignmentsResponse> {
+        let localVariablePath = "/v1/repricing/assignments"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -751,7 +957,7 @@ open class AutomationAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ListRepriceEventsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListRepricingAssignmentsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -806,5 +1012,56 @@ open class AutomationAPI {
         let localVariableRequestBuilder: RequestBuilder<GetAutomationRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+     
+     - parameter id: (path)  
+     - parameter updateRepricingAssignmentRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateRepricingAssignment(id: String, updateRepricingAssignmentRequest: UpdateRepricingAssignmentRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRepricingAssignmentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateRepricingAssignmentWithRequestBuilder(id: id, updateRepricingAssignmentRequest: updateRepricingAssignmentRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+     - PATCH /v1/repricing/assignments/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateRepricingAssignmentRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateRepricingAssignmentResponse> 
+     */
+    open class func updateRepricingAssignmentWithRequestBuilder(id: String, updateRepricingAssignmentRequest: UpdateRepricingAssignmentRequest? = nil) -> RequestBuilder<CreateRepricingAssignmentResponse> {
+        var localVariablePath = "/v1/repricing/assignments/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateRepricingAssignmentRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateRepricingAssignmentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

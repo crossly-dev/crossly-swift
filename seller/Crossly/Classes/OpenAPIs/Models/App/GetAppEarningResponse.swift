@@ -14,15 +14,22 @@ public struct GetAppEarningResponse: Codable, JSONEncodable, Hashable {
 
     public var summary: GetAppEarningResponseSummary
     public var ledger: [GetAppEarningResponseLedger]
+    public var store: IdName2?
+    /** True while the app has no store: earnings keep accruing and wait here, never lost. */
+    public var held: Bool
 
-    public init(summary: GetAppEarningResponseSummary, ledger: [GetAppEarningResponseLedger]) {
+    public init(summary: GetAppEarningResponseSummary, ledger: [GetAppEarningResponseLedger], store: IdName2? = nil, held: Bool) {
         self.summary = summary
         self.ledger = ledger
+        self.store = store
+        self.held = held
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case summary
         case ledger
+        case store
+        case held
     }
 
     // Encodable protocol methods
@@ -31,6 +38,8 @@ public struct GetAppEarningResponse: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(summary, forKey: .summary)
         try container.encode(ledger, forKey: .ledger)
+        try container.encodeIfPresent(store, forKey: .store)
+        try container.encode(held, forKey: .held)
     }
 }
 

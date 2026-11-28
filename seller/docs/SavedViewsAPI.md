@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **createSavedView**
 ```swift
-    open class func createSavedView(completion: @escaping (_ data: ListSavedViewsItem?, _ error: Error?) -> Void)
+    open class func createSavedView(createSavedViewRequest: CreateSavedViewRequest, completion: @escaping (_ data: ListSavedViewsItem?, _ error: Error?) -> Void)
 ```
 
 Create a saved view preset.
@@ -22,9 +22,10 @@ Create a saved view preset.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSavedViewRequest = CreateSavedViewRequest(resource: "resource_example", name: "name_example", filters: "TODO", viewMode: "viewMode_example", isDefault: false) // CreateSavedViewRequest | 
 
 // Create a saved view preset.
-SavedViewsAPI.createSavedView() { (response, error) in
+SavedViewsAPI.createSavedView(createSavedViewRequest: createSavedViewRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -37,7 +38,10 @@ SavedViewsAPI.createSavedView() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSavedViewRequest** | **CreateSavedViewRequest** |  | 
 
 ### Return type
 
@@ -49,7 +53,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -152,7 +156,7 @@ Name | Type | Description  | Notes
 
 # **updateSavedView**
 ```swift
-    open class func updateSavedView(id: UUID, completion: @escaping (_ data: ListSavedViewsItem?, _ error: Error?) -> Void)
+    open class func updateSavedView(id: UUID, updateSavedViewRequest: UpdateSavedViewRequest, completion: @escaping (_ data: ListSavedViewsItem?, _ error: Error?) -> Void)
 ```
 
 Update a saved view preset.
@@ -163,9 +167,10 @@ Update a saved view preset.
 import Crossly
 
 let id = 987 // UUID | 
+let updateSavedViewRequest = UpdateSavedViewRequest(name: "name_example", filters: "TODO", viewMode: "viewMode_example", isDefault: false, sortOrder: 123) // UpdateSavedViewRequest | 
 
 // Update a saved view preset.
-SavedViewsAPI.updateSavedView(id: id) { (response, error) in
+SavedViewsAPI.updateSavedView(id: id, updateSavedViewRequest: updateSavedViewRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -182,6 +187,7 @@ SavedViewsAPI.updateSavedView(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateSavedViewRequest** | **UpdateSavedViewRequest** |  | 
 
 ### Return type
 
@@ -193,7 +199,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

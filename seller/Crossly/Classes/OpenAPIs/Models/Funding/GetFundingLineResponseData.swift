@@ -26,8 +26,9 @@ public struct GetFundingLineResponseData: Codable, JSONEncodable, Hashable {
     public var overdue: GetFundingLineResponseDataOverdue?
     public var schedule: [GetFundingLineResponseDataSchedule]
     public var autorepayPct: Double
+    public var lateRules: GetFundingLineResponseDataLateRules
 
-    public init(merchantId: String, line: GetFundingLineResponseDataLine? = nil, outstandingCents: Double, principalOutstandingCents: Double, interestOutstandingCents: Double, accruedInterestCents: Double, payoffCents: Double, utilizationBps: Double, nextDue: GetFundingLineResponseDataNextDue? = nil, overdue: GetFundingLineResponseDataOverdue? = nil, schedule: [GetFundingLineResponseDataSchedule], autorepayPct: Double) {
+    public init(merchantId: String, line: GetFundingLineResponseDataLine? = nil, outstandingCents: Double, principalOutstandingCents: Double, interestOutstandingCents: Double, accruedInterestCents: Double, payoffCents: Double, utilizationBps: Double, nextDue: GetFundingLineResponseDataNextDue? = nil, overdue: GetFundingLineResponseDataOverdue? = nil, schedule: [GetFundingLineResponseDataSchedule], autorepayPct: Double, lateRules: GetFundingLineResponseDataLateRules) {
         self.merchantId = merchantId
         self.line = line
         self.outstandingCents = outstandingCents
@@ -40,6 +41,7 @@ public struct GetFundingLineResponseData: Codable, JSONEncodable, Hashable {
         self.overdue = overdue
         self.schedule = schedule
         self.autorepayPct = autorepayPct
+        self.lateRules = lateRules
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -55,6 +57,7 @@ public struct GetFundingLineResponseData: Codable, JSONEncodable, Hashable {
         case overdue
         case schedule
         case autorepayPct
+        case lateRules
     }
 
     // Encodable protocol methods
@@ -73,6 +76,7 @@ public struct GetFundingLineResponseData: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(overdue, forKey: .overdue)
         try container.encode(schedule, forKey: .schedule)
         try container.encode(autorepayPct, forKey: .autorepayPct)
+        try container.encode(lateRules, forKey: .lateRules)
     }
 }
 

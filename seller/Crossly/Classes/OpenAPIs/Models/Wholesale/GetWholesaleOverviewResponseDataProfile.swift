@@ -24,8 +24,8 @@ public struct GetWholesaleOverviewResponseDataProfile: Codable, JSONEncodable, H
     public var logoUrl: String?
     public var bannerUrl: String?
     public var returnPolicy: String?
-    public var returnPresetId: String?
     public var shippingPresetId: String?
+    public var returnPresetId: String?
     public var paymentPresetId: String?
     public var requiresBusinessVerification: Bool
     public var directoryCategories: [String]
@@ -53,7 +53,7 @@ public struct GetWholesaleOverviewResponseDataProfile: Codable, JSONEncodable, H
     public var legacyStoreless: Bool
     public var invoiceSettingsResolved: GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved
 
-    public init(id: String, createdAt: Date, updatedAt: Date, storefrontId: String? = nil, minOrderQuantity: Double? = nil, sellerUserId: String, minOrderCents: Double? = nil, contactEmail: String? = nil, tagline: String? = nil, logoUrl: String? = nil, bannerUrl: String? = nil, returnPolicy: String? = nil, returnPresetId: String? = nil, shippingPresetId: String? = nil, paymentPresetId: String? = nil, requiresBusinessVerification: Bool, directoryCategories: [String], shipsFromRegion: String? = nil, directoryBlurb: String? = nil, casePack: Double? = nil, leadTimeDays: Double? = nil, priceVisibility: String? = nil, maxPerOrder: Double? = nil, backorder: String? = nil, companyName: String? = nil, shipsFrom: GetWholesaleOverviewResponseDataProfileShipsFrom? = nil, paymentTermsOffered: [String], directoryListed: Bool, invoicingEnabled: Bool, invoiceSettings: GetWholesaleOverviewResponseDataProfileInvoiceSettings? = nil, brandsCarried: [String], yearFounded: Double? = nil, minFirstOrderCents: Double? = nil, minReorderCents: Double? = nil, buyerRequirements: GetWholesaleOverviewResponseDataProfileBuyerRequirements? = nil, tradeRewardsBps: Double? = nil, acceptsFunding: Bool, saved: Bool, legacyStoreless: Bool, invoiceSettingsResolved: GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved) {
+    public init(id: String, createdAt: Date, updatedAt: Date, storefrontId: String? = nil, minOrderQuantity: Double? = nil, sellerUserId: String, minOrderCents: Double? = nil, contactEmail: String? = nil, tagline: String? = nil, logoUrl: String? = nil, bannerUrl: String? = nil, returnPolicy: String? = nil, shippingPresetId: String? = nil, returnPresetId: String? = nil, paymentPresetId: String? = nil, requiresBusinessVerification: Bool, directoryCategories: [String], shipsFromRegion: String? = nil, directoryBlurb: String? = nil, casePack: Double? = nil, leadTimeDays: Double? = nil, priceVisibility: String? = nil, maxPerOrder: Double? = nil, backorder: String? = nil, companyName: String? = nil, shipsFrom: GetWholesaleOverviewResponseDataProfileShipsFrom? = nil, paymentTermsOffered: [String], directoryListed: Bool, invoicingEnabled: Bool, invoiceSettings: GetWholesaleOverviewResponseDataProfileInvoiceSettings? = nil, brandsCarried: [String], yearFounded: Double? = nil, minFirstOrderCents: Double? = nil, minReorderCents: Double? = nil, buyerRequirements: GetWholesaleOverviewResponseDataProfileBuyerRequirements? = nil, tradeRewardsBps: Double? = nil, acceptsFunding: Bool, saved: Bool, legacyStoreless: Bool, invoiceSettingsResolved: GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -66,8 +66,8 @@ public struct GetWholesaleOverviewResponseDataProfile: Codable, JSONEncodable, H
         self.logoUrl = logoUrl
         self.bannerUrl = bannerUrl
         self.returnPolicy = returnPolicy
-        self.returnPresetId = returnPresetId
         self.shippingPresetId = shippingPresetId
+        self.returnPresetId = returnPresetId
         self.paymentPresetId = paymentPresetId
         self.requiresBusinessVerification = requiresBusinessVerification
         self.directoryCategories = directoryCategories
@@ -109,8 +109,8 @@ public struct GetWholesaleOverviewResponseDataProfile: Codable, JSONEncodable, H
         case logoUrl
         case bannerUrl
         case returnPolicy
-        case returnPresetId
         case shippingPresetId
+        case returnPresetId
         case paymentPresetId
         case requiresBusinessVerification
         case directoryCategories
@@ -155,8 +155,8 @@ public struct GetWholesaleOverviewResponseDataProfile: Codable, JSONEncodable, H
         try container.encodeIfPresent(logoUrl, forKey: .logoUrl)
         try container.encodeIfPresent(bannerUrl, forKey: .bannerUrl)
         try container.encodeIfPresent(returnPolicy, forKey: .returnPolicy)
-        try container.encodeIfPresent(returnPresetId, forKey: .returnPresetId)
         try container.encodeIfPresent(shippingPresetId, forKey: .shippingPresetId)
+        try container.encodeIfPresent(returnPresetId, forKey: .returnPresetId)
         try container.encodeIfPresent(paymentPresetId, forKey: .paymentPresetId)
         try container.encode(requiresBusinessVerification, forKey: .requiresBusinessVerification)
         try container.encode(directoryCategories, forKey: .directoryCategories)

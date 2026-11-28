@@ -18,8 +18,8 @@ public struct GetVaultMarketLiquidityResponse: Codable, JSONEncodable, Hashable 
         case high = "high"
     }
     public enum PeerGroup: String, Codable, CaseIterable {
-        case category = "category"
         case all = "all"
+        case category = "category"
     }
     public var label: String
     public var derived: Bool

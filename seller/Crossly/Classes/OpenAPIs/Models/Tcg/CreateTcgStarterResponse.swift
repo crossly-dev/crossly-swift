@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct CreateTcgStarterResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: CreateTcgStarterResponseData
+    public var data: DeckIdRequest
 
-    public init(data: CreateTcgStarterResponseData) {
+    public init(data: DeckIdRequest) {
         self.data = data
     }
 

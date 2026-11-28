@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetListingAdListingItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
-        case pending = "pending"
         case live = "live"
         case paused = "paused"
+        case pending = "pending"
         case failed = "failed"
         case ended = "ended"
         case rejected = "rejected"

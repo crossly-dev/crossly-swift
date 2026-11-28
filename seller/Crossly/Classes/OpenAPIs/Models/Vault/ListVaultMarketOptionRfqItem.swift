@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListVaultMarketOptionRfqItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case cancelled = "cancelled"
         case _open = "open"
-        case expired = "expired"
         case filled = "filled"
     }
     public enum Side: String, Codable, CaseIterable {

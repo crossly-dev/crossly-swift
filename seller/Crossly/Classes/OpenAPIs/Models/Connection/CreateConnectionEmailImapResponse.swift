@@ -12,15 +12,18 @@ import AnyCodable
 
 public struct CreateConnectionEmailImapResponse: Codable, JSONEncodable, Hashable {
 
+    public var data: ListConnectionEmailItem
     public var success: Bool
     public var id: String
 
-    public init(success: Bool, id: String) {
+    public init(data: ListConnectionEmailItem, success: Bool, id: String) {
+        self.data = data
         self.success = success
         self.id = id
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case data
         case success
         case id
     }
@@ -29,6 +32,7 @@ public struct CreateConnectionEmailImapResponse: Codable, JSONEncodable, Hashabl
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(data, forKey: .data)
         try container.encode(success, forKey: .success)
         try container.encode(id, forKey: .id)
     }

@@ -12,35 +12,59 @@ import AnyCodable
 
 public struct ListProductFeedsItemFilters: Codable, JSONEncodable, Hashable {
 
-    /** Only these top-level categories (listing category `main`). */
+    /** Only listings in one of these categories, at ANY level (main, sub or leaf name). */
     public var includeCategories: [String]?
-    /** Never these top-level categories. */
+    /** Never listings in one of these categories, at any level. */
     public var excludeCategories: [String]?
     /** Only these brands. */
     public var includeBrands: [String]?
     /** Never these brands. */
     public var excludeBrands: [String]?
+    /** Only listings carrying at least one of these tags. */
+    public var includeTags: [String]?
+    /** Never listings carrying any of these tags. */
+    public var excludeTags: [String]?
     /** Only these listings (listing ids). */
     public var includeListingIds: [String]?
-    /** Never these listings (listing ids) — the per-item \"block\" switch. */
+    /** Never these listings (listing ids) — the per-item \"leave out\" switch. */
     public var excludeListingIds: [String]?
-    /** Price floor in DOLLARS of the shop price (USD). */
+    /** Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price. */
     public var minPrice: Double?
-    /** Price ceiling in DOLLARS of the shop price (USD). */
+    /** Price ceiling in the feed's currency. */
     public var maxPrice: Double?
     /** Keep listings with no stock as availability=out_of_stock (default true). Off drops them. */
     public var includeOutOfStock: Bool?
+    /** Only listings with at least this many in stock (0/absent = no floor). */
+    public var minQuantity: Double?
+    /** Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it. */
+    public var statuses: [ListProductFeedsItemFiltersStatusesItem]?
+    /** Item condition as the channels read it: empty = all. */
+    public var conditions: [ListProductFeedsItemFiltersConditionsItem]?
+    /** Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay'). */
+    public var onPlatforms: [String]?
+    /** Never listings live on any of these marketplaces. */
+    public var notOnPlatforms: [String]?
+    /** Only listings put on the storefront in the last N days (new arrivals). */
+    public var listedWithinDays: Double?
 
-    public init(includeCategories: [String]? = nil, excludeCategories: [String]? = nil, includeBrands: [String]? = nil, excludeBrands: [String]? = nil, includeListingIds: [String]? = nil, excludeListingIds: [String]? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, includeOutOfStock: Bool? = nil) {
+    public init(includeCategories: [String]? = nil, excludeCategories: [String]? = nil, includeBrands: [String]? = nil, excludeBrands: [String]? = nil, includeTags: [String]? = nil, excludeTags: [String]? = nil, includeListingIds: [String]? = nil, excludeListingIds: [String]? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, includeOutOfStock: Bool? = nil, minQuantity: Double? = nil, statuses: [ListProductFeedsItemFiltersStatusesItem]? = nil, conditions: [ListProductFeedsItemFiltersConditionsItem]? = nil, onPlatforms: [String]? = nil, notOnPlatforms: [String]? = nil, listedWithinDays: Double? = nil) {
         self.includeCategories = includeCategories
         self.excludeCategories = excludeCategories
         self.includeBrands = includeBrands
         self.excludeBrands = excludeBrands
+        self.includeTags = includeTags
+        self.excludeTags = excludeTags
         self.includeListingIds = includeListingIds
         self.excludeListingIds = excludeListingIds
         self.minPrice = minPrice
         self.maxPrice = maxPrice
         self.includeOutOfStock = includeOutOfStock
+        self.minQuantity = minQuantity
+        self.statuses = statuses
+        self.conditions = conditions
+        self.onPlatforms = onPlatforms
+        self.notOnPlatforms = notOnPlatforms
+        self.listedWithinDays = listedWithinDays
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -48,11 +72,19 @@ public struct ListProductFeedsItemFilters: Codable, JSONEncodable, Hashable {
         case excludeCategories
         case includeBrands
         case excludeBrands
+        case includeTags
+        case excludeTags
         case includeListingIds
         case excludeListingIds
         case minPrice
         case maxPrice
         case includeOutOfStock
+        case minQuantity
+        case statuses
+        case conditions
+        case onPlatforms
+        case notOnPlatforms
+        case listedWithinDays
     }
 
     // Encodable protocol methods
@@ -63,11 +95,19 @@ public struct ListProductFeedsItemFilters: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(excludeCategories, forKey: .excludeCategories)
         try container.encodeIfPresent(includeBrands, forKey: .includeBrands)
         try container.encodeIfPresent(excludeBrands, forKey: .excludeBrands)
+        try container.encodeIfPresent(includeTags, forKey: .includeTags)
+        try container.encodeIfPresent(excludeTags, forKey: .excludeTags)
         try container.encodeIfPresent(includeListingIds, forKey: .includeListingIds)
         try container.encodeIfPresent(excludeListingIds, forKey: .excludeListingIds)
         try container.encodeIfPresent(minPrice, forKey: .minPrice)
         try container.encodeIfPresent(maxPrice, forKey: .maxPrice)
         try container.encodeIfPresent(includeOutOfStock, forKey: .includeOutOfStock)
+        try container.encodeIfPresent(minQuantity, forKey: .minQuantity)
+        try container.encodeIfPresent(statuses, forKey: .statuses)
+        try container.encodeIfPresent(conditions, forKey: .conditions)
+        try container.encodeIfPresent(onPlatforms, forKey: .onPlatforms)
+        try container.encodeIfPresent(notOnPlatforms, forKey: .notOnPlatforms)
+        try container.encodeIfPresent(listedWithinDays, forKey: .listedWithinDays)
     }
 }
 

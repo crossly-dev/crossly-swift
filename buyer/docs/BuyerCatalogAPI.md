@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 # **createBuyerIdentify**
 ```swift
-    open class func createBuyerIdentify(completion: @escaping (_ data: CreateBuyerIdentifyResponse?, _ error: Error?) -> Void)
+    open class func createBuyerIdentify(createBuyerIdentifyRequest: CreateBuyerIdentifyRequest, completion: @escaping (_ data: CreateBuyerIdentifyResponse?, _ error: Error?) -> Void)
 ```
 
 Identify a held object and return a HUD-ready answer.
@@ -40,9 +40,10 @@ The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolv
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerIdentifyRequest = CreateBuyerIdentifyRequest(identifier: NsValue(ns: "ns_example", value: "value_example"), imageBase64: "imageBase64_example", pagePriceCents: "TODO", currency: "currency_example", sessionId: "sessionId_example", allowVision: false) // CreateBuyerIdentifyRequest | 
 
 // Identify a held object and return a HUD-ready answer.
-BuyerCatalogAPI.createBuyerIdentify() { (response, error) in
+BuyerCatalogAPI.createBuyerIdentify(createBuyerIdentifyRequest: createBuyerIdentifyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -55,7 +56,10 @@ BuyerCatalogAPI.createBuyerIdentify() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerIdentifyRequest** | **CreateBuyerIdentifyRequest** |  | 
 
 ### Return type
 
@@ -67,14 +71,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLockon**
 ```swift
-    open class func createBuyerLockon(completion: @escaping (_ data: CreateBuyerLockonResponse?, _ error: Error?) -> Void)
+    open class func createBuyerLockon(createBuyerLockonRequest: CreateBuyerLockonRequest, completion: @escaping (_ data: CreateBuyerLockonResponse?, _ error: Error?) -> Void)
 ```
 
 Lock on to an object the buyer is holding.
@@ -86,9 +90,10 @@ Open this when on-device tracking acquires an object, then post observations to 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerLockonRequest = CreateBuyerLockonRequest(sessionId: "sessionId_example") // CreateBuyerLockonRequest | 
 
 // Lock on to an object the buyer is holding.
-BuyerCatalogAPI.createBuyerLockon() { (response, error) in
+BuyerCatalogAPI.createBuyerLockon(createBuyerLockonRequest: createBuyerLockonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -101,7 +106,10 @@ BuyerCatalogAPI.createBuyerLockon() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerLockonRequest** | **CreateBuyerLockonRequest** |  | 
 
 ### Return type
 
@@ -113,14 +121,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLockonConfirm**
 ```swift
-    open class func createBuyerLockonConfirm(id: UUID, completion: @escaping (_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)
+    open class func createBuyerLockonConfirm(id: UUID, createBuyerLockonConfirmRequest: CreateBuyerLockonConfirmRequest, completion: @escaping (_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 The buyer picked one of the candidates.
@@ -133,9 +141,10 @@ Promotes a text match to a CONFIRMED identity — the strongest evidence in the 
 import CrosslyBuyer
 
 let id = 987 // UUID | 
+let createBuyerLockonConfirmRequest = CreateBuyerLockonConfirmRequest(ns: "ns_example", value: "value_example") // CreateBuyerLockonConfirmRequest | 
 
 // The buyer picked one of the candidates.
-BuyerCatalogAPI.createBuyerLockonConfirm(id: id) { (response, error) in
+BuyerCatalogAPI.createBuyerLockonConfirm(id: id, createBuyerLockonConfirmRequest: createBuyerLockonConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -152,6 +161,7 @@ BuyerCatalogAPI.createBuyerLockonConfirm(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBuyerLockonConfirmRequest** | **CreateBuyerLockonConfirmRequest** |  | 
 
 ### Return type
 
@@ -163,14 +173,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLockonObserve**
 ```swift
-    open class func createBuyerLockonObserve(id: UUID, completion: @escaping (_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)
+    open class func createBuyerLockonObserve(id: UUID, createBuyerLockonObserveRequest: CreateBuyerLockonObserveRequest? = nil, completion: @escaping (_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 Add what this frame revealed, and get the current best answer.
@@ -183,9 +193,10 @@ Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame w
 import CrosslyBuyer
 
 let id = 987 // UUID | 
+let createBuyerLockonObserveRequest = CreateBuyerLockonObserveRequest(barcode: NsValue(ns: "ns_example", value: "value_example"), ocrText: "ocrText_example", attributes: CreateBuyerLockonObserveRequestAttributes(brand: "brand_example", model: "model_example", size: "size_example", colour: "colour_example", tokens: ["tokens_example"]), imageBase64: "imageBase64_example", pagePriceCents: "TODO", currency: "currency_example") // CreateBuyerLockonObserveRequest |  (optional)
 
 // Add what this frame revealed, and get the current best answer.
-BuyerCatalogAPI.createBuyerLockonObserve(id: id) { (response, error) in
+BuyerCatalogAPI.createBuyerLockonObserve(id: id, createBuyerLockonObserveRequest: createBuyerLockonObserveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -202,6 +213,7 @@ BuyerCatalogAPI.createBuyerLockonObserve(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBuyerLockonObserveRequest** | **CreateBuyerLockonObserveRequest** |  | [optional] 
 
 ### Return type
 
@@ -213,14 +225,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerScan**
 ```swift
-    open class func createBuyerScan(completion: @escaping (_ data: CreateBuyerScanResponse?, _ error: Error?) -> Void)
+    open class func createBuyerScan(createBuyerScanRequest: CreateBuyerScanRequest, completion: @escaping (_ data: CreateBuyerScanResponse?, _ error: Error?) -> Void)
 ```
 
 Identify a physical item and find the cheapest place to buy it.
@@ -232,9 +244,10 @@ Send a barcode identifier OR a photo. A BARCODE establishes identity, so the res
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerScanRequest = CreateBuyerScanRequest(identifier: NsValue(ns: "ns_example", value: "value_example"), imageBase64: "imageBase64_example", mimeType: "mimeType_example", pagePriceCents: "TODO", currency: "currency_example", sessionId: "sessionId_example") // CreateBuyerScanRequest | 
 
 // Identify a physical item and find the cheapest place to buy it.
-BuyerCatalogAPI.createBuyerScan() { (response, error) in
+BuyerCatalogAPI.createBuyerScan(createBuyerScanRequest: createBuyerScanRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -247,7 +260,10 @@ BuyerCatalogAPI.createBuyerScan() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanRequest** | **CreateBuyerScanRequest** |  | 
 
 ### Return type
 
@@ -259,14 +275,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerScanSession**
 ```swift
-    open class func createBuyerScanSession(completion: @escaping (_ data: CreateBuyerScanSessionResponse?, _ error: Error?) -> Void)
+    open class func createBuyerScanSession(createBuyerScanSessionRequest: CreateBuyerScanSessionRequest? = nil, completion: @escaping (_ data: CreateBuyerScanSessionResponse?, _ error: Error?) -> Void)
 ```
 
 Open a Live Shop session.
@@ -278,9 +294,10 @@ Call this when the glasses connect, then pass the returned id as `sessionId` on 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerScanSessionRequest = CreateBuyerScanSessionRequest(device: "device_example", label: "label_example") // CreateBuyerScanSessionRequest |  (optional)
 
 // Open a Live Shop session.
-BuyerCatalogAPI.createBuyerScanSession() { (response, error) in
+BuyerCatalogAPI.createBuyerScanSession(createBuyerScanSessionRequest: createBuyerScanSessionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -293,7 +310,10 @@ BuyerCatalogAPI.createBuyerScanSession() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanSessionRequest** | **CreateBuyerScanSessionRequest** |  | [optional] 
 
 ### Return type
 
@@ -305,7 +325,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -360,7 +380,7 @@ Name | Type | Description  | Notes
 
 # **getBuyerAnywhere**
 ```swift
-    open class func getBuyerAnywhere(completion: @escaping (_ data: GetBuyerAnywhereResponse?, _ error: Error?) -> Void)
+    open class func getBuyerAnywhere(ns: Ns_getBuyerAnywhere, value: String, pagePriceCents: Double? = nil, currency: String? = nil, completion: @escaping (_ data: GetBuyerAnywhereResponse?, _ error: Error?) -> Void)
 ```
 
 Cheapest source for an item — Crossly first, then other retailers.
@@ -372,9 +392,13 @@ Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let ns = "ns_example" // String | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+let value = "value_example" // String | 
+let pagePriceCents = 987 // Double | What the buyer is looking at, so \"cheaper\" means cheaper than THAT. (optional)
+let currency = "currency_example" // String |  (optional)
 
 // Cheapest source for an item — Crossly first, then other retailers.
-BuyerCatalogAPI.getBuyerAnywhere() { (response, error) in
+BuyerCatalogAPI.getBuyerAnywhere(ns: ns, value: value, pagePriceCents: pagePriceCents, currency: currency) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -387,7 +411,13 @@ BuyerCatalogAPI.getBuyerAnywhere() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **String** | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. | 
+ **value** | **String** |  | 
+ **pagePriceCents** | **Double** | What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | [optional] 
+ **currency** | **String** |  | [optional] 
 
 ### Return type
 
@@ -760,7 +790,7 @@ Name | Type | Description  | Notes
 
 # **listBuyerCatalogBrowse**
 ```swift
-    open class func listBuyerCatalogBrowse(q: String? = nil, format: Format_listBuyerCatalogBrowse? = nil, returns: Returns_listBuyerCatalogBrowse? = nil, sold: Sold_listBuyerCatalogBrowse? = nil, size: String? = nil, color: String? = nil, shipsTo: String? = nil, sort: Sort_listBuyerCatalogBrowse? = nil, minPriceCents: Int? = nil, maxPriceCents: Int? = nil, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: ListBuyerCatalogBrowseResponse?, _ error: Error?) -> Void)
+    open class func listBuyerCatalogBrowse(q: String? = nil, format: Format_listBuyerCatalogBrowse? = nil, returns: Returns_listBuyerCatalogBrowse? = nil, sold: Sold_listBuyerCatalogBrowse? = nil, size: String? = nil, color: String? = nil, shipsTo: String? = nil, sort: Sort_listBuyerCatalogBrowse? = nil, minPriceCents: Int? = nil, maxPriceCents: Int? = nil, page: Int? = nil, limit: Int? = nil, brand: String? = nil, condition: String? = nil, category: String? = nil, subcategory: String? = nil, freeShipping: FreeShipping_listBuyerCatalogBrowse? = nil, localPickup: LocalPickup_listBuyerCatalogBrowse? = nil, deals: Deals_listBuyerCatalogBrowse? = nil, state: String? = nil, zip: String? = nil, completion: @escaping (_ data: ListBuyerCatalogBrowseResponse?, _ error: Error?) -> Void)
 ```
 
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
@@ -784,9 +814,18 @@ let minPriceCents = 987 // Int | Lowest price, in cents. (optional)
 let maxPriceCents = 987 // Int | Highest price, in cents. (optional)
 let page = 987 // Int | 1-indexed page. (optional) (default to 1)
 let limit = 987 // Int | Rows per page. (optional) (default to 24)
+let brand = "brand_example" // String |  (optional)
+let condition = "condition_example" // String |  (optional)
+let category = "category_example" // String |  (optional)
+let subcategory = "subcategory_example" // String |  (optional)
+let freeShipping = "freeShipping_example" // String |  (optional)
+let localPickup = "localPickup_example" // String |  (optional)
+let deals = "deals_example" // String |  (optional)
+let state = "state_example" // String |  (optional)
+let zip = "zip_example" // String |  (optional)
 
 // Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
-BuyerCatalogAPI.listBuyerCatalogBrowse(q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit) { (response, error) in
+BuyerCatalogAPI.listBuyerCatalogBrowse(q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit, brand: brand, condition: condition, category: category, subcategory: subcategory, freeShipping: freeShipping, localPickup: localPickup, deals: deals, state: state, zip: zip) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -814,6 +853,15 @@ Name | Type | Description  | Notes
  **maxPriceCents** | **Int** | Highest price, in cents. | [optional] 
  **page** | **Int** | 1-indexed page. | [optional] [default to 1]
  **limit** | **Int** | Rows per page. | [optional] [default to 24]
+ **brand** | **String** |  | [optional] 
+ **condition** | **String** |  | [optional] 
+ **category** | **String** |  | [optional] 
+ **subcategory** | **String** |  | [optional] 
+ **freeShipping** | **String** |  | [optional] 
+ **localPickup** | **String** |  | [optional] 
+ **deals** | **String** |  | [optional] 
+ **state** | **String** |  | [optional] 
+ **zip** | **String** |  | [optional] 
 
 ### Return type
 
@@ -882,7 +930,7 @@ Name | Type | Description  | Notes
 
 # **listBuyerCatalogSearch**
 ```swift
-    open class func listBuyerCatalogSearch(completion: @escaping (_ data: ListBuyerCatalogSearchResponse?, _ error: Error?) -> Void)
+    open class func listBuyerCatalogSearch(q: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, seller: String? = nil, minPriceCents: Double? = nil, maxPriceCents: Double? = nil, listedAfter: String? = nil, inStockOnly: InStockOnly_listBuyerCatalogSearch? = nil, sort: Sort_listBuyerCatalogSearch? = nil, limit: Double? = nil, cursor: String? = nil, completion: @escaping (_ data: ListBuyerCatalogSearchResponse?, _ error: Error?) -> Void)
 ```
 
 Search the Crossly catalogue.
@@ -894,9 +942,21 @@ Keyset-paginated. Pass the `nextCursor` you were given back as `cursor`; page 50
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let q = "q_example" // String |  (optional)
+let brand = "brand_example" // String |  (optional)
+let category = "category_example" // String |  (optional)
+let condition = "condition_example" // String |  (optional)
+let seller = "seller_example" // String |  (optional)
+let minPriceCents = 987 // Double |  (optional)
+let maxPriceCents = 987 // Double |  (optional)
+let listedAfter = "listedAfter_example" // String |  (optional)
+let inStockOnly = "inStockOnly_example" // String |  (optional)
+let sort = "sort_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
 
 // Search the Crossly catalogue.
-BuyerCatalogAPI.listBuyerCatalogSearch() { (response, error) in
+BuyerCatalogAPI.listBuyerCatalogSearch(q: q, brand: brand, category: category, condition: condition, seller: seller, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, listedAfter: listedAfter, inStockOnly: inStockOnly, sort: sort, limit: limit, cursor: cursor) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -909,7 +969,21 @@ BuyerCatalogAPI.listBuyerCatalogSearch() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
+ **brand** | **String** |  | [optional] 
+ **category** | **String** |  | [optional] 
+ **condition** | **String** |  | [optional] 
+ **seller** | **String** |  | [optional] 
+ **minPriceCents** | **Double** |  | [optional] 
+ **maxPriceCents** | **Double** |  | [optional] 
+ **listedAfter** | **String** |  | [optional] 
+ **inStockOnly** | **String** |  | [optional] 
+ **sort** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
 
 ### Return type
 

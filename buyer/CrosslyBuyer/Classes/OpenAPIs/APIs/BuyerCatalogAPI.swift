@@ -15,12 +15,13 @@ open class BuyerCatalogAPI {
     /**
      Identify a held object and return a HUD-ready answer.
      
+     - parameter createBuyerIdentifyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerIdentify(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerIdentifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerIdentifyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerIdentify(createBuyerIdentifyRequest: CreateBuyerIdentifyRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerIdentifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerIdentifyWithRequestBuilder(createBuyerIdentifyRequest: createBuyerIdentifyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,12 +38,13 @@ open class BuyerCatalogAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerIdentifyRequest: (body)  
      - returns: RequestBuilder<CreateBuyerIdentifyResponse> 
      */
-    open class func createBuyerIdentifyWithRequestBuilder() -> RequestBuilder<CreateBuyerIdentifyResponse> {
+    open class func createBuyerIdentifyWithRequestBuilder(createBuyerIdentifyRequest: CreateBuyerIdentifyRequest) -> RequestBuilder<CreateBuyerIdentifyResponse> {
         let localVariablePath = "/v1/buyer/identify"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerIdentifyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -60,12 +62,13 @@ open class BuyerCatalogAPI {
     /**
      Lock on to an object the buyer is holding.
      
+     - parameter createBuyerLockonRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerLockon(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLockonResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerLockonWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerLockon(createBuyerLockonRequest: CreateBuyerLockonRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLockonResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerLockonWithRequestBuilder(createBuyerLockonRequest: createBuyerLockonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,12 +85,13 @@ open class BuyerCatalogAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerLockonRequest: (body)  
      - returns: RequestBuilder<CreateBuyerLockonResponse> 
      */
-    open class func createBuyerLockonWithRequestBuilder() -> RequestBuilder<CreateBuyerLockonResponse> {
+    open class func createBuyerLockonWithRequestBuilder(createBuyerLockonRequest: CreateBuyerLockonRequest) -> RequestBuilder<CreateBuyerLockonResponse> {
         let localVariablePath = "/v1/buyer/lockons"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerLockonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -106,12 +110,13 @@ open class BuyerCatalogAPI {
      The buyer picked one of the candidates.
      
      - parameter id: (path)  
+     - parameter createBuyerLockonConfirmRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerLockonConfirm(id: UUID, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerLockonConfirmWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerLockonConfirm(id: UUID, createBuyerLockonConfirmRequest: CreateBuyerLockonConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerLockonConfirmWithRequestBuilder(id: id, createBuyerLockonConfirmRequest: createBuyerLockonConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -129,15 +134,16 @@ open class BuyerCatalogAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerLockonConfirmRequest: (body)  
      - returns: RequestBuilder<CreateBuyerLockonConfirmResponse> 
      */
-    open class func createBuyerLockonConfirmWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBuyerLockonConfirmResponse> {
+    open class func createBuyerLockonConfirmWithRequestBuilder(id: UUID, createBuyerLockonConfirmRequest: CreateBuyerLockonConfirmRequest) -> RequestBuilder<CreateBuyerLockonConfirmResponse> {
         var localVariablePath = "/v1/buyer/lockons/{id}/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerLockonConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -156,12 +162,13 @@ open class BuyerCatalogAPI {
      Add what this frame revealed, and get the current best answer.
      
      - parameter id: (path)  
+     - parameter createBuyerLockonObserveRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerLockonObserve(id: UUID, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerLockonObserveWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerLockonObserve(id: UUID, createBuyerLockonObserveRequest: CreateBuyerLockonObserveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLockonConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerLockonObserveWithRequestBuilder(id: id, createBuyerLockonObserveRequest: createBuyerLockonObserveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -179,15 +186,16 @@ open class BuyerCatalogAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerLockonObserveRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerLockonConfirmResponse> 
      */
-    open class func createBuyerLockonObserveWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBuyerLockonConfirmResponse> {
+    open class func createBuyerLockonObserveWithRequestBuilder(id: UUID, createBuyerLockonObserveRequest: CreateBuyerLockonObserveRequest? = nil) -> RequestBuilder<CreateBuyerLockonConfirmResponse> {
         var localVariablePath = "/v1/buyer/lockons/{id}/observe"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerLockonObserveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -205,12 +213,13 @@ open class BuyerCatalogAPI {
     /**
      Identify a physical item and find the cheapest place to buy it.
      
+     - parameter createBuyerScanRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerScan(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerScanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerScanWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerScan(createBuyerScanRequest: CreateBuyerScanRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerScanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerScanWithRequestBuilder(createBuyerScanRequest: createBuyerScanRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -227,12 +236,13 @@ open class BuyerCatalogAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerScanRequest: (body)  
      - returns: RequestBuilder<CreateBuyerScanResponse> 
      */
-    open class func createBuyerScanWithRequestBuilder() -> RequestBuilder<CreateBuyerScanResponse> {
+    open class func createBuyerScanWithRequestBuilder(createBuyerScanRequest: CreateBuyerScanRequest) -> RequestBuilder<CreateBuyerScanResponse> {
         let localVariablePath = "/v1/buyer/scan"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerScanRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -250,12 +260,13 @@ open class BuyerCatalogAPI {
     /**
      Open a Live Shop session.
      
+     - parameter createBuyerScanSessionRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerScanSession(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerScanSessionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerScanSessionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerScanSession(createBuyerScanSessionRequest: CreateBuyerScanSessionRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerScanSessionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerScanSessionWithRequestBuilder(createBuyerScanSessionRequest: createBuyerScanSessionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -272,12 +283,13 @@ open class BuyerCatalogAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerScanSessionRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerScanSessionResponse> 
      */
-    open class func createBuyerScanSessionWithRequestBuilder() -> RequestBuilder<CreateBuyerScanSessionResponse> {
+    open class func createBuyerScanSessionWithRequestBuilder(createBuyerScanSessionRequest: CreateBuyerScanSessionRequest? = nil) -> RequestBuilder<CreateBuyerScanSessionResponse> {
         let localVariablePath = "/v1/buyer/scan/sessions"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerScanSessionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -342,14 +354,30 @@ open class BuyerCatalogAPI {
     }
 
     /**
+     * enum for parameter ns
+     */
+    public enum Ns_getBuyerAnywhere: String, CaseIterable {
+        case discogs = "discogs"
+        case tcgplayer = "tcgplayer"
+        case gtin = "gtin"
+        case styleCode = "style_code"
+        case legoSet = "lego_set"
+        case asin = "asin"
+    }
+
+    /**
      Cheapest source for an item — Crossly first, then other retailers.
      
+     - parameter ns: (query) An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. 
+     - parameter value: (query)  
+     - parameter pagePriceCents: (query) What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     - parameter currency: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getBuyerAnywhere(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerAnywhereResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getBuyerAnywhereWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getBuyerAnywhere(ns: Ns_getBuyerAnywhere, value: String, pagePriceCents: Double? = nil, currency: String? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerAnywhereResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBuyerAnywhereWithRequestBuilder(ns: ns, value: value, pagePriceCents: pagePriceCents, currency: currency).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -366,14 +394,24 @@ open class BuyerCatalogAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter ns: (query) An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. 
+     - parameter value: (query)  
+     - parameter pagePriceCents: (query) What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     - parameter currency: (query)  (optional)
      - returns: RequestBuilder<GetBuyerAnywhereResponse> 
      */
-    open class func getBuyerAnywhereWithRequestBuilder() -> RequestBuilder<GetBuyerAnywhereResponse> {
+    open class func getBuyerAnywhereWithRequestBuilder(ns: Ns_getBuyerAnywhere, value: String, pagePriceCents: Double? = nil, currency: String? = nil) -> RequestBuilder<GetBuyerAnywhereResponse> {
         let localVariablePath = "/v1/buyer/anywhere"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "ns": ns.encodeToJSON(),
+            "value": value.encodeToJSON(),
+            "pagePriceCents": pagePriceCents?.encodeToJSON(),
+            "currency": currency?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -788,6 +826,30 @@ open class BuyerCatalogAPI {
     }
 
     /**
+     * enum for parameter freeShipping
+     */
+    public enum FreeShipping_listBuyerCatalogBrowse: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
+     * enum for parameter localPickup
+     */
+    public enum LocalPickup_listBuyerCatalogBrowse: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
+     * enum for parameter deals
+     */
+    public enum Deals_listBuyerCatalogBrowse: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
      
      - parameter q: (query) Free text; every word must appear in the title or brand. (optional)
@@ -802,12 +864,21 @@ open class BuyerCatalogAPI {
      - parameter maxPriceCents: (query) Highest price, in cents. (optional)
      - parameter page: (query) 1-indexed page. (optional, default to 1)
      - parameter limit: (query) Rows per page. (optional, default to 24)
+     - parameter brand: (query)  (optional)
+     - parameter condition: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter subcategory: (query)  (optional)
+     - parameter freeShipping: (query)  (optional)
+     - parameter localPickup: (query)  (optional)
+     - parameter deals: (query)  (optional)
+     - parameter state: (query)  (optional)
+     - parameter zip: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listBuyerCatalogBrowse(q: String? = nil, format: Format_listBuyerCatalogBrowse? = nil, returns: Returns_listBuyerCatalogBrowse? = nil, sold: Sold_listBuyerCatalogBrowse? = nil, size: String? = nil, color: String? = nil, shipsTo: String? = nil, sort: Sort_listBuyerCatalogBrowse? = nil, minPriceCents: Int? = nil, maxPriceCents: Int? = nil, page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerCatalogBrowseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listBuyerCatalogBrowseWithRequestBuilder(q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit).execute(apiResponseQueue) { result in
+    open class func listBuyerCatalogBrowse(q: String? = nil, format: Format_listBuyerCatalogBrowse? = nil, returns: Returns_listBuyerCatalogBrowse? = nil, sold: Sold_listBuyerCatalogBrowse? = nil, size: String? = nil, color: String? = nil, shipsTo: String? = nil, sort: Sort_listBuyerCatalogBrowse? = nil, minPriceCents: Int? = nil, maxPriceCents: Int? = nil, page: Int? = nil, limit: Int? = nil, brand: String? = nil, condition: String? = nil, category: String? = nil, subcategory: String? = nil, freeShipping: FreeShipping_listBuyerCatalogBrowse? = nil, localPickup: LocalPickup_listBuyerCatalogBrowse? = nil, deals: Deals_listBuyerCatalogBrowse? = nil, state: String? = nil, zip: String? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerCatalogBrowseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerCatalogBrowseWithRequestBuilder(q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit, brand: brand, condition: condition, category: category, subcategory: subcategory, freeShipping: freeShipping, localPickup: localPickup, deals: deals, state: state, zip: zip).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -836,9 +907,18 @@ open class BuyerCatalogAPI {
      - parameter maxPriceCents: (query) Highest price, in cents. (optional)
      - parameter page: (query) 1-indexed page. (optional, default to 1)
      - parameter limit: (query) Rows per page. (optional, default to 24)
+     - parameter brand: (query)  (optional)
+     - parameter condition: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter subcategory: (query)  (optional)
+     - parameter freeShipping: (query)  (optional)
+     - parameter localPickup: (query)  (optional)
+     - parameter deals: (query)  (optional)
+     - parameter state: (query)  (optional)
+     - parameter zip: (query)  (optional)
      - returns: RequestBuilder<ListBuyerCatalogBrowseResponse> 
      */
-    open class func listBuyerCatalogBrowseWithRequestBuilder(q: String? = nil, format: Format_listBuyerCatalogBrowse? = nil, returns: Returns_listBuyerCatalogBrowse? = nil, sold: Sold_listBuyerCatalogBrowse? = nil, size: String? = nil, color: String? = nil, shipsTo: String? = nil, sort: Sort_listBuyerCatalogBrowse? = nil, minPriceCents: Int? = nil, maxPriceCents: Int? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListBuyerCatalogBrowseResponse> {
+    open class func listBuyerCatalogBrowseWithRequestBuilder(q: String? = nil, format: Format_listBuyerCatalogBrowse? = nil, returns: Returns_listBuyerCatalogBrowse? = nil, sold: Sold_listBuyerCatalogBrowse? = nil, size: String? = nil, color: String? = nil, shipsTo: String? = nil, sort: Sort_listBuyerCatalogBrowse? = nil, minPriceCents: Int? = nil, maxPriceCents: Int? = nil, page: Int? = nil, limit: Int? = nil, brand: String? = nil, condition: String? = nil, category: String? = nil, subcategory: String? = nil, freeShipping: FreeShipping_listBuyerCatalogBrowse? = nil, localPickup: LocalPickup_listBuyerCatalogBrowse? = nil, deals: Deals_listBuyerCatalogBrowse? = nil, state: String? = nil, zip: String? = nil) -> RequestBuilder<ListBuyerCatalogBrowseResponse> {
         let localVariablePath = "/v1/buyer/catalog/browse"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -857,6 +937,15 @@ open class BuyerCatalogAPI {
             "maxPriceCents": maxPriceCents?.encodeToJSON(),
             "page": page?.encodeToJSON(),
             "limit": limit?.encodeToJSON(),
+            "brand": brand?.encodeToJSON(),
+            "condition": condition?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "subcategory": subcategory?.encodeToJSON(),
+            "freeShipping": freeShipping?.encodeToJSON(),
+            "localPickup": localPickup?.encodeToJSON(),
+            "deals": deals?.encodeToJSON(),
+            "state": state?.encodeToJSON(),
+            "zip": zip?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -921,14 +1010,43 @@ open class BuyerCatalogAPI {
     }
 
     /**
+     * enum for parameter inStockOnly
+     */
+    public enum InStockOnly_listBuyerCatalogSearch: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listBuyerCatalogSearch: String, CaseIterable {
+        case newest = "newest"
+        case priceLow = "price_low"
+        case priceHigh = "price_high"
+    }
+
+    /**
      Search the Crossly catalogue.
      
+     - parameter q: (query)  (optional)
+     - parameter brand: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter condition: (query)  (optional)
+     - parameter seller: (query)  (optional)
+     - parameter minPriceCents: (query)  (optional)
+     - parameter maxPriceCents: (query)  (optional)
+     - parameter listedAfter: (query)  (optional)
+     - parameter inStockOnly: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter cursor: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listBuyerCatalogSearch(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerCatalogSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listBuyerCatalogSearchWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listBuyerCatalogSearch(q: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, seller: String? = nil, minPriceCents: Double? = nil, maxPriceCents: Double? = nil, listedAfter: String? = nil, inStockOnly: InStockOnly_listBuyerCatalogSearch? = nil, sort: Sort_listBuyerCatalogSearch? = nil, limit: Double? = nil, cursor: String? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerCatalogSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerCatalogSearchWithRequestBuilder(q: q, brand: brand, category: category, condition: condition, seller: seller, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, listedAfter: listedAfter, inStockOnly: inStockOnly, sort: sort, limit: limit, cursor: cursor).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -945,14 +1063,40 @@ open class BuyerCatalogAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter q: (query)  (optional)
+     - parameter brand: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter condition: (query)  (optional)
+     - parameter seller: (query)  (optional)
+     - parameter minPriceCents: (query)  (optional)
+     - parameter maxPriceCents: (query)  (optional)
+     - parameter listedAfter: (query)  (optional)
+     - parameter inStockOnly: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter cursor: (query)  (optional)
      - returns: RequestBuilder<ListBuyerCatalogSearchResponse> 
      */
-    open class func listBuyerCatalogSearchWithRequestBuilder() -> RequestBuilder<ListBuyerCatalogSearchResponse> {
+    open class func listBuyerCatalogSearchWithRequestBuilder(q: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, seller: String? = nil, minPriceCents: Double? = nil, maxPriceCents: Double? = nil, listedAfter: String? = nil, inStockOnly: InStockOnly_listBuyerCatalogSearch? = nil, sort: Sort_listBuyerCatalogSearch? = nil, limit: Double? = nil, cursor: String? = nil) -> RequestBuilder<ListBuyerCatalogSearchResponse> {
         let localVariablePath = "/v1/buyer/catalog/search"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "brand": brand?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "condition": condition?.encodeToJSON(),
+            "seller": seller?.encodeToJSON(),
+            "minPriceCents": minPriceCents?.encodeToJSON(),
+            "maxPriceCents": maxPriceCents?.encodeToJSON(),
+            "listedAfter": listedAfter?.encodeToJSON(),
+            "inStockOnly": inStockOnly?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "cursor": cursor?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

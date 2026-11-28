@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetEventPolicyResponseDataPlatforms: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
+        case api = "api"
         case cookie = "cookie"
         case crossly = "crossly"
-        case api = "api"
     }
     public var id: String
     public var name: String

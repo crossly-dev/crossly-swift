@@ -12,25 +12,25 @@ import AnyCodable
 
 public struct CreateWorldGamePackageCheckResponseDataFits: Codable, JSONEncodable, Hashable {
 
-    public var phone: Bool
     public var desktop: Bool
+    public var phone: Bool
 
-    public init(phone: Bool, desktop: Bool) {
-        self.phone = phone
+    public init(desktop: Bool, phone: Bool) {
         self.desktop = desktop
+        self.phone = phone
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case phone
         case desktop
+        case phone
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(phone, forKey: .phone)
         try container.encode(desktop, forKey: .desktop)
+        try container.encode(phone, forKey: .phone)
     }
 }
 

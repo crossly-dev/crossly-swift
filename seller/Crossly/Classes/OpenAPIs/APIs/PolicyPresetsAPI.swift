@@ -15,12 +15,13 @@ open class PolicyPresetsAPI {
     /**
      Check whether a shipping policy ships to an address.
      
+     - parameter createGeoLocationCheckRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGeoLocationCheck(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGeoLocationCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGeoLocationCheckWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createGeoLocationCheck(createGeoLocationCheckRequest: CreateGeoLocationCheckRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGeoLocationCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGeoLocationCheckWithRequestBuilder(createGeoLocationCheckRequest: createGeoLocationCheckRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,12 +38,13 @@ open class PolicyPresetsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createGeoLocationCheckRequest: (body)  
      - returns: RequestBuilder<CreateGeoLocationCheckResponse> 
      */
-    open class func createGeoLocationCheckWithRequestBuilder() -> RequestBuilder<CreateGeoLocationCheckResponse> {
+    open class func createGeoLocationCheckWithRequestBuilder(createGeoLocationCheckRequest: CreateGeoLocationCheckRequest) -> RequestBuilder<CreateGeoLocationCheckResponse> {
         let localVariablePath = "/v1/geo/location-check"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGeoLocationCheckRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -58,14 +60,15 @@ open class PolicyPresetsAPI {
     }
 
     /**
-     Create a return / shipping / payment policy preset.
+     Create a return / shipping / payment / pricing policy preset.
      
+     - parameter createPolicyPresetRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createPolicyPreset(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePolicyPresetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createPolicyPresetWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createPolicyPreset(createPolicyPresetRequest: CreatePolicyPresetRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePolicyPresetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPolicyPresetWithRequestBuilder(createPolicyPresetRequest: createPolicyPresetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -76,15 +79,65 @@ open class PolicyPresetsAPI {
     }
 
     /**
-     Create a return / shipping / payment policy preset.
+     Create a return / shipping / payment / pricing policy preset.
      - POST /v1/policy-presets
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createPolicyPresetRequest: (body)  
      - returns: RequestBuilder<CreatePolicyPresetResponse> 
      */
-    open class func createPolicyPresetWithRequestBuilder() -> RequestBuilder<CreatePolicyPresetResponse> {
+    open class func createPolicyPresetWithRequestBuilder(createPolicyPresetRequest: CreatePolicyPresetRequest) -> RequestBuilder<CreatePolicyPresetResponse> {
         let localVariablePath = "/v1/policy-presets"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPolicyPresetRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreatePolicyPresetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Copy a policy preset (\"<name> (copy)\", never the default; a pricing copy applies nowhere yet).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createPolicyPresetDuplicate(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPolicyPresetsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPolicyPresetDuplicateWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Copy a policy preset (\"<name> (copy)\", never the default; a pricing copy applies nowhere yet).
+     - POST /v1/policy-presets/{id}/duplicate
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<ListPolicyPresetsItem> 
+     */
+    open class func createPolicyPresetDuplicateWithRequestBuilder(id: UUID) -> RequestBuilder<ListPolicyPresetsItem> {
+        var localVariablePath = "/v1/policy-presets/{id}/duplicate"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -96,7 +149,7 @@ open class PolicyPresetsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreatePolicyPresetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListPolicyPresetsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -151,7 +204,7 @@ open class PolicyPresetsAPI {
     }
 
     /**
-     The seller's shipping / return / payment policy presets by kind, with each kind's default.
+     The store's shipping / return / payment policy presets by kind, with each kind's default (X-Storefront-Id, else the default store).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -169,7 +222,7 @@ open class PolicyPresetsAPI {
     }
 
     /**
-     The seller's shipping / return / payment policy presets by kind, with each kind's default.
+     The store's shipping / return / payment policy presets by kind, with each kind's default (X-Storefront-Id, else the default store).
      - GET /v1/policies
      - Pass a preset `id` as `policies.shippingPresetId` / `returnPresetId` / `paymentPresetId` on POST or PATCH /v1/listings (null = the marketplace's own default). A kind you omit uses `defaultPresetId`.
      - BASIC:
@@ -196,16 +249,154 @@ open class PolicyPresetsAPI {
     }
 
     /**
+     Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getPolicyGeneral(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetPolicyGeneralResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPolicyGeneralWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
+     - GET /v1/policies/general
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetPolicyGeneralResponse> 
+     */
+    open class func getPolicyGeneralWithRequestBuilder() -> RequestBuilder<GetPolicyGeneralResponse> {
+        let localVariablePath = "/v1/policies/general"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetPolicyGeneralResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace's own setting / default for that marketplace) with what each marketplace receives, and its history.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getPolicyPreset(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetPolicyPresetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPolicyPresetWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace's own setting / default for that marketplace) with what each marketplace receives, and its history.
+     - GET /v1/policy-presets/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetPolicyPresetResponse> 
+     */
+    open class func getPolicyPresetWithRequestBuilder(id: UUID) -> RequestBuilder<GetPolicyPresetResponse> {
+        var localVariablePath = "/v1/policy-presets/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetPolicyPresetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The connected platform accounts a policy can apply to (\"Where this applies\").
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listPolicyPresetAccounts(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPolicyPresetAccountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listPolicyPresetAccountsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The connected platform accounts a policy can apply to (\"Where this applies\").
+     - GET /v1/policy-presets/accounts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListPolicyPresetAccountsResponse> 
+     */
+    open class func listPolicyPresetAccountsWithRequestBuilder() -> RequestBuilder<ListPolicyPresetAccountsResponse> {
+        let localVariablePath = "/v1/policy-presets/accounts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListPolicyPresetAccountsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      * enum for parameter kind
      */
     public enum Kind_listPolicyPresets: String, CaseIterable {
         case _return = "return"
         case shipping = "shipping"
         case payment = "payment"
+        case pricing = "pricing"
     }
 
     /**
-     List the seller's return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
+     List the seller's return / shipping / payment / pricing policy presets (no kind = the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
      
      - parameter kind: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -224,7 +415,7 @@ open class PolicyPresetsAPI {
     }
 
     /**
-     List the seller's return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
+     List the seller's return / shipping / payment / pricing policy presets (no kind = the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
      - GET /v1/policy-presets
      - BASIC:
        - type: http
@@ -254,15 +445,62 @@ open class PolicyPresetsAPI {
     }
 
     /**
-     Update a policy preset.
+     Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
      
-     - parameter id: (path)  
+     - parameter updatePolicyGeneralRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updatePolicyPreset(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePolicyPresetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updatePolicyPresetWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updatePolicyGeneral(updatePolicyGeneralRequest: UpdatePolicyGeneralRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdatePolicyGeneralResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePolicyGeneralWithRequestBuilder(updatePolicyGeneralRequest: updatePolicyGeneralRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
+     - PUT /v1/policies/general
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updatePolicyGeneralRequest: (body)  
+     - returns: RequestBuilder<UpdatePolicyGeneralResponse> 
+     */
+    open class func updatePolicyGeneralWithRequestBuilder(updatePolicyGeneralRequest: UpdatePolicyGeneralRequest) -> RequestBuilder<UpdatePolicyGeneralResponse> {
+        let localVariablePath = "/v1/policies/general"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updatePolicyGeneralRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdatePolicyGeneralResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Update a policy preset.
+     
+     - parameter id: (path)  
+     - parameter updatePolicyPresetRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updatePolicyPreset(id: UUID, updatePolicyPresetRequest: UpdatePolicyPresetRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePolicyPresetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePolicyPresetWithRequestBuilder(id: id, updatePolicyPresetRequest: updatePolicyPresetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -279,15 +517,16 @@ open class PolicyPresetsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updatePolicyPresetRequest: (body)  
      - returns: RequestBuilder<CreatePolicyPresetResponse> 
      */
-    open class func updatePolicyPresetWithRequestBuilder(id: UUID) -> RequestBuilder<CreatePolicyPresetResponse> {
+    open class func updatePolicyPresetWithRequestBuilder(id: UUID, updatePolicyPresetRequest: UpdatePolicyPresetRequest) -> RequestBuilder<CreatePolicyPresetResponse> {
         var localVariablePath = "/v1/policy-presets/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updatePolicyPresetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -300,5 +539,56 @@ open class PolicyPresetsAPI {
         let localVariableRequestBuilder: RequestBuilder<CreatePolicyPresetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace's own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
+     
+     - parameter id: (path)  
+     - parameter updatePolicyPresetApplicationRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updatePolicyPresetApplication(id: UUID, updatePolicyPresetApplicationRequest: UpdatePolicyPresetApplicationRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdatePolicyPresetApplicationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePolicyPresetApplicationWithRequestBuilder(id: id, updatePolicyPresetApplicationRequest: updatePolicyPresetApplicationRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace's own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
+     - PUT /v1/policy-presets/{id}/applications
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updatePolicyPresetApplicationRequest: (body)  
+     - returns: RequestBuilder<UpdatePolicyPresetApplicationResponse> 
+     */
+    open class func updatePolicyPresetApplicationWithRequestBuilder(id: UUID, updatePolicyPresetApplicationRequest: UpdatePolicyPresetApplicationRequest) -> RequestBuilder<UpdatePolicyPresetApplicationResponse> {
+        var localVariablePath = "/v1/policy-presets/{id}/applications"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updatePolicyPresetApplicationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdatePolicyPresetApplicationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

@@ -28,7 +28,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
     public var userId: String
     public var description: String?
     public var status: String
+    public var currency: String?
+    public var storefrontId: String?
     public var source: String
+    public var images: [String]?
     public var sku: String?
     public var quantity: Double
     public var quantityAvailable: Double
@@ -42,7 +45,6 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
     public var itemType: String?
     public var sizeSystem: String?
     public var color: [String]
-    public var images: [String]?
     public var videoUrl: String?
     public var tags: [String]
     public var gradeKey: String?
@@ -54,10 +56,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
     public var dimensionLIn: String?
     public var dimensionWIn: String?
     public var dimensionHIn: String?
+    public var assigneeMemberId: String?
     public var title: String?
     public var descriptionHtml: String?
     public var price: String?
-    public var currency: String?
     public var aiMediaUrls: [String]
     public var aiMediaDeclared: Bool
     public var aiMediaDetectedUrls: [String]
@@ -84,7 +86,7 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
     public var attributedGrantId: String?
     public var quotaBucket: String?
 
-    public init(aiMedia: Bool, aiMediaDetected: Bool, pricing: ListListingsItemPricing, id: String, brand: String? = nil, name: String? = nil, createdAt: Date, updatedAt: Date, userId: String, description: String? = nil, status: String, source: String, sku: String? = nil, quantity: Double, quantityAvailable: Double, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], images: [String]? = nil, videoUrl: String? = nil, tags: [String], gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, title: String? = nil, descriptionHtml: String? = nil, price: String? = nil, currency: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], isDigital: Bool, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, duplicateOfListingId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil) {
+    public init(aiMedia: Bool, aiMediaDetected: Bool, pricing: ListListingsItemPricing, id: String, brand: String? = nil, name: String? = nil, createdAt: Date, updatedAt: Date, userId: String, description: String? = nil, status: String, currency: String? = nil, storefrontId: String? = nil, source: String, images: [String]? = nil, sku: String? = nil, quantity: Double, quantityAvailable: Double, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], videoUrl: String? = nil, tags: [String], gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, assigneeMemberId: String? = nil, title: String? = nil, descriptionHtml: String? = nil, price: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], isDigital: Bool, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, duplicateOfListingId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil) {
         self.aiMedia = aiMedia
         self.aiMediaDetected = aiMediaDetected
         self.pricing = pricing
@@ -96,7 +98,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         self.userId = userId
         self.description = description
         self.status = status
+        self.currency = currency
+        self.storefrontId = storefrontId
         self.source = source
+        self.images = images
         self.sku = sku
         self.quantity = quantity
         self.quantityAvailable = quantityAvailable
@@ -110,7 +115,6 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         self.itemType = itemType
         self.sizeSystem = sizeSystem
         self.color = color
-        self.images = images
         self.videoUrl = videoUrl
         self.tags = tags
         self.gradeKey = gradeKey
@@ -122,10 +126,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         self.dimensionLIn = dimensionLIn
         self.dimensionWIn = dimensionWIn
         self.dimensionHIn = dimensionHIn
+        self.assigneeMemberId = assigneeMemberId
         self.title = title
         self.descriptionHtml = descriptionHtml
         self.price = price
-        self.currency = currency
         self.aiMediaUrls = aiMediaUrls
         self.aiMediaDeclared = aiMediaDeclared
         self.aiMediaDetectedUrls = aiMediaDetectedUrls
@@ -165,7 +169,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         case userId
         case description
         case status
+        case currency
+        case storefrontId
         case source
+        case images
         case sku
         case quantity
         case quantityAvailable
@@ -179,7 +186,6 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         case itemType
         case sizeSystem
         case color
-        case images
         case videoUrl
         case tags
         case gradeKey
@@ -191,10 +197,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         case dimensionLIn
         case dimensionWIn
         case dimensionHIn
+        case assigneeMemberId
         case title
         case descriptionHtml
         case price
-        case currency
         case aiMediaUrls
         case aiMediaDeclared
         case aiMediaDetectedUrls
@@ -237,7 +243,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         try container.encode(userId, forKey: .userId)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(currency, forKey: .currency)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(source, forKey: .source)
+        try container.encodeIfPresent(images, forKey: .images)
         try container.encodeIfPresent(sku, forKey: .sku)
         try container.encode(quantity, forKey: .quantity)
         try container.encode(quantityAvailable, forKey: .quantityAvailable)
@@ -251,7 +260,6 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(itemType, forKey: .itemType)
         try container.encodeIfPresent(sizeSystem, forKey: .sizeSystem)
         try container.encode(color, forKey: .color)
-        try container.encodeIfPresent(images, forKey: .images)
         try container.encodeIfPresent(videoUrl, forKey: .videoUrl)
         try container.encode(tags, forKey: .tags)
         try container.encodeIfPresent(gradeKey, forKey: .gradeKey)
@@ -263,10 +271,10 @@ public struct ListListingsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(dimensionLIn, forKey: .dimensionLIn)
         try container.encodeIfPresent(dimensionWIn, forKey: .dimensionWIn)
         try container.encodeIfPresent(dimensionHIn, forKey: .dimensionHIn)
+        try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(descriptionHtml, forKey: .descriptionHtml)
         try container.encodeIfPresent(price, forKey: .price)
-        try container.encodeIfPresent(currency, forKey: .currency)
         try container.encode(aiMediaUrls, forKey: .aiMediaUrls)
         try container.encode(aiMediaDeclared, forKey: .aiMediaDeclared)
         try container.encode(aiMediaDetectedUrls, forKey: .aiMediaDetectedUrls)

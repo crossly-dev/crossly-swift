@@ -13,11 +13,11 @@ import AnyCodable
 public struct CreateBuyerLockonConfirmResponseIdentifier: Codable, JSONEncodable, Hashable {
 
     public enum Ns: String, Codable, CaseIterable {
+        case discogs = "discogs"
+        case tcgplayer = "tcgplayer"
         case gtin = "gtin"
         case styleCode = "style_code"
         case legoSet = "lego_set"
-        case tcgplayer = "tcgplayer"
-        case discogs = "discogs"
         case asin = "asin"
     }
     public var ns: Ns

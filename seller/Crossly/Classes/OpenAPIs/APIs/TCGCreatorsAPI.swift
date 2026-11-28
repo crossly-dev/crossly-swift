@@ -15,12 +15,13 @@ open class TCGCreatorsAPI {
     /**
      Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
      
+     - parameter createTcgCreatorGameRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgCreatorGame(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgCreatorGameResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgCreatorGameWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createTcgCreatorGame(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgCreatorGameResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgCreatorGameWithRequestBuilder(createTcgCreatorGameRequest: createTcgCreatorGameRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class TCGCreatorsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createTcgCreatorGameRequest: (body)  
      - returns: RequestBuilder<CreateTcgCreatorGameResponse> 
      */
-    open class func createTcgCreatorGameWithRequestBuilder() -> RequestBuilder<CreateTcgCreatorGameResponse> {
+    open class func createTcgCreatorGameWithRequestBuilder(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) -> RequestBuilder<CreateTcgCreatorGameResponse> {
         let localVariablePath = "/v1/tcg/creator/games"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgCreatorGameRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class TCGCreatorsAPI {
     /**
      Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
      
+     - parameter createTcgCreatorGameRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgCreatorGameCheck(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgCreatorGameCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgCreatorGameCheckWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createTcgCreatorGameCheck(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgCreatorGameCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgCreatorGameCheckWithRequestBuilder(createTcgCreatorGameRequest: createTcgCreatorGameRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class TCGCreatorsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createTcgCreatorGameRequest: (body)  
      - returns: RequestBuilder<CreateTcgCreatorGameCheckResponse> 
      */
-    open class func createTcgCreatorGameCheckWithRequestBuilder() -> RequestBuilder<CreateTcgCreatorGameCheckResponse> {
+    open class func createTcgCreatorGameCheckWithRequestBuilder(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) -> RequestBuilder<CreateTcgCreatorGameCheckResponse> {
         let localVariablePath = "/v1/tcg/creator/games/check"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgCreatorGameRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +162,13 @@ open class TCGCreatorsAPI {
      Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
      
      - parameter id: (path)  
+     - parameter createTcgCreatorGameStarterRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createTcgCreatorGameStarter(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createTcgCreatorGameStarterWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createTcgCreatorGameStarter(id: String, createTcgCreatorGameStarterRequest: CreateTcgCreatorGameStarterRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTcgCreatorGameStarterWithRequestBuilder(id: id, createTcgCreatorGameStarterRequest: createTcgCreatorGameStarterRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +185,16 @@ open class TCGCreatorsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createTcgCreatorGameStarterRequest: (body)  (optional)
      - returns: RequestBuilder<CreateTcgStarterResponse> 
      */
-    open class func createTcgCreatorGameStarterWithRequestBuilder(id: String) -> RequestBuilder<CreateTcgStarterResponse> {
+    open class func createTcgCreatorGameStarterWithRequestBuilder(id: String, createTcgCreatorGameStarterRequest: CreateTcgCreatorGameStarterRequest? = nil) -> RequestBuilder<CreateTcgStarterResponse> {
         var localVariablePath = "/v1/tcg/creator/games/{id}/starter"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgCreatorGameStarterRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

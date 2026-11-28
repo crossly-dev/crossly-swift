@@ -15,12 +15,13 @@ open class BuyerCheckoutAPI {
     /**
      Buy a listing without being present.
      
+     - parameter createBuyerCheckoutRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerCheckout(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCheckoutResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerCheckoutWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerCheckout(createBuyerCheckoutRequest: CreateBuyerCheckoutRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCheckoutResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerCheckoutWithRequestBuilder(createBuyerCheckoutRequest: createBuyerCheckoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,12 +38,13 @@ open class BuyerCheckoutAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerCheckoutRequest: (body)  
      - returns: RequestBuilder<CreateBuyerCheckoutResponse> 
      */
-    open class func createBuyerCheckoutWithRequestBuilder() -> RequestBuilder<CreateBuyerCheckoutResponse> {
+    open class func createBuyerCheckoutWithRequestBuilder(createBuyerCheckoutRequest: CreateBuyerCheckoutRequest) -> RequestBuilder<CreateBuyerCheckoutResponse> {
         let localVariablePath = "/v1/buyer/checkout"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerCheckoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -105,12 +107,13 @@ open class BuyerCheckoutAPI {
     /**
      Switch this key on for spending, and set its limits.
      
+     - parameter updateBuyerCheckoutControlRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerCheckoutControl(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerCheckoutControlResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerCheckoutControlWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest: UpdateBuyerCheckoutControlRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerCheckoutControlResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerCheckoutControlWithRequestBuilder(updateBuyerCheckoutControlRequest: updateBuyerCheckoutControlRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -127,12 +130,13 @@ open class BuyerCheckoutAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter updateBuyerCheckoutControlRequest: (body)  
      - returns: RequestBuilder<GetBuyerCheckoutControlResponse> 
      */
-    open class func updateBuyerCheckoutControlWithRequestBuilder() -> RequestBuilder<GetBuyerCheckoutControlResponse> {
+    open class func updateBuyerCheckoutControlWithRequestBuilder(updateBuyerCheckoutControlRequest: UpdateBuyerCheckoutControlRequest) -> RequestBuilder<GetBuyerCheckoutControlResponse> {
         let localVariablePath = "/v1/buyer/checkout/controls"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerCheckoutControlRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

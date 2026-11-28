@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 # **createToolboxAsset**
 ```swift
-    open class func createToolboxAsset(completion: @escaping (_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)
+    open class func createToolboxAsset(createToolboxAssetRequest: CreateToolboxAssetRequest? = nil, completion: @escaping (_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)
 ```
 
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
@@ -34,9 +34,10 @@ Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then revi
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createToolboxAssetRequest = CreateToolboxAssetRequest(kind: "kind_example", name: "name_example", payload: CreateToolboxAssetRequestPayload(nodes: ["TODO"]), description: "description_example", tags: ["tags_example"], priceCents: 123, notes: "notes_example", thumbnailUrl: "thumbnailUrl_example") // CreateToolboxAssetRequest |  (optional)
 
 // Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
-ToolboxAPI.createToolboxAsset() { (response, error) in
+ToolboxAPI.createToolboxAsset(createToolboxAssetRequest: createToolboxAssetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -49,7 +50,10 @@ ToolboxAPI.createToolboxAsset() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createToolboxAssetRequest** | **CreateToolboxAssetRequest** |  | [optional] 
 
 ### Return type
 
@@ -61,7 +65,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -164,7 +168,7 @@ Name | Type | Description  | Notes
 
 # **createToolboxAssetUse**
 ```swift
-    open class func createToolboxAssetUse(assetId: String, completion: @escaping (_ data: CreateToolboxAssetUseResponse?, _ error: Error?) -> Void)
+    open class func createToolboxAssetUse(assetId: String, createToolboxAssetUseRequest: CreateToolboxAssetUseRequest? = nil, completion: @escaping (_ data: CreateToolboxAssetUseResponse?, _ error: Error?) -> Void)
 ```
 
 Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
@@ -175,9 +179,10 @@ Get the asset's nodes stamped with its id for a place you can edit; insert:true 
 import Crossly
 
 let assetId = "assetId_example" // String | 
+let createToolboxAssetUseRequest = CreateToolboxAssetUseRequest(experienceId: "experienceId_example", placeId: "placeId_example", parentId: "parentId_example", insert: false) // CreateToolboxAssetUseRequest |  (optional)
 
 // Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
-ToolboxAPI.createToolboxAssetUse(assetId: assetId) { (response, error) in
+ToolboxAPI.createToolboxAssetUse(assetId: assetId, createToolboxAssetUseRequest: createToolboxAssetUseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -194,6 +199,7 @@ ToolboxAPI.createToolboxAssetUse(assetId: assetId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String** |  | 
+ **createToolboxAssetUseRequest** | **CreateToolboxAssetUseRequest** |  | [optional] 
 
 ### Return type
 
@@ -205,14 +211,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createToolboxAssetVersion**
 ```swift
-    open class func createToolboxAssetVersion(assetId: String, completion: @escaping (_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)
+    open class func createToolboxAssetVersion(assetId: String, createToolboxAssetVersionRequest: CreateToolboxAssetVersionRequest? = nil, completion: @escaping (_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)
 ```
 
 A new version (reviewed); the live one keeps serving until it is approved.
@@ -223,9 +229,10 @@ A new version (reviewed); the live one keeps serving until it is approved.
 import Crossly
 
 let assetId = "assetId_example" // String | 
+let createToolboxAssetVersionRequest = CreateToolboxAssetVersionRequest(payload: CreateToolboxAssetRequestPayload(nodes: ["TODO"]), notes: "notes_example") // CreateToolboxAssetVersionRequest |  (optional)
 
 // A new version (reviewed); the live one keeps serving until it is approved.
-ToolboxAPI.createToolboxAssetVersion(assetId: assetId) { (response, error) in
+ToolboxAPI.createToolboxAssetVersion(assetId: assetId, createToolboxAssetVersionRequest: createToolboxAssetVersionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -242,6 +249,7 @@ ToolboxAPI.createToolboxAssetVersion(assetId: assetId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String** |  | 
+ **createToolboxAssetVersionRequest** | **CreateToolboxAssetVersionRequest** |  | [optional] 
 
 ### Return type
 
@@ -253,14 +261,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createToolboxPurchaseRefund**
 ```swift
-    open class func createToolboxPurchaseRefund(purchaseId: String, completion: @escaping (_ data: CreateWorldMeReceiptRefundResponse?, _ error: Error?) -> Void)
+    open class func createToolboxPurchaseRefund(purchaseId: String, reasonRequest2: ReasonRequest2? = nil, completion: @escaping (_ data: CreateWorldMeReceiptRefundResponse?, _ error: Error?) -> Void)
 ```
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
@@ -271,9 +279,10 @@ Refund a licence within 14 days while no published version of yours uses the ass
 import Crossly
 
 let purchaseId = "purchaseId_example" // String | 
+let reasonRequest2 = ReasonRequest2(reason: "reason_example") // ReasonRequest2 |  (optional)
 
 // Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
-ToolboxAPI.createToolboxPurchaseRefund(purchaseId: purchaseId) { (response, error) in
+ToolboxAPI.createToolboxPurchaseRefund(purchaseId: purchaseId, reasonRequest2: reasonRequest2) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -290,6 +299,7 @@ ToolboxAPI.createToolboxPurchaseRefund(purchaseId: purchaseId) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchaseId** | **String** |  | 
+ **reasonRequest2** | **ReasonRequest2** |  | [optional] 
 
 ### Return type
 
@@ -301,7 +311,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -500,7 +510,7 @@ Name | Type | Description  | Notes
 
 # **listToolboxAssets**
 ```swift
-    open class func listToolboxAssets(completion: @escaping (_ data: ListToolboxAssetsResponse?, _ error: Error?) -> Void)
+    open class func listToolboxAssets(q: String? = nil, kind: Kind_listToolboxAssets? = nil, price: Price_listToolboxAssets? = nil, sort: Sort_listToolboxAssets? = nil, minRating: Double? = nil, cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListToolboxAssetsResponse?, _ error: Error?) -> Void)
 ```
 
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
@@ -510,9 +520,16 @@ Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `o
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let q = "q_example" // String |  (optional)
+let kind = "kind_example" // String |  (optional)
+let price = "price_example" // String |  (optional)
+let sort = "sort_example" // String |  (optional)
+let minRating = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
-ToolboxAPI.listToolboxAssets() { (response, error) in
+ToolboxAPI.listToolboxAssets(q: q, kind: kind, price: price, sort: sort, minRating: minRating, cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -525,7 +542,16 @@ ToolboxAPI.listToolboxAssets() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
+ **kind** | **String** |  | [optional] 
+ **price** | **String** |  | [optional] 
+ **sort** | **String** |  | [optional] 
+ **minRating** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -632,7 +658,7 @@ This endpoint does not need any parameter.
 
 # **listToolboxSales**
 ```swift
-    open class func listToolboxSales(completion: @escaping (_ data: ListToolboxSalesResponse?, _ error: Error?) -> Void)
+    open class func listToolboxSales(cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListToolboxSalesResponse?, _ error: Error?) -> Void)
 ```
 
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
@@ -642,9 +668,11 @@ Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
-ToolboxAPI.listToolboxSales() { (response, error) in
+ToolboxAPI.listToolboxSales(cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -657,7 +685,11 @@ ToolboxAPI.listToolboxSales() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -676,7 +708,7 @@ This endpoint does not need any parameter.
 
 # **updateToolboxAsset**
 ```swift
-    open class func updateToolboxAsset(assetId: String, completion: @escaping (_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)
+    open class func updateToolboxAsset(assetId: String, updateToolboxAssetRequest: UpdateToolboxAssetRequest? = nil, completion: @escaping (_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)
 ```
 
 Edit name, description, tags, thumbnail or price.
@@ -687,9 +719,10 @@ Edit name, description, tags, thumbnail or price.
 import Crossly
 
 let assetId = "assetId_example" // String | 
+let updateToolboxAssetRequest = UpdateToolboxAssetRequest(name: "name_example", description: "description_example", tags: ["tags_example"], priceCents: 123, thumbnailUrl: "thumbnailUrl_example") // UpdateToolboxAssetRequest |  (optional)
 
 // Edit name, description, tags, thumbnail or price.
-ToolboxAPI.updateToolboxAsset(assetId: assetId) { (response, error) in
+ToolboxAPI.updateToolboxAsset(assetId: assetId, updateToolboxAssetRequest: updateToolboxAssetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -706,6 +739,7 @@ ToolboxAPI.updateToolboxAsset(assetId: assetId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String** |  | 
+ **updateToolboxAssetRequest** | **UpdateToolboxAssetRequest** |  | [optional] 
 
 ### Return type
 
@@ -717,14 +751,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateToolboxAssetRatingMine**
 ```swift
-    open class func updateToolboxAssetRatingMine(assetId: String, completion: @escaping (_ data: UpdateToolboxAssetRatingMineResponse?, _ error: Error?) -> Void)
+    open class func updateToolboxAssetRatingMine(assetId: String, updateToolboxAssetRatingMineRequest: UpdateToolboxAssetRatingMineRequest? = nil, completion: @escaping (_ data: UpdateToolboxAssetRatingMineResponse?, _ error: Error?) -> Void)
 ```
 
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
@@ -735,9 +769,10 @@ Rate an asset you bought or installed: 1–5 stars and an optional review (1000 
 import Crossly
 
 let assetId = "assetId_example" // String | 
+let updateToolboxAssetRatingMineRequest = UpdateToolboxAssetRatingMineRequest(stars: 123, body: "body_example") // UpdateToolboxAssetRatingMineRequest |  (optional)
 
 // Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
-ToolboxAPI.updateToolboxAssetRatingMine(assetId: assetId) { (response, error) in
+ToolboxAPI.updateToolboxAssetRatingMine(assetId: assetId, updateToolboxAssetRatingMineRequest: updateToolboxAssetRatingMineRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -754,6 +789,7 @@ ToolboxAPI.updateToolboxAssetRatingMine(assetId: assetId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String** |  | 
+ **updateToolboxAssetRatingMineRequest** | **UpdateToolboxAssetRatingMineRequest** |  | [optional] 
 
 ### Return type
 
@@ -765,7 +801,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -24,15 +24,18 @@ public struct CreateBillingUpgradeRequest: Codable, JSONEncodable, Hashable {
     }
     public var tier: Tier
     public var interval: Interval? = .monthly
+    public var separate: Bool? = false
 
-    public init(tier: Tier, interval: Interval? = .monthly) {
+    public init(tier: Tier, interval: Interval? = .monthly, separate: Bool? = false) {
         self.tier = tier
         self.interval = interval
+        self.separate = separate
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case tier
         case interval
+        case separate
     }
 
     // Encodable protocol methods
@@ -41,6 +44,7 @@ public struct CreateBillingUpgradeRequest: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tier, forKey: .tier)
         try container.encodeIfPresent(interval, forKey: .interval)
+        try container.encodeIfPresent(separate, forKey: .separate)
     }
 }
 

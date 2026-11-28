@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListToolboxSalesItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case cancelled = "cancelled"
         case _open = "open"
-        case expired = "expired"
         case refunded = "refunded"
         case paid = "paid"
         case revoked = "revoked"

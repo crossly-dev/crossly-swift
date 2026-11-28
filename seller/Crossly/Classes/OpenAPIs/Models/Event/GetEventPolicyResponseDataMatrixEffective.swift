@@ -40,8 +40,8 @@ public struct GetEventPolicyResponseDataMatrixEffective: Codable, JSONEncodable,
     }
     public enum Scope: String, Codable, CaseIterable {
         case _default = "default"
-        case platform = "platform"
         case app = "app"
+        case platform = "platform"
         case global = "global"
     }
     /** After capability fallback (import_and_record → record when !canImportSingle). */

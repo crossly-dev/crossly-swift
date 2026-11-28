@@ -18,14 +18,14 @@ public struct CreateWorldExperienceAnalyticQueryResponseData: Codable, JSONEncod
         case sum = "sum"
         case avg = "avg"
     }
-    public var range: FromTo2
+    public var range: CreateListingTagRenameRequest
     public var name: String
     public var agg: Agg
     public var interval: String
     public var groupBy: String?
     public var series: [CreateWorldExperienceAnalyticQueryResponseDataSeries]
 
-    public init(range: FromTo2, name: String, agg: Agg, interval: String, groupBy: String? = nil, series: [CreateWorldExperienceAnalyticQueryResponseDataSeries]) {
+    public init(range: CreateListingTagRenameRequest, name: String, agg: Agg, interval: String, groupBy: String? = nil, series: [CreateWorldExperienceAnalyticQueryResponseDataSeries]) {
         self.range = range
         self.name = name
         self.agg = agg

@@ -240,12 +240,13 @@ open class NetworkAPI {
     /**
      Update per-action toggles + platforms on pool membership.
      
+     - parameter updateNetworkPoolRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateNetworkPool(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateNetworkPoolWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateNetworkPool(updateNetworkPoolRequest: UpdateNetworkPoolRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateNetworkPoolWithRequestBuilder(updateNetworkPoolRequest: updateNetworkPoolRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -261,12 +262,13 @@ open class NetworkAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateNetworkPoolRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func updateNetworkPoolWithRequestBuilder() -> RequestBuilder<OkResponse> {
+    open class func updateNetworkPoolWithRequestBuilder(updateNetworkPoolRequest: UpdateNetworkPoolRequest) -> RequestBuilder<OkResponse> {
         let localVariablePath = "/v1/network/pool"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateNetworkPoolRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

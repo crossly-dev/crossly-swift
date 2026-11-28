@@ -12,8 +12,8 @@ import AnyCodable
 
 public struct ListGroupBuysItem: Codable, JSONEncodable, Hashable {
 
-    public var qtyTiers: [GetGroupBuyResponseDataTiers]
-    public var tiers: [ListGroupBuysItemTiers]
+    public var qtyTiers: [MinQtyPriceCents]
+    public var tiers: [CreateGroupBuyRequestTiers]
     public var minBuyers: Double
     public var maxBuyers: Double
     public var joined: Double
@@ -51,7 +51,7 @@ public struct ListGroupBuysItem: Codable, JSONEncodable, Hashable {
     public var next: GetGroupBuyResponseDataNext?
     public var minimumMet: Bool
 
-    public init(qtyTiers: [GetGroupBuyResponseDataTiers], tiers: [ListGroupBuysItemTiers], minBuyers: Double, maxBuyers: Double, joined: Double, id: String, slug: String? = nil, title: String? = nil, listingTitle: String? = nil, description: String? = nil, imageUrl: String? = nil, status: String, closedReason: String? = nil, createdAt: String, endsAt: String, msLeft: Double, opensToAllAt: String? = nil, basePriceCents: Double, progress: [GetGroupBuyResponseDataProgress], goalQty: Double, minQtyToProceed: Double, perBuyerMax: Double, maxQty: Double, paymentMode: String, goalMiss: String, extendDays: Double, extended: Bool, visibility: String, visibilityTierId: String? = nil, placement: GetGroupBuyResponseDataPlacement, shareCopy: String? = nil, shareImageUrl: String? = nil, committedQty: Double, buyers: Double, currentPriceCents: Double, finalPriceCents: Double? = nil, next: GetGroupBuyResponseDataNext? = nil, minimumMet: Bool) {
+    public init(qtyTiers: [MinQtyPriceCents], tiers: [CreateGroupBuyRequestTiers], minBuyers: Double, maxBuyers: Double, joined: Double, id: String, slug: String? = nil, title: String? = nil, listingTitle: String? = nil, description: String? = nil, imageUrl: String? = nil, status: String, closedReason: String? = nil, createdAt: String, endsAt: String, msLeft: Double, opensToAllAt: String? = nil, basePriceCents: Double, progress: [GetGroupBuyResponseDataProgress], goalQty: Double, minQtyToProceed: Double, perBuyerMax: Double, maxQty: Double, paymentMode: String, goalMiss: String, extendDays: Double, extended: Bool, visibility: String, visibilityTierId: String? = nil, placement: GetGroupBuyResponseDataPlacement, shareCopy: String? = nil, shareImageUrl: String? = nil, committedQty: Double, buyers: Double, currentPriceCents: Double, finalPriceCents: Double? = nil, next: GetGroupBuyResponseDataNext? = nil, minimumMet: Bool) {
         self.qtyTiers = qtyTiers
         self.tiers = tiers
         self.minBuyers = minBuyers

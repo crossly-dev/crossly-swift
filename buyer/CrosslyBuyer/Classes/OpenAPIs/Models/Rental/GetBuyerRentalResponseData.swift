@@ -34,6 +34,8 @@ public struct GetBuyerRentalResponseData: Codable, JSONEncodable, Hashable {
     public var inspection: [BuyerRentalResponseDataInspection]
     public var checklist: [String]
     public var returnPolicy: String?
+    public var policy: [String: AnyCodable]?
+    public var claimWindowDays: Double
     public var cancellation: CreateBuyerCatalogListingRentalQuoteResponseDataCancellation
     public var claimWindowEndsAt: String?
     public var daysLeft: Double?
@@ -87,7 +89,7 @@ public struct GetBuyerRentalResponseData: Codable, JSONEncodable, Hashable {
     public var inspectedAt: String?
     public var boughtOutAt: String?
 
-    public init(listingId: String? = nil, threadId: String? = nil, shipping: GetBuyerRentalResponseDataShipping, depositStatus: DepositStatus, statusLabel: String, overdue: Bool, renterName: String? = nil, timeline: [GetBuyerRentalResponseDataTimeline], events: [GetBuyerRentalResponseDataEvents], extensions: [GetBuyerRentalResponseDataExtensions], _extension: GetBuyerRentalResponseDataExtension, buyout: GetBuyerRentalResponseDataBuyout, inspection: [BuyerRentalResponseDataInspection], checklist: [String], returnPolicy: String? = nil, cancellation: CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, claimWindowEndsAt: String? = nil, daysLeft: Double? = nil, actions: [String], payments: GetBuyerRentalResponseDataPayments, shippedAt: String? = nil, returnedAt: String? = nil, closedAt: String? = nil, createdAt: String, shipTo: [String: AnyCodable]? = nil, platformListingId: String? = nil, payoutTiming: String? = nil, payoutReleasedAt: String? = nil, orderId: String? = nil, crosslyFeeCents: Double? = nil, id: String, status: String, slug: String? = nil, title: String, imageUrl: String, startDate: String, endDate: String, days: Double, rentCents: Double, shippingCents: Double, depositCents: Double, outboundTracking: String? = nil, returnTracking: String? = nil, labelUrl: String? = nil, claimCents: Double, claimNote: String? = nil, claimPhotos: [String], claimDisputed: Bool, conditionPhotosOut: [String], conditionPhotosIn: [String], approvalDueAt: String? = nil, depositRefundedCents: Double, unit: Double, fulfilment: String, cleaningFeeCents: Double, damageWaiver: Bool, damageWaiverCents: Double, lateFeeCents: Double, rentRefundedCents: Double, buyoutCents: Double? = nil, charges: [String: AnyCodable], conditionPhotosReturn: [String], approvedAt: String? = nil, deliveredAt: String? = nil, returnShippedAt: String? = nil, inspectedAt: String? = nil, boughtOutAt: String? = nil) {
+    public init(listingId: String? = nil, threadId: String? = nil, shipping: GetBuyerRentalResponseDataShipping, depositStatus: DepositStatus, statusLabel: String, overdue: Bool, renterName: String? = nil, timeline: [GetBuyerRentalResponseDataTimeline], events: [GetBuyerRentalResponseDataEvents], extensions: [GetBuyerRentalResponseDataExtensions], _extension: GetBuyerRentalResponseDataExtension, buyout: GetBuyerRentalResponseDataBuyout, inspection: [BuyerRentalResponseDataInspection], checklist: [String], returnPolicy: String? = nil, policy: [String: AnyCodable]? = nil, claimWindowDays: Double, cancellation: CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, claimWindowEndsAt: String? = nil, daysLeft: Double? = nil, actions: [String], payments: GetBuyerRentalResponseDataPayments, shippedAt: String? = nil, returnedAt: String? = nil, closedAt: String? = nil, createdAt: String, shipTo: [String: AnyCodable]? = nil, platformListingId: String? = nil, payoutTiming: String? = nil, payoutReleasedAt: String? = nil, orderId: String? = nil, crosslyFeeCents: Double? = nil, id: String, status: String, slug: String? = nil, title: String, imageUrl: String, startDate: String, endDate: String, days: Double, rentCents: Double, shippingCents: Double, depositCents: Double, outboundTracking: String? = nil, returnTracking: String? = nil, labelUrl: String? = nil, claimCents: Double, claimNote: String? = nil, claimPhotos: [String], claimDisputed: Bool, conditionPhotosOut: [String], conditionPhotosIn: [String], approvalDueAt: String? = nil, depositRefundedCents: Double, unit: Double, fulfilment: String, cleaningFeeCents: Double, damageWaiver: Bool, damageWaiverCents: Double, lateFeeCents: Double, rentRefundedCents: Double, buyoutCents: Double? = nil, charges: [String: AnyCodable], conditionPhotosReturn: [String], approvedAt: String? = nil, deliveredAt: String? = nil, returnShippedAt: String? = nil, inspectedAt: String? = nil, boughtOutAt: String? = nil) {
         self.listingId = listingId
         self.threadId = threadId
         self.shipping = shipping
@@ -103,6 +105,8 @@ public struct GetBuyerRentalResponseData: Codable, JSONEncodable, Hashable {
         self.inspection = inspection
         self.checklist = checklist
         self.returnPolicy = returnPolicy
+        self.policy = policy
+        self.claimWindowDays = claimWindowDays
         self.cancellation = cancellation
         self.claimWindowEndsAt = claimWindowEndsAt
         self.daysLeft = daysLeft
@@ -173,6 +177,8 @@ public struct GetBuyerRentalResponseData: Codable, JSONEncodable, Hashable {
         case inspection
         case checklist
         case returnPolicy
+        case policy
+        case claimWindowDays
         case cancellation
         case claimWindowEndsAt
         case daysLeft
@@ -246,6 +252,8 @@ public struct GetBuyerRentalResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(inspection, forKey: .inspection)
         try container.encode(checklist, forKey: .checklist)
         try container.encodeIfPresent(returnPolicy, forKey: .returnPolicy)
+        try container.encodeIfPresent(policy, forKey: .policy)
+        try container.encode(claimWindowDays, forKey: .claimWindowDays)
         try container.encode(cancellation, forKey: .cancellation)
         try container.encodeIfPresent(claimWindowEndsAt, forKey: .claimWindowEndsAt)
         try container.encodeIfPresent(daysLeft, forKey: .daysLeft)

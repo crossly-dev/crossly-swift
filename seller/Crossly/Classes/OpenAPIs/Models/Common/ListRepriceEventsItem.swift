@@ -20,16 +20,16 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
     public var platformListingId: String?
     public var reason: String
     public var ruleId: String?
+    public var floorCents: Double?
+    public var decidedAt: Date?
     public var strategy: String
+    public var approval: String?
     public var oldPriceCents: Double?
     public var newPriceCents: Double?
     public var changed: Bool
-    public var floorCents: Double?
     public var floorWasNet: Bool
-    public var approval: String?
-    public var decidedAt: Date?
 
-    public init(id: String, createdAt: Date, userId: String, platform: String? = nil, listingId: String? = nil, platformListingId: String? = nil, reason: String, ruleId: String? = nil, strategy: String, oldPriceCents: Double? = nil, newPriceCents: Double? = nil, changed: Bool, floorCents: Double? = nil, floorWasNet: Bool, approval: String? = nil, decidedAt: Date? = nil) {
+    public init(id: String, createdAt: Date, userId: String, platform: String? = nil, listingId: String? = nil, platformListingId: String? = nil, reason: String, ruleId: String? = nil, floorCents: Double? = nil, decidedAt: Date? = nil, strategy: String, approval: String? = nil, oldPriceCents: Double? = nil, newPriceCents: Double? = nil, changed: Bool, floorWasNet: Bool) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
@@ -38,14 +38,14 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
         self.platformListingId = platformListingId
         self.reason = reason
         self.ruleId = ruleId
+        self.floorCents = floorCents
+        self.decidedAt = decidedAt
         self.strategy = strategy
+        self.approval = approval
         self.oldPriceCents = oldPriceCents
         self.newPriceCents = newPriceCents
         self.changed = changed
-        self.floorCents = floorCents
         self.floorWasNet = floorWasNet
-        self.approval = approval
-        self.decidedAt = decidedAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -57,14 +57,14 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
         case platformListingId
         case reason
         case ruleId
+        case floorCents
+        case decidedAt
         case strategy
+        case approval
         case oldPriceCents
         case newPriceCents
         case changed
-        case floorCents
         case floorWasNet
-        case approval
-        case decidedAt
     }
 
     // Encodable protocol methods
@@ -79,14 +79,14 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(platformListingId, forKey: .platformListingId)
         try container.encode(reason, forKey: .reason)
         try container.encodeIfPresent(ruleId, forKey: .ruleId)
+        try container.encodeIfPresent(floorCents, forKey: .floorCents)
+        try container.encodeIfPresent(decidedAt, forKey: .decidedAt)
         try container.encode(strategy, forKey: .strategy)
+        try container.encodeIfPresent(approval, forKey: .approval)
         try container.encodeIfPresent(oldPriceCents, forKey: .oldPriceCents)
         try container.encodeIfPresent(newPriceCents, forKey: .newPriceCents)
         try container.encode(changed, forKey: .changed)
-        try container.encodeIfPresent(floorCents, forKey: .floorCents)
         try container.encode(floorWasNet, forKey: .floorWasNet)
-        try container.encodeIfPresent(approval, forKey: .approval)
-        try container.encodeIfPresent(decidedAt, forKey: .decidedAt)
     }
 }
 

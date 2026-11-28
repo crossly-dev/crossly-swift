@@ -14,8 +14,8 @@ public struct CreateWorldDecorRetractResponseDataInventorySpaces: Codable, JSONE
 
     public enum Kind: String, Codable, CaseIterable {
         case home = "home"
-        case street = "street"
         case shop = "shop"
+        case street = "street"
         case stall = "stall"
     }
     public var kind: Kind

@@ -16,29 +16,29 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
     public var createdAt: Date
     public var expiresAt: Date?
     public var status: String
+    public var note: String?
     public var amountCents: Double
-    public var decidedAt: Date?
-    public var usedAt: Date?
     public var sellerUserId: String
     public var poReference: String?
-    public var note: String?
+    public var decidedAt: Date?
     public var decisionNote: String?
+    public var usedAt: Date?
     public var requesterUserId: String
     public var companyId: String
     public var decidedByUserId: String?
 
-    public init(id: String, createdAt: Date, expiresAt: Date? = nil, status: String, amountCents: Double, decidedAt: Date? = nil, usedAt: Date? = nil, sellerUserId: String, poReference: String? = nil, note: String? = nil, decisionNote: String? = nil, requesterUserId: String, companyId: String, decidedByUserId: String? = nil) {
+    public init(id: String, createdAt: Date, expiresAt: Date? = nil, status: String, note: String? = nil, amountCents: Double, sellerUserId: String, poReference: String? = nil, decidedAt: Date? = nil, decisionNote: String? = nil, usedAt: Date? = nil, requesterUserId: String, companyId: String, decidedByUserId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.expiresAt = expiresAt
         self.status = status
+        self.note = note
         self.amountCents = amountCents
-        self.decidedAt = decidedAt
-        self.usedAt = usedAt
         self.sellerUserId = sellerUserId
         self.poReference = poReference
-        self.note = note
+        self.decidedAt = decidedAt
         self.decisionNote = decisionNote
+        self.usedAt = usedAt
         self.requesterUserId = requesterUserId
         self.companyId = companyId
         self.decidedByUserId = decidedByUserId
@@ -49,13 +49,13 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
         case createdAt
         case expiresAt
         case status
+        case note
         case amountCents
-        case decidedAt
-        case usedAt
         case sellerUserId
         case poReference
-        case note
+        case decidedAt
         case decisionNote
+        case usedAt
         case requesterUserId
         case companyId
         case decidedByUserId
@@ -69,13 +69,13 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
         try container.encode(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(amountCents, forKey: .amountCents)
-        try container.encodeIfPresent(decidedAt, forKey: .decidedAt)
-        try container.encodeIfPresent(usedAt, forKey: .usedAt)
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encodeIfPresent(poReference, forKey: .poReference)
-        try container.encodeIfPresent(note, forKey: .note)
+        try container.encodeIfPresent(decidedAt, forKey: .decidedAt)
         try container.encodeIfPresent(decisionNote, forKey: .decisionNote)
+        try container.encodeIfPresent(usedAt, forKey: .usedAt)
         try container.encode(requesterUserId, forKey: .requesterUserId)
         try container.encode(companyId, forKey: .companyId)
         try container.encodeIfPresent(decidedByUserId, forKey: .decidedByUserId)

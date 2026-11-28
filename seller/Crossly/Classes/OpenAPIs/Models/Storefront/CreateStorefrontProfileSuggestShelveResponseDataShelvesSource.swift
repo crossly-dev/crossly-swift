@@ -13,10 +13,10 @@ import AnyCodable
 public struct CreateStorefrontProfileSuggestShelveResponseDataShelvesSource: Codable, JSONEncodable, Hashable {
 
     public enum Mode: String, Codable, CaseIterable {
+        case all = "all"
         case category = "category"
         case tags = "tags"
         case manual = "manual"
-        case all = "all"
         case smart = "smart"
     }
     public enum TagMatch: String, Codable, CaseIterable {

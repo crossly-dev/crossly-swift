@@ -14,8 +14,8 @@ public struct CreateWorldDecorRetractResponseDataInventoryItems: Codable, JSONEn
 
     public enum Surface: String, Codable, CaseIterable {
         case home = "home"
-        case street = "street"
         case shop = "shop"
+        case street = "street"
         case avatar = "avatar"
         case stall = "stall"
     }

@@ -65,12 +65,13 @@ open class RestockPromptsAPI {
      Republish a restock prompt to platforms.
      
      - parameter id: (path)  
+     - parameter createRestockPromptRepublishRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createRestockPromptRepublish(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRestockPromptRepublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createRestockPromptRepublishWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createRestockPromptRepublish(id: UUID, createRestockPromptRepublishRequest: CreateRestockPromptRepublishRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRestockPromptRepublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createRestockPromptRepublishWithRequestBuilder(id: id, createRestockPromptRepublishRequest: createRestockPromptRepublishRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,15 +88,16 @@ open class RestockPromptsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createRestockPromptRepublishRequest: (body)  
      - returns: RequestBuilder<CreateRestockPromptRepublishResponse> 
      */
-    open class func createRestockPromptRepublishWithRequestBuilder(id: UUID) -> RequestBuilder<CreateRestockPromptRepublishResponse> {
+    open class func createRestockPromptRepublishWithRequestBuilder(id: UUID, createRestockPromptRepublishRequest: CreateRestockPromptRepublishRequest) -> RequestBuilder<CreateRestockPromptRepublishResponse> {
         var localVariablePath = "/v1/restock-prompts/{id}/republish"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createRestockPromptRepublishRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -111,11 +113,12 @@ open class RestockPromptsAPI {
     }
 
     /**
-     Whether restocked items are republished automatically.
+     Deprecated: whether every platform account of the store republishes restocked items automatically.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func getRestockPromptSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetRestockPromptSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return getRestockPromptSettingWithRequestBuilder().execute(apiResponseQueue) { result in
@@ -129,14 +132,15 @@ open class RestockPromptsAPI {
     }
 
     /**
-     Whether restocked items are republished automatically.
+     Deprecated: whether every platform account of the store republishes restocked items automatically.
      - GET /v1/restock-prompts/settings
-     - autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+     - autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - returns: RequestBuilder<GetRestockPromptSettingResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func getRestockPromptSettingWithRequestBuilder() -> RequestBuilder<GetRestockPromptSettingResponse> {
         let localVariablePath = "/v1/restock-prompts/settings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
@@ -200,12 +204,13 @@ open class RestockPromptsAPI {
     }
 
     /**
-     Turn automatic republish of restocked items on or off.
+     Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      
      - parameter getRestockPromptSettingResponse: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func updateRestockPromptSetting(getRestockPromptSettingResponse: GetRestockPromptSettingResponse, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetRestockPromptSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return updateRestockPromptSettingWithRequestBuilder(getRestockPromptSettingResponse: getRestockPromptSettingResponse).execute(apiResponseQueue) { result in
@@ -219,7 +224,7 @@ open class RestockPromptsAPI {
     }
 
     /**
-     Turn automatic republish of restocked items on or off.
+     Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      - PUT /v1/restock-prompts/settings
      - BASIC:
        - type: http
@@ -227,6 +232,7 @@ open class RestockPromptsAPI {
      - parameter getRestockPromptSettingResponse: (body)  
      - returns: RequestBuilder<GetRestockPromptSettingResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func updateRestockPromptSettingWithRequestBuilder(getRestockPromptSettingResponse: GetRestockPromptSettingResponse) -> RequestBuilder<GetRestockPromptSettingResponse> {
         let localVariablePath = "/v1/restock-prompts/settings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath

@@ -42,8 +42,8 @@ public struct CreateProductionDesignSpecResponsePrefsSpec: Codable, JSONEncodabl
         case complex = "complex"
     }
     public enum Packaging: String, Codable, CaseIterable {
-        case poly = "poly"
         case box = "box"
+        case poly = "poly"
         case premiumBox = "premium_box"
     }
     public var category: Category

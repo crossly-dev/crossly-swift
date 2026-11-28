@@ -16,12 +16,13 @@ open class WorldsGalleryAPI {
      Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
      
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceGalleryRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperienceGallery(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperienceGalleryWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func createWorldExperienceGallery(experienceId: String, createWorldExperienceGalleryRequest: CreateWorldExperienceGalleryRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperienceGalleryWithRequestBuilder(experienceId: experienceId, createWorldExperienceGalleryRequest: createWorldExperienceGalleryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class WorldsGalleryAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceGalleryRequest: (body)  (optional)
      - returns: RequestBuilder<WorldExperienceGalleryResponse> 
      */
-    open class func createWorldExperienceGalleryWithRequestBuilder(experienceId: String) -> RequestBuilder<WorldExperienceGalleryResponse> {
+    open class func createWorldExperienceGalleryWithRequestBuilder(experienceId: String, createWorldExperienceGalleryRequest: CreateWorldExperienceGalleryRequest? = nil) -> RequestBuilder<WorldExperienceGalleryResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperienceGalleryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -65,12 +67,13 @@ open class WorldsGalleryAPI {
      A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
      
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceGalleryUploadUrlRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperienceGalleryUploadUrl(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceGalleryUploadUrlResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperienceGalleryUploadUrlWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func createWorldExperienceGalleryUploadUrl(experienceId: String, createWorldExperienceGalleryUploadUrlRequest: CreateWorldExperienceGalleryUploadUrlRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceGalleryUploadUrlResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperienceGalleryUploadUrlWithRequestBuilder(experienceId: experienceId, createWorldExperienceGalleryUploadUrlRequest: createWorldExperienceGalleryUploadUrlRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,15 +90,16 @@ open class WorldsGalleryAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceGalleryUploadUrlRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperienceGalleryUploadUrlResponse> 
      */
-    open class func createWorldExperienceGalleryUploadUrlWithRequestBuilder(experienceId: String) -> RequestBuilder<CreateWorldExperienceGalleryUploadUrlResponse> {
+    open class func createWorldExperienceGalleryUploadUrlWithRequestBuilder(experienceId: String, createWorldExperienceGalleryUploadUrlRequest: CreateWorldExperienceGalleryUploadUrlRequest? = nil) -> RequestBuilder<CreateWorldExperienceGalleryUploadUrlResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery/upload-url"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperienceGalleryUploadUrlRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -218,12 +222,13 @@ open class WorldsGalleryAPI {
      
      - parameter experienceId: (path)  
      - parameter mediaId: (path)  
+     - parameter updateWorldExperienceGalleryRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceGallery(experienceId: String, mediaId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceGalleryWithRequestBuilder(experienceId: experienceId, mediaId: mediaId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceGallery(experienceId: String, mediaId: String, updateWorldExperienceGalleryRequest: UpdateWorldExperienceGalleryRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceGalleryWithRequestBuilder(experienceId: experienceId, mediaId: mediaId, updateWorldExperienceGalleryRequest: updateWorldExperienceGalleryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -241,9 +246,10 @@ open class WorldsGalleryAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter mediaId: (path)  
+     - parameter updateWorldExperienceGalleryRequest: (body)  (optional)
      - returns: RequestBuilder<WorldExperienceGalleryResponse> 
      */
-    open class func updateWorldExperienceGalleryWithRequestBuilder(experienceId: String, mediaId: String) -> RequestBuilder<WorldExperienceGalleryResponse> {
+    open class func updateWorldExperienceGalleryWithRequestBuilder(experienceId: String, mediaId: String, updateWorldExperienceGalleryRequest: UpdateWorldExperienceGalleryRequest? = nil) -> RequestBuilder<WorldExperienceGalleryResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery/{mediaId}"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -252,7 +258,7 @@ open class WorldsGalleryAPI {
         let mediaIdPostEscape = mediaIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{mediaId}", with: mediaIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldExperienceGalleryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -271,12 +277,13 @@ open class WorldsGalleryAPI {
      Set the order on the game's page: the ids you list first, the rest after in their current order.
      
      - parameter experienceId: (path)  
+     - parameter createListingByIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceGalleryOrder(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceGalleryOrder(experienceId: String, createListingByIdRequest: CreateListingByIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: experienceId, createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -293,15 +300,16 @@ open class WorldsGalleryAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createListingByIdRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> 
      */
-    open class func updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: String) -> RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> {
+    open class func updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: String, createListingByIdRequest: CreateListingByIdRequest? = nil) -> RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery/order"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -321,12 +329,13 @@ open class WorldsGalleryAPI {
      
      - parameter experienceId: (path)  
      - parameter mediaId: (path)  
+     - parameter updateWorldExperienceGalleryRoleRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceGalleryRole(experienceId: String, mediaId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceGalleryRoleWithRequestBuilder(experienceId: experienceId, mediaId: mediaId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceGalleryRole(experienceId: String, mediaId: String, updateWorldExperienceGalleryRoleRequest: UpdateWorldExperienceGalleryRoleRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceGalleryRoleWithRequestBuilder(experienceId: experienceId, mediaId: mediaId, updateWorldExperienceGalleryRoleRequest: updateWorldExperienceGalleryRoleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -344,9 +353,10 @@ open class WorldsGalleryAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter mediaId: (path)  
+     - parameter updateWorldExperienceGalleryRoleRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> 
      */
-    open class func updateWorldExperienceGalleryRoleWithRequestBuilder(experienceId: String, mediaId: String) -> RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> {
+    open class func updateWorldExperienceGalleryRoleWithRequestBuilder(experienceId: String, mediaId: String, updateWorldExperienceGalleryRoleRequest: UpdateWorldExperienceGalleryRoleRequest? = nil) -> RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery/{mediaId}/role"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -355,7 +365,7 @@ open class WorldsGalleryAPI {
         let mediaIdPostEscape = mediaIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{mediaId}", with: mediaIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldExperienceGalleryRoleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -374,12 +384,13 @@ open class WorldsGalleryAPI {
      Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
      
      - parameter experienceId: (path)  
+     - parameter updateWorldExperienceGalleryTrailerUrlRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceGalleryTrailerUrl(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceGalleryTrailerUrlWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceGalleryTrailerUrl(experienceId: String, updateWorldExperienceGalleryTrailerUrlRequest: UpdateWorldExperienceGalleryTrailerUrlRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceGalleryTrailerUrlWithRequestBuilder(experienceId: experienceId, updateWorldExperienceGalleryTrailerUrlRequest: updateWorldExperienceGalleryTrailerUrlRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -396,15 +407,16 @@ open class WorldsGalleryAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter updateWorldExperienceGalleryTrailerUrlRequest: (body)  (optional)
      - returns: RequestBuilder<WorldExperienceGalleryResponse> 
      */
-    open class func updateWorldExperienceGalleryTrailerUrlWithRequestBuilder(experienceId: String) -> RequestBuilder<WorldExperienceGalleryResponse> {
+    open class func updateWorldExperienceGalleryTrailerUrlWithRequestBuilder(experienceId: String, updateWorldExperienceGalleryTrailerUrlRequest: UpdateWorldExperienceGalleryTrailerUrlRequest? = nil) -> RequestBuilder<WorldExperienceGalleryResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery/trailer-url"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldExperienceGalleryTrailerUrlRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

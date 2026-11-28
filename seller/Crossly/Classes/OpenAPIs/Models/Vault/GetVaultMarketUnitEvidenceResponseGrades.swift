@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetVaultMarketUnitEvidenceResponseGrades: Codable, JSONEncodable, Hashable {
 
     public enum Source: String, Codable, CaseIterable {
-        case deposit = "deposit"
         case owner = "owner"
+        case deposit = "deposit"
         case ops = "ops"
         case gradeToVault = "grade_to_vault"
         case vaultGrading = "vault_grading"

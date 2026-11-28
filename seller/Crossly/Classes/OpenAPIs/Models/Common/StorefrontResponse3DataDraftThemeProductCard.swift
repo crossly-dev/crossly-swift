@@ -13,9 +13,9 @@ import AnyCodable
 public struct StorefrontResponse3DataDraftThemeProductCard: Codable, JSONEncodable, Hashable {
 
     public enum Style: String, Codable, CaseIterable {
+        case minimal = "minimal"
         case standard = "standard"
         case overlay = "overlay"
-        case minimal = "minimal"
         case bordered = "bordered"
         case polaroid = "polaroid"
     }

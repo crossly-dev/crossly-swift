@@ -15,12 +15,13 @@ open class SavedViewsAPI {
     /**
      Create a saved view preset.
      
+     - parameter createSavedViewRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSavedView(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSavedViewsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSavedViewWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSavedView(createSavedViewRequest: CreateSavedViewRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSavedViewsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSavedViewWithRequestBuilder(createSavedViewRequest: createSavedViewRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class SavedViewsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSavedViewRequest: (body)  
      - returns: RequestBuilder<ListSavedViewsItem> 
      */
-    open class func createSavedViewWithRequestBuilder() -> RequestBuilder<ListSavedViewsItem> {
+    open class func createSavedViewWithRequestBuilder(createSavedViewRequest: CreateSavedViewRequest) -> RequestBuilder<ListSavedViewsItem> {
         let localVariablePath = "/v1/saved-views"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSavedViewRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +160,13 @@ open class SavedViewsAPI {
      Update a saved view preset.
      
      - parameter id: (path)  
+     - parameter updateSavedViewRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSavedView(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSavedViewsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSavedViewWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateSavedView(id: UUID, updateSavedViewRequest: UpdateSavedViewRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSavedViewsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSavedViewWithRequestBuilder(id: id, updateSavedViewRequest: updateSavedViewRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +183,16 @@ open class SavedViewsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateSavedViewRequest: (body)  
      - returns: RequestBuilder<ListSavedViewsItem> 
      */
-    open class func updateSavedViewWithRequestBuilder(id: UUID) -> RequestBuilder<ListSavedViewsItem> {
+    open class func updateSavedViewWithRequestBuilder(id: UUID, updateSavedViewRequest: UpdateSavedViewRequest) -> RequestBuilder<ListSavedViewsItem> {
         var localVariablePath = "/v1/saved-views/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSavedViewRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

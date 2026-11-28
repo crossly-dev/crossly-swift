@@ -16,12 +16,13 @@ open class WorldsStudioAPI {
      Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
      
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceAssetMeshRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperienceAssetMesh(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceAssetMeshResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperienceAssetMeshWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func createWorldExperienceAssetMesh(experienceId: String, createWorldExperienceAssetMeshRequest: CreateWorldExperienceAssetMeshRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceAssetMeshResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperienceAssetMeshWithRequestBuilder(experienceId: experienceId, createWorldExperienceAssetMeshRequest: createWorldExperienceAssetMeshRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class WorldsStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceAssetMeshRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperienceAssetMeshResponse> 
      */
-    open class func createWorldExperienceAssetMeshWithRequestBuilder(experienceId: String) -> RequestBuilder<CreateWorldExperienceAssetMeshResponse> {
+    open class func createWorldExperienceAssetMeshWithRequestBuilder(experienceId: String, createWorldExperienceAssetMeshRequest: CreateWorldExperienceAssetMeshRequest? = nil) -> RequestBuilder<CreateWorldExperienceAssetMeshResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/assets/meshes"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperienceAssetMeshRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -65,12 +67,13 @@ open class WorldsStudioAPI {
      Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
      
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceAssetMeshCheckRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperienceAssetMeshCheck(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceAssetMeshCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperienceAssetMeshCheckWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func createWorldExperienceAssetMeshCheck(experienceId: String, createWorldExperienceAssetMeshCheckRequest: CreateWorldExperienceAssetMeshCheckRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceAssetMeshCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperienceAssetMeshCheckWithRequestBuilder(experienceId: experienceId, createWorldExperienceAssetMeshCheckRequest: createWorldExperienceAssetMeshCheckRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,15 +90,16 @@ open class WorldsStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceAssetMeshCheckRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperienceAssetMeshCheckResponse> 
      */
-    open class func createWorldExperienceAssetMeshCheckWithRequestBuilder(experienceId: String) -> RequestBuilder<CreateWorldExperienceAssetMeshCheckResponse> {
+    open class func createWorldExperienceAssetMeshCheckWithRequestBuilder(experienceId: String, createWorldExperienceAssetMeshCheckRequest: CreateWorldExperienceAssetMeshCheckRequest? = nil) -> RequestBuilder<CreateWorldExperienceAssetMeshCheckResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/assets/meshes/check"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperienceAssetMeshCheckRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -115,12 +119,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceAssistantRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperiencePlaceAssistant(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceAssistantResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperiencePlaceAssistantWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func createWorldExperiencePlaceAssistant(experienceId: String, placeId: String, createWorldExperiencePlaceAssistantRequest: CreateWorldExperiencePlaceAssistantRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceAssistantResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperiencePlaceAssistantWithRequestBuilder(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceAssistantRequest: createWorldExperiencePlaceAssistantRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -138,9 +143,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceAssistantRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperiencePlaceAssistantResponse> 
      */
-    open class func createWorldExperiencePlaceAssistantWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<CreateWorldExperiencePlaceAssistantResponse> {
+    open class func createWorldExperiencePlaceAssistantWithRequestBuilder(experienceId: String, placeId: String, createWorldExperiencePlaceAssistantRequest: CreateWorldExperiencePlaceAssistantRequest? = nil) -> RequestBuilder<CreateWorldExperiencePlaceAssistantResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/assistant"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -149,7 +155,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperiencePlaceAssistantRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -169,12 +175,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceAssistantApplyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperiencePlaceAssistantApply(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceAssistantApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperiencePlaceAssistantApplyWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func createWorldExperiencePlaceAssistantApply(experienceId: String, placeId: String, createWorldExperiencePlaceAssistantApplyRequest: CreateWorldExperiencePlaceAssistantApplyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceAssistantApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperiencePlaceAssistantApplyWithRequestBuilder(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceAssistantApplyRequest: createWorldExperiencePlaceAssistantApplyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -192,9 +199,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceAssistantApplyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperiencePlaceAssistantApplyResponse> 
      */
-    open class func createWorldExperiencePlaceAssistantApplyWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<CreateWorldExperiencePlaceAssistantApplyResponse> {
+    open class func createWorldExperiencePlaceAssistantApplyWithRequestBuilder(experienceId: String, placeId: String, createWorldExperiencePlaceAssistantApplyRequest: CreateWorldExperiencePlaceAssistantApplyRequest? = nil) -> RequestBuilder<CreateWorldExperiencePlaceAssistantApplyResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/assistant/apply"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -203,7 +211,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperiencePlaceAssistantApplyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -223,12 +231,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioEditRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperiencePlaceStudioEdit(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioEditResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperiencePlaceStudioEditWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func createWorldExperiencePlaceStudioEdit(experienceId: String, placeId: String, createWorldExperiencePlaceStudioEditRequest: CreateWorldExperiencePlaceStudioEditRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioEditResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperiencePlaceStudioEditWithRequestBuilder(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioEditRequest: createWorldExperiencePlaceStudioEditRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -246,9 +255,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioEditRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperiencePlaceStudioEditResponse> 
      */
-    open class func createWorldExperiencePlaceStudioEditWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<CreateWorldExperiencePlaceStudioEditResponse> {
+    open class func createWorldExperiencePlaceStudioEditWithRequestBuilder(experienceId: String, placeId: String, createWorldExperiencePlaceStudioEditRequest: CreateWorldExperiencePlaceStudioEditRequest? = nil) -> RequestBuilder<CreateWorldExperiencePlaceStudioEditResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/edits"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -257,7 +267,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperiencePlaceStudioEditRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -277,12 +287,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioInsertAssetRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperiencePlaceStudioInsertAsset(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioInsertAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperiencePlaceStudioInsertAssetWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func createWorldExperiencePlaceStudioInsertAsset(experienceId: String, placeId: String, createWorldExperiencePlaceStudioInsertAssetRequest: CreateWorldExperiencePlaceStudioInsertAssetRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioInsertAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperiencePlaceStudioInsertAssetWithRequestBuilder(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioInsertAssetRequest: createWorldExperiencePlaceStudioInsertAssetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -300,9 +311,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioInsertAssetRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperiencePlaceStudioInsertAssetResponse> 
      */
-    open class func createWorldExperiencePlaceStudioInsertAssetWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<CreateWorldExperiencePlaceStudioInsertAssetResponse> {
+    open class func createWorldExperiencePlaceStudioInsertAssetWithRequestBuilder(experienceId: String, placeId: String, createWorldExperiencePlaceStudioInsertAssetRequest: CreateWorldExperiencePlaceStudioInsertAssetRequest? = nil) -> RequestBuilder<CreateWorldExperiencePlaceStudioInsertAssetResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/insert-asset"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -311,7 +323,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperiencePlaceStudioInsertAssetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -439,12 +451,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioPublishRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperiencePlaceStudioPublish(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioPublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperiencePlaceStudioPublishWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func createWorldExperiencePlaceStudioPublish(experienceId: String, placeId: String, createWorldExperiencePlaceStudioPublishRequest: CreateWorldExperiencePlaceStudioPublishRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioPublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperiencePlaceStudioPublishWithRequestBuilder(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioPublishRequest: createWorldExperiencePlaceStudioPublishRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -462,9 +475,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioPublishRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperiencePlaceStudioPublishResponse> 
      */
-    open class func createWorldExperiencePlaceStudioPublishWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<CreateWorldExperiencePlaceStudioPublishResponse> {
+    open class func createWorldExperiencePlaceStudioPublishWithRequestBuilder(experienceId: String, placeId: String, createWorldExperiencePlaceStudioPublishRequest: CreateWorldExperiencePlaceStudioPublishRequest? = nil) -> RequestBuilder<CreateWorldExperiencePlaceStudioPublishResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/publish"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -473,7 +487,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperiencePlaceStudioPublishRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -493,12 +507,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioScriptCommitRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperiencePlaceStudioScriptCommit(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioScriptCommitResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperiencePlaceStudioScriptCommitWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func createWorldExperiencePlaceStudioScriptCommit(experienceId: String, placeId: String, createWorldExperiencePlaceStudioScriptCommitRequest: CreateWorldExperiencePlaceStudioScriptCommitRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperiencePlaceStudioScriptCommitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperiencePlaceStudioScriptCommitWithRequestBuilder(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceStudioScriptCommitRequest: createWorldExperiencePlaceStudioScriptCommitRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -516,9 +531,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter createWorldExperiencePlaceStudioScriptCommitRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperiencePlaceStudioScriptCommitResponse> 
      */
-    open class func createWorldExperiencePlaceStudioScriptCommitWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<CreateWorldExperiencePlaceStudioScriptCommitResponse> {
+    open class func createWorldExperiencePlaceStudioScriptCommitWithRequestBuilder(experienceId: String, placeId: String, createWorldExperiencePlaceStudioScriptCommitRequest: CreateWorldExperiencePlaceStudioScriptCommitRequest? = nil) -> RequestBuilder<CreateWorldExperiencePlaceStudioScriptCommitResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script/commit"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -527,7 +543,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperiencePlaceStudioScriptCommitRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -547,12 +563,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func deleteWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, path: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: experienceId, placeId: placeId, path: path).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -570,9 +587,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  
      - returns: RequestBuilder<DeleteWorldExperiencePlaceCollabScriptResponse> 
      */
-    open class func deleteWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<DeleteWorldExperiencePlaceCollabScriptResponse> {
+    open class func deleteWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: String, placeId: String, path: String) -> RequestBuilder<DeleteWorldExperiencePlaceCollabScriptResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -583,7 +601,10 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "path": path.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -645,12 +666,16 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter name: (query)  (optional)
+     - parameter _class: (query)  (optional)
+     - parameter tag: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperiencePlaceStudioFind(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioFindResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperiencePlaceStudioFindWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func getWorldExperiencePlaceStudioFind(experienceId: String, placeId: String, name: String? = nil, _class: String? = nil, tag: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioFindResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperiencePlaceStudioFindWithRequestBuilder(experienceId: experienceId, placeId: placeId, name: name, _class: _class, tag: tag, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -668,9 +693,13 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter name: (query)  (optional)
+     - parameter _class: (query)  (optional)
+     - parameter tag: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperiencePlaceStudioFindResponse> 
      */
-    open class func getWorldExperiencePlaceStudioFindWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<GetWorldExperiencePlaceStudioFindResponse> {
+    open class func getWorldExperiencePlaceStudioFindWithRequestBuilder(experienceId: String, placeId: String, name: String? = nil, _class: String? = nil, tag: String? = nil, limit: Double? = nil) -> RequestBuilder<GetWorldExperiencePlaceStudioFindResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/find"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -681,7 +710,13 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "name": name?.encodeToJSON(),
+            "class": _class?.encodeToJSON(),
+            "tag": tag?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -699,12 +734,14 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  (optional)
+     - parameter id: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperiencePlaceStudioInstance(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioInstanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperiencePlaceStudioInstanceWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func getWorldExperiencePlaceStudioInstance(experienceId: String, placeId: String, path: String? = nil, id: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioInstanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperiencePlaceStudioInstanceWithRequestBuilder(experienceId: experienceId, placeId: placeId, path: path, id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -722,9 +759,11 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  (optional)
+     - parameter id: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperiencePlaceStudioInstanceResponse> 
      */
-    open class func getWorldExperiencePlaceStudioInstanceWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<GetWorldExperiencePlaceStudioInstanceResponse> {
+    open class func getWorldExperiencePlaceStudioInstanceWithRequestBuilder(experienceId: String, placeId: String, path: String? = nil, id: String? = nil) -> RequestBuilder<GetWorldExperiencePlaceStudioInstanceResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/instance"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -735,7 +774,11 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "path": path?.encodeToJSON(),
+            "id": id?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -749,16 +792,38 @@ open class WorldsStudioAPI {
     }
 
     /**
+     * enum for parameter level
+     */
+    public enum Level_getWorldExperiencePlaceStudioOutput: String, CaseIterable {
+        case info = "info"
+        case error = "error"
+        case warn = "warn"
+    }
+
+    /**
+     * enum for parameter scope
+     */
+    public enum Scope_getWorldExperiencePlaceStudioOutput: String, CaseIterable {
+        case all = "all"
+        case test = "test"
+    }
+
+    /**
      Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter since: (query)  (optional)
+     - parameter serverId: (query)  (optional)
+     - parameter level: (query)  (optional)
+     - parameter scope: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperiencePlaceStudioOutput(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioOutputResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperiencePlaceStudioOutputWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func getWorldExperiencePlaceStudioOutput(experienceId: String, placeId: String, since: Double? = nil, serverId: String? = nil, level: Level_getWorldExperiencePlaceStudioOutput? = nil, scope: Scope_getWorldExperiencePlaceStudioOutput? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioOutputResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperiencePlaceStudioOutputWithRequestBuilder(experienceId: experienceId, placeId: placeId, since: since, serverId: serverId, level: level, scope: scope, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -776,9 +841,14 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter since: (query)  (optional)
+     - parameter serverId: (query)  (optional)
+     - parameter level: (query)  (optional)
+     - parameter scope: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperiencePlaceStudioOutputResponse> 
      */
-    open class func getWorldExperiencePlaceStudioOutputWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<GetWorldExperiencePlaceStudioOutputResponse> {
+    open class func getWorldExperiencePlaceStudioOutputWithRequestBuilder(experienceId: String, placeId: String, since: Double? = nil, serverId: String? = nil, level: Level_getWorldExperiencePlaceStudioOutput? = nil, scope: Scope_getWorldExperiencePlaceStudioOutput? = nil, limit: Double? = nil) -> RequestBuilder<GetWorldExperiencePlaceStudioOutputResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/output"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -789,7 +859,14 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "since": since?.encodeToJSON(),
+            "serverId": serverId?.encodeToJSON(),
+            "level": level?.encodeToJSON(),
+            "scope": scope?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -861,12 +938,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func getWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, path: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: experienceId, placeId: placeId, path: path).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -884,9 +962,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  
      - returns: RequestBuilder<GetWorldExperiencePlaceStudioScriptResponse> 
      */
-    open class func getWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<GetWorldExperiencePlaceStudioScriptResponse> {
+    open class func getWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: String, placeId: String, path: String) -> RequestBuilder<GetWorldExperiencePlaceStudioScriptResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -897,7 +976,10 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "path": path.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -911,16 +993,35 @@ open class WorldsStudioAPI {
     }
 
     /**
+     * enum for parameter view
+     */
+    public enum View_getWorldExperiencePlaceStudioSnapshot: String, CaseIterable {
+        case top = "top"
+        case front = "front"
+    }
+
+    /**
+     * enum for parameter labels
+     */
+    public enum Labels_getWorldExperiencePlaceStudioSnapshot: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  (optional)
+     - parameter view: (query)  (optional)
+     - parameter labels: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperiencePlaceStudioSnapshot(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioSnapshotResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperiencePlaceStudioSnapshotWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func getWorldExperiencePlaceStudioSnapshot(experienceId: String, placeId: String, path: String? = nil, view: View_getWorldExperiencePlaceStudioSnapshot? = nil, labels: Labels_getWorldExperiencePlaceStudioSnapshot? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioSnapshotResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperiencePlaceStudioSnapshotWithRequestBuilder(experienceId: experienceId, placeId: placeId, path: path, view: view, labels: labels).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -938,9 +1039,12 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  (optional)
+     - parameter view: (query)  (optional)
+     - parameter labels: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperiencePlaceStudioSnapshotResponse> 
      */
-    open class func getWorldExperiencePlaceStudioSnapshotWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<GetWorldExperiencePlaceStudioSnapshotResponse> {
+    open class func getWorldExperiencePlaceStudioSnapshotWithRequestBuilder(experienceId: String, placeId: String, path: String? = nil, view: View_getWorldExperiencePlaceStudioSnapshot? = nil, labels: Labels_getWorldExperiencePlaceStudioSnapshot? = nil) -> RequestBuilder<GetWorldExperiencePlaceStudioSnapshotResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/snapshot"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -951,7 +1055,12 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "path": path?.encodeToJSON(),
+            "view": view?.encodeToJSON(),
+            "labels": labels?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -969,12 +1078,14 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  (optional)
+     - parameter depth: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperiencePlaceStudioTree(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioTreeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperiencePlaceStudioTreeWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func getWorldExperiencePlaceStudioTree(experienceId: String, placeId: String, path: String? = nil, depth: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperiencePlaceStudioTreeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperiencePlaceStudioTreeWithRequestBuilder(experienceId: experienceId, placeId: placeId, path: path, depth: depth).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -992,9 +1103,11 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter path: (query)  (optional)
+     - parameter depth: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperiencePlaceStudioTreeResponse> 
      */
-    open class func getWorldExperiencePlaceStudioTreeWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<GetWorldExperiencePlaceStudioTreeResponse> {
+    open class func getWorldExperiencePlaceStudioTreeWithRequestBuilder(experienceId: String, placeId: String, path: String? = nil, depth: Double? = nil) -> RequestBuilder<GetWorldExperiencePlaceStudioTreeResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/tree"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1005,7 +1118,11 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "path": path?.encodeToJSON(),
+            "depth": depth?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1021,12 +1138,13 @@ open class WorldsStudioAPI {
     /**
      The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
      
+     - parameter name: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldStudioClass(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldStudioClassResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldStudioClassWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getWorldStudioClass(name: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldStudioClassResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldStudioClassWithRequestBuilder(name: name).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1042,14 +1160,18 @@ open class WorldsStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter name: (query)  (optional)
      - returns: RequestBuilder<GetWorldStudioClassResponse> 
      */
-    open class func getWorldStudioClassWithRequestBuilder() -> RequestBuilder<GetWorldStudioClassResponse> {
+    open class func getWorldStudioClassWithRequestBuilder(name: String? = nil) -> RequestBuilder<GetWorldStudioClassResponse> {
         let localVariablePath = "/v1/worlds/studio/classes"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "name": name?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1066,12 +1188,13 @@ open class WorldsStudioAPI {
      Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
      
      - parameter experienceId: (path)  
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldExperienceAssets(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldExperienceAssetsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldExperienceAssetsWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func listWorldExperienceAssets(experienceId: String, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldExperienceAssetsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldExperienceAssetsWithRequestBuilder(experienceId: experienceId, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1088,9 +1211,10 @@ open class WorldsStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWorldExperienceAssetsResponse> 
      */
-    open class func listWorldExperienceAssetsWithRequestBuilder(experienceId: String) -> RequestBuilder<ListWorldExperienceAssetsResponse> {
+    open class func listWorldExperienceAssetsWithRequestBuilder(experienceId: String, limit: Double? = nil) -> RequestBuilder<ListWorldExperienceAssetsResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/assets"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1098,7 +1222,10 @@ open class WorldsStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1116,12 +1243,13 @@ open class WorldsStudioAPI {
      
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter updateWorldExperiencePlaceStudioScriptRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: experienceId, placeId: placeId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, updateWorldExperiencePlaceStudioScriptRequest: UpdateWorldExperiencePlaceStudioScriptRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: experienceId, placeId: placeId, updateWorldExperiencePlaceStudioScriptRequest: updateWorldExperiencePlaceStudioScriptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1139,9 +1267,10 @@ open class WorldsStudioAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter placeId: (path)  
+     - parameter updateWorldExperiencePlaceStudioScriptRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldExperiencePlaceStudioScriptResponse> 
      */
-    open class func updateWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: String, placeId: String) -> RequestBuilder<UpdateWorldExperiencePlaceStudioScriptResponse> {
+    open class func updateWorldExperiencePlaceStudioScriptWithRequestBuilder(experienceId: String, placeId: String, updateWorldExperiencePlaceStudioScriptRequest: UpdateWorldExperiencePlaceStudioScriptRequest? = nil) -> RequestBuilder<UpdateWorldExperiencePlaceStudioScriptResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1150,7 +1279,7 @@ open class WorldsStudioAPI {
         let placeIdPostEscape = placeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{placeId}", with: placeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldExperiencePlaceStudioScriptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

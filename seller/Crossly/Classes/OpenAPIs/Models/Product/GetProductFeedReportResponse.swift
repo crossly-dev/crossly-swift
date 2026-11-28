@@ -18,16 +18,20 @@ public struct GetProductFeedReportResponse: Codable, JSONEncodable, Hashable {
     /** True when the catalogue is bigger than the scan cap and the counts cover only the first part. */
     public var truncated: Bool
     /** Items with at least one issue (errors first), capped. */
-    public var items: [GetProductFeedReportResponseItems]
+    public var items: [GetProductFeedIssueResponseItems]
     /** The first few items exactly as the channel will receive them. */
     public var sample: [GetProductFeedReportResponseSample]
+    public var store: GetProductFeedReportResponseStore
+    public var currency: GetProductFeedReportResponseCurrency
 
-    public init(stats: GetProductFeedReportResponseStats, scanned: Double, truncated: Bool, items: [GetProductFeedReportResponseItems], sample: [GetProductFeedReportResponseSample]) {
+    public init(stats: GetProductFeedReportResponseStats, scanned: Double, truncated: Bool, items: [GetProductFeedIssueResponseItems], sample: [GetProductFeedReportResponseSample], store: GetProductFeedReportResponseStore, currency: GetProductFeedReportResponseCurrency) {
         self.stats = stats
         self.scanned = scanned
         self.truncated = truncated
         self.items = items
         self.sample = sample
+        self.store = store
+        self.currency = currency
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -36,6 +40,8 @@ public struct GetProductFeedReportResponse: Codable, JSONEncodable, Hashable {
         case truncated
         case items
         case sample
+        case store
+        case currency
     }
 
     // Encodable protocol methods
@@ -47,6 +53,8 @@ public struct GetProductFeedReportResponse: Codable, JSONEncodable, Hashable {
         try container.encode(truncated, forKey: .truncated)
         try container.encode(items, forKey: .items)
         try container.encode(sample, forKey: .sample)
+        try container.encode(store, forKey: .store)
+        try container.encode(currency, forKey: .currency)
     }
 }
 

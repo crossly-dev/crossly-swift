@@ -12,15 +12,15 @@ import AnyCodable
 
 public struct UpdateWorldAttendantResponseDataHoursDays: Codable, JSONEncodable, Hashable {
 
-    public var _0: OpenClose?
-    public var _1: OpenClose?
-    public var _2: OpenClose?
-    public var _3: OpenClose?
-    public var _4: OpenClose?
-    public var _5: OpenClose?
-    public var _6: OpenClose?
+    public var _0: OpenClose2?
+    public var _1: OpenClose2?
+    public var _2: OpenClose2?
+    public var _3: OpenClose2?
+    public var _4: OpenClose2?
+    public var _5: OpenClose2?
+    public var _6: OpenClose2?
 
-    public init(_0: OpenClose? = nil, _1: OpenClose? = nil, _2: OpenClose? = nil, _3: OpenClose? = nil, _4: OpenClose? = nil, _5: OpenClose? = nil, _6: OpenClose? = nil) {
+    public init(_0: OpenClose2? = nil, _1: OpenClose2? = nil, _2: OpenClose2? = nil, _3: OpenClose2? = nil, _4: OpenClose2? = nil, _5: OpenClose2? = nil, _6: OpenClose2? = nil) {
         self._0 = _0
         self._1 = _1
         self._2 = _2

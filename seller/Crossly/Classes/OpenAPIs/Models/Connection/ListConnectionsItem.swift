@@ -12,6 +12,7 @@ import AnyCodable
 
 public struct ListConnectionsItem: Codable, JSONEncodable, Hashable {
 
+    public var attachedToStore: Bool?
     public var id: String
     public var platform: String
     public var isActive: Bool
@@ -20,7 +21,8 @@ public struct ListConnectionsItem: Codable, JSONEncodable, Hashable {
     public var tokenExpiresAt: Date?
     public var createdAt: Date?
 
-    public init(id: String, platform: String, isActive: Bool, shopUrl: String? = nil, lastSeenActive: Date? = nil, tokenExpiresAt: Date? = nil, createdAt: Date? = nil) {
+    public init(attachedToStore: Bool? = nil, id: String, platform: String, isActive: Bool, shopUrl: String? = nil, lastSeenActive: Date? = nil, tokenExpiresAt: Date? = nil, createdAt: Date? = nil) {
+        self.attachedToStore = attachedToStore
         self.id = id
         self.platform = platform
         self.isActive = isActive
@@ -31,6 +33,7 @@ public struct ListConnectionsItem: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case attachedToStore
         case id
         case platform
         case isActive
@@ -44,6 +47,7 @@ public struct ListConnectionsItem: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(attachedToStore, forKey: .attachedToStore)
         try container.encode(id, forKey: .id)
         try container.encode(platform, forKey: .platform)
         try container.encode(isActive, forKey: .isActive)

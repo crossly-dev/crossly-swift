@@ -20,8 +20,12 @@ public struct ListProductFeedsItemLastStatsIssues: Codable, JSONEncodable, Hasha
     public var missingGtin: Double?
     public var missingCategory: Double?
     public var invalidGtin: Double?
+    public var missingLink: Double?
+    public var invalidLink: Double?
+    public var titleTooLong: Double?
+    public var descriptionTooLong: Double?
 
-    public init(missingImage: Double? = nil, missingTitle: Double? = nil, missingPrice: Double? = nil, missingDescription: Double? = nil, missingBrand: Double? = nil, missingGtin: Double? = nil, missingCategory: Double? = nil, invalidGtin: Double? = nil) {
+    public init(missingImage: Double? = nil, missingTitle: Double? = nil, missingPrice: Double? = nil, missingDescription: Double? = nil, missingBrand: Double? = nil, missingGtin: Double? = nil, missingCategory: Double? = nil, invalidGtin: Double? = nil, missingLink: Double? = nil, invalidLink: Double? = nil, titleTooLong: Double? = nil, descriptionTooLong: Double? = nil) {
         self.missingImage = missingImage
         self.missingTitle = missingTitle
         self.missingPrice = missingPrice
@@ -30,6 +34,10 @@ public struct ListProductFeedsItemLastStatsIssues: Codable, JSONEncodable, Hasha
         self.missingGtin = missingGtin
         self.missingCategory = missingCategory
         self.invalidGtin = invalidGtin
+        self.missingLink = missingLink
+        self.invalidLink = invalidLink
+        self.titleTooLong = titleTooLong
+        self.descriptionTooLong = descriptionTooLong
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +49,10 @@ public struct ListProductFeedsItemLastStatsIssues: Codable, JSONEncodable, Hasha
         case missingGtin = "missing_gtin"
         case missingCategory = "missing_category"
         case invalidGtin = "invalid_gtin"
+        case missingLink = "missing_link"
+        case invalidLink = "invalid_link"
+        case titleTooLong = "title_too_long"
+        case descriptionTooLong = "description_too_long"
     }
 
     // Encodable protocol methods
@@ -55,6 +67,10 @@ public struct ListProductFeedsItemLastStatsIssues: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(missingGtin, forKey: .missingGtin)
         try container.encodeIfPresent(missingCategory, forKey: .missingCategory)
         try container.encodeIfPresent(invalidGtin, forKey: .invalidGtin)
+        try container.encodeIfPresent(missingLink, forKey: .missingLink)
+        try container.encodeIfPresent(invalidLink, forKey: .invalidLink)
+        try container.encodeIfPresent(titleTooLong, forKey: .titleTooLong)
+        try container.encodeIfPresent(descriptionTooLong, forKey: .descriptionTooLong)
     }
 }
 

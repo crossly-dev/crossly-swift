@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **createWorldExperienceGallery**
 ```swift
-    open class func createWorldExperienceGallery(experienceId: String, completion: @escaping (_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceGallery(experienceId: String, createWorldExperienceGalleryRequest: CreateWorldExperienceGalleryRequest? = nil, completion: @escaping (_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)
 ```
 
 Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
@@ -27,9 +27,10 @@ Add an uploaded screenshot or video (your own upload's publicUrl; a video may ca
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceGalleryRequest = CreateWorldExperienceGalleryRequest(kind: "kind_example", url: "url_example", posterUrl: "posterUrl_example", caption: "caption_example", role: "role_example") // CreateWorldExperienceGalleryRequest |  (optional)
 
 // Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
-WorldsGalleryAPI.createWorldExperienceGallery(experienceId: experienceId) { (response, error) in
+WorldsGalleryAPI.createWorldExperienceGallery(experienceId: experienceId, createWorldExperienceGalleryRequest: createWorldExperienceGalleryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -46,6 +47,7 @@ WorldsGalleryAPI.createWorldExperienceGallery(experienceId: experienceId) { (res
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceGalleryRequest** | **CreateWorldExperienceGalleryRequest** |  | [optional] 
 
 ### Return type
 
@@ -57,14 +59,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceGalleryUploadUrl**
 ```swift
-    open class func createWorldExperienceGalleryUploadUrl(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceGalleryUploadUrlResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceGalleryUploadUrl(experienceId: String, createWorldExperienceGalleryUploadUrlRequest: CreateWorldExperienceGalleryUploadUrlRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceGalleryUploadUrlResponse?, _ error: Error?) -> Void)
 ```
 
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
@@ -75,9 +77,10 @@ A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or vi
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceGalleryUploadUrlRequest = CreateWorldExperienceGalleryUploadUrlRequest(kind: "kind_example", fileName: "fileName_example", contentType: "contentType_example", contentLength: 123) // CreateWorldExperienceGalleryUploadUrlRequest |  (optional)
 
 // A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
-WorldsGalleryAPI.createWorldExperienceGalleryUploadUrl(experienceId: experienceId) { (response, error) in
+WorldsGalleryAPI.createWorldExperienceGalleryUploadUrl(experienceId: experienceId, createWorldExperienceGalleryUploadUrlRequest: createWorldExperienceGalleryUploadUrlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -94,6 +97,7 @@ WorldsGalleryAPI.createWorldExperienceGalleryUploadUrl(experienceId: experienceI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceGalleryUploadUrlRequest** | **CreateWorldExperienceGalleryUploadUrlRequest** |  | [optional] 
 
 ### Return type
 
@@ -105,7 +109,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -210,7 +214,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperienceGallery**
 ```swift
-    open class func updateWorldExperienceGallery(experienceId: String, mediaId: String, completion: @escaping (_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceGallery(experienceId: String, mediaId: String, updateWorldExperienceGalleryRequest: UpdateWorldExperienceGalleryRequest? = nil, completion: @escaping (_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)
 ```
 
 Change an item's caption (filtered; an approved item with a new caption goes back to review).
@@ -222,9 +226,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let mediaId = "mediaId_example" // String | 
+let updateWorldExperienceGalleryRequest = UpdateWorldExperienceGalleryRequest(caption: "caption_example") // UpdateWorldExperienceGalleryRequest |  (optional)
 
 // Change an item's caption (filtered; an approved item with a new caption goes back to review).
-WorldsGalleryAPI.updateWorldExperienceGallery(experienceId: experienceId, mediaId: mediaId) { (response, error) in
+WorldsGalleryAPI.updateWorldExperienceGallery(experienceId: experienceId, mediaId: mediaId, updateWorldExperienceGalleryRequest: updateWorldExperienceGalleryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -242,6 +247,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **mediaId** | **String** |  | 
+ **updateWorldExperienceGalleryRequest** | **UpdateWorldExperienceGalleryRequest** |  | [optional] 
 
 ### Return type
 
@@ -253,14 +259,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGalleryOrder**
 ```swift
-    open class func updateWorldExperienceGalleryOrder(experienceId: String, completion: @escaping (_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceGalleryOrder(experienceId: String, createListingByIdRequest: CreateListingByIdRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)
 ```
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
@@ -271,9 +277,10 @@ Set the order on the game's page: the ids you list first, the rest after in thei
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest |  (optional)
 
 // Set the order on the game's page: the ids you list first, the rest after in their current order.
-WorldsGalleryAPI.updateWorldExperienceGalleryOrder(experienceId: experienceId) { (response, error) in
+WorldsGalleryAPI.updateWorldExperienceGalleryOrder(experienceId: experienceId, createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -290,6 +297,7 @@ WorldsGalleryAPI.updateWorldExperienceGalleryOrder(experienceId: experienceId) {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -301,14 +309,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGalleryRole**
 ```swift
-    open class func updateWorldExperienceGalleryRole(experienceId: String, mediaId: String, completion: @escaping (_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceGalleryRole(experienceId: String, mediaId: String, updateWorldExperienceGalleryRoleRequest: UpdateWorldExperienceGalleryRoleRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)
 ```
 
 Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
@@ -320,9 +328,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let mediaId = "mediaId_example" // String | 
+let updateWorldExperienceGalleryRoleRequest = UpdateWorldExperienceGalleryRoleRequest(role: "role_example") // UpdateWorldExperienceGalleryRoleRequest |  (optional)
 
 // Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
-WorldsGalleryAPI.updateWorldExperienceGalleryRole(experienceId: experienceId, mediaId: mediaId) { (response, error) in
+WorldsGalleryAPI.updateWorldExperienceGalleryRole(experienceId: experienceId, mediaId: mediaId, updateWorldExperienceGalleryRoleRequest: updateWorldExperienceGalleryRoleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -340,6 +349,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **mediaId** | **String** |  | 
+ **updateWorldExperienceGalleryRoleRequest** | **UpdateWorldExperienceGalleryRoleRequest** |  | [optional] 
 
 ### Return type
 
@@ -351,14 +361,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGalleryTrailerUrl**
 ```swift
-    open class func updateWorldExperienceGalleryTrailerUrl(experienceId: String, completion: @escaping (_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceGalleryTrailerUrl(experienceId: String, updateWorldExperienceGalleryTrailerUrlRequest: UpdateWorldExperienceGalleryTrailerUrlRequest? = nil, completion: @escaping (_ data: WorldExperienceGalleryResponse?, _ error: Error?) -> Void)
 ```
 
 Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
@@ -369,9 +379,10 @@ Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, you
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceGalleryTrailerUrlRequest = UpdateWorldExperienceGalleryTrailerUrlRequest(url: "url_example") // UpdateWorldExperienceGalleryTrailerUrlRequest |  (optional)
 
 // Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
-WorldsGalleryAPI.updateWorldExperienceGalleryTrailerUrl(experienceId: experienceId) { (response, error) in
+WorldsGalleryAPI.updateWorldExperienceGalleryTrailerUrl(experienceId: experienceId, updateWorldExperienceGalleryTrailerUrlRequest: updateWorldExperienceGalleryTrailerUrlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -388,6 +399,7 @@ WorldsGalleryAPI.updateWorldExperienceGalleryTrailerUrl(experienceId: experience
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceGalleryTrailerUrlRequest** | **UpdateWorldExperienceGalleryTrailerUrlRequest** |  | [optional] 
 
 ### Return type
 
@@ -399,7 +411,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

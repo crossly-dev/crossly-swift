@@ -14,21 +14,21 @@ public struct GetDeveloperAppHealthResponseDataLast24hByClass: Codable, JSONEnco
 
     public var _2xx: Double
     public var _3xx: Double
-    public var _4xx: Double
     public var _5xx: Double
+    public var _4xx: Double
 
-    public init(_2xx: Double, _3xx: Double, _4xx: Double, _5xx: Double) {
+    public init(_2xx: Double, _3xx: Double, _5xx: Double, _4xx: Double) {
         self._2xx = _2xx
         self._3xx = _3xx
-        self._4xx = _4xx
         self._5xx = _5xx
+        self._4xx = _4xx
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case _2xx = "2xx"
         case _3xx = "3xx"
-        case _4xx = "4xx"
         case _5xx = "5xx"
+        case _4xx = "4xx"
     }
 
     // Encodable protocol methods
@@ -37,8 +37,8 @@ public struct GetDeveloperAppHealthResponseDataLast24hByClass: Codable, JSONEnco
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(_2xx, forKey: ._2xx)
         try container.encode(_3xx, forKey: ._3xx)
-        try container.encode(_4xx, forKey: ._4xx)
         try container.encode(_5xx, forKey: ._5xx)
+        try container.encode(_4xx, forKey: ._4xx)
     }
 }
 

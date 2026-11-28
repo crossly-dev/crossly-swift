@@ -60,12 +60,13 @@ open class BuyerAgentAPI {
      Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
      
      - parameter id: (path)  
+     - parameter createBuyerAgentSessionActRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerAgentSessionAct(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerAgentSessionActResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerAgentSessionActWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerAgentSessionAct(id: String, createBuyerAgentSessionActRequest: CreateBuyerAgentSessionActRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerAgentSessionActResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerAgentSessionActWithRequestBuilder(id: id, createBuyerAgentSessionActRequest: createBuyerAgentSessionActRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,15 +83,16 @@ open class BuyerAgentAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerAgentSessionActRequest: (body)  
      - returns: RequestBuilder<CreateBuyerAgentSessionActResponse> 
      */
-    open class func createBuyerAgentSessionActWithRequestBuilder(id: String) -> RequestBuilder<CreateBuyerAgentSessionActResponse> {
+    open class func createBuyerAgentSessionActWithRequestBuilder(id: String, createBuyerAgentSessionActRequest: CreateBuyerAgentSessionActRequest) -> RequestBuilder<CreateBuyerAgentSessionActResponse> {
         var localVariablePath = "/v1/buyer/agent/sessions/{id}/act"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerAgentSessionActRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -109,12 +111,13 @@ open class BuyerAgentAPI {
      Like or dislike an option; the next search leans toward likes and drops dislikes.
      
      - parameter id: (path)  
+     - parameter createBuyerAgentSessionReactRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerAgentSessionReact(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteBuyerAgentSessionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerAgentSessionReactWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerAgentSessionReact(id: String, createBuyerAgentSessionReactRequest: CreateBuyerAgentSessionReactRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteBuyerAgentSessionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerAgentSessionReactWithRequestBuilder(id: id, createBuyerAgentSessionReactRequest: createBuyerAgentSessionReactRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -131,15 +134,16 @@ open class BuyerAgentAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerAgentSessionReactRequest: (body)  
      - returns: RequestBuilder<DeleteBuyerAgentSessionResponse> 
      */
-    open class func createBuyerAgentSessionReactWithRequestBuilder(id: String) -> RequestBuilder<DeleteBuyerAgentSessionResponse> {
+    open class func createBuyerAgentSessionReactWithRequestBuilder(id: String, createBuyerAgentSessionReactRequest: CreateBuyerAgentSessionReactRequest) -> RequestBuilder<DeleteBuyerAgentSessionResponse> {
         var localVariablePath = "/v1/buyer/agent/sessions/{id}/react"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerAgentSessionReactRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +162,13 @@ open class BuyerAgentAPI {
      Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
      
      - parameter id: (path)  
+     - parameter createBuyerAgentSessionTurnRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerAgentSessionTurn(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerAgentSessionTurnResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerAgentSessionTurnWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerAgentSessionTurn(id: String, createBuyerAgentSessionTurnRequest: CreateBuyerAgentSessionTurnRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerAgentSessionTurnResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerAgentSessionTurnWithRequestBuilder(id: id, createBuyerAgentSessionTurnRequest: createBuyerAgentSessionTurnRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +185,16 @@ open class BuyerAgentAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerAgentSessionTurnRequest: (body)  
      - returns: RequestBuilder<CreateBuyerAgentSessionTurnResponse> 
      */
-    open class func createBuyerAgentSessionTurnWithRequestBuilder(id: String) -> RequestBuilder<CreateBuyerAgentSessionTurnResponse> {
+    open class func createBuyerAgentSessionTurnWithRequestBuilder(id: String, createBuyerAgentSessionTurnRequest: CreateBuyerAgentSessionTurnRequest) -> RequestBuilder<CreateBuyerAgentSessionTurnResponse> {
         var localVariablePath = "/v1/buyer/agent/sessions/{id}/turns"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerAgentSessionTurnRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

@@ -15,12 +15,13 @@ open class ImportsAPI {
     /**
      Start a bulk-import job for an existing platform connection.
      
+     - parameter createImportRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createImport(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createImportWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createImport(createImportRequest: CreateImportRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createImportWithRequestBuilder(createImportRequest: createImportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class ImportsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createImportRequest: (body)  
      - returns: RequestBuilder<CreateImportResponse> 
      */
-    open class func createImportWithRequestBuilder() -> RequestBuilder<CreateImportResponse> {
+    open class func createImportWithRequestBuilder(createImportRequest: CreateImportRequest) -> RequestBuilder<CreateImportResponse> {
         let localVariablePath = "/v1/imports"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createImportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

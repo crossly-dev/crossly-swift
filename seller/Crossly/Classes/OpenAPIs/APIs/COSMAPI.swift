@@ -16,12 +16,13 @@ open class COSMAPI {
      Record a signature for a commitment anchored BY HAND.
      
      - parameter id: (path)  
+     - parameter createCosmAttestationAnchorRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmAttestationAnchor(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmAttestationAnchorResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmAttestationAnchorWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCosmAttestationAnchor(id: String, createCosmAttestationAnchorRequest: CreateCosmAttestationAnchorRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmAttestationAnchorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmAttestationAnchorWithRequestBuilder(id: id, createCosmAttestationAnchorRequest: createCosmAttestationAnchorRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -39,15 +40,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createCosmAttestationAnchorRequest: (body)  
      - returns: RequestBuilder<CreateCosmAttestationAnchorResponse> 
      */
-    open class func createCosmAttestationAnchorWithRequestBuilder(id: String) -> RequestBuilder<CreateCosmAttestationAnchorResponse> {
+    open class func createCosmAttestationAnchorWithRequestBuilder(id: String, createCosmAttestationAnchorRequest: CreateCosmAttestationAnchorRequest) -> RequestBuilder<CreateCosmAttestationAnchorResponse> {
         var localVariablePath = "/v1/cosm/attestations/{id}/anchor"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmAttestationAnchorRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -65,12 +67,13 @@ open class COSMAPI {
     /**
      List an owned cosmetic for COSM.
      
+     - parameter createCosmAuctionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmAuction(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmAuctionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmAuctionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCosmAuction(createCosmAuctionRequest: CreateCosmAuctionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmAuctionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmAuctionWithRequestBuilder(createCosmAuctionRequest: createCosmAuctionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,12 +90,13 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCosmAuctionRequest: (body)  
      - returns: RequestBuilder<CreateCosmAuctionResponse> 
      */
-    open class func createCosmAuctionWithRequestBuilder() -> RequestBuilder<CreateCosmAuctionResponse> {
+    open class func createCosmAuctionWithRequestBuilder(createCosmAuctionRequest: CreateCosmAuctionRequest) -> RequestBuilder<CreateCosmAuctionResponse> {
         let localVariablePath = "/v1/cosm/auction"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmAuctionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -111,12 +115,13 @@ open class COSMAPI {
      Buy an open listing.
      
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmAuctionBuy(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmAuctionBuyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCosmAuctionBuy(id: String, subjectIdRequest: SubjectIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmAuctionBuyWithRequestBuilder(id: id, subjectIdRequest: subjectIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -134,15 +139,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  
      - returns: RequestBuilder<CreateCosmFusionResponse> 
      */
-    open class func createCosmAuctionBuyWithRequestBuilder(id: String) -> RequestBuilder<CreateCosmFusionResponse> {
+    open class func createCosmAuctionBuyWithRequestBuilder(id: String, subjectIdRequest: SubjectIdRequest) -> RequestBuilder<CreateCosmFusionResponse> {
         var localVariablePath = "/v1/cosm/auction/{id}/buy"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: subjectIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -161,12 +167,13 @@ open class COSMAPI {
      Buy an earned-tier cosmetic. The COSM is DESTROYED.
      
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmCosmeticBuy(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmCosmeticBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmCosmeticBuyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCosmCosmeticBuy(id: String, subjectIdRequest: SubjectIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmCosmeticBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmCosmeticBuyWithRequestBuilder(id: id, subjectIdRequest: subjectIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -184,15 +191,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  
      - returns: RequestBuilder<CreateCosmCosmeticBuyResponse> 
      */
-    open class func createCosmCosmeticBuyWithRequestBuilder(id: String) -> RequestBuilder<CreateCosmCosmeticBuyResponse> {
+    open class func createCosmCosmeticBuyWithRequestBuilder(id: String, subjectIdRequest: SubjectIdRequest) -> RequestBuilder<CreateCosmCosmeticBuyResponse> {
         var localVariablePath = "/v1/cosm/cosmetics/{id}/buy"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: subjectIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -211,12 +219,13 @@ open class COSMAPI {
      Buy a dollar-priced cosmetic, paying in CBX.
      
      - parameter id: (path)  
+     - parameter createCosmCosmeticBuyCbxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmCosmeticBuyCbx(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmCosmeticBuyCbxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmCosmeticBuyCbxWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCosmCosmeticBuyCbx(id: String, createCosmCosmeticBuyCbxRequest: CreateCosmCosmeticBuyCbxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmCosmeticBuyCbxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmCosmeticBuyCbxWithRequestBuilder(id: id, createCosmCosmeticBuyCbxRequest: createCosmCosmeticBuyCbxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -234,15 +243,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createCosmCosmeticBuyCbxRequest: (body)  
      - returns: RequestBuilder<CreateCosmCosmeticBuyCbxResponse> 
      */
-    open class func createCosmCosmeticBuyCbxWithRequestBuilder(id: String) -> RequestBuilder<CreateCosmCosmeticBuyCbxResponse> {
+    open class func createCosmCosmeticBuyCbxWithRequestBuilder(id: String, createCosmCosmeticBuyCbxRequest: CreateCosmCosmeticBuyCbxRequest) -> RequestBuilder<CreateCosmCosmeticBuyCbxResponse> {
         var localVariablePath = "/v1/cosm/cosmetics/{id}/buy-cbx"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmCosmeticBuyCbxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -261,12 +271,13 @@ open class COSMAPI {
      Claim a stake-exclusive cosmetic once tenure qualifies.
      
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmCosmeticClaim(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmCosmeticClaimResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmCosmeticClaimWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCosmCosmeticClaim(id: String, subjectIdRequest: SubjectIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmCosmeticClaimResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmCosmeticClaimWithRequestBuilder(id: id, subjectIdRequest: subjectIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -284,15 +295,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  
      - returns: RequestBuilder<CreateCosmCosmeticClaimResponse> 
      */
-    open class func createCosmCosmeticClaimWithRequestBuilder(id: String) -> RequestBuilder<CreateCosmCosmeticClaimResponse> {
+    open class func createCosmCosmeticClaimWithRequestBuilder(id: String, subjectIdRequest: SubjectIdRequest) -> RequestBuilder<CreateCosmCosmeticClaimResponse> {
         var localVariablePath = "/v1/cosm/cosmetics/{id}/claim"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: subjectIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -311,12 +323,13 @@ open class COSMAPI {
      Fuse two cosmetics plus COSM into a rarer one.
      
      - parameter recipeId: (path)  
+     - parameter subjectIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmFusion(recipeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmFusionWithRequestBuilder(recipeId: recipeId).execute(apiResponseQueue) { result in
+    open class func createCosmFusion(recipeId: String, subjectIdRequest: SubjectIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmFusionWithRequestBuilder(recipeId: recipeId, subjectIdRequest: subjectIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -334,15 +347,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter recipeId: (path)  
+     - parameter subjectIdRequest: (body)  
      - returns: RequestBuilder<CreateCosmFusionResponse> 
      */
-    open class func createCosmFusionWithRequestBuilder(recipeId: String) -> RequestBuilder<CreateCosmFusionResponse> {
+    open class func createCosmFusionWithRequestBuilder(recipeId: String, subjectIdRequest: SubjectIdRequest) -> RequestBuilder<CreateCosmFusionResponse> {
         var localVariablePath = "/v1/cosm/fusion/{recipeId}"
         let recipeIdPreEscape = "\(APIHelper.mapValueToPathItem(recipeId))"
         let recipeIdPostEscape = recipeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{recipeId}", with: recipeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: subjectIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -360,12 +374,13 @@ open class COSMAPI {
     /**
      Claim a vanity handle, burning COSM.
      
+     - parameter createCosmHandleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmHandle(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmHandleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmHandleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCosmHandle(createCosmHandleRequest: CreateCosmHandleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmHandleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmHandleWithRequestBuilder(createCosmHandleRequest: createCosmHandleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -382,12 +397,13 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCosmHandleRequest: (body)  
      - returns: RequestBuilder<CreateCosmHandleResponse> 
      */
-    open class func createCosmHandleWithRequestBuilder() -> RequestBuilder<CreateCosmHandleResponse> {
+    open class func createCosmHandleWithRequestBuilder(createCosmHandleRequest: CreateCosmHandleRequest) -> RequestBuilder<CreateCosmHandleResponse> {
         let localVariablePath = "/v1/cosm/handles"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmHandleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -405,12 +421,13 @@ open class COSMAPI {
     /**
      Request a withdrawal to your own proven wallet. REFUSES today.
      
+     - parameter createCosmWithdrawalRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCosmWithdrawal(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmWithdrawalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCosmWithdrawalWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCosmWithdrawal(createCosmWithdrawalRequest: CreateCosmWithdrawalRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmWithdrawalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCosmWithdrawalWithRequestBuilder(createCosmWithdrawalRequest: createCosmWithdrawalRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -427,12 +444,13 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCosmWithdrawalRequest: (body)  
      - returns: RequestBuilder<CreateCosmWithdrawalResponse> 
      */
-    open class func createCosmWithdrawalWithRequestBuilder() -> RequestBuilder<CreateCosmWithdrawalResponse> {
+    open class func createCosmWithdrawalWithRequestBuilder(createCosmWithdrawalRequest: CreateCosmWithdrawalRequest) -> RequestBuilder<CreateCosmWithdrawalResponse> {
         let localVariablePath = "/v1/cosm/withdrawals"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCosmWithdrawalRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -450,12 +468,13 @@ open class COSMAPI {
     /**
      Release a handle. NOTHING IS REFUNDED.
      
+     - parameter deleteCosmHandleRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteCosmHandle(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteCosmHandleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteCosmHandleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func deleteCosmHandle(deleteCosmHandleRequest: DeleteCosmHandleRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteCosmHandleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteCosmHandleWithRequestBuilder(deleteCosmHandleRequest: deleteCosmHandleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -472,12 +491,13 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter deleteCosmHandleRequest: (body)  (optional)
      - returns: RequestBuilder<DeleteCosmHandleResponse> 
      */
-    open class func deleteCosmHandleWithRequestBuilder() -> RequestBuilder<DeleteCosmHandleResponse> {
+    open class func deleteCosmHandleWithRequestBuilder(deleteCosmHandleRequest: DeleteCosmHandleRequest? = nil) -> RequestBuilder<DeleteCosmHandleResponse> {
         let localVariablePath = "/v1/cosm/handles"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deleteCosmHandleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -496,12 +516,13 @@ open class COSMAPI {
      Stop repricing. The current ask stays where it is.
      
      - parameter listingId: (path)  
+     - parameter deleteCosmPegRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteCosmPeg(listingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteCosmPegResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteCosmPegWithRequestBuilder(listingId: listingId).execute(apiResponseQueue) { result in
+    open class func deleteCosmPeg(listingId: String, deleteCosmPegRequest: DeleteCosmPegRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteCosmPegResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteCosmPegWithRequestBuilder(listingId: listingId, deleteCosmPegRequest: deleteCosmPegRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -519,15 +540,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter listingId: (path)  
+     - parameter deleteCosmPegRequest: (body)  (optional)
      - returns: RequestBuilder<DeleteCosmPegResponse> 
      */
-    open class func deleteCosmPegWithRequestBuilder(listingId: String) -> RequestBuilder<DeleteCosmPegResponse> {
+    open class func deleteCosmPegWithRequestBuilder(listingId: String, deleteCosmPegRequest: DeleteCosmPegRequest? = nil) -> RequestBuilder<DeleteCosmPegResponse> {
         var localVariablePath = "/v1/cosm/pegs/{listingId}"
         let listingIdPreEscape = "\(APIHelper.mapValueToPathItem(listingId))"
         let listingIdPostEscape = listingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{listingId}", with: listingIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deleteCosmPegRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -546,12 +568,13 @@ open class COSMAPI {
      A Merkle inclusion proof for one subject, against a published root.
      
      - parameter id: (path)  
+     - parameter subjectId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getCosmAttestationProof(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmAttestationProofResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getCosmAttestationProofWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func getCosmAttestationProof(id: String, subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmAttestationProofResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getCosmAttestationProofWithRequestBuilder(id: id, subjectId: subjectId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -569,9 +592,10 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter subjectId: (query)  
      - returns: RequestBuilder<GetCosmAttestationProofResponse> 
      */
-    open class func getCosmAttestationProofWithRequestBuilder(id: String) -> RequestBuilder<GetCosmAttestationProofResponse> {
+    open class func getCosmAttestationProofWithRequestBuilder(id: String, subjectId: String) -> RequestBuilder<GetCosmAttestationProofResponse> {
         var localVariablePath = "/v1/cosm/attestations/{id}/proof"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -579,7 +603,10 @@ open class COSMAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "subjectId": subjectId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -640,12 +667,13 @@ open class COSMAPI {
     /**
      A subject's COSM balance and the earn rate in force.
      
+     - parameter subjectId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getCosmBalance(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmBalanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getCosmBalanceWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getCosmBalance(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmBalanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getCosmBalanceWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -662,14 +690,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter subjectId: (query)  
      - returns: RequestBuilder<GetCosmBalanceResponse> 
      */
-    open class func getCosmBalanceWithRequestBuilder() -> RequestBuilder<GetCosmBalanceResponse> {
+    open class func getCosmBalanceWithRequestBuilder(subjectId: String) -> RequestBuilder<GetCosmBalanceResponse> {
         let localVariablePath = "/v1/cosm/balance"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "subjectId": subjectId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -685,12 +717,13 @@ open class COSMAPI {
     /**
      What one shop-employee conversation will cost, in COSM.
      
+     - parameter totalCents: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getCosmEmployeeFeeQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmEmployeeFeeQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getCosmEmployeeFeeQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getCosmEmployeeFeeQuote(totalCents: Double, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmEmployeeFeeQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getCosmEmployeeFeeQuoteWithRequestBuilder(totalCents: totalCents).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -707,14 +740,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter totalCents: (query)  
      - returns: RequestBuilder<GetCosmEmployeeFeeQuoteResponse> 
      */
-    open class func getCosmEmployeeFeeQuoteWithRequestBuilder() -> RequestBuilder<GetCosmEmployeeFeeQuoteResponse> {
+    open class func getCosmEmployeeFeeQuoteWithRequestBuilder(totalCents: Double) -> RequestBuilder<GetCosmEmployeeFeeQuoteResponse> {
         let localVariablePath = "/v1/cosm/employee/fee-quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "totalCents": totalCents.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -780,12 +817,13 @@ open class COSMAPI {
     /**
      How long a subject has held a stake continuously, in days.
      
+     - parameter subjectId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getCosmStakeTenure(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmStakeTenureResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getCosmStakeTenureWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getCosmStakeTenure(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCosmStakeTenureResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getCosmStakeTenureWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -802,14 +840,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter subjectId: (query)  
      - returns: RequestBuilder<GetCosmStakeTenureResponse> 
      */
-    open class func getCosmStakeTenureWithRequestBuilder() -> RequestBuilder<GetCosmStakeTenureResponse> {
+    open class func getCosmStakeTenureWithRequestBuilder(subjectId: String) -> RequestBuilder<GetCosmStakeTenureResponse> {
         let localVariablePath = "/v1/cosm/stake-tenure"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "subjectId": subjectId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -868,14 +910,24 @@ open class COSMAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_listCosmAttestations: String, CaseIterable {
+        case cosmEmission = "cosm_emission"
+        case cbxLiability = "cbx_liability"
+    }
+
+    /**
      Published Merkle commitments. What you can check instead of trusting us.
      
+     - parameter kind: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmAttestations(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmAttestationsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmAttestationsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmAttestations(kind: Kind_listCosmAttestations? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmAttestationsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmAttestationsWithRequestBuilder(kind: kind, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -892,14 +944,20 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter kind: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListCosmAttestationsResponse> 
      */
-    open class func listCosmAttestationsWithRequestBuilder() -> RequestBuilder<ListCosmAttestationsResponse> {
+    open class func listCosmAttestationsWithRequestBuilder(kind: Kind_listCosmAttestations? = nil, limit: Double? = nil) -> RequestBuilder<ListCosmAttestationsResponse> {
         let localVariablePath = "/v1/cosm/attestations"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kind": kind?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -915,12 +973,13 @@ open class COSMAPI {
     /**
      Open auction listings, priced in COSM.
      
+     - parameter cosmeticId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmAuction(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmAuctionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmAuctionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmAuction(cosmeticId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmAuctionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmAuctionWithRequestBuilder(cosmeticId: cosmeticId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -937,14 +996,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter cosmeticId: (query)  (optional)
      - returns: RequestBuilder<ListCosmAuctionResponse> 
      */
-    open class func listCosmAuctionWithRequestBuilder() -> RequestBuilder<ListCosmAuctionResponse> {
+    open class func listCosmAuctionWithRequestBuilder(cosmeticId: String? = nil) -> RequestBuilder<ListCosmAuctionResponse> {
         let localVariablePath = "/v1/cosm/auction"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "cosmeticId": cosmeticId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -958,14 +1021,25 @@ open class COSMAPI {
     }
 
     /**
+     * enum for parameter tier
+     */
+    public enum Tier_listCosmCosmetics: String, CaseIterable {
+        case premium = "premium"
+        case earned = "earned"
+        case stakeExclusive = "stake_exclusive"
+    }
+
+    /**
      The cosmetics catalogue.
      
+     - parameter tier: (query)  (optional)
+     - parameter slot: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmCosmetics(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmCosmeticsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmCosmeticsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmCosmetics(tier: Tier_listCosmCosmetics? = nil, slot: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmCosmeticsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmCosmeticsWithRequestBuilder(tier: tier, slot: slot).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -982,14 +1056,20 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter tier: (query)  (optional)
+     - parameter slot: (query)  (optional)
      - returns: RequestBuilder<ListCosmCosmeticsResponse> 
      */
-    open class func listCosmCosmeticsWithRequestBuilder() -> RequestBuilder<ListCosmCosmeticsResponse> {
+    open class func listCosmCosmeticsWithRequestBuilder(tier: Tier_listCosmCosmetics? = nil, slot: String? = nil) -> RequestBuilder<ListCosmCosmeticsResponse> {
         let localVariablePath = "/v1/cosm/cosmetics"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "tier": tier?.encodeToJSON(),
+            "slot": slot?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1050,12 +1130,13 @@ open class COSMAPI {
     /**
      Cosmetics a subject holds.
      
+     - parameter subjectId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmInventory(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmInventoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmInventoryWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmInventory(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmInventoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmInventoryWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1072,14 +1153,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter subjectId: (query)  
      - returns: RequestBuilder<ListCosmInventoryResponse> 
      */
-    open class func listCosmInventoryWithRequestBuilder() -> RequestBuilder<ListCosmInventoryResponse> {
+    open class func listCosmInventoryWithRequestBuilder(subjectId: String) -> RequestBuilder<ListCosmInventoryResponse> {
         let localVariablePath = "/v1/cosm/inventory"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "subjectId": subjectId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1095,12 +1180,13 @@ open class COSMAPI {
     /**
      CBX-pegged listings and why each last moved.
      
+     - parameter sellerUserId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmPegs(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmPegsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmPegsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmPegs(sellerUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmPegsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmPegsWithRequestBuilder(sellerUserId: sellerUserId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1117,14 +1203,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter sellerUserId: (query)  
      - returns: RequestBuilder<ListCosmPegsResponse> 
      */
-    open class func listCosmPegsWithRequestBuilder() -> RequestBuilder<ListCosmPegsResponse> {
+    open class func listCosmPegsWithRequestBuilder(sellerUserId: String) -> RequestBuilder<ListCosmPegsResponse> {
         let localVariablePath = "/v1/cosm/pegs"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "sellerUserId": sellerUserId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1230,12 +1320,13 @@ open class COSMAPI {
     /**
      Which spatial cosmetic values this subject may apply.
      
+     - parameter subjectId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmUnlocks(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmUnlocksResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmUnlocksWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmUnlocks(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmUnlocksResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmUnlocksWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1252,14 +1343,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter subjectId: (query)  
      - returns: RequestBuilder<ListCosmUnlocksResponse> 
      */
-    open class func listCosmUnlocksWithRequestBuilder() -> RequestBuilder<ListCosmUnlocksResponse> {
+    open class func listCosmUnlocksWithRequestBuilder(subjectId: String) -> RequestBuilder<ListCosmUnlocksResponse> {
         let localVariablePath = "/v1/cosm/unlocks"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "subjectId": subjectId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1275,12 +1370,13 @@ open class COSMAPI {
     /**
      Withdrawal history, and whether withdrawals are open at all.
      
+     - parameter subjectId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCosmWithdrawals(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmWithdrawalsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCosmWithdrawalsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCosmWithdrawals(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCosmWithdrawalsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCosmWithdrawalsWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1297,14 +1393,18 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter subjectId: (query)  
      - returns: RequestBuilder<ListCosmWithdrawalsResponse> 
      */
-    open class func listCosmWithdrawalsWithRequestBuilder() -> RequestBuilder<ListCosmWithdrawalsResponse> {
+    open class func listCosmWithdrawalsWithRequestBuilder(subjectId: String) -> RequestBuilder<ListCosmWithdrawalsResponse> {
         let localVariablePath = "/v1/cosm/withdrawals"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "subjectId": subjectId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1321,12 +1421,13 @@ open class COSMAPI {
      Set (or clear) what a cosmetic unlocks spatially.
      
      - parameter id: (path)  
+     - parameter updateCosmCosmeticUnlockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateCosmCosmeticUnlock(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateCosmCosmeticUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateCosmCosmeticUnlockWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateCosmCosmeticUnlock(id: String, updateCosmCosmeticUnlockRequest: UpdateCosmCosmeticUnlockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateCosmCosmeticUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateCosmCosmeticUnlockWithRequestBuilder(id: id, updateCosmCosmeticUnlockRequest: updateCosmCosmeticUnlockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1344,15 +1445,16 @@ open class COSMAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateCosmCosmeticUnlockRequest: (body)  
      - returns: RequestBuilder<UpdateCosmCosmeticUnlockResponse> 
      */
-    open class func updateCosmCosmeticUnlockWithRequestBuilder(id: String) -> RequestBuilder<UpdateCosmCosmeticUnlockResponse> {
+    open class func updateCosmCosmeticUnlockWithRequestBuilder(id: String, updateCosmCosmeticUnlockRequest: UpdateCosmCosmeticUnlockRequest) -> RequestBuilder<UpdateCosmCosmeticUnlockResponse> {
         var localVariablePath = "/v1/cosm/cosmetics/{id}/unlock"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateCosmCosmeticUnlockRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1370,12 +1472,13 @@ open class COSMAPI {
     /**
      Set or update a CBX price peg. OFF unless you turn it on.
      
+     - parameter updateCosmPegRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateCosmPeg(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateCosmPegResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateCosmPegWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateCosmPeg(updateCosmPegRequest: UpdateCosmPegRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateCosmPegResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateCosmPegWithRequestBuilder(updateCosmPegRequest: updateCosmPegRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1392,12 +1495,13 @@ open class COSMAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateCosmPegRequest: (body)  
      - returns: RequestBuilder<UpdateCosmPegResponse> 
      */
-    open class func updateCosmPegWithRequestBuilder() -> RequestBuilder<UpdateCosmPegResponse> {
+    open class func updateCosmPegWithRequestBuilder(updateCosmPegRequest: UpdateCosmPegRequest) -> RequestBuilder<UpdateCosmPegResponse> {
         let localVariablePath = "/v1/cosm/pegs"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateCosmPegRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

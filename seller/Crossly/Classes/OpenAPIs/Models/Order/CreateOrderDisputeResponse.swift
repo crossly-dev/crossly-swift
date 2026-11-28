@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct CreateOrderDisputeResponse: Codable, JSONEncodable, Hashable {
 
-    public var error: CreateOrderDisputeResponseError
+    public var error: CreateOrderPackScanRequest
 
-    public init(error: CreateOrderDisputeResponseError) {
+    public init(error: CreateOrderPackScanRequest) {
         self.error = error
     }
 

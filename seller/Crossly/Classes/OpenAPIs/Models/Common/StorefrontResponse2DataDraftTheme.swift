@@ -14,8 +14,8 @@ public struct StorefrontResponse2DataDraftTheme: Codable, JSONEncodable, Hashabl
 
     public enum ButtonStyle: String, Codable, CaseIterable {
         case solid = "solid"
-        case pill = "pill"
         case outline = "outline"
+        case pill = "pill"
         case soft = "soft"
         case underline = "underline"
     }

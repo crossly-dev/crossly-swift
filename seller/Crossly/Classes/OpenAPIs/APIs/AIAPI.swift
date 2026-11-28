@@ -15,12 +15,13 @@ open class AIAPI {
     /**
      Taxonomy guess from a single image URL.
      
+     - parameter createAiCategorizeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiCategorize(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiCategorizeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiCategorizeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiCategorize(createAiCategorizeRequest: CreateAiCategorizeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiCategorizeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiCategorizeWithRequestBuilder(createAiCategorizeRequest: createAiCategorizeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiCategorizeRequest: (body)  
      - returns: RequestBuilder<CreateAiCategorizeResponse> 
      */
-    open class func createAiCategorizeWithRequestBuilder() -> RequestBuilder<CreateAiCategorizeResponse> {
+    open class func createAiCategorizeWithRequestBuilder(createAiCategorizeRequest: CreateAiCategorizeRequest) -> RequestBuilder<CreateAiCategorizeResponse> {
         let localVariablePath = "/v1/ai/categorize"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiCategorizeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class AIAPI {
     /**
      Taxonomy guess from a single base64 image.
      
+     - parameter createAiExtractReceiptRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiCategorizeFromImage(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiCategorizeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiCategorizeFromImageWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiCategorizeFromImage(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiCategorizeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiCategorizeFromImageWithRequestBuilder(createAiExtractReceiptRequest: createAiExtractReceiptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiExtractReceiptRequest: (body)  
      - returns: RequestBuilder<CreateAiCategorizeResponse> 
      */
-    open class func createAiCategorizeFromImageWithRequestBuilder() -> RequestBuilder<CreateAiCategorizeResponse> {
+    open class func createAiCategorizeFromImageWithRequestBuilder(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) -> RequestBuilder<CreateAiCategorizeResponse> {
         let localVariablePath = "/v1/ai/categorize-from-image"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiExtractReceiptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -101,14 +105,61 @@ open class AIAPI {
     }
 
     /**
-     SEO-rewrite a listing description.
+     Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
      
+     - parameter createAiCopyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiEnhanceDescription(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiEnhanceDescriptionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiEnhanceDescriptionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiCopy(createAiCopyRequest: CreateAiCopyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiCopyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiCopyWithRequestBuilder(createAiCopyRequest: createAiCopyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+     - POST /v1/ai/copy
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createAiCopyRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateAiCopyResponse> 
+     */
+    open class func createAiCopyWithRequestBuilder(createAiCopyRequest: CreateAiCopyRequest? = nil) -> RequestBuilder<CreateAiCopyResponse> {
+        let localVariablePath = "/v1/ai/copy"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiCopyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAiCopyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     SEO-rewrite a listing description.
+     
+     - parameter createAiEnhanceDescriptionRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAiEnhanceDescription(createAiEnhanceDescriptionRequest: CreateAiEnhanceDescriptionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiEnhanceDescriptionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiEnhanceDescriptionWithRequestBuilder(createAiEnhanceDescriptionRequest: createAiEnhanceDescriptionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -124,12 +175,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiEnhanceDescriptionRequest: (body)  
      - returns: RequestBuilder<CreateAiEnhanceDescriptionResponse> 
      */
-    open class func createAiEnhanceDescriptionWithRequestBuilder() -> RequestBuilder<CreateAiEnhanceDescriptionResponse> {
+    open class func createAiEnhanceDescriptionWithRequestBuilder(createAiEnhanceDescriptionRequest: CreateAiEnhanceDescriptionRequest) -> RequestBuilder<CreateAiEnhanceDescriptionResponse> {
         let localVariablePath = "/v1/ai/enhance-description"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiEnhanceDescriptionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -147,12 +199,13 @@ open class AIAPI {
     /**
      Rewrite title + description + tags in one call.
      
+     - parameter createAiEnhanceListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiEnhanceListing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiEnhanceListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiEnhanceListingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiEnhanceListing(createAiEnhanceListingRequest: CreateAiEnhanceListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiEnhanceListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiEnhanceListingWithRequestBuilder(createAiEnhanceListingRequest: createAiEnhanceListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -168,12 +221,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiEnhanceListingRequest: (body)  
      - returns: RequestBuilder<CreateAiEnhanceListingResponse> 
      */
-    open class func createAiEnhanceListingWithRequestBuilder() -> RequestBuilder<CreateAiEnhanceListingResponse> {
+    open class func createAiEnhanceListingWithRequestBuilder(createAiEnhanceListingRequest: CreateAiEnhanceListingRequest) -> RequestBuilder<CreateAiEnhanceListingResponse> {
         let localVariablePath = "/v1/ai/enhance-listing"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiEnhanceListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -191,12 +245,13 @@ open class AIAPI {
     /**
      SEO-rewrite a listing title.
      
+     - parameter createAiEnhanceTitleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiEnhanceTitle(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiEnhanceTitleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiEnhanceTitleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiEnhanceTitle(createAiEnhanceTitleRequest: CreateAiEnhanceTitleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiEnhanceTitleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiEnhanceTitleWithRequestBuilder(createAiEnhanceTitleRequest: createAiEnhanceTitleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -212,12 +267,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiEnhanceTitleRequest: (body)  
      - returns: RequestBuilder<CreateAiEnhanceTitleResponse> 
      */
-    open class func createAiEnhanceTitleWithRequestBuilder() -> RequestBuilder<CreateAiEnhanceTitleResponse> {
+    open class func createAiEnhanceTitleWithRequestBuilder(createAiEnhanceTitleRequest: CreateAiEnhanceTitleRequest) -> RequestBuilder<CreateAiEnhanceTitleResponse> {
         let localVariablePath = "/v1/ai/enhance-title"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiEnhanceTitleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -235,12 +291,13 @@ open class AIAPI {
     /**
      Structured data extraction from a receipt photo.
      
+     - parameter createAiExtractReceiptRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiExtractReceipt(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiExtractReceiptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiExtractReceiptWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiExtractReceipt(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiExtractReceiptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiExtractReceiptWithRequestBuilder(createAiExtractReceiptRequest: createAiExtractReceiptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -256,12 +313,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiExtractReceiptRequest: (body)  
      - returns: RequestBuilder<CreateAiExtractReceiptResponse> 
      */
-    open class func createAiExtractReceiptWithRequestBuilder() -> RequestBuilder<CreateAiExtractReceiptResponse> {
+    open class func createAiExtractReceiptWithRequestBuilder(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) -> RequestBuilder<CreateAiExtractReceiptResponse> {
         let localVariablePath = "/v1/ai/extract-receipt"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiExtractReceiptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -279,12 +337,13 @@ open class AIAPI {
     /**
      Generate full listing fields from up to 4 image URLs.
      
+     - parameter createAiGenerateListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiGenerateListing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiMagicListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiGenerateListingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiGenerateListing(createAiGenerateListingRequest: CreateAiGenerateListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiMagicListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiGenerateListingWithRequestBuilder(createAiGenerateListingRequest: createAiGenerateListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -300,12 +359,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiGenerateListingRequest: (body)  
      - returns: RequestBuilder<CreateAiMagicListingResponse> 
      */
-    open class func createAiGenerateListingWithRequestBuilder() -> RequestBuilder<CreateAiMagicListingResponse> {
+    open class func createAiGenerateListingWithRequestBuilder(createAiGenerateListingRequest: CreateAiGenerateListingRequest) -> RequestBuilder<CreateAiMagicListingResponse> {
         let localVariablePath = "/v1/ai/generate-listing"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiGenerateListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -323,12 +383,13 @@ open class AIAPI {
     /**
      In-app help Q&A grounded in supplied docs.
      
+     - parameter createAiHelpRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiHelp(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiHelpResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiHelpWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiHelp(createAiHelpRequest: CreateAiHelpRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiHelpResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiHelpWithRequestBuilder(createAiHelpRequest: createAiHelpRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -344,12 +405,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiHelpRequest: (body)  
      - returns: RequestBuilder<CreateAiHelpResponse> 
      */
-    open class func createAiHelpWithRequestBuilder() -> RequestBuilder<CreateAiHelpResponse> {
+    open class func createAiHelpWithRequestBuilder(createAiHelpRequest: CreateAiHelpRequest) -> RequestBuilder<CreateAiHelpResponse> {
         let localVariablePath = "/v1/ai/help"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiHelpRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -365,14 +427,156 @@ open class AIAPI {
     }
 
     /**
-     Generate full listing fields from base64 photos.
+     Connect an AI provider key to the store, with scopes and priority.
      
+     - parameter createAiKeyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiMagicListing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiMagicListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiMagicListingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiKey(createAiKeyRequest: CreateAiKeyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiKeyWithRequestBuilder(createAiKeyRequest: createAiKeyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Connect an AI provider key to the store, with scopes and priority.
+     - POST /v1/ai/keys
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createAiKeyRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateAiKeyResponse> 
+     */
+    open class func createAiKeyWithRequestBuilder(createAiKeyRequest: CreateAiKeyRequest? = nil) -> RequestBuilder<CreateAiKeyResponse> {
+        let localVariablePath = "/v1/ai/keys"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiKeyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAiKeyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Test an AI provider key before saving it.
+     
+     - parameter createAiKeyTestRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAiKeyTest(createAiKeyTestRequest: CreateAiKeyTestRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiKeyTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiKeyTestWithRequestBuilder(createAiKeyTestRequest: createAiKeyTestRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Test an AI provider key before saving it.
+     - POST /v1/ai/keys/test
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createAiKeyTestRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateAiKeyTestResponse> 
+     */
+    open class func createAiKeyTestWithRequestBuilder(createAiKeyTestRequest: CreateAiKeyTestRequest? = nil) -> RequestBuilder<CreateAiKeyTestResponse> {
+        let localVariablePath = "/v1/ai/keys/test"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiKeyTestRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAiKeyTestResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Re-test a saved AI key.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAiKeyTestById(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiKeyTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiKeyTestByIdWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Re-test a saved AI key.
+     - POST /v1/ai/keys/{id}/test
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateAiKeyTestResponse> 
+     */
+    open class func createAiKeyTestByIdWithRequestBuilder(id: String) -> RequestBuilder<CreateAiKeyTestResponse> {
+        var localVariablePath = "/v1/ai/keys/{id}/test"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAiKeyTestResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Generate full listing fields from base64 photos.
+     
+     - parameter createAiMagicListingRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAiMagicListing(createAiMagicListingRequest: CreateAiMagicListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiMagicListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiMagicListingWithRequestBuilder(createAiMagicListingRequest: createAiMagicListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -388,12 +592,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAiMagicListingRequest: (body)  
      - returns: RequestBuilder<CreateAiMagicListingResponse> 
      */
-    open class func createAiMagicListingWithRequestBuilder() -> RequestBuilder<CreateAiMagicListingResponse> {
+    open class func createAiMagicListingWithRequestBuilder(createAiMagicListingRequest: CreateAiMagicListingRequest) -> RequestBuilder<CreateAiMagicListingResponse> {
         let localVariablePath = "/v1/ai/magic-listing"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAiMagicListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -411,12 +616,13 @@ open class AIAPI {
     /**
      Live-ping a candidate BYO-key.
      
+     - parameter updateAiKeyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAiTestKey(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiTestKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAiTestKeyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAiTestKey(updateAiKeyRequest: UpdateAiKeyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiTestKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAiTestKeyWithRequestBuilder(updateAiKeyRequest: updateAiKeyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -432,12 +638,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateAiKeyRequest: (body)  
      - returns: RequestBuilder<CreateAiTestKeyResponse> 
      */
-    open class func createAiTestKeyWithRequestBuilder() -> RequestBuilder<CreateAiTestKeyResponse> {
+    open class func createAiTestKeyWithRequestBuilder(updateAiKeyRequest: UpdateAiKeyRequest) -> RequestBuilder<CreateAiTestKeyResponse> {
         let localVariablePath = "/v1/ai/test-key"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAiKeyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -455,12 +662,13 @@ open class AIAPI {
     /**
      Generate a listing photo with the caller's own image-provider key; the result is marked AI-generated.
      
+     - parameter createListingAiImageRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingAiImage(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingAiImageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingAiImageWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createListingAiImage(createListingAiImageRequest: CreateListingAiImageRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingAiImageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingAiImageWithRequestBuilder(createListingAiImageRequest: createListingAiImageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -476,12 +684,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createListingAiImageRequest: (body)  (optional)
      - returns: RequestBuilder<CreateListingAiImageResponse> 
      */
-    open class func createListingAiImageWithRequestBuilder() -> RequestBuilder<CreateListingAiImageResponse> {
+    open class func createListingAiImageWithRequestBuilder(createListingAiImageRequest: CreateListingAiImageRequest? = nil) -> RequestBuilder<CreateListingAiImageResponse> {
         let localVariablePath = "/v1/listings/ai-image"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingAiImageRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -499,12 +708,13 @@ open class AIAPI {
     /**
      Build the AI product-photo prompt for a listing (no image is generated).
      
+     - parameter createListingAiImagePromptRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingAiImagePrompt(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingAiImagePromptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingAiImagePromptWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createListingAiImagePrompt(createListingAiImagePromptRequest: CreateListingAiImagePromptRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingAiImagePromptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingAiImagePromptWithRequestBuilder(createListingAiImagePromptRequest: createListingAiImagePromptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -520,12 +730,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createListingAiImagePromptRequest: (body)  (optional)
      - returns: RequestBuilder<CreateListingAiImagePromptResponse> 
      */
-    open class func createListingAiImagePromptWithRequestBuilder() -> RequestBuilder<CreateListingAiImagePromptResponse> {
+    open class func createListingAiImagePromptWithRequestBuilder(createListingAiImagePromptRequest: CreateListingAiImagePromptRequest? = nil) -> RequestBuilder<CreateListingAiImagePromptResponse> {
         let localVariablePath = "/v1/listings/ai-image/prompt"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingAiImagePromptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -541,14 +752,29 @@ open class AIAPI {
     }
 
     /**
-     Remove the BYO-key for a provider.
+     * enum for parameter provider
+     */
+    public enum Provider_deleteAiKey: String, CaseIterable {
+        case custom = "custom"
+        case openai = "openai"
+        case anthropic = "anthropic"
+        case google = "google"
+        case groq = "groq"
+        case openrouter = "openrouter"
+        case xai = "xai"
+        case together = "together"
+    }
+
+    /**
+     Remove the store's BYO-key for a provider.
      
+     - parameter provider: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteAiKey(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteAiKeyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func deleteAiKey(provider: Provider_deleteAiKey? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteAiKeyWithRequestBuilder(provider: provider).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -559,15 +785,68 @@ open class AIAPI {
     }
 
     /**
-     Remove the BYO-key for a provider.
+     Remove the store's BYO-key for a provider.
      - DELETE /v1/ai/key
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter provider: (query)  (optional)
      - returns: RequestBuilder<SuccessResponse> 
      */
-    open class func deleteAiKeyWithRequestBuilder() -> RequestBuilder<SuccessResponse> {
+    open class func deleteAiKeyWithRequestBuilder(provider: Provider_deleteAiKey? = nil) -> RequestBuilder<SuccessResponse> {
         let localVariablePath = "/v1/ai/key"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "provider": provider?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SuccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect an AI provider key.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteAiKeyById(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteAiKeyByIdWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect an AI provider key.
+     - DELETE /v1/ai/keys/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<SuccessResponse> 
+     */
+    open class func deleteAiKeyByIdWithRequestBuilder(id: String) -> RequestBuilder<SuccessResponse> {
+        var localVariablePath = "/v1/ai/keys/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -582,6 +861,50 @@ open class AIAPI {
         let localVariableRequestBuilder: RequestBuilder<SuccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's AI provider keys with their scopes and priority (never the key).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAiKey(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAiKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAiKeyWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's AI provider keys with their scopes and priority (never the key).
+     - GET /v1/ai/keys
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAiKeyResponse> 
+     */
+    open class func getAiKeyWithRequestBuilder() -> RequestBuilder<GetAiKeyResponse> {
+        let localVariablePath = "/v1/ai/keys"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAiKeyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -624,6 +947,50 @@ open class AIAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetAiProviderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Which AI provider serves each feature of the store, in order, and whether it is on.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAiRouting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAiRoutingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAiRoutingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Which AI provider serves each feature of the store, in order, and whether it is on.
+     - GET /v1/ai/routing
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAiRoutingResponse> 
+     */
+    open class func getAiRoutingWithRequestBuilder() -> RequestBuilder<GetAiRoutingResponse> {
+        let localVariablePath = "/v1/ai/routing"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAiRoutingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -675,12 +1042,13 @@ open class AIAPI {
     /**
      Choose the AI image provider/model, independently of the text provider.
      
+     - parameter updateAiImageConfigRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateAiImageConfig(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateAiImageConfigResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateAiImageConfigWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateAiImageConfig(updateAiImageConfigRequest: UpdateAiImageConfigRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateAiImageConfigResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAiImageConfigWithRequestBuilder(updateAiImageConfigRequest: updateAiImageConfigRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -696,12 +1064,13 @@ open class AIAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateAiImageConfigRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateAiImageConfigResponse> 
      */
-    open class func updateAiImageConfigWithRequestBuilder() -> RequestBuilder<UpdateAiImageConfigResponse> {
+    open class func updateAiImageConfigWithRequestBuilder(updateAiImageConfigRequest: UpdateAiImageConfigRequest? = nil) -> RequestBuilder<UpdateAiImageConfigResponse> {
         let localVariablePath = "/v1/ai/image-config"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAiImageConfigRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -717,14 +1086,15 @@ open class AIAPI {
     }
 
     /**
-     Save an encrypted BYO-key for an AI provider.
+     Save a BYO-key for an AI provider on the store and make it the store's default.
      
+     - parameter updateAiKeyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateAiKey(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateAiKeyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateAiKey(updateAiKeyRequest: UpdateAiKeyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAiKeyWithRequestBuilder(updateAiKeyRequest: updateAiKeyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -735,17 +1105,18 @@ open class AIAPI {
     }
 
     /**
-     Save an encrypted BYO-key for an AI provider.
+     Save a BYO-key for an AI provider on the store and make it the store's default.
      - PUT /v1/ai/key
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateAiKeyRequest: (body)  
      - returns: RequestBuilder<SuccessResponse> 
      */
-    open class func updateAiKeyWithRequestBuilder() -> RequestBuilder<SuccessResponse> {
+    open class func updateAiKeyWithRequestBuilder(updateAiKeyRequest: UpdateAiKeyRequest) -> RequestBuilder<SuccessResponse> {
         let localVariablePath = "/v1/ai/key"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAiKeyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -756,6 +1127,108 @@ open class AIAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<SuccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     
+     - parameter id: (path)  
+     - parameter updateAiKeyByIdRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAiKeyById(id: String, updateAiKeyByIdRequest: UpdateAiKeyByIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAiKeyByIdWithRequestBuilder(id: id, updateAiKeyByIdRequest: updateAiKeyByIdRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     - PATCH /v1/ai/keys/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateAiKeyByIdRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateAiKeyResponse> 
+     */
+    open class func updateAiKeyByIdWithRequestBuilder(id: String, updateAiKeyByIdRequest: UpdateAiKeyByIdRequest? = nil) -> RequestBuilder<CreateAiKeyResponse> {
+        var localVariablePath = "/v1/ai/keys/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAiKeyByIdRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAiKeyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set one AI feature's provider chain, model or on/off.
+     
+     - parameter scope: (path)  
+     - parameter updateAiRoutingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAiRouting(scope: String, updateAiRoutingRequest: UpdateAiRoutingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateAiRoutingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAiRoutingWithRequestBuilder(scope: scope, updateAiRoutingRequest: updateAiRoutingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set one AI feature's provider chain, model or on/off.
+     - PUT /v1/ai/routing/{scope}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter scope: (path)  
+     - parameter updateAiRoutingRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateAiRoutingResponse> 
+     */
+    open class func updateAiRoutingWithRequestBuilder(scope: String, updateAiRoutingRequest: UpdateAiRoutingRequest? = nil) -> RequestBuilder<UpdateAiRoutingResponse> {
+        var localVariablePath = "/v1/ai/routing/{scope}"
+        let scopePreEscape = "\(APIHelper.mapValueToPathItem(scope))"
+        let scopePostEscape = scopePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{scope}", with: scopePostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAiRoutingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateAiRoutingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

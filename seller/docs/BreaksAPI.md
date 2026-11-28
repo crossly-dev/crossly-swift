@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **createBreak**
 ```swift
-    open class func createBreak(completion: @escaping (_ data: CreateBreakResponse?, _ error: Error?) -> Void)
+    open class func createBreak(createBreakRequest: CreateBreakRequest, completion: @escaping (_ data: CreateBreakResponse?, _ error: Error?) -> Void)
 ```
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
@@ -25,9 +25,10 @@ Start a break on one of your listings: pick (buyers choose a spot) or random (dr
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createBreakRequest = CreateBreakRequest(listingSlug: "listingSlug_example", title: "title_example", format: "format_example", spots: "TODO", product: "product_example", streamId: "streamId_example") // CreateBreakRequest | 
 
 // Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
-BreaksAPI.createBreak() { (response, error) in
+BreaksAPI.createBreak(createBreakRequest: createBreakRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,7 +41,10 @@ BreaksAPI.createBreak() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBreakRequest** | **CreateBreakRequest** |  | 
 
 ### Return type
 
@@ -52,7 +56,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -203,7 +207,7 @@ Name | Type | Description  | Notes
 
 # **createBreakSpotHit**
 ```swift
-    open class func createBreakSpotHit(id: String, spotId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func createBreakSpotHit(id: String, spotId: String, createBreakSpotHitRequest: CreateBreakSpotHitRequest, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Record what a spot pulled.
@@ -215,9 +219,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let spotId = "spotId_example" // String | 
+let createBreakSpotHitRequest = CreateBreakSpotHitRequest(hits: "hits_example") // CreateBreakSpotHitRequest | 
 
 // Record what a spot pulled.
-BreaksAPI.createBreakSpotHit(id: id, spotId: spotId) { (response, error) in
+BreaksAPI.createBreakSpotHit(id: id, spotId: spotId, createBreakSpotHitRequest: createBreakSpotHitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -235,6 +240,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **spotId** | **String** |  | 
+ **createBreakSpotHitRequest** | **CreateBreakSpotHitRequest** |  | 
 
 ### Return type
 
@@ -246,7 +252,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

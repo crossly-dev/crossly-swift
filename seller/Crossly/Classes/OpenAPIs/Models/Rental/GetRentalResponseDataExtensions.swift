@@ -15,14 +15,16 @@ public struct GetRentalResponseDataExtensions: Codable, JSONEncodable, Hashable 
     public var id: String
     public var days: Double
     public var cents: Double
+    public var freeDays: Double
     public var status: String
     public var createdAt: String
     public var decidedAt: String?
 
-    public init(id: String, days: Double, cents: Double, status: String, createdAt: String, decidedAt: String? = nil) {
+    public init(id: String, days: Double, cents: Double, freeDays: Double, status: String, createdAt: String, decidedAt: String? = nil) {
         self.id = id
         self.days = days
         self.cents = cents
+        self.freeDays = freeDays
         self.status = status
         self.createdAt = createdAt
         self.decidedAt = decidedAt
@@ -32,6 +34,7 @@ public struct GetRentalResponseDataExtensions: Codable, JSONEncodable, Hashable 
         case id
         case days
         case cents
+        case freeDays
         case status
         case createdAt
         case decidedAt
@@ -44,6 +47,7 @@ public struct GetRentalResponseDataExtensions: Codable, JSONEncodable, Hashable 
         try container.encode(id, forKey: .id)
         try container.encode(days, forKey: .days)
         try container.encode(cents, forKey: .cents)
+        try container.encode(freeDays, forKey: .freeDays)
         try container.encode(status, forKey: .status)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(decidedAt, forKey: .decidedAt)

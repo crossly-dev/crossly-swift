@@ -216,12 +216,13 @@ open class BuyerAPI {
     /**
      Create an outfit board.
      
+     - parameter createBuyerBoardRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerBoard(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerBoardResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerBoardWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerBoard(createBuyerBoardRequest: CreateBuyerBoardRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerBoardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerBoardWithRequestBuilder(createBuyerBoardRequest: createBuyerBoardRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -237,12 +238,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerBoardRequest: (body)  
      - returns: RequestBuilder<CreateBuyerBoardResponse> 
      */
-    open class func createBuyerBoardWithRequestBuilder() -> RequestBuilder<CreateBuyerBoardResponse> {
+    open class func createBuyerBoardWithRequestBuilder(createBuyerBoardRequest: CreateBuyerBoardRequest) -> RequestBuilder<CreateBuyerBoardResponse> {
         let localVariablePath = "/v1/buyer/boards"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerBoardRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -261,12 +263,13 @@ open class BuyerAPI {
      Add a listing (by slug) to a board, at the next free spot.
      
      - parameter id: (path)  
+     - parameter createBuyerBoardItemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerBoardItem(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerBoardItemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerBoardItem(id: String, createBuyerBoardItemRequest: CreateBuyerBoardItemRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerBoardItemWithRequestBuilder(id: id, createBuyerBoardItemRequest: createBuyerBoardItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -283,15 +286,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerBoardItemRequest: (body)  
      - returns: RequestBuilder<BuyerResponse> 
      */
-    open class func createBuyerBoardItemWithRequestBuilder(id: String) -> RequestBuilder<BuyerResponse> {
+    open class func createBuyerBoardItemWithRequestBuilder(id: String, createBuyerBoardItemRequest: CreateBuyerBoardItemRequest) -> RequestBuilder<BuyerResponse> {
         var localVariablePath = "/v1/buyer/boards/{id}/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerBoardItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -508,12 +512,13 @@ open class BuyerAPI {
     /**
      Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
      
+     - parameter createBuyerCartOptimizerRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerCartOptimizer(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCartOptimizerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerCartOptimizerWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerCartOptimizer(createBuyerCartOptimizerRequest: CreateBuyerCartOptimizerRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCartOptimizerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerCartOptimizerWithRequestBuilder(createBuyerCartOptimizerRequest: createBuyerCartOptimizerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -529,12 +534,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerCartOptimizerRequest: (body)  
      - returns: RequestBuilder<CreateBuyerCartOptimizerResponse> 
      */
-    open class func createBuyerCartOptimizerWithRequestBuilder() -> RequestBuilder<CreateBuyerCartOptimizerResponse> {
+    open class func createBuyerCartOptimizerWithRequestBuilder(createBuyerCartOptimizerRequest: CreateBuyerCartOptimizerRequest) -> RequestBuilder<CreateBuyerCartOptimizerResponse> {
         let localVariablePath = "/v1/buyer/cart-optimizer"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerCartOptimizerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -552,12 +558,13 @@ open class BuyerAPI {
     /**
      Price the cart, delivered — item, shipping, tax, total.
      
+     - parameter createBuyerCartQuoteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerCartQuote(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCartQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerCartQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerCartQuote(createBuyerCartQuoteRequest: CreateBuyerCartQuoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCartQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerCartQuoteWithRequestBuilder(createBuyerCartQuoteRequest: createBuyerCartQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -574,12 +581,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerCartQuoteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerCartQuoteResponse> 
      */
-    open class func createBuyerCartQuoteWithRequestBuilder() -> RequestBuilder<CreateBuyerCartQuoteResponse> {
+    open class func createBuyerCartQuoteWithRequestBuilder(createBuyerCartQuoteRequest: CreateBuyerCartQuoteRequest? = nil) -> RequestBuilder<CreateBuyerCartQuoteResponse> {
         let localVariablePath = "/v1/buyer/cart/quote"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerCartQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -903,12 +911,13 @@ open class BuyerAPI {
      Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
      
      - parameter slug: (path)  
+     - parameter createBuyerCatalogListingRentalRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerCatalogListingRental(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCatalogListingRentalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerCatalogListingRentalWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createBuyerCatalogListingRental(slug: String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCatalogListingRentalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerCatalogListingRentalWithRequestBuilder(slug: slug, createBuyerCatalogListingRentalRequest: createBuyerCatalogListingRentalRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -925,15 +934,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter createBuyerCatalogListingRentalRequest: (body)  
      - returns: RequestBuilder<CreateBuyerCatalogListingRentalResponse> 
      */
-    open class func createBuyerCatalogListingRentalWithRequestBuilder(slug: String) -> RequestBuilder<CreateBuyerCatalogListingRentalResponse> {
+    open class func createBuyerCatalogListingRentalWithRequestBuilder(slug: String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) -> RequestBuilder<CreateBuyerCatalogListingRentalResponse> {
         var localVariablePath = "/v1/buyer/catalog/listings/{slug}/rental"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerCatalogListingRentalRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -952,12 +962,13 @@ open class BuyerAPI {
      Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
      
      - parameter slug: (path)  
+     - parameter createBuyerCatalogListingRentalRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerCatalogListingRentalQuote(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCatalogListingRentalQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerCatalogListingRentalQuoteWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createBuyerCatalogListingRentalQuote(slug: String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCatalogListingRentalQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerCatalogListingRentalQuoteWithRequestBuilder(slug: slug, createBuyerCatalogListingRentalRequest: createBuyerCatalogListingRentalRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -974,15 +985,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter createBuyerCatalogListingRentalRequest: (body)  
      - returns: RequestBuilder<CreateBuyerCatalogListingRentalQuoteResponse> 
      */
-    open class func createBuyerCatalogListingRentalQuoteWithRequestBuilder(slug: String) -> RequestBuilder<CreateBuyerCatalogListingRentalQuoteResponse> {
+    open class func createBuyerCatalogListingRentalQuoteWithRequestBuilder(slug: String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) -> RequestBuilder<CreateBuyerCatalogListingRentalQuoteResponse> {
         var localVariablePath = "/v1/buyer/catalog/listings/{slug}/rental/quote"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerCatalogListingRentalRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1001,12 +1013,13 @@ open class BuyerAPI {
      Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
      
      - parameter slug: (path)  
+     - parameter createBuyerCatalogListingVideoRequestRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerCatalogListingVideoRequest(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCatalogListingVideoRequestResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerCatalogListingVideoRequestWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createBuyerCatalogListingVideoRequest(slug: String, createBuyerCatalogListingVideoRequestRequest: CreateBuyerCatalogListingVideoRequestRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerCatalogListingVideoRequestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerCatalogListingVideoRequestWithRequestBuilder(slug: slug, createBuyerCatalogListingVideoRequestRequest: createBuyerCatalogListingVideoRequestRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1023,15 +1036,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter createBuyerCatalogListingVideoRequestRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerCatalogListingVideoRequestResponse> 
      */
-    open class func createBuyerCatalogListingVideoRequestWithRequestBuilder(slug: String) -> RequestBuilder<CreateBuyerCatalogListingVideoRequestResponse> {
+    open class func createBuyerCatalogListingVideoRequestWithRequestBuilder(slug: String, createBuyerCatalogListingVideoRequestRequest: CreateBuyerCatalogListingVideoRequestRequest? = nil) -> RequestBuilder<CreateBuyerCatalogListingVideoRequestResponse> {
         var localVariablePath = "/v1/buyer/catalog/listings/{slug}/video-requests"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerCatalogListingVideoRequestRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1329,12 +1343,13 @@ open class BuyerAPI {
      RSVP to an event: going (counts against its capacity) or interested.
      
      - parameter slug: (path)  
+     - parameter createBuyerEventRsvpRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerEventRsvp(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerEventRsvpResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerEventRsvpWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createBuyerEventRsvp(slug: String, createBuyerEventRsvpRequest: CreateBuyerEventRsvpRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerEventRsvpResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerEventRsvpWithRequestBuilder(slug: slug, createBuyerEventRsvpRequest: createBuyerEventRsvpRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1351,15 +1366,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter createBuyerEventRsvpRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerEventRsvpResponse> 
      */
-    open class func createBuyerEventRsvpWithRequestBuilder(slug: String) -> RequestBuilder<CreateBuyerEventRsvpResponse> {
+    open class func createBuyerEventRsvpWithRequestBuilder(slug: String, createBuyerEventRsvpRequest: CreateBuyerEventRsvpRequest? = nil) -> RequestBuilder<CreateBuyerEventRsvpResponse> {
         var localVariablePath = "/v1/buyer/events/{slug}/rsvp"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerEventRsvpRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1849,12 +1865,13 @@ open class BuyerAPI {
      Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
      
      - parameter id: (path)  
+     - parameter createBuyerLayawayPayRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerLayawayPay(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerLayawayResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerLayawayPayWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerLayawayPay(id: String, createBuyerLayawayPayRequest: CreateBuyerLayawayPayRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerLayawayResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerLayawayPayWithRequestBuilder(id: id, createBuyerLayawayPayRequest: createBuyerLayawayPayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1871,15 +1888,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerLayawayPayRequest: (body)  (optional)
      - returns: RequestBuilder<BuyerLayawayResponse> 
      */
-    open class func createBuyerLayawayPayWithRequestBuilder(id: String) -> RequestBuilder<BuyerLayawayResponse> {
+    open class func createBuyerLayawayPayWithRequestBuilder(id: String, createBuyerLayawayPayRequest: CreateBuyerLayawayPayRequest? = nil) -> RequestBuilder<BuyerLayawayResponse> {
         var localVariablePath = "/v1/buyer/layaways/{id}/pay"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerLayawayPayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2045,12 +2063,13 @@ open class BuyerAPI {
      Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
      
      - parameter slug: (path)  
+     - parameter createBuyerListingTryOnRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerListingTryOn(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerListingTryOnResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerListingTryOnWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createBuyerListingTryOn(slug: String, createBuyerListingTryOnRequest: CreateBuyerListingTryOnRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerListingTryOnResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerListingTryOnWithRequestBuilder(slug: slug, createBuyerListingTryOnRequest: createBuyerListingTryOnRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2067,13 +2086,68 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter createBuyerListingTryOnRequest: (body)  
      - returns: RequestBuilder<CreateBuyerListingTryOnResponse> 
      */
-    open class func createBuyerListingTryOnWithRequestBuilder(slug: String) -> RequestBuilder<CreateBuyerListingTryOnResponse> {
+    open class func createBuyerListingTryOnWithRequestBuilder(slug: String, createBuyerListingTryOnRequest: CreateBuyerListingTryOnRequest) -> RequestBuilder<CreateBuyerListingTryOnResponse> {
         var localVariablePath = "/v1/buyer/listings/{slug}/try-on"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerListingTryOnRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateBuyerListingTryOnResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+     
+     - parameter clubId: (path)  
+     - parameter rewardId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createBuyerLoyaltyRewardRedeem(clubId: String, rewardId: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerLoyaltyRewardRedeemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerLoyaltyRewardRedeemWithRequestBuilder(clubId: clubId, rewardId: rewardId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+     - POST /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - parameter clubId: (path)  
+     - parameter rewardId: (path)  
+     - returns: RequestBuilder<CreateBuyerLoyaltyRewardRedeemResponse> 
+     */
+    open class func createBuyerLoyaltyRewardRedeemWithRequestBuilder(clubId: String, rewardId: String) -> RequestBuilder<CreateBuyerLoyaltyRewardRedeemResponse> {
+        var localVariablePath = "/v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem"
+        let clubIdPreEscape = "\(APIHelper.mapValueToPathItem(clubId))"
+        let clubIdPostEscape = clubIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{clubId}", with: clubIdPostEscape, options: .literal, range: nil)
+        let rewardIdPreEscape = "\(APIHelper.mapValueToPathItem(rewardId))"
+        let rewardIdPostEscape = rewardIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{rewardId}", with: rewardIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -2085,7 +2159,7 @@ open class BuyerAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateBuyerListingTryOnResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateBuyerLoyaltyRewardRedeemResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2481,12 +2555,13 @@ open class BuyerAPI {
     /**
      Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
      
+     - parameter createBuyerPackFairnessRotateRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerPackFairnessRotate(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerPackFairnessResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerPackFairnessRotateWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest: CreateBuyerPackFairnessRotateRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerPackFairnessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerPackFairnessRotateWithRequestBuilder(createBuyerPackFairnessRotateRequest: createBuyerPackFairnessRotateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2502,12 +2577,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerPackFairnessRotateRequest: (body)  (optional)
      - returns: RequestBuilder<GetBuyerPackFairnessResponse> 
      */
-    open class func createBuyerPackFairnessRotateWithRequestBuilder() -> RequestBuilder<GetBuyerPackFairnessResponse> {
+    open class func createBuyerPackFairnessRotateWithRequestBuilder(createBuyerPackFairnessRotateRequest: CreateBuyerPackFairnessRotateRequest? = nil) -> RequestBuilder<GetBuyerPackFairnessResponse> {
         let localVariablePath = "/v1/buyer/packs/fairness/rotate"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerPackFairnessRotateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2526,12 +2602,13 @@ open class BuyerAPI {
      Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
      
      - parameter slug: (path)  
+     - parameter createBuyerPackOpenRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerPackOpen(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerPackOpenResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerPackOpenWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createBuyerPackOpen(slug: String, createBuyerPackOpenRequest: CreateBuyerPackOpenRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerPackOpenResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerPackOpenWithRequestBuilder(slug: slug, createBuyerPackOpenRequest: createBuyerPackOpenRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2548,15 +2625,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter createBuyerPackOpenRequest: (body)  
      - returns: RequestBuilder<CreateBuyerPackOpenResponse> 
      */
-    open class func createBuyerPackOpenWithRequestBuilder(slug: String) -> RequestBuilder<CreateBuyerPackOpenResponse> {
+    open class func createBuyerPackOpenWithRequestBuilder(slug: String, createBuyerPackOpenRequest: CreateBuyerPackOpenRequest) -> RequestBuilder<CreateBuyerPackOpenResponse> {
         var localVariablePath = "/v1/buyer/packs/{slug}/open"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerPackOpenRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2624,12 +2702,13 @@ open class BuyerAPI {
      Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
      
      - parameter code: (path)  
+     - parameter createBuyerPassportClaimRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerPassportClaim(code: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerPassportClaimWithRequestBuilder(code: code).execute(apiResponseQueue) { result in
+    open class func createBuyerPassportClaim(code: String, createBuyerPassportClaimRequest: CreateBuyerPassportClaimRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerPassportClaimWithRequestBuilder(code: code, createBuyerPassportClaimRequest: createBuyerPassportClaimRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2646,15 +2725,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter code: (path)  
+     - parameter createBuyerPassportClaimRequest: (body)  (optional)
      - returns: RequestBuilder<GetBuyerPassportResponse> 
      */
-    open class func createBuyerPassportClaimWithRequestBuilder(code: String) -> RequestBuilder<GetBuyerPassportResponse> {
+    open class func createBuyerPassportClaimWithRequestBuilder(code: String, createBuyerPassportClaimRequest: CreateBuyerPassportClaimRequest? = nil) -> RequestBuilder<GetBuyerPassportResponse> {
         var localVariablePath = "/v1/buyer/passports/{code}/claim"
         let codePreEscape = "\(APIHelper.mapValueToPathItem(code))"
         let codePostEscape = codePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{code}", with: codePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerPassportClaimRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2722,12 +2802,13 @@ open class BuyerAPI {
      Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
      
      - parameter id: (path)  
+     - parameter createBuyerPurchaseFitRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerPurchaseFit(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerPurchaseFitWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerPurchaseFit(id: String, createBuyerPurchaseFitRequest: CreateBuyerPurchaseFitRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerPurchaseFitWithRequestBuilder(id: id, createBuyerPurchaseFitRequest: createBuyerPurchaseFitRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2744,15 +2825,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerPurchaseFitRequest: (body)  
      - returns: RequestBuilder<BuyerResponse> 
      */
-    open class func createBuyerPurchaseFitWithRequestBuilder(id: String) -> RequestBuilder<BuyerResponse> {
+    open class func createBuyerPurchaseFitWithRequestBuilder(id: String, createBuyerPurchaseFitRequest: CreateBuyerPurchaseFitRequest) -> RequestBuilder<BuyerResponse> {
         var localVariablePath = "/v1/buyer/purchases/{id}/fit"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerPurchaseFitRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2819,12 +2901,13 @@ open class BuyerAPI {
     /**
      Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
      
+     - parameter createBuyerRegistryRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerRegistry(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerRegistryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerRegistryWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerRegistry(createBuyerRegistryRequest: CreateBuyerRegistryRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerRegistryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerRegistryWithRequestBuilder(createBuyerRegistryRequest: createBuyerRegistryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2840,12 +2923,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerRegistryRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerRegistryResponse> 
      */
-    open class func createBuyerRegistryWithRequestBuilder() -> RequestBuilder<CreateBuyerRegistryResponse> {
+    open class func createBuyerRegistryWithRequestBuilder(createBuyerRegistryRequest: CreateBuyerRegistryRequest? = nil) -> RequestBuilder<CreateBuyerRegistryResponse> {
         let localVariablePath = "/v1/buyer/registries"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRegistryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2865,12 +2949,13 @@ open class BuyerAPI {
      
      - parameter id: (path)  
      - parameter giftId: (path)  
+     - parameter createBuyerRegistryGiftThankedRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerRegistryGiftThanked(id: String, giftId: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerRegistryGiftThankedResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerRegistryGiftThankedWithRequestBuilder(id: id, giftId: giftId).execute(apiResponseQueue) { result in
+    open class func createBuyerRegistryGiftThanked(id: String, giftId: String, createBuyerRegistryGiftThankedRequest: CreateBuyerRegistryGiftThankedRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerRegistryGiftThankedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerRegistryGiftThankedWithRequestBuilder(id: id, giftId: giftId, createBuyerRegistryGiftThankedRequest: createBuyerRegistryGiftThankedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2888,9 +2973,10 @@ open class BuyerAPI {
        - name: BuyerOAuth
      - parameter id: (path)  
      - parameter giftId: (path)  
+     - parameter createBuyerRegistryGiftThankedRequest: (body)  
      - returns: RequestBuilder<CreateBuyerRegistryGiftThankedResponse> 
      */
-    open class func createBuyerRegistryGiftThankedWithRequestBuilder(id: String, giftId: String) -> RequestBuilder<CreateBuyerRegistryGiftThankedResponse> {
+    open class func createBuyerRegistryGiftThankedWithRequestBuilder(id: String, giftId: String, createBuyerRegistryGiftThankedRequest: CreateBuyerRegistryGiftThankedRequest) -> RequestBuilder<CreateBuyerRegistryGiftThankedResponse> {
         var localVariablePath = "/v1/buyer/registries/{id}/gifts/{giftId}/thanked"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2899,7 +2985,7 @@ open class BuyerAPI {
         let giftIdPostEscape = giftIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{giftId}", with: giftIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRegistryGiftThankedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2918,12 +3004,13 @@ open class BuyerAPI {
      Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
      
      - parameter id: (path)  
+     - parameter createBuyerRentalArrivalPhotoRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerRentalArrivalPhoto(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerRentalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerRentalArrivalPhotoWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerRentalArrivalPhoto(id: String, createBuyerRentalArrivalPhotoRequest: CreateBuyerRentalArrivalPhotoRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerRentalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerRentalArrivalPhotoWithRequestBuilder(id: id, createBuyerRentalArrivalPhotoRequest: createBuyerRentalArrivalPhotoRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2940,15 +3027,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerRentalArrivalPhotoRequest: (body)  
      - returns: RequestBuilder<BuyerRentalResponse> 
      */
-    open class func createBuyerRentalArrivalPhotoWithRequestBuilder(id: String) -> RequestBuilder<BuyerRentalResponse> {
+    open class func createBuyerRentalArrivalPhotoWithRequestBuilder(id: String, createBuyerRentalArrivalPhotoRequest: CreateBuyerRentalArrivalPhotoRequest) -> RequestBuilder<BuyerRentalResponse> {
         var localVariablePath = "/v1/buyer/rentals/{id}/arrival-photos"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRentalArrivalPhotoRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3065,12 +3153,13 @@ open class BuyerAPI {
      Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
      
      - parameter id: (path)  
+     - parameter createBuyerRentalClaimResponseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerRentalClaimResponse(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerRentalClaimResponseWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerRentalClaimResponse(id: String, createBuyerRentalClaimResponseRequest: CreateBuyerRentalClaimResponseRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerRentalClaimResponseWithRequestBuilder(id: id, createBuyerRentalClaimResponseRequest: createBuyerRentalClaimResponseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3087,15 +3176,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerRentalClaimResponseRequest: (body)  
      - returns: RequestBuilder<BuyerResponse> 
      */
-    open class func createBuyerRentalClaimResponseWithRequestBuilder(id: String) -> RequestBuilder<BuyerResponse> {
+    open class func createBuyerRentalClaimResponseWithRequestBuilder(id: String, createBuyerRentalClaimResponseRequest: CreateBuyerRentalClaimResponseRequest) -> RequestBuilder<BuyerResponse> {
         var localVariablePath = "/v1/buyer/rentals/{id}/claim-response"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRentalClaimResponseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3163,12 +3253,13 @@ open class BuyerAPI {
      Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
      
      - parameter id: (path)  
+     - parameter createBuyerRentalExtensionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerRentalExtension(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerRentalExtensionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerRentalExtensionWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerRentalExtension(id: String, createBuyerRentalExtensionRequest: CreateBuyerRentalExtensionRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerRentalExtensionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerRentalExtensionWithRequestBuilder(id: id, createBuyerRentalExtensionRequest: createBuyerRentalExtensionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3185,15 +3276,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerRentalExtensionRequest: (body)  
      - returns: RequestBuilder<CreateBuyerRentalExtensionResponse> 
      */
-    open class func createBuyerRentalExtensionWithRequestBuilder(id: String) -> RequestBuilder<CreateBuyerRentalExtensionResponse> {
+    open class func createBuyerRentalExtensionWithRequestBuilder(id: String, createBuyerRentalExtensionRequest: CreateBuyerRentalExtensionRequest) -> RequestBuilder<CreateBuyerRentalExtensionResponse> {
         var localVariablePath = "/v1/buyer/rentals/{id}/extensions"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRentalExtensionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3310,12 +3402,13 @@ open class BuyerAPI {
      Say you sent your rental back (optionally with photos).
      
      - parameter id: (path)  
+     - parameter createBuyerRentalReturnShippedRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerRentalReturnShipped(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerRentalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerRentalReturnShippedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerRentalReturnShipped(id: String, createBuyerRentalReturnShippedRequest: CreateBuyerRentalReturnShippedRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerRentalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerRentalReturnShippedWithRequestBuilder(id: id, createBuyerRentalReturnShippedRequest: createBuyerRentalReturnShippedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3332,15 +3425,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerRentalReturnShippedRequest: (body)  (optional)
      - returns: RequestBuilder<BuyerRentalResponse> 
      */
-    open class func createBuyerRentalReturnShippedWithRequestBuilder(id: String) -> RequestBuilder<BuyerRentalResponse> {
+    open class func createBuyerRentalReturnShippedWithRequestBuilder(id: String, createBuyerRentalReturnShippedRequest: CreateBuyerRentalReturnShippedRequest? = nil) -> RequestBuilder<BuyerRentalResponse> {
         var localVariablePath = "/v1/buyer/rentals/{id}/return-shipped"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRentalReturnShippedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4049,12 +4143,13 @@ open class BuyerAPI {
      Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
      
      - parameter id: (path)  
+     - parameter createBuyerVaultListRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerVaultList(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerVaultListResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerVaultListWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerVaultList(id: String, createBuyerVaultListRequest: CreateBuyerVaultListRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerVaultListResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerVaultListWithRequestBuilder(id: id, createBuyerVaultListRequest: createBuyerVaultListRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4071,15 +4166,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerVaultListRequest: (body)  
      - returns: RequestBuilder<CreateBuyerVaultListResponse> 
      */
-    open class func createBuyerVaultListWithRequestBuilder(id: String) -> RequestBuilder<CreateBuyerVaultListResponse> {
+    open class func createBuyerVaultListWithRequestBuilder(id: String, createBuyerVaultListRequest: CreateBuyerVaultListRequest) -> RequestBuilder<CreateBuyerVaultListResponse> {
         var localVariablePath = "/v1/buyer/vault/{id}/list"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerVaultListRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4147,12 +4243,13 @@ open class BuyerAPI {
      Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
      
      - parameter id: (path)  
+     - parameter createBuyerVaultWithdrawRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerVaultWithdraw(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerVaultWithdrawResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerVaultWithdrawWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBuyerVaultWithdraw(id: String, createBuyerVaultWithdrawRequest: CreateBuyerVaultWithdrawRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBuyerVaultWithdrawResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerVaultWithdrawWithRequestBuilder(id: id, createBuyerVaultWithdrawRequest: createBuyerVaultWithdrawRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4169,15 +4266,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerVaultWithdrawRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBuyerVaultWithdrawResponse> 
      */
-    open class func createBuyerVaultWithdrawWithRequestBuilder(id: String) -> RequestBuilder<CreateBuyerVaultWithdrawResponse> {
+    open class func createBuyerVaultWithdrawWithRequestBuilder(id: String, createBuyerVaultWithdrawRequest: CreateBuyerVaultWithdrawRequest? = nil) -> RequestBuilder<CreateBuyerVaultWithdrawResponse> {
         var localVariablePath = "/v1/buyer/vault/{id}/withdraw"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerVaultWithdrawRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -6520,7 +6618,7 @@ open class BuyerAPI {
     }
 
     /**
-     Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+     Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
      
      - parameter slug: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -6539,7 +6637,7 @@ open class BuyerAPI {
     }
 
     /**
-     Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+     Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
      - GET /v1/buyer/catalog/listings/{slug}/rental
      - BASIC:
        - type: http
@@ -7015,6 +7113,55 @@ open class BuyerAPI {
     }
 
     /**
+     Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBuyerGroupBuyShareLink(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerGroupBuyShareLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBuyerGroupBuyShareLinkWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+     - GET /v1/buyer/group-buys/{id}/share-link
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetBuyerGroupBuyShareLinkResponse> 
+     */
+    open class func getBuyerGroupBuyShareLinkWithRequestBuilder(id: String) -> RequestBuilder<GetBuyerGroupBuyShareLinkResponse> {
+        var localVariablePath = "/v1/buyer/group-buys/{id}/share-link"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBuyerGroupBuyShareLinkResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your home in Crossly World (made on first read).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -7054,6 +7201,50 @@ open class BuyerAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<BuyerHomeResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBuyerHomePet(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerHomePetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBuyerHomePetWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+     - GET /v1/buyer/home/pets
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - returns: RequestBuilder<GetBuyerHomePetResponse> 
+     */
+    open class func getBuyerHomePetWithRequestBuilder() -> RequestBuilder<GetBuyerHomePetResponse> {
+        let localVariablePath = "/v1/buyer/home/pets"
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBuyerHomePetResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -7735,14 +7926,74 @@ open class BuyerAPI {
     }
 
     /**
-     Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+     A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
      
+     - parameter clubId: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getBuyerMarketPurchaseOption(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerMarketPurchaseOptionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getBuyerMarketPurchaseOptionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getBuyerLoyaltyReward(clubId: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerLoyaltyRewardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBuyerLoyaltyRewardWithRequestBuilder(clubId: clubId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+     - GET /v1/buyer/loyalty/{clubId}/rewards
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - parameter clubId: (path)  
+     - returns: RequestBuilder<GetBuyerLoyaltyRewardResponse> 
+     */
+    open class func getBuyerLoyaltyRewardWithRequestBuilder(clubId: String) -> RequestBuilder<GetBuyerLoyaltyRewardResponse> {
+        var localVariablePath = "/v1/buyer/loyalty/{clubId}/rewards"
+        let clubIdPreEscape = "\(APIHelper.mapValueToPathItem(clubId))"
+        let clubIdPostEscape = clubIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{clubId}", with: clubIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBuyerLoyaltyRewardResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter condition
+     */
+    public enum Condition_getBuyerMarketPurchaseOption: String, CaseIterable {
+        case ds = "DS"
+        case vnds = "VNDS"
+        case used = "Used"
+    }
+
+    /**
+     Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+     
+     - parameter variantId: (query)  
+     - parameter condition: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBuyerMarketPurchaseOption(variantId: String, condition: Condition_getBuyerMarketPurchaseOption? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerMarketPurchaseOptionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBuyerMarketPurchaseOptionWithRequestBuilder(variantId: variantId, condition: condition).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -7758,14 +8009,20 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter variantId: (query)  
+     - parameter condition: (query)  (optional)
      - returns: RequestBuilder<GetBuyerMarketPurchaseOptionResponse> 
      */
-    open class func getBuyerMarketPurchaseOptionWithRequestBuilder() -> RequestBuilder<GetBuyerMarketPurchaseOptionResponse> {
+    open class func getBuyerMarketPurchaseOptionWithRequestBuilder(variantId: String, condition: Condition_getBuyerMarketPurchaseOption? = nil) -> RequestBuilder<GetBuyerMarketPurchaseOptionResponse> {
         let localVariablePath = "/v1/buyer/market/purchase-options"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "variantId": variantId.encodeToJSON(),
+            "condition": condition?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -8076,12 +8333,13 @@ open class BuyerAPI {
      What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
      
      - parameter code: (path)  
+     - parameter uid: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getBuyerPassport(code: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getBuyerPassportWithRequestBuilder(code: code).execute(apiResponseQueue) { result in
+    open class func getBuyerPassport(code: String, uid: String? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBuyerPassportWithRequestBuilder(code: code, uid: uid).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -8098,9 +8356,10 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter code: (path)  
+     - parameter uid: (query)  (optional)
      - returns: RequestBuilder<GetBuyerPassportResponse> 
      */
-    open class func getBuyerPassportWithRequestBuilder(code: String) -> RequestBuilder<GetBuyerPassportResponse> {
+    open class func getBuyerPassportWithRequestBuilder(code: String, uid: String? = nil) -> RequestBuilder<GetBuyerPassportResponse> {
         var localVariablePath = "/v1/buyer/passports/{code}"
         let codePreEscape = "\(APIHelper.mapValueToPathItem(code))"
         let codePostEscape = codePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -8108,7 +8367,10 @@ open class BuyerAPI {
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "uid": uid?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -11385,14 +11647,25 @@ open class BuyerAPI {
     }
 
     /**
+     * enum for parameter targetType
+     */
+    public enum TargetType_listBuyerHotspots: String, CaseIterable {
+        case story = "story"
+        case collection = "collection"
+        case storyV1 = "story_v1"
+    }
+
+    /**
      Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
      
+     - parameter targetType: (query)  
+     - parameter targetId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listBuyerHotspots(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerHotspotsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listBuyerHotspotsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listBuyerHotspots(targetType: TargetType_listBuyerHotspots, targetId: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerHotspotsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerHotspotsWithRequestBuilder(targetType: targetType, targetId: targetId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11408,14 +11681,20 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter targetType: (query)  
+     - parameter targetId: (query)  
      - returns: RequestBuilder<ListBuyerHotspotsResponse> 
      */
-    open class func listBuyerHotspotsWithRequestBuilder() -> RequestBuilder<ListBuyerHotspotsResponse> {
+    open class func listBuyerHotspotsWithRequestBuilder(targetType: TargetType_listBuyerHotspots, targetId: String) -> RequestBuilder<ListBuyerHotspotsResponse> {
         let localVariablePath = "/v1/buyer/hotspots"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "targetType": targetType.encodeToJSON(),
+            "targetId": targetId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -11791,6 +12070,55 @@ open class BuyerAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListBuyerLoyaltyResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+     
+     - parameter clubId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listBuyerLoyaltyPoints(clubId: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerLoyaltyPointsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerLoyaltyPointsWithRequestBuilder(clubId: clubId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+     - GET /v1/buyer/loyalty/{clubId}/points
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - parameter clubId: (path)  
+     - returns: RequestBuilder<ListBuyerLoyaltyPointsResponse> 
+     */
+    open class func listBuyerLoyaltyPointsWithRequestBuilder(clubId: String) -> RequestBuilder<ListBuyerLoyaltyPointsResponse> {
+        var localVariablePath = "/v1/buyer/loyalty/{clubId}/points"
+        let clubIdPreEscape = "\(APIHelper.mapValueToPathItem(clubId))"
+        let clubIdPostEscape = clubIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{clubId}", with: clubIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListBuyerLoyaltyPointsResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -12403,12 +12731,13 @@ open class BuyerAPI {
     /**
      Find a registry by its name or the registrant’s name. Current and recent registries only.
      
+     - parameter q: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listBuyerRegistrySearch(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerRegistrySearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listBuyerRegistrySearchWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listBuyerRegistrySearch(q: String? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerRegistrySearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerRegistrySearchWithRequestBuilder(q: q).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -12424,14 +12753,18 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter q: (query)  (optional)
      - returns: RequestBuilder<ListBuyerRegistrySearchResponse> 
      */
-    open class func listBuyerRegistrySearchWithRequestBuilder() -> RequestBuilder<ListBuyerRegistrySearchResponse> {
+    open class func listBuyerRegistrySearchWithRequestBuilder(q: String? = nil) -> RequestBuilder<ListBuyerRegistrySearchResponse> {
         let localVariablePath = "/v1/buyer/registries/search"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -12621,15 +12954,34 @@ open class BuyerAPI {
     }
 
     /**
+     * enum for parameter sort
+     */
+    public enum Sort_listBuyerStoreListings: String, CaseIterable {
+        case title = "title"
+        case newest = "newest"
+        case popular = "popular"
+        case priceAsc = "price_asc"
+        case priceDesc = "price_desc"
+    }
+
+    /**
      A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
      
      - parameter slug: (path)  
+     - parameter tag: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter sub: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter f: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listBuyerStoreListings(slug: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerStoreListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listBuyerStoreListingsWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func listBuyerStoreListings(slug: String, tag: String? = nil, category: String? = nil, sub: String? = nil, q: String? = nil, sort: Sort_listBuyerStoreListings? = nil, f: String? = nil, limit: Double? = nil, offset: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerStoreListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerStoreListingsWithRequestBuilder(slug: slug, tag: tag, category: category, sub: sub, q: q, sort: sort, f: f, limit: limit, offset: offset).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -12646,9 +12998,17 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter slug: (path)  
+     - parameter tag: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter sub: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter f: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
      - returns: RequestBuilder<ListBuyerStoreListingsResponse> 
      */
-    open class func listBuyerStoreListingsWithRequestBuilder(slug: String) -> RequestBuilder<ListBuyerStoreListingsResponse> {
+    open class func listBuyerStoreListingsWithRequestBuilder(slug: String, tag: String? = nil, category: String? = nil, sub: String? = nil, q: String? = nil, sort: Sort_listBuyerStoreListings? = nil, f: String? = nil, limit: Double? = nil, offset: Double? = nil) -> RequestBuilder<ListBuyerStoreListingsResponse> {
         var localVariablePath = "/v1/buyer/stores/{slug}/listings"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -12656,7 +13016,17 @@ open class BuyerAPI {
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "tag": tag?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "sub": sub?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "f": f?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "offset": offset?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -14180,12 +14550,13 @@ open class BuyerAPI {
      Rename a board, change its description, or make it public / private.
      
      - parameter id: (path)  
+     - parameter updateBuyerBoardRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerBoard(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerBoardWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBuyerBoard(id: String, updateBuyerBoardRequest: UpdateBuyerBoardRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerBoardWithRequestBuilder(id: id, updateBuyerBoardRequest: updateBuyerBoardRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14202,15 +14573,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter updateBuyerBoardRequest: (body)  
      - returns: RequestBuilder<BuyerResponse> 
      */
-    open class func updateBuyerBoardWithRequestBuilder(id: String) -> RequestBuilder<BuyerResponse> {
+    open class func updateBuyerBoardWithRequestBuilder(id: String, updateBuyerBoardRequest: UpdateBuyerBoardRequest) -> RequestBuilder<BuyerResponse> {
         var localVariablePath = "/v1/buyer/boards/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerBoardRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14229,12 +14601,13 @@ open class BuyerAPI {
      Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
      
      - parameter id: (path)  
+     - parameter updateBuyerBoardLayoutRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerBoardLayout(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerBoardResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerBoardLayoutWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBuyerBoardLayout(id: String, updateBuyerBoardLayoutRequest: UpdateBuyerBoardLayoutRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerBoardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerBoardLayoutWithRequestBuilder(id: id, updateBuyerBoardLayoutRequest: updateBuyerBoardLayoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14251,15 +14624,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter updateBuyerBoardLayoutRequest: (body)  
      - returns: RequestBuilder<BuyerBoardResponse> 
      */
-    open class func updateBuyerBoardLayoutWithRequestBuilder(id: String) -> RequestBuilder<BuyerBoardResponse> {
+    open class func updateBuyerBoardLayoutWithRequestBuilder(id: String, updateBuyerBoardLayoutRequest: UpdateBuyerBoardLayoutRequest) -> RequestBuilder<BuyerBoardResponse> {
         var localVariablePath = "/v1/buyer/boards/{id}/layout"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerBoardLayoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14277,12 +14651,13 @@ open class BuyerAPI {
     /**
      Show or hide yourself (by your public handle) on set leaderboards.
      
+     - parameter updateBuyerCollectionSetLeaderboardRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerCollectionSetLeaderboard(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateBuyerCollectionSetLeaderboardResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerCollectionSetLeaderboardWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest: UpdateBuyerCollectionSetLeaderboardRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateBuyerCollectionSetLeaderboardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerCollectionSetLeaderboardWithRequestBuilder(updateBuyerCollectionSetLeaderboardRequest: updateBuyerCollectionSetLeaderboardRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14298,12 +14673,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter updateBuyerCollectionSetLeaderboardRequest: (body)  
      - returns: RequestBuilder<UpdateBuyerCollectionSetLeaderboardResponse> 
      */
-    open class func updateBuyerCollectionSetLeaderboardWithRequestBuilder() -> RequestBuilder<UpdateBuyerCollectionSetLeaderboardResponse> {
+    open class func updateBuyerCollectionSetLeaderboardWithRequestBuilder(updateBuyerCollectionSetLeaderboardRequest: UpdateBuyerCollectionSetLeaderboardRequest) -> RequestBuilder<UpdateBuyerCollectionSetLeaderboardResponse> {
         let localVariablePath = "/v1/buyer/collection/sets/leaderboard"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerCollectionSetLeaderboardRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14577,12 +14953,13 @@ open class BuyerAPI {
     /**
      Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
      
+     - parameter updateBuyerHomeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerHome(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerHomeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBuyerHome(updateBuyerHomeRequest: UpdateBuyerHomeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerHomeWithRequestBuilder(updateBuyerHomeRequest: updateBuyerHomeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14598,12 +14975,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter updateBuyerHomeRequest: (body)  (optional)
      - returns: RequestBuilder<BuyerHomeResponse> 
      */
-    open class func updateBuyerHomeWithRequestBuilder() -> RequestBuilder<BuyerHomeResponse> {
+    open class func updateBuyerHomeWithRequestBuilder(updateBuyerHomeRequest: UpdateBuyerHomeRequest? = nil) -> RequestBuilder<BuyerHomeResponse> {
         let localVariablePath = "/v1/buyer/home"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerHomeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14621,12 +14999,13 @@ open class BuyerAPI {
     /**
      Set your co-builders (friends only, at most 4).
      
+     - parameter updateBuyerHomeBuilderRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerHomeBuilder(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerHomeBuildersResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerHomeBuilderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest: UpdateBuyerHomeBuilderRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerHomeBuildersResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerHomeBuilderWithRequestBuilder(updateBuyerHomeBuilderRequest: updateBuyerHomeBuilderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14642,12 +15021,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter updateBuyerHomeBuilderRequest: (body)  (optional)
      - returns: RequestBuilder<ListBuyerHomeBuildersResponse> 
      */
-    open class func updateBuyerHomeBuilderWithRequestBuilder() -> RequestBuilder<ListBuyerHomeBuildersResponse> {
+    open class func updateBuyerHomeBuilderWithRequestBuilder(updateBuyerHomeBuilderRequest: UpdateBuyerHomeBuilderRequest? = nil) -> RequestBuilder<ListBuyerHomeBuildersResponse> {
         let localVariablePath = "/v1/buyer/home/builders"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerHomeBuilderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14665,12 +15045,13 @@ open class BuyerAPI {
     /**
      Arrange your home: the whole layout, checked against what you own.
      
+     - parameter updateBuyerHomeLayoutRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerHomeLayout(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerHomeLayoutWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBuyerHomeLayout(updateBuyerHomeLayoutRequest: UpdateBuyerHomeLayoutRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerHomeLayoutWithRequestBuilder(updateBuyerHomeLayoutRequest: updateBuyerHomeLayoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14686,12 +15067,13 @@ open class BuyerAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter updateBuyerHomeLayoutRequest: (body)  (optional)
      - returns: RequestBuilder<BuyerHomeResponse> 
      */
-    open class func updateBuyerHomeLayoutWithRequestBuilder() -> RequestBuilder<BuyerHomeResponse> {
+    open class func updateBuyerHomeLayoutWithRequestBuilder(updateBuyerHomeLayoutRequest: UpdateBuyerHomeLayoutRequest? = nil) -> RequestBuilder<BuyerHomeResponse> {
         let localVariablePath = "/v1/buyer/home/layout"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerHomeLayoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14702,6 +15084,52 @@ open class BuyerAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<BuyerHomeResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+     
+     - parameter updateBuyerHomePetActiveRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateBuyerHomePetActive(updateBuyerHomePetActiveRequest: UpdateBuyerHomePetActiveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateBuyerHomePetActiveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerHomePetActiveWithRequestBuilder(updateBuyerHomePetActiveRequest: updateBuyerHomePetActiveRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+     - PUT /v1/buyer/home/pets/active
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - parameter updateBuyerHomePetActiveRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateBuyerHomePetActiveResponse> 
+     */
+    open class func updateBuyerHomePetActiveWithRequestBuilder(updateBuyerHomePetActiveRequest: UpdateBuyerHomePetActiveRequest? = nil) -> RequestBuilder<UpdateBuyerHomePetActiveResponse> {
+        let localVariablePath = "/v1/buyer/home/pets/active"
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerHomePetActiveRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateBuyerHomePetActiveResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -14858,12 +15286,13 @@ open class BuyerAPI {
      Edit a registry: title, kind, date, message, ship-to address.
      
      - parameter id: (path)  
+     - parameter createBuyerRegistryRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerRegistry(id: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerRegistryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerRegistryWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBuyerRegistry(id: String, createBuyerRegistryRequest: CreateBuyerRegistryRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: BuyerRegistryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerRegistryWithRequestBuilder(id: id, createBuyerRegistryRequest: createBuyerRegistryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14880,15 +15309,16 @@ open class BuyerAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter createBuyerRegistryRequest: (body)  (optional)
      - returns: RequestBuilder<BuyerRegistryResponse> 
      */
-    open class func updateBuyerRegistryWithRequestBuilder(id: String) -> RequestBuilder<BuyerRegistryResponse> {
+    open class func updateBuyerRegistryWithRequestBuilder(id: String, createBuyerRegistryRequest: CreateBuyerRegistryRequest? = nil) -> RequestBuilder<BuyerRegistryResponse> {
         var localVariablePath = "/v1/buyer/registries/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerRegistryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14908,12 +15338,13 @@ open class BuyerAPI {
      
      - parameter id: (path)  
      - parameter platformListingId: (path)  
+     - parameter updateBuyerRegistryItemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerRegistryItem(id: String, platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateBuyerRegistryItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerRegistryItemWithRequestBuilder(id: id, platformListingId: platformListingId).execute(apiResponseQueue) { result in
+    open class func updateBuyerRegistryItem(id: String, platformListingId: String, updateBuyerRegistryItemRequest: UpdateBuyerRegistryItemRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateBuyerRegistryItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerRegistryItemWithRequestBuilder(id: id, platformListingId: platformListingId, updateBuyerRegistryItemRequest: updateBuyerRegistryItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14931,9 +15362,10 @@ open class BuyerAPI {
        - name: BuyerOAuth
      - parameter id: (path)  
      - parameter platformListingId: (path)  
+     - parameter updateBuyerRegistryItemRequest: (body)  
      - returns: RequestBuilder<UpdateBuyerRegistryItemResponse> 
      */
-    open class func updateBuyerRegistryItemWithRequestBuilder(id: String, platformListingId: String) -> RequestBuilder<UpdateBuyerRegistryItemResponse> {
+    open class func updateBuyerRegistryItemWithRequestBuilder(id: String, platformListingId: String, updateBuyerRegistryItemRequest: UpdateBuyerRegistryItemRequest) -> RequestBuilder<UpdateBuyerRegistryItemResponse> {
         var localVariablePath = "/v1/buyer/registries/{id}/items/{platformListingId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -14942,7 +15374,7 @@ open class BuyerAPI {
         let platformListingIdPostEscape = platformListingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platformListingId}", with: platformListingIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerRegistryItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

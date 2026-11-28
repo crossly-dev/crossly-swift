@@ -22,8 +22,8 @@ public struct ListVaultMarketAgentDraftsItem: Codable, JSONEncodable, Hashable {
         case custodian = "custodian"
     }
     public enum Status: String, Codable, CaseIterable {
-        case cancelled = "cancelled"
         case expired = "expired"
+        case cancelled = "cancelled"
         case drafted = "drafted"
         case rejected = "rejected"
         case placing = "placing"

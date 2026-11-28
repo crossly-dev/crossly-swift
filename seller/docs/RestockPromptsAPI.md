@@ -6,9 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createRestockPromptDismiss**](RestockPromptsAPI.md#createrestockpromptdismiss) | **POST** /v1/restock-prompts/{id}/dismiss | Dismiss a pending restock prompt.
 [**createRestockPromptRepublish**](RestockPromptsAPI.md#createrestockpromptrepublish) | **POST** /v1/restock-prompts/{id}/republish | Republish a restock prompt to platforms.
-[**getRestockPromptSetting**](RestockPromptsAPI.md#getrestockpromptsetting) | **GET** /v1/restock-prompts/settings | Whether restocked items are republished automatically.
+[**getRestockPromptSetting**](RestockPromptsAPI.md#getrestockpromptsetting) | **GET** /v1/restock-prompts/settings | Deprecated: whether every platform account of the store republishes restocked items automatically.
 [**listRestockPrompts**](RestockPromptsAPI.md#listrestockprompts) | **GET** /v1/restock-prompts | List pending restock prompts.
-[**updateRestockPromptSetting**](RestockPromptsAPI.md#updaterestockpromptsetting) | **PUT** /v1/restock-prompts/settings | Turn automatic republish of restocked items on or off.
+[**updateRestockPromptSetting**](RestockPromptsAPI.md#updaterestockpromptsetting) | **PUT** /v1/restock-prompts/settings | Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 
 # **createRestockPromptDismiss**
@@ -61,7 +61,7 @@ Name | Type | Description  | Notes
 
 # **createRestockPromptRepublish**
 ```swift
-    open class func createRestockPromptRepublish(id: UUID, completion: @escaping (_ data: CreateRestockPromptRepublishResponse?, _ error: Error?) -> Void)
+    open class func createRestockPromptRepublish(id: UUID, createRestockPromptRepublishRequest: CreateRestockPromptRepublishRequest, completion: @escaping (_ data: CreateRestockPromptRepublishResponse?, _ error: Error?) -> Void)
 ```
 
 Republish a restock prompt to platforms.
@@ -72,9 +72,10 @@ Republish a restock prompt to platforms.
 import Crossly
 
 let id = 987 // UUID | 
+let createRestockPromptRepublishRequest = CreateRestockPromptRepublishRequest(platforms: ["platforms_example"], confirmOverFreeQuota: false) // CreateRestockPromptRepublishRequest | 
 
 // Republish a restock prompt to platforms.
-RestockPromptsAPI.createRestockPromptRepublish(id: id) { (response, error) in
+RestockPromptsAPI.createRestockPromptRepublish(id: id, createRestockPromptRepublishRequest: createRestockPromptRepublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -91,6 +92,7 @@ RestockPromptsAPI.createRestockPromptRepublish(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createRestockPromptRepublishRequest** | **CreateRestockPromptRepublishRequest** |  | 
 
 ### Return type
 
@@ -102,7 +104,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -112,9 +114,9 @@ Name | Type | Description  | Notes
     open class func getRestockPromptSetting(completion: @escaping (_ data: GetRestockPromptSettingResponse?, _ error: Error?) -> Void)
 ```
 
-Whether restocked items are republished automatically.
+Deprecated: whether every platform account of the store republishes restocked items automatically.
 
-autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
 
 ### Example
 ```swift
@@ -122,7 +124,7 @@ autoRepublish (default true): when an item that sold out comes back in stock, Cr
 import Crossly
 
 
-// Whether restocked items are republished automatically.
+// Deprecated: whether every platform account of the store republishes restocked items automatically.
 RestockPromptsAPI.getRestockPromptSetting() { (response, error) in
     guard error == nil else {
         print(error)
@@ -202,7 +204,7 @@ This endpoint does not need any parameter.
     open class func updateRestockPromptSetting(getRestockPromptSettingResponse: GetRestockPromptSettingResponse, completion: @escaping (_ data: GetRestockPromptSettingResponse?, _ error: Error?) -> Void)
 ```
 
-Turn automatic republish of restocked items on or off.
+Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 ### Example
 ```swift
@@ -211,7 +213,7 @@ import Crossly
 
 let getRestockPromptSettingResponse = GetRestockPromptSettingResponse(autoRepublish: false) // GetRestockPromptSettingResponse | 
 
-// Turn automatic republish of restocked items on or off.
+// Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 RestockPromptsAPI.updateRestockPromptSetting(getRestockPromptSettingResponse: getRestockPromptSettingResponse) { (response, error) in
     guard error == nil else {
         print(error)

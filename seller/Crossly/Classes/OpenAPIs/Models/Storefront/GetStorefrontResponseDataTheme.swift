@@ -14,10 +14,10 @@ public struct GetStorefrontResponseDataTheme: Codable, JSONEncodable, Hashable {
 
     public enum Font: String, Codable, CaseIterable {
         case system = "system"
+        case rounded = "rounded"
         case display = "display"
         case mono = "mono"
         case serif = "serif"
-        case rounded = "rounded"
     }
     public enum Density: String, Codable, CaseIterable {
         case compact = "compact"
@@ -26,8 +26,8 @@ public struct GetStorefrontResponseDataTheme: Codable, JSONEncodable, Hashable {
     }
     public enum ButtonStyle: String, Codable, CaseIterable {
         case square = "square"
-        case rounded = "rounded"
         case pill = "pill"
+        case rounded = "rounded"
     }
     public var primaryColor: String?
     public var accentColor: String?

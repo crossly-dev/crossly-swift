@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**createAutomaticDiscountPreview**](DiscountsAPI.md#createautomaticdiscountpreview) | **POST** /v1/automatic-discounts/preview | Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
 [**createDiscountCode**](DiscountsAPI.md#creatediscountcode) | **POST** /v1/discount-codes | Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
 [**createDiscountCodeGenerate**](DiscountsAPI.md#creatediscountcodegenerate) | **POST** /v1/discount-codes/{id}/generate | Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
+[**createDiscountCodePauseAll**](DiscountsAPI.md#creatediscountcodepauseall) | **POST** /v1/discount-codes/pause-all | Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
 [**createDiscountCodeStatus**](DiscountsAPI.md#creatediscountcodestatus) | **POST** /v1/discount-codes/{id}/status | Pause, resume (active) or archive a discount code.
 [**createDiscountHolder**](DiscountsAPI.md#creatediscountholder) | **POST** /v1/discounts/holders | Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
 [**deleteAutomaticDiscount**](DiscountsAPI.md#deleteautomaticdiscount) | **DELETE** /v1/automatic-discounts/{id} | Delete an automatic discount.
@@ -26,7 +27,7 @@ Method | HTTP request | Description
 
 # **createAutomaticDiscount**
 ```swift
-    open class func createAutomaticDiscount(completion: @escaping (_ data: CreateAutomaticDiscountResponse?, _ error: Error?) -> Void)
+    open class func createAutomaticDiscount(createAutomaticDiscountRequest: CreateAutomaticDiscountRequest, completion: @escaping (_ data: CreateAutomaticDiscountResponse?, _ error: Error?) -> Void)
 ```
 
 Create an automatic discount.
@@ -36,9 +37,10 @@ Create an automatic discount.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createAutomaticDiscountRequest = CreateAutomaticDiscountRequest(name: "name_example", kind: "kind_example", tiers: [MinQtyPercentBps(minQty: 123, percentBps: 123)], appliesTo: CreateAutomaticDiscountRequestAppliesTo(mode: "mode_example", listingIds: ["listingIds_example"], categories: ["categories_example"], tags: ["tags_example"], brands: ["brands_example"], conditions: ["conditions_example"], collectionIds: ["collectionIds_example"], catalogIds: ["catalogIds_example"], priceMinCents: 123, priceMaxCents: 123), exclusions: CreateAutomaticDiscountRequestExclusions(saleItems: false, listingIds: ["listingIds_example"], tags: ["tags_example"]), channels: [CreateAutomaticDiscountRequestChannelsItem()], schedule: CreateAutomaticDiscountRequestSchedule(startsAt: "startsAt_example", endsAt: "endsAt_example", windows: [CreateAutomaticDiscountRequestScheduleWindows(startMinute: 123, endMinute: 123, days: [123])], timeZone: "timeZone_example", storeTimeZone: "storeTimeZone_example"), stacking: CreateAutomaticDiscountRequestStacking(withAutomatic: false, withLoyalty: false, withOtherCodes: false, priority: 123), active: false) // CreateAutomaticDiscountRequest | 
 
 // Create an automatic discount.
-DiscountsAPI.createAutomaticDiscount() { (response, error) in
+DiscountsAPI.createAutomaticDiscount(createAutomaticDiscountRequest: createAutomaticDiscountRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -51,7 +53,10 @@ DiscountsAPI.createAutomaticDiscount() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAutomaticDiscountRequest** | **CreateAutomaticDiscountRequest** |  | 
 
 ### Return type
 
@@ -63,14 +68,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createAutomaticDiscountPreview**
 ```swift
-    open class func createAutomaticDiscountPreview(completion: @escaping (_ data: CreateAutomaticDiscountPreviewResponse?, _ error: Error?) -> Void)
+    open class func createAutomaticDiscountPreview(createAutomaticDiscountPreviewRequest: CreateAutomaticDiscountPreviewRequest, completion: @escaping (_ data: CreateAutomaticDiscountPreviewResponse?, _ error: Error?) -> Void)
 ```
 
 Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
@@ -80,9 +85,10 @@ Preview a hypothetical cart of your listings against your automatic discounts (o
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createAutomaticDiscountPreviewRequest = CreateAutomaticDiscountPreviewRequest(cart: [CreateAutomaticDiscountPreviewRequestCart(platformListingId: "platformListingId_example", quantity: 123, unitPriceCents: 123)], draft: CreateAutomaticDiscountPreviewRequestDraft(name: "name_example", kind: "kind_example", tiers: [MinQtyPercentBps(minQty: 123, percentBps: 123)], appliesTo: CreateAutomaticDiscountRequestAppliesTo(mode: "mode_example", listingIds: ["listingIds_example"], categories: ["categories_example"], tags: ["tags_example"], brands: ["brands_example"], conditions: ["conditions_example"], collectionIds: ["collectionIds_example"], catalogIds: ["catalogIds_example"], priceMinCents: 123, priceMaxCents: 123), exclusions: CreateAutomaticDiscountRequestExclusions(saleItems: false, listingIds: ["listingIds_example"], tags: ["tags_example"]), channels: [CreateAutomaticDiscountPreviewRequestDraftChannelsItem()], schedule: CreateDiscountCodeRequestRulesSchedule(startsAt: "startsAt_example", endsAt: "endsAt_example", windows: ["TODO"], timeZone: "timeZone_example", storeTimeZone: "storeTimeZone_example"), stacking: CreateAutomaticDiscountRequestStacking(withAutomatic: false, withLoyalty: false, withOtherCodes: false, priority: 123), active: false)) // CreateAutomaticDiscountPreviewRequest | 
 
 // Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
-DiscountsAPI.createAutomaticDiscountPreview() { (response, error) in
+DiscountsAPI.createAutomaticDiscountPreview(createAutomaticDiscountPreviewRequest: createAutomaticDiscountPreviewRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -95,7 +101,10 @@ DiscountsAPI.createAutomaticDiscountPreview() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAutomaticDiscountPreviewRequest** | **CreateAutomaticDiscountPreviewRequest** |  | 
 
 ### Return type
 
@@ -107,14 +116,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDiscountCode**
 ```swift
-    open class func createDiscountCode(completion: @escaping (_ data: DiscountCodeResponse?, _ error: Error?) -> Void)
+    open class func createDiscountCode(createDiscountCodeRequest: CreateDiscountCodeRequest, completion: @escaping (_ data: DiscountCodeResponse?, _ error: Error?) -> Void)
 ```
 
 Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
@@ -124,9 +133,10 @@ Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createDiscountCodeRequest = CreateDiscountCodeRequest(code: "code_example", kind: "kind_example", name: "name_example", rules: CreateDiscountCodeRequestRules(value: CreateDiscountCodeRequestRulesValue(percentBps: 123, amountCents: 123, maxDiscountCents: 123, rounding: "rounding_example"), bxgy: CreateDiscountCodeRequestRulesBxgy(buyQty: 123, getQty: 123, target: "target_example", getListingIds: ["getListingIds_example"], reward: "reward_example", rewardBps: 123, maxApplications: 123), spendTiers: [CreateDiscountCodeRequestRulesSpendTiers(minSubtotalCents: 123, offCents: 123)], fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet(qty: 123, priceCents: 123), requirements: CreateDiscountCodeRequestRulesRequirements(minSubtotalCents: 123, minItemCount: 123, firstOrderOnly: false, returningOnly: false, mustFollowStore: false, loyaltyTierMinId: "loyaltyTierMinId_example", verifiedTradeBuyer: false, channel: "channel_example"), appliesTo: CreateAutomaticDiscountRequestAppliesTo(mode: "mode_example", listingIds: ["listingIds_example"], categories: ["categories_example"], tags: ["tags_example"], brands: ["brands_example"], conditions: ["conditions_example"], collectionIds: ["collectionIds_example"], catalogIds: ["catalogIds_example"], priceMinCents: 123, priceMaxCents: 123), exclusions: CreateAutomaticDiscountRequestExclusions(saleItems: false, listingIds: ["listingIds_example"], tags: ["tags_example"]), limits: CreateDiscountCodeRequestRulesLimits(totalUses: 123, usesPerBuyer: 123, usesPerDay: 123, budgetCents: 123, onePerOrder: false, regions: CreateDiscountCodeRequestRulesLimitsRegions(allowCountries: ["allowCountries_example"], blockCountries: ["blockCountries_example"], allowStates: ["allowStates_example"], blockStates: ["blockStates_example"], allowPostalPrefixes: ["allowPostalPrefixes_example"], blockPostalPrefixes: ["blockPostalPrefixes_example"], caps: ["TODO"])), schedule: CreateDiscountCodeRequestRulesSchedule(startsAt: "startsAt_example", endsAt: "endsAt_example", windows: ["TODO"], timeZone: "timeZone_example", storeTimeZone: "storeTimeZone_example"), stacking: CreateAutomaticDiscountRequestStacking(withAutomatic: false, withLoyalty: false, withOtherCodes: false, priority: 123), delivery: "delivery_example", channels: [CreateDiscountCodeRequestRulesChannelsItem()], display: CreateDiscountCodeRequestRulesDisplay(badge: false, banner: false, bannerText: "bannerText_example", hidden: false))) // CreateDiscountCodeRequest | 
 
 // Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
-DiscountsAPI.createDiscountCode() { (response, error) in
+DiscountsAPI.createDiscountCode(createDiscountCodeRequest: createDiscountCodeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -139,7 +149,10 @@ DiscountsAPI.createDiscountCode() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDiscountCodeRequest** | **CreateDiscountCodeRequest** |  | 
 
 ### Return type
 
@@ -151,14 +164,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDiscountCodeGenerate**
 ```swift
-    open class func createDiscountCodeGenerate(id: String, completion: @escaping (_ data: CreateDiscountCodeGenerateResponse?, _ error: Error?) -> Void)
+    open class func createDiscountCodeGenerate(id: String, createDiscountCodeGenerateRequest: CreateDiscountCodeGenerateRequest, completion: @escaping (_ data: CreateDiscountCodeGenerateResponse?, _ error: Error?) -> Void)
 ```
 
 Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
@@ -169,9 +182,10 @@ Generate up to 5,000 unique single-use codes with this code’s rules (their use
 import Crossly
 
 let id = "id_example" // String | 
+let createDiscountCodeGenerateRequest = CreateDiscountCodeGenerateRequest(count: 123, _prefix: "_prefix_example", length: 123) // CreateDiscountCodeGenerateRequest | 
 
 // Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
-DiscountsAPI.createDiscountCodeGenerate(id: id) { (response, error) in
+DiscountsAPI.createDiscountCodeGenerate(id: id, createDiscountCodeGenerateRequest: createDiscountCodeGenerateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -188,6 +202,7 @@ DiscountsAPI.createDiscountCodeGenerate(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createDiscountCodeGenerateRequest** | **CreateDiscountCodeGenerateRequest** |  | 
 
 ### Return type
 
@@ -199,14 +214,62 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createDiscountCodePauseAll**
+```swift
+    open class func createDiscountCodePauseAll(createDiscountCodePauseAllRequest: CreateDiscountCodePauseAllRequest, completion: @escaping (_ data: CreateDiscountCodePauseAllResponse?, _ error: Error?) -> Void)
+```
+
+Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createDiscountCodePauseAllRequest = CreateDiscountCodePauseAllRequest(paused: false) // CreateDiscountCodePauseAllRequest | 
+
+// Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+DiscountsAPI.createDiscountCodePauseAll(createDiscountCodePauseAllRequest: createDiscountCodePauseAllRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDiscountCodePauseAllRequest** | **CreateDiscountCodePauseAllRequest** |  | 
+
+### Return type
+
+**CreateDiscountCodePauseAllResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDiscountCodeStatus**
 ```swift
-    open class func createDiscountCodeStatus(id: String, completion: @escaping (_ data: DiscountCodeResponse?, _ error: Error?) -> Void)
+    open class func createDiscountCodeStatus(id: String, createDiscountCodeStatusRequest: CreateDiscountCodeStatusRequest, completion: @escaping (_ data: DiscountCodeResponse?, _ error: Error?) -> Void)
 ```
 
 Pause, resume (active) or archive a discount code.
@@ -217,9 +280,10 @@ Pause, resume (active) or archive a discount code.
 import Crossly
 
 let id = "id_example" // String | 
+let createDiscountCodeStatusRequest = CreateDiscountCodeStatusRequest(status: "status_example") // CreateDiscountCodeStatusRequest | 
 
 // Pause, resume (active) or archive a discount code.
-DiscountsAPI.createDiscountCodeStatus(id: id) { (response, error) in
+DiscountsAPI.createDiscountCodeStatus(id: id, createDiscountCodeStatusRequest: createDiscountCodeStatusRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -236,6 +300,7 @@ DiscountsAPI.createDiscountCodeStatus(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createDiscountCodeStatusRequest** | **CreateDiscountCodeStatusRequest** |  | 
 
 ### Return type
 
@@ -247,7 +312,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -582,7 +647,7 @@ This endpoint does not need any parameter.
 
 # **listDiscountCodeRedemptions**
 ```swift
-    open class func listDiscountCodeRedemptions(id: String, completion: @escaping (_ data: ListDiscountCodeRedemptionsResponse?, _ error: Error?) -> Void)
+    open class func listDiscountCodeRedemptions(id: String, limit: Double? = nil, offset: Double? = nil, completion: @escaping (_ data: ListDiscountCodeRedemptionsResponse?, _ error: Error?) -> Void)
 ```
 
 A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
@@ -593,9 +658,11 @@ A code’s usage history: orders, masked buyers, region, channel and the amount 
 import Crossly
 
 let id = "id_example" // String | 
+let limit = 987 // Double |  (optional)
+let offset = 987 // Double |  (optional)
 
 // A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
-DiscountsAPI.listDiscountCodeRedemptions(id: id) { (response, error) in
+DiscountsAPI.listDiscountCodeRedemptions(id: id, limit: limit, offset: offset) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -612,6 +679,8 @@ DiscountsAPI.listDiscountCodeRedemptions(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **limit** | **Double** |  | [optional] 
+ **offset** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -630,7 +699,7 @@ Name | Type | Description  | Notes
 
 # **listDiscountCodes**
 ```swift
-    open class func listDiscountCodes(completion: @escaping (_ data: ListDiscountCodesResponse?, _ error: Error?) -> Void)
+    open class func listDiscountCodes(archived: Archived_listDiscountCodes? = nil, completion: @escaping (_ data: ListDiscountCodesResponse?, _ error: Error?) -> Void)
 ```
 
 Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
@@ -640,9 +709,10 @@ Your discount codes: kind, status (active, scheduled, paused, expired, exhausted
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let archived = "archived_example" // String |  (optional)
 
 // Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
-DiscountsAPI.listDiscountCodes() { (response, error) in
+DiscountsAPI.listDiscountCodes(archived: archived) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -655,7 +725,10 @@ DiscountsAPI.listDiscountCodes() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **String** |  | [optional] 
 
 ### Return type
 
@@ -718,7 +791,7 @@ This endpoint does not need any parameter.
 
 # **updateAutomaticDiscount**
 ```swift
-    open class func updateAutomaticDiscount(id: String, completion: @escaping (_ data: CreateAutomaticDiscountResponse?, _ error: Error?) -> Void)
+    open class func updateAutomaticDiscount(id: String, createAutomaticDiscountRequest: CreateAutomaticDiscountRequest, completion: @escaping (_ data: CreateAutomaticDiscountResponse?, _ error: Error?) -> Void)
 ```
 
 Replace an automatic discount.
@@ -729,9 +802,10 @@ Replace an automatic discount.
 import Crossly
 
 let id = "id_example" // String | 
+let createAutomaticDiscountRequest = CreateAutomaticDiscountRequest(name: "name_example", kind: "kind_example", tiers: [MinQtyPercentBps(minQty: 123, percentBps: 123)], appliesTo: CreateAutomaticDiscountRequestAppliesTo(mode: "mode_example", listingIds: ["listingIds_example"], categories: ["categories_example"], tags: ["tags_example"], brands: ["brands_example"], conditions: ["conditions_example"], collectionIds: ["collectionIds_example"], catalogIds: ["catalogIds_example"], priceMinCents: 123, priceMaxCents: 123), exclusions: CreateAutomaticDiscountRequestExclusions(saleItems: false, listingIds: ["listingIds_example"], tags: ["tags_example"]), channels: [CreateAutomaticDiscountRequestChannelsItem()], schedule: CreateAutomaticDiscountRequestSchedule(startsAt: "startsAt_example", endsAt: "endsAt_example", windows: [CreateAutomaticDiscountRequestScheduleWindows(startMinute: 123, endMinute: 123, days: [123])], timeZone: "timeZone_example", storeTimeZone: "storeTimeZone_example"), stacking: CreateAutomaticDiscountRequestStacking(withAutomatic: false, withLoyalty: false, withOtherCodes: false, priority: 123), active: false) // CreateAutomaticDiscountRequest | 
 
 // Replace an automatic discount.
-DiscountsAPI.updateAutomaticDiscount(id: id) { (response, error) in
+DiscountsAPI.updateAutomaticDiscount(id: id, createAutomaticDiscountRequest: createAutomaticDiscountRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -748,6 +822,7 @@ DiscountsAPI.updateAutomaticDiscount(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createAutomaticDiscountRequest** | **CreateAutomaticDiscountRequest** |  | 
 
 ### Return type
 
@@ -759,14 +834,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateDiscountCode**
 ```swift
-    open class func updateDiscountCode(id: String, completion: @escaping (_ data: DiscountCodeResponse?, _ error: Error?) -> Void)
+    open class func updateDiscountCode(id: String, updateDiscountCodeRequest: UpdateDiscountCodeRequest, completion: @escaping (_ data: DiscountCodeResponse?, _ error: Error?) -> Void)
 ```
 
 Update a discount code. The code itself can be renamed only until it is first used.
@@ -777,9 +852,10 @@ Update a discount code. The code itself can be renamed only until it is first us
 import Crossly
 
 let id = "id_example" // String | 
+let updateDiscountCodeRequest = UpdateDiscountCodeRequest(code: "code_example", name: "name_example", kind: "kind_example", rules: CreateDiscountCodeRequestRules(value: CreateDiscountCodeRequestRulesValue(percentBps: 123, amountCents: 123, maxDiscountCents: 123, rounding: "rounding_example"), bxgy: CreateDiscountCodeRequestRulesBxgy(buyQty: 123, getQty: 123, target: "target_example", getListingIds: ["getListingIds_example"], reward: "reward_example", rewardBps: 123, maxApplications: 123), spendTiers: [CreateDiscountCodeRequestRulesSpendTiers(minSubtotalCents: 123, offCents: 123)], fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet(qty: 123, priceCents: 123), requirements: CreateDiscountCodeRequestRulesRequirements(minSubtotalCents: 123, minItemCount: 123, firstOrderOnly: false, returningOnly: false, mustFollowStore: false, loyaltyTierMinId: "loyaltyTierMinId_example", verifiedTradeBuyer: false, channel: "channel_example"), appliesTo: CreateAutomaticDiscountRequestAppliesTo(mode: "mode_example", listingIds: ["listingIds_example"], categories: ["categories_example"], tags: ["tags_example"], brands: ["brands_example"], conditions: ["conditions_example"], collectionIds: ["collectionIds_example"], catalogIds: ["catalogIds_example"], priceMinCents: 123, priceMaxCents: 123), exclusions: CreateAutomaticDiscountRequestExclusions(saleItems: false, listingIds: ["listingIds_example"], tags: ["tags_example"]), limits: CreateDiscountCodeRequestRulesLimits(totalUses: 123, usesPerBuyer: 123, usesPerDay: 123, budgetCents: 123, onePerOrder: false, regions: CreateDiscountCodeRequestRulesLimitsRegions(allowCountries: ["allowCountries_example"], blockCountries: ["blockCountries_example"], allowStates: ["allowStates_example"], blockStates: ["blockStates_example"], allowPostalPrefixes: ["allowPostalPrefixes_example"], blockPostalPrefixes: ["blockPostalPrefixes_example"], caps: ["TODO"])), schedule: CreateDiscountCodeRequestRulesSchedule(startsAt: "startsAt_example", endsAt: "endsAt_example", windows: ["TODO"], timeZone: "timeZone_example", storeTimeZone: "storeTimeZone_example"), stacking: CreateAutomaticDiscountRequestStacking(withAutomatic: false, withLoyalty: false, withOtherCodes: false, priority: 123), delivery: "delivery_example", channels: [CreateDiscountCodeRequestRulesChannelsItem()], display: CreateDiscountCodeRequestRulesDisplay(badge: false, banner: false, bannerText: "bannerText_example", hidden: false))) // UpdateDiscountCodeRequest | 
 
 // Update a discount code. The code itself can be renamed only until it is first used.
-DiscountsAPI.updateDiscountCode(id: id) { (response, error) in
+DiscountsAPI.updateDiscountCode(id: id, updateDiscountCodeRequest: updateDiscountCodeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -796,6 +872,7 @@ DiscountsAPI.updateDiscountCode(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateDiscountCodeRequest** | **UpdateDiscountCodeRequest** |  | 
 
 ### Return type
 
@@ -807,7 +884,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

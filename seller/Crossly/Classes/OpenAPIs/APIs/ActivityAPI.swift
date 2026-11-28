@@ -113,7 +113,7 @@ open class ActivityAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDetectedEventEventConfirm(id: UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDetectedEventEventUndoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createDetectedEventEventConfirm(id: UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DetectedEventEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createDetectedEventEventConfirmWithRequestBuilder(id: id, createDetectedEventEventConfirmRequest: createDetectedEventEventConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -132,9 +132,9 @@ open class ActivityAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter createDetectedEventEventConfirmRequest: (body)  
-     - returns: RequestBuilder<CreateDetectedEventEventUndoResponse> 
+     - returns: RequestBuilder<DetectedEventEventResponse> 
      */
-    open class func createDetectedEventEventConfirmWithRequestBuilder(id: UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest) -> RequestBuilder<CreateDetectedEventEventUndoResponse> {
+    open class func createDetectedEventEventConfirmWithRequestBuilder(id: UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest) -> RequestBuilder<DetectedEventEventResponse> {
         var localVariablePath = "/v1/detected-events/events/{id}/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -150,7 +150,109 @@ open class ActivityAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateDetectedEventEventUndoResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DetectedEventEventResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
+     
+     - parameter id: (path)  
+     - parameter createDetectedEventEventDismissRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDetectedEventEventDismiss(id: UUID, createDetectedEventEventDismissRequest: CreateDetectedEventEventDismissRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DetectedEventEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDetectedEventEventDismissWithRequestBuilder(id: id, createDetectedEventEventDismissRequest: createDetectedEventEventDismissRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
+     - POST /v1/detected-events/events/{id}/dismiss
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createDetectedEventEventDismissRequest: (body)  
+     - returns: RequestBuilder<DetectedEventEventResponse> 
+     */
+    open class func createDetectedEventEventDismissWithRequestBuilder(id: UUID, createDetectedEventEventDismissRequest: CreateDetectedEventEventDismissRequest) -> RequestBuilder<DetectedEventEventResponse> {
+        var localVariablePath = "/v1/detected-events/events/{id}/dismiss"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDetectedEventEventDismissRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DetectedEventEventResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     \"Not this item\": drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+     
+     - parameter id: (path)  
+     - parameter createDetectedEventEventRejectRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDetectedEventEventReject(id: UUID, createDetectedEventEventRejectRequest: CreateDetectedEventEventRejectRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DetectedEventEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDetectedEventEventRejectWithRequestBuilder(id: id, createDetectedEventEventRejectRequest: createDetectedEventEventRejectRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     \"Not this item\": drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+     - POST /v1/detected-events/events/{id}/reject
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createDetectedEventEventRejectRequest: (body)  
+     - returns: RequestBuilder<DetectedEventEventResponse> 
+     */
+    open class func createDetectedEventEventRejectWithRequestBuilder(id: UUID, createDetectedEventEventRejectRequest: CreateDetectedEventEventRejectRequest) -> RequestBuilder<DetectedEventEventResponse> {
+        var localVariablePath = "/v1/detected-events/events/{id}/reject"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDetectedEventEventRejectRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DetectedEventEventResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -163,7 +265,7 @@ open class ActivityAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDetectedEventEventUndo(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDetectedEventEventUndoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createDetectedEventEventUndo(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DetectedEventEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createDetectedEventEventUndoWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -181,9 +283,9 @@ open class ActivityAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<CreateDetectedEventEventUndoResponse> 
+     - returns: RequestBuilder<DetectedEventEventResponse> 
      */
-    open class func createDetectedEventEventUndoWithRequestBuilder(id: UUID) -> RequestBuilder<CreateDetectedEventEventUndoResponse> {
+    open class func createDetectedEventEventUndoWithRequestBuilder(id: UUID) -> RequestBuilder<DetectedEventEventResponse> {
         var localVariablePath = "/v1/detected-events/events/{id}/undo"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -199,7 +301,7 @@ open class ActivityAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateDetectedEventEventUndoResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DetectedEventEventResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -246,6 +348,57 @@ open class ActivityAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateDetectedEventRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Copy one rule (a stored id, or default.<key> for the store's effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+     
+     - parameter ref: (path) A rule id, or default.&lt;key&gt; (default:&lt;key&gt; works). 
+     - parameter createDetectedEventRuleCopyRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDetectedEventRuleCopy(ref: String, createDetectedEventRuleCopyRequest: CreateDetectedEventRuleCopyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDetectedEventRuleCopyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDetectedEventRuleCopyWithRequestBuilder(ref: ref, createDetectedEventRuleCopyRequest: createDetectedEventRuleCopyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Copy one rule (a stored id, or default.<key> for the store's effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+     - POST /v1/detected-events/rules/{ref}/copy
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter ref: (path) A rule id, or default.&lt;key&gt; (default:&lt;key&gt; works). 
+     - parameter createDetectedEventRuleCopyRequest: (body)  
+     - returns: RequestBuilder<CreateDetectedEventRuleCopyResponse> 
+     */
+    open class func createDetectedEventRuleCopyWithRequestBuilder(ref: String, createDetectedEventRuleCopyRequest: CreateDetectedEventRuleCopyRequest) -> RequestBuilder<CreateDetectedEventRuleCopyResponse> {
+        var localVariablePath = "/v1/detected-events/rules/{ref}/copy"
+        let refPreEscape = "\(APIHelper.mapValueToPathItem(ref))"
+        let refPostEscape = refPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{ref}", with: refPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDetectedEventRuleCopyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateDetectedEventRuleCopyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -481,6 +634,52 @@ open class ActivityAPI {
     }
 
     /**
+     What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+     
+     - parameter updateDetectedEventStartingPointRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDetectedEventStartingPointPreview(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDetectedEventStartingPointPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDetectedEventStartingPointPreviewWithRequestBuilder(updateDetectedEventStartingPointRequest: updateDetectedEventStartingPointRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+     - POST /v1/detected-events/starting-point/preview
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateDetectedEventStartingPointRequest: (body)  
+     - returns: RequestBuilder<CreateDetectedEventStartingPointPreviewResponse> 
+     */
+    open class func createDetectedEventStartingPointPreviewWithRequestBuilder(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) -> RequestBuilder<CreateDetectedEventStartingPointPreviewResponse> {
+        let localVariablePath = "/v1/detected-events/starting-point/preview"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateDetectedEventStartingPointRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateDetectedEventStartingPointPreviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
      
      - parameter id: (path)  
@@ -581,12 +780,62 @@ open class ActivityAPI {
     }
 
     /**
+     Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createEmailEventReprocess(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetEmailEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createEmailEventReprocessWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+     - POST /v1/email-events/{id}/reprocess
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetEmailEventResponse> 
+     */
+    open class func createEmailEventReprocessWithRequestBuilder(id: UUID) -> RequestBuilder<GetEmailEventResponse> {
+        var localVariablePath = "/v1/email-events/{id}/reprocess"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetEmailEventResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func createEventPolicyDecisionConfirm(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateEventPolicyDecisionConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createEventPolicyDecisionConfirmWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
@@ -608,6 +857,7 @@ open class ActivityAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<CreateEventPolicyDecisionConfirmResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func createEventPolicyDecisionConfirmWithRequestBuilder(id: UUID) -> RequestBuilder<CreateEventPolicyDecisionConfirmResponse> {
         var localVariablePath = "/v1/event-policies/decisions/{id}/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
@@ -685,6 +935,7 @@ open class ActivityAPI {
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func deleteEventPolicyRule(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteStoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteEventPolicyRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
@@ -706,6 +957,7 @@ open class ActivityAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<DeleteStoryResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func deleteEventPolicyRuleWithRequestBuilder(id: UUID) -> RequestBuilder<DeleteStoryResponse> {
         var localVariablePath = "/v1/event-policies/rules/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
@@ -968,6 +1220,241 @@ open class ActivityAPI {
     }
 
     /**
+     What Crossly does today in each situation for the store, computed from the store's real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getDetectedEventOverview(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDetectedEventOverviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDetectedEventOverviewWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What Crossly does today in each situation for the store, computed from the store's real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+     - GET /v1/detected-events/overview
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDetectedEventOverviewResponse> 
+     */
+    open class func getDetectedEventOverviewWithRequestBuilder() -> RequestBuilder<GetDetectedEventOverviewResponse> {
+        let localVariablePath = "/v1/detected-events/overview"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDetectedEventOverviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One detection rule by its ref: a stored rule's id, or default.<key> for a situation (the store's effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+     
+     - parameter ref: (path) A stored rule id (uuid), or default.&lt;key&gt; for a situation default (default:&lt;key&gt; also works). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getDetectedEventRule(ref: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDetectedEventRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDetectedEventRuleWithRequestBuilder(ref: ref).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One detection rule by its ref: a stored rule's id, or default.<key> for a situation (the store's effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+     - GET /v1/detected-events/rules/{ref}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter ref: (path) A stored rule id (uuid), or default.&lt;key&gt; for a situation default (default:&lt;key&gt; also works). 
+     - returns: RequestBuilder<GetDetectedEventRuleResponse> 
+     */
+    open class func getDetectedEventRuleWithRequestBuilder(ref: String) -> RequestBuilder<GetDetectedEventRuleResponse> {
+        var localVariablePath = "/v1/detected-events/rules/{ref}"
+        let refPreEscape = "\(APIHelper.mapValueToPathItem(ref))"
+        let refPostEscape = refPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{ref}", with: refPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDetectedEventRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getDetectedEventStartingPoint(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDetectedEventStartingPointResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDetectedEventStartingPointWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+     - GET /v1/detected-events/starting-point
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDetectedEventStartingPointResponse> 
+     */
+    open class func getDetectedEventStartingPointWithRequestBuilder() -> RequestBuilder<GetDetectedEventStartingPointResponse> {
+        let localVariablePath = "/v1/detected-events/starting-point"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDetectedEventStartingPointResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getEmailEvent(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetEmailEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getEmailEventWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+     - GET /v1/email-events/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetEmailEventResponse> 
+     */
+    open class func getEmailEventWithRequestBuilder(id: UUID) -> RequestBuilder<GetEmailEventResponse> {
+        var localVariablePath = "/v1/email-events/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetEmailEventResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A marketplace email's sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getEmailEventPreview(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetEmailEventPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getEmailEventPreviewWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A marketplace email's sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+     - GET /v1/email-events/{id}/preview
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetEmailEventPreviewResponse> 
+     */
+    open class func getEmailEventPreviewWithRequestBuilder(id: UUID) -> RequestBuilder<GetEmailEventPreviewResponse> {
+        var localVariablePath = "/v1/email-events/{id}/preview"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetEmailEventPreviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app > platform > global > default). Pass platform (or appId) to see the matrix as that platform's (or app's) items see it. Also returns the rules, platforms and connected apps.
      
      - parameter platform: (query)  (optional)
@@ -975,6 +1462,7 @@ open class ActivityAPI {
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func getEventPolicy(platform: String? = nil, appId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetEventPolicyResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return getEventPolicyWithRequestBuilder(platform: platform, appId: appId).execute(apiResponseQueue) { result in
@@ -997,6 +1485,7 @@ open class ActivityAPI {
      - parameter appId: (query)  (optional)
      - returns: RequestBuilder<GetEventPolicyResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func getEventPolicyWithRequestBuilder(platform: String? = nil, appId: UUID? = nil) -> RequestBuilder<GetEventPolicyResponse> {
         let localVariablePath = "/v1/event-policies"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
@@ -1301,12 +1790,18 @@ open class ActivityAPI {
     }
 
     /**
-     Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+     Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses=asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
      
      - parameter kinds: (query)  (optional)
      - parameter platforms: (query)  (optional)
      - parameter accounts: (query) Comma-separated platform account ids (scope.account). (optional)
-     - parameter statuses: (query) Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
+     - parameter statuses: (query) Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed (optional)
+     - parameter channels: (query) Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual (optional)
+     - parameter itemId: (query) Only events about this inventory item. (optional)
+     - parameter listingId: (query) Only events about this platform listing. (optional)
+     - parameter orderId: (query) Only events about this order. (optional)
+     - parameter ruleId: (query) Only events this rule decided (a rule id, or default:&lt;key&gt;). (optional)
+     - parameter ownership: (query) Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked). (optional)
      - parameter since: (query)  (optional)
      - parameter cursor: (query)  (optional)
      - parameter limit: (query)  (optional)
@@ -1314,8 +1809,8 @@ open class ActivityAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listDetectedEventEvents(kinds: String? = nil, platforms: String? = nil, accounts: String? = nil, statuses: String? = nil, since: Date? = nil, cursor: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDetectedEventEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listDetectedEventEventsWithRequestBuilder(kinds: kinds, platforms: platforms, accounts: accounts, statuses: statuses, since: since, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
+    open class func listDetectedEventEvents(kinds: String? = nil, platforms: String? = nil, accounts: String? = nil, statuses: String? = nil, channels: String? = nil, itemId: UUID? = nil, listingId: UUID? = nil, orderId: UUID? = nil, ruleId: String? = nil, ownership: String? = nil, since: Date? = nil, cursor: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDetectedEventEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDetectedEventEventsWithRequestBuilder(kinds: kinds, platforms: platforms, accounts: accounts, statuses: statuses, channels: channels, itemId: itemId, listingId: listingId, orderId: orderId, ruleId: ruleId, ownership: ownership, since: since, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1326,7 +1821,7 @@ open class ActivityAPI {
     }
 
     /**
-     Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+     Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses=asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
      - GET /v1/detected-events/events
      - BASIC:
        - type: http
@@ -1334,13 +1829,19 @@ open class ActivityAPI {
      - parameter kinds: (query)  (optional)
      - parameter platforms: (query)  (optional)
      - parameter accounts: (query) Comma-separated platform account ids (scope.account). (optional)
-     - parameter statuses: (query) Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
+     - parameter statuses: (query) Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed (optional)
+     - parameter channels: (query) Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual (optional)
+     - parameter itemId: (query) Only events about this inventory item. (optional)
+     - parameter listingId: (query) Only events about this platform listing. (optional)
+     - parameter orderId: (query) Only events about this order. (optional)
+     - parameter ruleId: (query) Only events this rule decided (a rule id, or default:&lt;key&gt;). (optional)
+     - parameter ownership: (query) Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked). (optional)
      - parameter since: (query)  (optional)
      - parameter cursor: (query)  (optional)
      - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListDetectedEventEventsResponse> 
      */
-    open class func listDetectedEventEventsWithRequestBuilder(kinds: String? = nil, platforms: String? = nil, accounts: String? = nil, statuses: String? = nil, since: Date? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<ListDetectedEventEventsResponse> {
+    open class func listDetectedEventEventsWithRequestBuilder(kinds: String? = nil, platforms: String? = nil, accounts: String? = nil, statuses: String? = nil, channels: String? = nil, itemId: UUID? = nil, listingId: UUID? = nil, orderId: UUID? = nil, ruleId: String? = nil, ownership: String? = nil, since: Date? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<ListDetectedEventEventsResponse> {
         let localVariablePath = "/v1/detected-events/events"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1351,6 +1852,12 @@ open class ActivityAPI {
             "platforms": platforms?.encodeToJSON(),
             "accounts": accounts?.encodeToJSON(),
             "statuses": statuses?.encodeToJSON(),
+            "channels": channels?.encodeToJSON(),
+            "itemId": itemId?.encodeToJSON(),
+            "listingId": listingId?.encodeToJSON(),
+            "orderId": orderId?.encodeToJSON(),
+            "ruleId": ruleId?.encodeToJSON(),
+            "ownership": ownership?.encodeToJSON(),
             "since": since?.encodeToJSON(),
             "cursor": cursor?.encodeToJSON(),
             "limit": limit?.encodeToJSON(),
@@ -1407,6 +1914,50 @@ open class ActivityAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListDetectedEventRulesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.<key>) and the choice cards offered for it. To pick a card, PUT its body to the rule default:<key>. The same catalog for every seller; GET overview says what each does today.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listDetectedEventSituations(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDetectedEventSituationsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDetectedEventSituationsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.<key>) and the choice cards offered for it. To pick a card, PUT its body to the rule default:<key>. The same catalog for every seller; GET overview says what each does today.
+     - GET /v1/detected-events/situations
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListDetectedEventSituationsResponse> 
+     */
+    open class func listDetectedEventSituationsWithRequestBuilder() -> RequestBuilder<ListDetectedEventSituationsResponse> {
+        let localVariablePath = "/v1/detected-events/situations"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListDetectedEventSituationsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1517,6 +2068,7 @@ open class ActivityAPI {
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func listEventPolicyDecisions(cursor: String? = nil, limit: Int? = nil, event: Event_listEventPolicyDecisions? = nil, ownership: Ownership_listEventPolicyDecisions? = nil, platform: String? = nil, outcome: Outcome_listEventPolicyDecisions? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListEventPolicyDecisionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return listEventPolicyDecisionsWithRequestBuilder(cursor: cursor, limit: limit, event: event, ownership: ownership, platform: platform, outcome: outcome).execute(apiResponseQueue) { result in
@@ -1543,6 +2095,7 @@ open class ActivityAPI {
      - parameter outcome: (query)  (optional)
      - returns: RequestBuilder<ListEventPolicyDecisionsResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func listEventPolicyDecisionsWithRequestBuilder(cursor: String? = nil, limit: Int? = nil, event: Event_listEventPolicyDecisions? = nil, ownership: Ownership_listEventPolicyDecisions? = nil, platform: String? = nil, outcome: Outcome_listEventPolicyDecisions? = nil) -> RequestBuilder<ListEventPolicyDecisionsResponse> {
         let localVariablePath = "/v1/event-policies/decisions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
@@ -1621,12 +2174,59 @@ open class ActivityAPI {
     }
 
     /**
+     Apply a starting point to the store: rewrites the store's untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+     
+     - parameter updateDetectedEventStartingPointRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateDetectedEventStartingPoint(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDetectedEventStartingPointResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateDetectedEventStartingPointWithRequestBuilder(updateDetectedEventStartingPointRequest: updateDetectedEventStartingPointRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Apply a starting point to the store: rewrites the store's untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+     - PUT /v1/detected-events/starting-point
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateDetectedEventStartingPointRequest: (body)  
+     - returns: RequestBuilder<GetDetectedEventStartingPointResponse> 
+     */
+    open class func updateDetectedEventStartingPointWithRequestBuilder(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) -> RequestBuilder<GetDetectedEventStartingPointResponse> {
+        let localVariablePath = "/v1/detected-events/starting-point"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateDetectedEventStartingPointRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDetectedEventStartingPointResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue = platform id) or app (scopeValue = OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.
      
      - parameter updateEventPolicyRuleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
     open class func updateEventPolicyRule(updateEventPolicyRuleRequest: UpdateEventPolicyRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateEventPolicyRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return updateEventPolicyRuleWithRequestBuilder(updateEventPolicyRuleRequest: updateEventPolicyRuleRequest).execute(apiResponseQueue) { result in
@@ -1648,6 +2248,7 @@ open class ActivityAPI {
      - parameter updateEventPolicyRuleRequest: (body)  
      - returns: RequestBuilder<UpdateEventPolicyRuleResponse> 
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     open class func updateEventPolicyRuleWithRequestBuilder(updateEventPolicyRuleRequest: UpdateEventPolicyRuleRequest) -> RequestBuilder<UpdateEventPolicyRuleResponse> {
         let localVariablePath = "/v1/event-policies/rules"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath

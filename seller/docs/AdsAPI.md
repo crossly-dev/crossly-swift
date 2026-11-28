@@ -45,7 +45,7 @@ Method | HTTP request | Description
 
 # **createAdOffsiteCampaign**
 ```swift
-    open class func createAdOffsiteCampaign(completion: @escaping (_ data: CreateAdOffsiteCampaignResponse?, _ error: Error?) -> Void)
+    open class func createAdOffsiteCampaign(createAdOffsiteCampaignRequest: CreateAdOffsiteCampaignRequest, completion: @escaping (_ data: CreateAdOffsiteCampaignResponse?, _ error: Error?) -> Void)
 ```
 
 Launch an offsite campaign for an item.
@@ -57,9 +57,10 @@ Creative is built from the structured fields you pass — title, condition as yo
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createAdOffsiteCampaignRequest = CreateAdOffsiteCampaignRequest(network: "network_example", category: "category_example", title: "title_example", priceCents: 123, landingUrl: "landingUrl_example", dailyBudgetCents: 123, listingId: "listingId_example", condition: "condition_example", imageUrl: "imageUrl_example") // CreateAdOffsiteCampaignRequest | 
 
 // Launch an offsite campaign for an item.
-AdsAPI.createAdOffsiteCampaign() { (response, error) in
+AdsAPI.createAdOffsiteCampaign(createAdOffsiteCampaignRequest: createAdOffsiteCampaignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -72,7 +73,10 @@ AdsAPI.createAdOffsiteCampaign() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAdOffsiteCampaignRequest** | **CreateAdOffsiteCampaignRequest** |  | 
 
 ### Return type
 
@@ -84,7 +88,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -137,7 +141,7 @@ This endpoint does not need any parameter.
 
 # **createListingAdBulkAdd**
 ```swift
-    open class func createListingAdBulkAdd(completion: @escaping (_ data: CreateListingAdBulkAddResponse?, _ error: Error?) -> Void)
+    open class func createListingAdBulkAdd(createListingAdBulkAddRequest: CreateListingAdBulkAddRequest, completion: @escaping (_ data: CreateListingAdBulkAddResponse?, _ error: Error?) -> Void)
 ```
 
 Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
@@ -147,9 +151,10 @@ Add listings to a campaign by master listing id: each listing's live row on `pla
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingAdBulkAddRequest = CreateListingAdBulkAddRequest(platform: "platform_example", campaignId: "campaignId_example", listingIds: ["listingIds_example"], ratePct: 123, bidCents: 123) // CreateListingAdBulkAddRequest | 
 
 // Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
-AdsAPI.createListingAdBulkAdd() { (response, error) in
+AdsAPI.createListingAdBulkAdd(createListingAdBulkAddRequest: createListingAdBulkAddRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -162,7 +167,10 @@ AdsAPI.createListingAdBulkAdd() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingAdBulkAddRequest** | **CreateListingAdBulkAddRequest** |  | 
 
 ### Return type
 
@@ -174,14 +182,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdCampaign**
 ```swift
-    open class func createListingAdCampaign(platform: String, completion: @escaping (_ data: CreateListingAdCampaignResponse?, _ error: Error?) -> Void)
+    open class func createListingAdCampaign(platform: String, createListingAdCampaignRequest: CreateListingAdCampaignRequest, completion: @escaping (_ data: CreateListingAdCampaignResponse?, _ error: Error?) -> Void)
 ```
 
 Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
@@ -192,9 +200,10 @@ Create a campaign on the marketplace: program (promoted_listing_rate = eBay Gene
 import Crossly
 
 let platform = "platform_example" // String | 
+let createListingAdCampaignRequest = CreateListingAdCampaignRequest(program: "program_example", name: "name_example", ratePct: 123, dailyBudgetCents: 123, startsAt: "startsAt_example", endsAt: "endsAt_example", fields: "TODO") // CreateListingAdCampaignRequest | 
 
 // Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
-AdsAPI.createListingAdCampaign(platform: platform) { (response, error) in
+AdsAPI.createListingAdCampaign(platform: platform, createListingAdCampaignRequest: createListingAdCampaignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -211,6 +220,7 @@ AdsAPI.createListingAdCampaign(platform: platform) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
+ **createListingAdCampaignRequest** | **CreateListingAdCampaignRequest** |  | 
 
 ### Return type
 
@@ -222,14 +232,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdCampaignListing**
 ```swift
-    open class func createListingAdCampaignListing(platform: String, campaignId: String, completion: @escaping (_ data: CreateListingAdCampaignListingResponse?, _ error: Error?) -> Void)
+    open class func createListingAdCampaignListing(platform: String, campaignId: String, createListingAdCampaignListingRequest: CreateListingAdCampaignListingRequest, completion: @escaping (_ data: CreateListingAdCampaignListingResponse?, _ error: Error?) -> Void)
 ```
 
 Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
@@ -241,9 +251,10 @@ import Crossly
 
 let platform = "platform_example" // String | 
 let campaignId = "campaignId_example" // String | 
+let createListingAdCampaignListingRequest = CreateListingAdCampaignListingRequest(platformListingIds: ["platformListingIds_example"], ratePct: 123) // CreateListingAdCampaignListingRequest | 
 
 // Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
-AdsAPI.createListingAdCampaignListing(platform: platform, campaignId: campaignId) { (response, error) in
+AdsAPI.createListingAdCampaignListing(platform: platform, campaignId: campaignId, createListingAdCampaignListingRequest: createListingAdCampaignListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -261,6 +272,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
  **campaignId** | **String** |  | 
+ **createListingAdCampaignListingRequest** | **CreateListingAdCampaignListingRequest** |  | 
 
 ### Return type
 
@@ -272,14 +284,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdCampaignListingRemove**
 ```swift
-    open class func createListingAdCampaignListingRemove(platform: String, campaignId: String, completion: @escaping (_ data: CreateListingAdCampaignListingResponse?, _ error: Error?) -> Void)
+    open class func createListingAdCampaignListingRemove(platform: String, campaignId: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest, completion: @escaping (_ data: CreateListingAdCampaignListingResponse?, _ error: Error?) -> Void)
 ```
 
 Stop promoting listings in a marketplace campaign. One result per listing.
@@ -291,9 +303,10 @@ import Crossly
 
 let platform = "platform_example" // String | 
 let campaignId = "campaignId_example" // String | 
+let updateLiveStreamLineupRequest = UpdateLiveStreamLineupRequest(platformListingIds: ["platformListingIds_example"]) // UpdateLiveStreamLineupRequest | 
 
 // Stop promoting listings in a marketplace campaign. One result per listing.
-AdsAPI.createListingAdCampaignListingRemove(platform: platform, campaignId: campaignId) { (response, error) in
+AdsAPI.createListingAdCampaignListingRemove(platform: platform, campaignId: campaignId, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -311,6 +324,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
  **campaignId** | **String** |  | 
+ **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | 
 
 ### Return type
 
@@ -322,14 +336,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSponsoredAdBillingTopupLink**
 ```swift
-    open class func createSponsoredAdBillingTopupLink(completion: @escaping (_ data: CreateSponsoredAdBillingTopupLinkResponse?, _ error: Error?) -> Void)
+    open class func createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest: CreateSponsoredAdBillingTopupLinkRequest, completion: @escaping (_ data: CreateSponsoredAdBillingTopupLinkResponse?, _ error: Error?) -> Void)
 ```
 
 A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
@@ -339,9 +353,10 @@ A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance wh
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSponsoredAdBillingTopupLinkRequest = CreateSponsoredAdBillingTopupLinkRequest(amountCents: 123, returnUrl: "returnUrl_example") // CreateSponsoredAdBillingTopupLinkRequest | 
 
 // A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
-AdsAPI.createSponsoredAdBillingTopupLink() { (response, error) in
+AdsAPI.createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest: createSponsoredAdBillingTopupLinkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -354,7 +369,10 @@ AdsAPI.createSponsoredAdBillingTopupLink() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdBillingTopupLinkRequest** | **CreateSponsoredAdBillingTopupLinkRequest** |  | 
 
 ### Return type
 
@@ -366,14 +384,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSponsoredAdBoostRemove**
 ```swift
-    open class func createSponsoredAdBoostRemove(completion: @escaping (_ data: CreateSponsoredAdBoostRemoveResponse?, _ error: Error?) -> Void)
+    open class func createSponsoredAdBoostRemove(updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest, completion: @escaping (_ data: CreateSponsoredAdBoostRemoveResponse?, _ error: Error?) -> Void)
 ```
 
 Stop boosting listings in bulk.
@@ -383,9 +401,10 @@ Stop boosting listings in bulk.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateLiveStreamLineupRequest = UpdateLiveStreamLineupRequest(platformListingIds: ["platformListingIds_example"]) // UpdateLiveStreamLineupRequest | 
 
 // Stop boosting listings in bulk.
-AdsAPI.createSponsoredAdBoostRemove() { (response, error) in
+AdsAPI.createSponsoredAdBoostRemove(updateLiveStreamLineupRequest: updateLiveStreamLineupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -398,7 +417,10 @@ AdsAPI.createSponsoredAdBoostRemove() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | 
 
 ### Return type
 
@@ -410,7 +432,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -603,7 +625,7 @@ This endpoint does not need any parameter.
 
 # **getAdOffsiteEligibility**
 ```swift
-    open class func getAdOffsiteEligibility(completion: @escaping (_ data: GetAdOffsiteEligibilityResponse?, _ error: Error?) -> Void)
+    open class func getAdOffsiteEligibility(network: Network_getAdOffsiteEligibility, category: String, completion: @escaping (_ data: GetAdOffsiteEligibilityResponse?, _ error: Error?) -> Void)
 ```
 
 Whether an item can run offsite, and why not.
@@ -615,9 +637,11 @@ Reasons: `not_opted_in`, `auto_paused`, `network_not_allowed`, `category_not_all
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let network = "network_example" // String | 
+let category = "category_example" // String | 
 
 // Whether an item can run offsite, and why not.
-AdsAPI.getAdOffsiteEligibility() { (response, error) in
+AdsAPI.getAdOffsiteEligibility(network: network, category: category) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -630,7 +654,11 @@ AdsAPI.getAdOffsiteEligibility() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **network** | **String** |  | 
+ **category** | **String** |  | 
 
 ### Return type
 
@@ -743,7 +771,7 @@ Name | Type | Description  | Notes
 
 # **getSponsoredAdBilling**
 ```swift
-    open class func getSponsoredAdBilling(completion: @escaping (_ data: GetSponsoredAdBillingResponse?, _ error: Error?) -> Void)
+    open class func getSponsoredAdBilling(refresh: Refresh_getSponsoredAdBilling? = nil, completion: @escaping (_ data: GetSponsoredAdBillingResponse?, _ error: Error?) -> Void)
 ```
 
 What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
@@ -753,9 +781,10 @@ What pays for your ads: headroom across the billing rails (ad balance and/or CBX
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let refresh = "refresh_example" // String |  (optional)
 
 // What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
-AdsAPI.getSponsoredAdBilling() { (response, error) in
+AdsAPI.getSponsoredAdBilling(refresh: refresh) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -768,7 +797,10 @@ AdsAPI.getSponsoredAdBilling() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **String** |  | [optional] 
 
 ### Return type
 
@@ -931,7 +963,7 @@ Name | Type | Description  | Notes
 
 # **getSponsoredAdCampaign**
 ```swift
-    open class func getSponsoredAdCampaign(id: String, completion: @escaping (_ data: SponsoredAdCampaignResponse?, _ error: Error?) -> Void)
+    open class func getSponsoredAdCampaign(id: String, from: String? = nil, to: String? = nil, completion: @escaping (_ data: SponsoredAdCampaignResponse?, _ error: Error?) -> Void)
 ```
 
 One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
@@ -942,9 +974,11 @@ One campaign: settings, its listings (bid, suggested bid, live, per-listing stat
 import Crossly
 
 let id = "id_example" // String | 
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
 
 // One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
-AdsAPI.getSponsoredAdCampaign(id: id) { (response, error) in
+AdsAPI.getSponsoredAdCampaign(id: id, from: from, to: to) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -961,6 +995,8 @@ AdsAPI.getSponsoredAdCampaign(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
 
 ### Return type
 
@@ -979,7 +1015,7 @@ Name | Type | Description  | Notes
 
 # **getSponsoredAdFund**
 ```swift
-    open class func getSponsoredAdFund(completion: @escaping (_ data: GetSponsoredAdFundResponse?, _ error: Error?) -> Void)
+    open class func getSponsoredAdFund(refresh: Refresh_getSponsoredAdFund? = nil, completion: @escaping (_ data: GetSponsoredAdFundResponse?, _ error: Error?) -> Void)
 ```
 
 What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
@@ -989,9 +1025,10 @@ What can pay for clicks now: the billing rails in effect (ad balance and/or CBX)
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let refresh = "refresh_example" // String |  (optional)
 
 // What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
-AdsAPI.getSponsoredAdFund() { (response, error) in
+AdsAPI.getSponsoredAdFund(refresh: refresh) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1004,7 +1041,10 @@ AdsAPI.getSponsoredAdFund() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1023,7 +1063,7 @@ This endpoint does not need any parameter.
 
 # **getSponsoredAdReport**
 ```swift
-    open class func getSponsoredAdReport(completion: @escaping (_ data: GetSponsoredAdReportResponse?, _ error: Error?) -> Void)
+    open class func getSponsoredAdReport(from: String? = nil, to: String? = nil, completion: @escaping (_ data: GetSponsoredAdReportResponse?, _ error: Error?) -> Void)
 ```
 
 Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
@@ -1033,9 +1073,11 @@ Sponsored report for a range: totals (spend, impressions, clicks, CTR, average C
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
 
 // Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
-AdsAPI.getSponsoredAdReport() { (response, error) in
+AdsAPI.getSponsoredAdReport(from: from, to: to) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1048,7 +1090,11 @@ AdsAPI.getSponsoredAdReport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1111,7 +1157,7 @@ This endpoint does not need any parameter.
 
 # **listListingAdCampaigns**
 ```swift
-    open class func listListingAdCampaigns(platform: String, completion: @escaping (_ data: ListListingAdCampaignsResponse?, _ error: Error?) -> Void)
+    open class func listListingAdCampaigns(platform: String, refresh: Refresh_listListingAdCampaigns? = nil, completion: @escaping (_ data: ListListingAdCampaignsResponse?, _ error: Error?) -> Void)
 ```
 
 Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
@@ -1122,9 +1168,10 @@ Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks
 import Crossly
 
 let platform = "platform_example" // String | 
+let refresh = "refresh_example" // String |  (optional)
 
 // Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
-AdsAPI.listListingAdCampaigns(platform: platform) { (response, error) in
+AdsAPI.listListingAdCampaigns(platform: platform, refresh: refresh) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1141,6 +1188,7 @@ AdsAPI.listListingAdCampaigns(platform: platform) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
+ **refresh** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1203,7 +1251,7 @@ This endpoint does not need any parameter.
 
 # **listSponsoredAdBillingHistory**
 ```swift
-    open class func listSponsoredAdBillingHistory(completion: @escaping (_ data: ListSponsoredAdBillingHistoryResponse?, _ error: Error?) -> Void)
+    open class func listSponsoredAdBillingHistory(kind: Kind_listSponsoredAdBillingHistory? = nil, before: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListSponsoredAdBillingHistoryResponse?, _ error: Error?) -> Void)
 ```
 
 Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
@@ -1213,9 +1261,12 @@ Billing history newest first: top-ups (status, receipt number), click charges (h
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let kind = "kind_example" // String |  (optional)
+let before = "before_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
-AdsAPI.listSponsoredAdBillingHistory() { (response, error) in
+AdsAPI.listSponsoredAdBillingHistory(kind: kind, before: before, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1228,7 +1279,12 @@ AdsAPI.listSponsoredAdBillingHistory() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | [optional] 
+ **before** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1335,7 +1391,7 @@ This endpoint does not need any parameter.
 
 # **listSponsoredAdCampaigns**
 ```swift
-    open class func listSponsoredAdCampaigns(completion: @escaping (_ data: ListSponsoredAdCampaignsResponse?, _ error: Error?) -> Void)
+    open class func listSponsoredAdCampaigns(from: String? = nil, to: String? = nil, completion: @escaping (_ data: ListSponsoredAdCampaignsResponse?, _ error: Error?) -> Void)
 ```
 
 Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
@@ -1345,9 +1401,11 @@ Your Sponsored Listings campaigns with status, pacing (spent today, daily cap re
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
 
 // Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
-AdsAPI.listSponsoredAdCampaigns() { (response, error) in
+AdsAPI.listSponsoredAdCampaigns(from: from, to: to) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1360,7 +1418,11 @@ AdsAPI.listSponsoredAdCampaigns() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1379,7 +1441,7 @@ This endpoint does not need any parameter.
 
 # **listSponsoredAdListings**
 ```swift
-    open class func listSponsoredAdListings(completion: @escaping (_ data: ListSponsoredAdListingsResponse?, _ error: Error?) -> Void)
+    open class func listSponsoredAdListings(from: String? = nil, to: String? = nil, completion: @escaping (_ data: ListSponsoredAdListingsResponse?, _ error: Error?) -> Void)
 ```
 
 Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
@@ -1389,9 +1451,11 @@ Per-listing ad performance across campaigns for a range, plus suggestions: live 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
 
 // Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
-AdsAPI.listSponsoredAdListings() { (response, error) in
+AdsAPI.listSponsoredAdListings(from: from, to: to) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1404,7 +1468,11 @@ AdsAPI.listSponsoredAdListings() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1423,7 +1491,7 @@ This endpoint does not need any parameter.
 
 # **updateAdOffsite**
 ```swift
-    open class func updateAdOffsite(completion: @escaping (_ data: UpdateAdOffsiteResponse?, _ error: Error?) -> Void)
+    open class func updateAdOffsite(updateAdOffsiteRequest: UpdateAdOffsiteRequest, completion: @escaping (_ data: UpdateAdOffsiteResponse?, _ error: Error?) -> Void)
 ```
 
 Turn offsite ads on or off. Yours alone to set.
@@ -1435,9 +1503,10 @@ The toggle. Nothing else in the system sets `enabled` — no onboarding default,
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateAdOffsiteRequest = UpdateAdOffsiteRequest(enabled: false, maxOffsiteShareBps: 123, minReturnBps: 123, returnWindowDays: 123, allowedNetworks: ["allowedNetworks_example"]) // UpdateAdOffsiteRequest | 
 
 // Turn offsite ads on or off. Yours alone to set.
-AdsAPI.updateAdOffsite() { (response, error) in
+AdsAPI.updateAdOffsite(updateAdOffsiteRequest: updateAdOffsiteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1450,7 +1519,10 @@ AdsAPI.updateAdOffsite() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAdOffsiteRequest** | **UpdateAdOffsiteRequest** |  | 
 
 ### Return type
 
@@ -1462,14 +1534,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateListingAdCampaign**
 ```swift
-    open class func updateListingAdCampaign(platform: String, campaignId: String, completion: @escaping (_ data: CreateListingAdCampaignResponse?, _ error: Error?) -> Void)
+    open class func updateListingAdCampaign(platform: String, campaignId: String, updateListingAdCampaignRequest: UpdateListingAdCampaignRequest, completion: @escaping (_ data: CreateListingAdCampaignResponse?, _ error: Error?) -> Void)
 ```
 
 Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
@@ -1481,9 +1553,10 @@ import Crossly
 
 let platform = "platform_example" // String | 
 let campaignId = "campaignId_example" // String | 
+let updateListingAdCampaignRequest = UpdateListingAdCampaignRequest(name: "name_example", dailyBudgetCents: 123, endsAt: "endsAt_example", status: "status_example") // UpdateListingAdCampaignRequest | 
 
 // Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
-AdsAPI.updateListingAdCampaign(platform: platform, campaignId: campaignId) { (response, error) in
+AdsAPI.updateListingAdCampaign(platform: platform, campaignId: campaignId, updateListingAdCampaignRequest: updateListingAdCampaignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1501,6 +1574,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
  **campaignId** | **String** |  | 
+ **updateListingAdCampaignRequest** | **UpdateListingAdCampaignRequest** |  | 
 
 ### Return type
 
@@ -1512,14 +1586,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateListingAdListingRate**
 ```swift
-    open class func updateListingAdListingRate(platform: String, platformListingId: String, completion: @escaping (_ data: UpdateListingAdListingRateResponse?, _ error: Error?) -> Void)
+    open class func updateListingAdListingRate(platform: String, platformListingId: String, updateListingAdListingRateRequest: UpdateListingAdListingRateRequest, completion: @escaping (_ data: UpdateListingAdListingRateResponse?, _ error: Error?) -> Void)
 ```
 
 Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
@@ -1531,9 +1605,10 @@ import Crossly
 
 let platform = "platform_example" // String | 
 let platformListingId = "platformListingId_example" // String | 
+let updateListingAdListingRateRequest = UpdateListingAdListingRateRequest(ratePct: 123) // UpdateListingAdListingRateRequest | 
 
 // Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
-AdsAPI.updateListingAdListingRate(platform: platform, platformListingId: platformListingId) { (response, error) in
+AdsAPI.updateListingAdListingRate(platform: platform, platformListingId: platformListingId, updateListingAdListingRateRequest: updateListingAdListingRateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1551,6 +1626,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
  **platformListingId** | **String** |  | 
+ **updateListingAdListingRateRequest** | **UpdateListingAdListingRateRequest** |  | 
 
 ### Return type
 
@@ -1562,14 +1638,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSponsoredAdBillingAutoTopup**
 ```swift
-    open class func updateSponsoredAdBillingAutoTopup(completion: @escaping (_ data: SponsoredAdResponse?, _ error: Error?) -> Void)
+    open class func updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest: UpdateSponsoredAdBillingAutoTopupRequest, completion: @escaping (_ data: SponsoredAdResponse?, _ error: Error?) -> Void)
 ```
 
 Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
@@ -1579,9 +1655,10 @@ Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it)
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateSponsoredAdBillingAutoTopupRequest = UpdateSponsoredAdBillingAutoTopupRequest(enabled: false, thresholdCents: 123, amountCents: 123) // UpdateSponsoredAdBillingAutoTopupRequest | 
 
 // Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
-AdsAPI.updateSponsoredAdBillingAutoTopup() { (response, error) in
+AdsAPI.updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest: updateSponsoredAdBillingAutoTopupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1594,7 +1671,10 @@ AdsAPI.updateSponsoredAdBillingAutoTopup() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBillingAutoTopupRequest** | **UpdateSponsoredAdBillingAutoTopupRequest** |  | 
 
 ### Return type
 
@@ -1606,14 +1686,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSponsoredAdBoost**
 ```swift
-    open class func updateSponsoredAdBoost(completion: @escaping (_ data: UpdateSponsoredAdBoostResponse?, _ error: Error?) -> Void)
+    open class func updateSponsoredAdBoost(updateSponsoredAdBoostRequest: UpdateSponsoredAdBoostRequest, completion: @escaping (_ data: UpdateSponsoredAdBoostResponse?, _ error: Error?) -> Void)
 ```
 
 Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
@@ -1623,9 +1703,10 @@ Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateSponsoredAdBoostRequest = UpdateSponsoredAdBoostRequest(platformListingIds: ["platformListingIds_example"], upliftBps: 123) // UpdateSponsoredAdBoostRequest | 
 
 // Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
-AdsAPI.updateSponsoredAdBoost() { (response, error) in
+AdsAPI.updateSponsoredAdBoost(updateSponsoredAdBoostRequest: updateSponsoredAdBoostRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1638,7 +1719,10 @@ AdsAPI.updateSponsoredAdBoost() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBoostRequest** | **UpdateSponsoredAdBoostRequest** |  | 
 
 ### Return type
 
@@ -1650,7 +1734,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

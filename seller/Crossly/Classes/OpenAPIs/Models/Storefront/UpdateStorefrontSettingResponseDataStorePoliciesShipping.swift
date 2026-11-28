@@ -15,9 +15,9 @@ public struct UpdateStorefrontSettingResponseDataStorePoliciesShipping: Codable,
     public enum Level: String, Codable, CaseIterable {
         case _default = "default"
         case _override = "override"
-        case store = "store"
-        case listing = "listing"
         case legacy = "legacy"
+        case listing = "listing"
+        case store = "store"
         case sellerDefault = "seller_default"
     }
     /** The preset the store picked, or null (= the seller's default). */

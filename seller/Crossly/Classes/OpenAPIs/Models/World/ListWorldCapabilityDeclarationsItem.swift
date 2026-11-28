@@ -18,8 +18,8 @@ public struct ListWorldCapabilityDeclarationsItem: Codable, JSONEncodable, Hasha
         case community = "community"
     }
     public enum ReviewState: String, Codable, CaseIterable {
-        case pending = "pending"
         case live = "live"
+        case pending = "pending"
         case rejected = "rejected"
     }
     public var id: String

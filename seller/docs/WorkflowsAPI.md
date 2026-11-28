@@ -192,7 +192,7 @@ Name | Type | Description  | Notes
 
 # **createWorkflowChain**
 ```swift
-    open class func createWorkflowChain(completion: @escaping (_ data: IdResponse?, _ error: Error?) -> Void)
+    open class func createWorkflowChain(createWorkflowChainRequest: CreateWorkflowChainRequest, completion: @escaping (_ data: IdResponse?, _ error: Error?) -> Void)
 ```
 
 Create a multi-step workflow chain.
@@ -204,9 +204,10 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorkflowChainRequest = CreateWorkflowChainRequest(name: "name_example", triggerId: "triggerId_example", steps: [CreateWorkflowChainRequestSteps(stepType: "stepType_example", actionId: "actionId_example", actionConfig: "TODO", waitMs: 123)], triggerConfig: "TODO", isActive: false) // CreateWorkflowChainRequest | 
 
 // Create a multi-step workflow chain.
-WorkflowsAPI.createWorkflowChain() { (response, error) in
+WorkflowsAPI.createWorkflowChain(createWorkflowChainRequest: createWorkflowChainRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -219,7 +220,10 @@ WorkflowsAPI.createWorkflowChain() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest** |  | 
 
 ### Return type
 
@@ -231,7 +235,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -484,7 +488,7 @@ Name | Type | Description  | Notes
 
 # **createWorkflowImport**
 ```swift
-    open class func createWorkflowImport(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateWorkflowImportResponse?, _ error: Error?) -> Void)
+    open class func createWorkflowImport(createWorkflowImportRequest: CreateWorkflowImportRequest? = nil, completion: @escaping (_ data: CreateWorkflowImportResponse?, _ error: Error?) -> Void)
 ```
 
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -494,10 +498,10 @@ Import a crossly.workflow export document (or { document, name }) as a new, paus
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createWorkflowImportRequest = CreateWorkflowImportRequest(graph: "TODO", format: "format_example", exportVersion: 123, name: "name_example", description: "description_example", tags: ["tags_example"], templateId: "templateId_example", document: CreateWorkflowImportRequestOneOf(graph: "TODO", format: "format_example", exportVersion: 123, name: "name_example", description: "description_example", tags: ["tags_example"], templateId: "templateId_example")) // CreateWorkflowImportRequest |  (optional)
 
 // Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
-WorkflowsAPI.createWorkflowImport(requestBody: requestBody) { (response, error) in
+WorkflowsAPI.createWorkflowImport(createWorkflowImportRequest: createWorkflowImportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -513,7 +517,7 @@ WorkflowsAPI.createWorkflowImport(requestBody: requestBody) { (response, error) 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createWorkflowImportRequest** | **CreateWorkflowImportRequest** |  | [optional] 
 
 ### Return type
 
@@ -922,7 +926,7 @@ Name | Type | Description  | Notes
 
 # **createWorkflowVersionRestore**
 ```swift
-    open class func createWorkflowVersionRestore(id: UUID, v: Int, completion: @escaping (_ data: WorkflowResponse?, _ error: Error?) -> Void)
+    open class func createWorkflowVersionRestore(id: UUID, v: Int, createWorkflowVersionRestoreRequest: CreateWorkflowVersionRestoreRequest? = nil, completion: @escaping (_ data: WorkflowResponse?, _ error: Error?) -> Void)
 ```
 
 Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
@@ -934,9 +938,10 @@ import Crossly
 
 let id = 987 // UUID | Workflow id.
 let v = 987 // Int | The version number to restore.
+let createWorkflowVersionRestoreRequest = CreateWorkflowVersionRestoreRequest(version: 123) // CreateWorkflowVersionRestoreRequest |  (optional)
 
 // Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
-WorkflowsAPI.createWorkflowVersionRestore(id: id, v: v) { (response, error) in
+WorkflowsAPI.createWorkflowVersionRestore(id: id, v: v, createWorkflowVersionRestoreRequest: createWorkflowVersionRestoreRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -954,6 +959,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** | Workflow id. | 
  **v** | **Int** | The version number to restore. | 
+ **createWorkflowVersionRestoreRequest** | **CreateWorkflowVersionRestoreRequest** |  | [optional] 
 
 ### Return type
 
@@ -965,7 +971,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1880,7 +1886,7 @@ Name | Type | Description  | Notes
 
 # **updateWorkflowChain**
 ```swift
-    open class func updateWorkflowChain(id: UUID, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
+    open class func updateWorkflowChain(id: UUID, createWorkflowChainRequest: CreateWorkflowChainRequest, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
 Replace a workflow chain wholesale.
@@ -1893,9 +1899,10 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 import Crossly
 
 let id = 987 // UUID | 
+let createWorkflowChainRequest = CreateWorkflowChainRequest(name: "name_example", triggerId: "triggerId_example", steps: [CreateWorkflowChainRequestSteps(stepType: "stepType_example", actionId: "actionId_example", actionConfig: "TODO", waitMs: 123)], triggerConfig: "TODO", isActive: false) // CreateWorkflowChainRequest | 
 
 // Replace a workflow chain wholesale.
-WorkflowsAPI.updateWorkflowChain(id: id) { (response, error) in
+WorkflowsAPI.updateWorkflowChain(id: id, createWorkflowChainRequest: createWorkflowChainRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1912,6 +1919,7 @@ WorkflowsAPI.updateWorkflowChain(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest** |  | 
 
 ### Return type
 
@@ -1923,7 +1931,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

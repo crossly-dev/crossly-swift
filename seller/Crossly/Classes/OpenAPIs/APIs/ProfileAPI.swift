@@ -13,14 +13,414 @@ import AnyCodable
 open class ProfileAPI {
 
     /**
-     Update the authenticated user's profile (display name, etc).
+     Celebrate an earned milestone with a storefront code: percentOff (default 10) off, ending hours (default 48) from now, with a storefront banner (bannerText, default like \"We just hit 1,000 sales\"). One code per milestone: a second call returns the same code (200, existing: true). A milestone you have not earned is a 404.
+     
+     - parameter key: (path)  
+     - parameter createProfileMilestoneCelebrateRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createProfileMilestoneCelebrate(key: String, createProfileMilestoneCelebrateRequest: CreateProfileMilestoneCelebrateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProfileMilestoneCelebrateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProfileMilestoneCelebrateWithRequestBuilder(key: key, createProfileMilestoneCelebrateRequest: createProfileMilestoneCelebrateRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Celebrate an earned milestone with a storefront code: percentOff (default 10) off, ending hours (default 48) from now, with a storefront banner (bannerText, default like \"We just hit 1,000 sales\"). One code per milestone: a second call returns the same code (200, existing: true). A milestone you have not earned is a 404.
+     - POST /v1/profile/milestones/{key}/celebrate
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter key: (path)  
+     - parameter createProfileMilestoneCelebrateRequest: (body)  
+     - returns: RequestBuilder<CreateProfileMilestoneCelebrateResponse> 
+     */
+    open class func createProfileMilestoneCelebrateWithRequestBuilder(key: String, createProfileMilestoneCelebrateRequest: CreateProfileMilestoneCelebrateRequest) -> RequestBuilder<CreateProfileMilestoneCelebrateResponse> {
+        var localVariablePath = "/v1/profile/milestones/{key}/celebrate"
+        let keyPreEscape = "\(APIHelper.mapValueToPathItem(key))"
+        let keyPostEscape = keyPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{key}", with: keyPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProfileMilestoneCelebrateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateProfileMilestoneCelebrateResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Publish the draft: crossly.net/seller/<handle>, its share cards and link previews switch to it, and a version is kept (label optional, up to 80 characters).
+     
+     - parameter createProfilePublishRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createProfilePublish(createProfilePublishRequest: CreateProfilePublishRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProfilePublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProfilePublishWithRequestBuilder(createProfilePublishRequest: createProfilePublishRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Publish the draft: crossly.net/seller/<handle>, its share cards and link previews switch to it, and a version is kept (label optional, up to 80 characters).
+     - POST /v1/profile/publish
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createProfilePublishRequest: (body)  
+     - returns: RequestBuilder<CreateProfilePublishResponse> 
+     */
+    open class func createProfilePublishWithRequestBuilder(createProfilePublishRequest: CreateProfilePublishRequest) -> RequestBuilder<CreateProfilePublishResponse> {
+        let localVariablePath = "/v1/profile/publish"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProfilePublishRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateProfilePublishResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Make a share card for your profile, one stat (ref.key + ref.timeframe) or one earned milestone (ref.key). Returns pageUrl (the link to post: Discord, X and iMessage unfurl it with the card), imageUrl (the 1200x630 PNG) and discordText (a ready line ending in the link). A stat you do not show, or a milestone you have not earned, is a 404. settings overrides the card design (template, background, accent…).
+     
+     - parameter createProfileShareCardRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createProfileShareCard(createProfileShareCardRequest: CreateProfileShareCardRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProfileShareCardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProfileShareCardWithRequestBuilder(createProfileShareCardRequest: createProfileShareCardRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Make a share card for your profile, one stat (ref.key + ref.timeframe) or one earned milestone (ref.key). Returns pageUrl (the link to post: Discord, X and iMessage unfurl it with the card), imageUrl (the 1200x630 PNG) and discordText (a ready line ending in the link). A stat you do not show, or a milestone you have not earned, is a 404. settings overrides the card design (template, background, accent…).
+     - POST /v1/profile/share-cards
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createProfileShareCardRequest: (body)  
+     - returns: RequestBuilder<CreateProfileShareCardResponse> 
+     */
+    open class func createProfileShareCardWithRequestBuilder(createProfileShareCardRequest: CreateProfileShareCardRequest) -> RequestBuilder<CreateProfileShareCardResponse> {
+        let localVariablePath = "/v1/profile/share-cards"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProfileShareCardRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateProfileShareCardResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/<handle> shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateMe(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateMeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getProfile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getProfileWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/<handle> shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
+     - GET /v1/profile
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetProfileResponse> 
+     */
+    open class func getProfileWithRequestBuilder() -> RequestBuilder<GetProfileResponse> {
+        let localVariablePath = "/v1/profile"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetProfileResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Any seller's public profile: the person, the published document, resolved stats (a rounded or tier stat never carries its exact value), shown marketplaces, stores, milestones and the share card URLs. 404 when the handle does not exist or the profile is private.
+     
+     - parameter handle: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getSellerProfile(handle: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetSellerProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getSellerProfileWithRequestBuilder(handle: handle).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Any seller's public profile: the person, the published document, resolved stats (a rounded or tier stat never carries its exact value), shown marketplaces, stores, milestones and the share card URLs. 404 when the handle does not exist or the profile is private.
+     - GET /v1/sellers/{handle}/profile
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter handle: (path)  
+     - returns: RequestBuilder<GetSellerProfileResponse> 
+     */
+    open class func getSellerProfileWithRequestBuilder(handle: String) -> RequestBuilder<GetSellerProfileResponse> {
+        var localVariablePath = "/v1/sellers/{handle}/profile"
+        let handlePreEscape = "\(APIHelper.mapValueToPathItem(handle))"
+        let handlePostEscape = handlePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{handle}", with: handlePostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetSellerProfileResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listProfileMilestones(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProfileMilestonesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listProfileMilestonesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
+     - GET /v1/profile/milestones
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListProfileMilestonesResponse> 
+     */
+    open class func listProfileMilestonesWithRequestBuilder() -> RequestBuilder<ListProfileMilestonesResponse> {
+        let localVariablePath = "/v1/profile/milestones"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListProfileMilestonesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listProfileSources(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProfileSourcesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listProfileSourcesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
+     - GET /v1/profile/sources
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListProfileSourcesResponse> 
+     */
+    open class func listProfileSourcesWithRequestBuilder() -> RequestBuilder<ListProfileSourcesResponse> {
+        let localVariablePath = "/v1/profile/sources"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListProfileSourcesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter display
+     */
+    public enum Display_listProfileStats: String, CaseIterable {
+        case exact = "exact"
+        case rounded = "rounded"
+        case tier = "tier"
+    }
+
+    /**
+     * enum for parameter basis
+     */
+    public enum Basis_listProfileStats: String, CaseIterable {
+        case verified = "verified"
+        case all = "all"
+    }
+
+    /**
+     Profile stats in the OWNER view: exact values and coverage, whatever display mode the public page uses. keys is a comma list (gmv, items_sold, orders, avg_sale_price, best_sale, sell_through_rate, median_days_to_sale, rating, vault_value, …); timeframe is a rolling token (7d 30d 90d 6mo 12mo ytd all) or a custom range cYYYYMMDD-YYYYMMDD in your time zone. Money is USD cents, rates bps, durations days. verified is true only for numbers backed by marketplace-reported or Crossly-checkout sales.
+     
+     - parameter keys: (query) Comma-separated stat keys, at most 30. 
+     - parameter timeframe: (query)  (optional, default to "all")
+     - parameter display: (query)  (optional)
+     - parameter basis: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listProfileStats(keys: String, timeframe: String? = nil, display: Display_listProfileStats? = nil, basis: Basis_listProfileStats? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProfileStatsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listProfileStatsWithRequestBuilder(keys: keys, timeframe: timeframe, display: display, basis: basis).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Profile stats in the OWNER view: exact values and coverage, whatever display mode the public page uses. keys is a comma list (gmv, items_sold, orders, avg_sale_price, best_sale, sell_through_rate, median_days_to_sale, rating, vault_value, …); timeframe is a rolling token (7d 30d 90d 6mo 12mo ytd all) or a custom range cYYYYMMDD-YYYYMMDD in your time zone. Money is USD cents, rates bps, durations days. verified is true only for numbers backed by marketplace-reported or Crossly-checkout sales.
+     - GET /v1/profile/stats
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter keys: (query) Comma-separated stat keys, at most 30. 
+     - parameter timeframe: (query)  (optional, default to "all")
+     - parameter display: (query)  (optional)
+     - parameter basis: (query)  (optional)
+     - returns: RequestBuilder<ListProfileStatsResponse> 
+     */
+    open class func listProfileStatsWithRequestBuilder(keys: String, timeframe: String? = nil, display: Display_listProfileStats? = nil, basis: Basis_listProfileStats? = nil) -> RequestBuilder<ListProfileStatsResponse> {
+        let localVariablePath = "/v1/profile/stats"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "keys": keys.encodeToJSON(),
+            "timeframe": timeframe?.encodeToJSON(),
+            "display": display?.encodeToJSON(),
+            "basis": basis?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListProfileStatsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Update the authenticated user's profile (display name, etc).
+     
+     - parameter updateMeRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateMe(updateMeRequest: UpdateMeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateMeWithRequestBuilder(updateMeRequest: updateMeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +436,13 @@ open class ProfileAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateMeRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func updateMeWithRequestBuilder() -> RequestBuilder<OkResponse> {
+    open class func updateMeWithRequestBuilder(updateMeRequest: UpdateMeRequest) -> RequestBuilder<OkResponse> {
         let localVariablePath = "/v1/me"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateMeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -54,5 +455,51 @@ open class ProfileAPI {
         let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Replace your profile DRAFT with a whole ProfileDocument (theme, hero, ordered sections, socials, sources, share card, privacy). Nothing public changes until you publish. Read the current draft from GET /v1/profile, change it, and send it back. A 400 lists every invalid field.
+     
+     - parameter updateProfileDocumentRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateProfileDocument(updateProfileDocumentRequest: UpdateProfileDocumentRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateProfileDocumentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateProfileDocumentWithRequestBuilder(updateProfileDocumentRequest: updateProfileDocumentRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Replace your profile DRAFT with a whole ProfileDocument (theme, hero, ordered sections, socials, sources, share card, privacy). Nothing public changes until you publish. Read the current draft from GET /v1/profile, change it, and send it back. A 400 lists every invalid field.
+     - PUT /v1/profile/document
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateProfileDocumentRequest: (body)  
+     - returns: RequestBuilder<UpdateProfileDocumentResponse> 
+     */
+    open class func updateProfileDocumentWithRequestBuilder(updateProfileDocumentRequest: UpdateProfileDocumentRequest) -> RequestBuilder<UpdateProfileDocumentResponse> {
+        let localVariablePath = "/v1/profile/document"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateProfileDocumentRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateProfileDocumentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

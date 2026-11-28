@@ -17,24 +17,24 @@ public struct CreateTradeBlockSetRecipeResponseRecipe: Codable, JSONEncodable, H
     public var active: Bool
     public var createdAt: Date
     public var updatedAt: Date
+    public var note: String?
     public var version: Double
     public var reviewedAt: Date?
-    public var note: String?
-    public var members: [CreateTradeBlockSetRecipeResponseRecipeMembers]
+    public var members: [CreateTradeBlockEvolutionRecipeRequestInputA]
     public var merchantId: String
     public var creatorSubjectId: String
     public var outputCosmeticId: String
     public var frozenAt: Date?
 
-    public init(id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, version: Double, reviewedAt: Date? = nil, note: String? = nil, members: [CreateTradeBlockSetRecipeResponseRecipeMembers], merchantId: String, creatorSubjectId: String, outputCosmeticId: String, frozenAt: Date? = nil) {
+    public init(id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, note: String? = nil, version: Double, reviewedAt: Date? = nil, members: [CreateTradeBlockEvolutionRecipeRequestInputA], merchantId: String, creatorSubjectId: String, outputCosmeticId: String, frozenAt: Date? = nil) {
         self.id = id
         self.name = name
         self.active = active
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.note = note
         self.version = version
         self.reviewedAt = reviewedAt
-        self.note = note
         self.members = members
         self.merchantId = merchantId
         self.creatorSubjectId = creatorSubjectId
@@ -48,9 +48,9 @@ public struct CreateTradeBlockSetRecipeResponseRecipe: Codable, JSONEncodable, H
         case active
         case createdAt
         case updatedAt
+        case note
         case version
         case reviewedAt
-        case note
         case members
         case merchantId
         case creatorSubjectId
@@ -67,9 +67,9 @@ public struct CreateTradeBlockSetRecipeResponseRecipe: Codable, JSONEncodable, H
         try container.encode(active, forKey: .active)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(version, forKey: .version)
         try container.encodeIfPresent(reviewedAt, forKey: .reviewedAt)
-        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(members, forKey: .members)
         try container.encode(merchantId, forKey: .merchantId)
         try container.encode(creatorSubjectId, forKey: .creatorSubjectId)

@@ -15,12 +15,13 @@ open class Web3API {
     /**
      Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
      
+     - parameter createWeb3AlertRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Alert(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3AlertWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Alert(createWeb3AlertRequest: CreateWeb3AlertRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3AlertWithRequestBuilder(createWeb3AlertRequest: createWeb3AlertRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3AlertRequest: (body)  
      - returns: RequestBuilder<IdResponse> 
      */
-    open class func createWeb3AlertWithRequestBuilder() -> RequestBuilder<IdResponse> {
+    open class func createWeb3AlertWithRequestBuilder(createWeb3AlertRequest: CreateWeb3AlertRequest) -> RequestBuilder<IdResponse> {
         let localVariablePath = "/v1/web3/alerts"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3AlertRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class Web3API {
     /**
      Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
      
+     - parameter createWeb3AuctionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Auction(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3AuctionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3AuctionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Auction(createWeb3AuctionRequest: CreateWeb3AuctionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3AuctionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3AuctionWithRequestBuilder(createWeb3AuctionRequest: createWeb3AuctionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3AuctionRequest: (body)  
      - returns: RequestBuilder<CreateWeb3AuctionResponse> 
      */
-    open class func createWeb3AuctionWithRequestBuilder() -> RequestBuilder<CreateWeb3AuctionResponse> {
+    open class func createWeb3AuctionWithRequestBuilder(createWeb3AuctionRequest: CreateWeb3AuctionRequest) -> RequestBuilder<CreateWeb3AuctionResponse> {
         let localVariablePath = "/v1/web3/auctions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3AuctionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -152,12 +156,13 @@ open class Web3API {
     /**
      Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
      
+     - parameter createWeb3CreatorClaimRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3CreatorClaim(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3CreatorClaimResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3CreatorClaimWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3CreatorClaim(createWeb3CreatorClaimRequest: CreateWeb3CreatorClaimRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3CreatorClaimResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3CreatorClaimWithRequestBuilder(createWeb3CreatorClaimRequest: createWeb3CreatorClaimRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -173,12 +178,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3CreatorClaimRequest: (body)  
      - returns: RequestBuilder<CreateWeb3CreatorClaimResponse> 
      */
-    open class func createWeb3CreatorClaimWithRequestBuilder() -> RequestBuilder<CreateWeb3CreatorClaimResponse> {
+    open class func createWeb3CreatorClaimWithRequestBuilder(createWeb3CreatorClaimRequest: CreateWeb3CreatorClaimRequest) -> RequestBuilder<CreateWeb3CreatorClaimResponse> {
         let localVariablePath = "/v1/web3/creator/claims"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3CreatorClaimRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -196,12 +202,13 @@ open class Web3API {
     /**
      Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
      
+     - parameter createWeb3CrosslistRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Crosslist(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3CrosslistResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3CrosslistWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Crosslist(createWeb3CrosslistRequest: CreateWeb3CrosslistRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3CrosslistResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3CrosslistWithRequestBuilder(createWeb3CrosslistRequest: createWeb3CrosslistRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -217,12 +224,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3CrosslistRequest: (body)  
      - returns: RequestBuilder<CreateWeb3CrosslistResponse> 
      */
-    open class func createWeb3CrosslistWithRequestBuilder() -> RequestBuilder<CreateWeb3CrosslistResponse> {
+    open class func createWeb3CrosslistWithRequestBuilder(createWeb3CrosslistRequest: CreateWeb3CrosslistRequest) -> RequestBuilder<CreateWeb3CrosslistResponse> {
         let localVariablePath = "/v1/web3/crosslist"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3CrosslistRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -289,12 +297,13 @@ open class Web3API {
     /**
      Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
      
+     - parameter createWeb3FavoriteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Favorite(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3FavoriteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3FavoriteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Favorite(createWeb3FavoriteRequest: CreateWeb3FavoriteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3FavoriteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3FavoriteWithRequestBuilder(createWeb3FavoriteRequest: createWeb3FavoriteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -310,12 +319,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3FavoriteRequest: (body)  
      - returns: RequestBuilder<CreateWeb3FavoriteResponse> 
      */
-    open class func createWeb3FavoriteWithRequestBuilder() -> RequestBuilder<CreateWeb3FavoriteResponse> {
+    open class func createWeb3FavoriteWithRequestBuilder(createWeb3FavoriteRequest: CreateWeb3FavoriteRequest) -> RequestBuilder<CreateWeb3FavoriteResponse> {
         let localVariablePath = "/v1/web3/favorites"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3FavoriteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -333,12 +343,13 @@ open class Web3API {
     /**
      Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
      
+     - parameter createWeb3LaunchRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Launch(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3LaunchesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3LaunchWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Launch(createWeb3LaunchRequest: CreateWeb3LaunchRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3LaunchesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3LaunchWithRequestBuilder(createWeb3LaunchRequest: createWeb3LaunchRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -354,12 +365,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3LaunchRequest: (body)  
      - returns: RequestBuilder<ListWeb3LaunchesItem> 
      */
-    open class func createWeb3LaunchWithRequestBuilder() -> RequestBuilder<ListWeb3LaunchesItem> {
+    open class func createWeb3LaunchWithRequestBuilder(createWeb3LaunchRequest: CreateWeb3LaunchRequest) -> RequestBuilder<ListWeb3LaunchesItem> {
         let localVariablePath = "/v1/web3/launches"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3LaunchRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -622,12 +634,13 @@ open class Web3API {
     /**
      Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
      
+     - parameter createWeb3OrderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Order(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3OrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3OrderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Order(createWeb3OrderRequest: CreateWeb3OrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3OrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3OrderWithRequestBuilder(createWeb3OrderRequest: createWeb3OrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -643,12 +656,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3OrderRequest: (body)  
      - returns: RequestBuilder<CreateWeb3OrderResponse> 
      */
-    open class func createWeb3OrderWithRequestBuilder() -> RequestBuilder<CreateWeb3OrderResponse> {
+    open class func createWeb3OrderWithRequestBuilder(createWeb3OrderRequest: CreateWeb3OrderRequest) -> RequestBuilder<CreateWeb3OrderResponse> {
         let localVariablePath = "/v1/web3/orders"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3OrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -720,12 +734,13 @@ open class Web3API {
     /**
      Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
      
+     - parameter createWeb3OrderFulfillmentBatchRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3OrderFulfillmentBatch(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3OrderFulfillmentBatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3OrderFulfillmentBatchWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3OrderFulfillmentBatch(createWeb3OrderFulfillmentBatchRequest: CreateWeb3OrderFulfillmentBatchRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3OrderFulfillmentBatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3OrderFulfillmentBatchWithRequestBuilder(createWeb3OrderFulfillmentBatchRequest: createWeb3OrderFulfillmentBatchRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -741,12 +756,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3OrderFulfillmentBatchRequest: (body)  
      - returns: RequestBuilder<CreateWeb3OrderFulfillmentBatchResponse> 
      */
-    open class func createWeb3OrderFulfillmentBatchWithRequestBuilder() -> RequestBuilder<CreateWeb3OrderFulfillmentBatchResponse> {
+    open class func createWeb3OrderFulfillmentBatchWithRequestBuilder(createWeb3OrderFulfillmentBatchRequest: CreateWeb3OrderFulfillmentBatchRequest) -> RequestBuilder<CreateWeb3OrderFulfillmentBatchResponse> {
         let localVariablePath = "/v1/web3/orders/fulfillment-batch"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3OrderFulfillmentBatchRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -764,12 +780,13 @@ open class Web3API {
     /**
      Make an NFT you hold redeemable for one of your physical inventory items.
      
+     - parameter createWeb3PhygitalRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Phygital(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3PhygitalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3PhygitalWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Phygital(createWeb3PhygitalRequest: CreateWeb3PhygitalRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3PhygitalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3PhygitalWithRequestBuilder(createWeb3PhygitalRequest: createWeb3PhygitalRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -785,12 +802,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3PhygitalRequest: (body)  
      - returns: RequestBuilder<CreateWeb3PhygitalResponse> 
      */
-    open class func createWeb3PhygitalWithRequestBuilder() -> RequestBuilder<CreateWeb3PhygitalResponse> {
+    open class func createWeb3PhygitalWithRequestBuilder(createWeb3PhygitalRequest: CreateWeb3PhygitalRequest) -> RequestBuilder<CreateWeb3PhygitalResponse> {
         let localVariablePath = "/v1/web3/phygitals"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3PhygitalRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -809,12 +827,13 @@ open class Web3API {
      Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
      
      - parameter id: (path)  
+     - parameter createWeb3PhygitalRedeemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3PhygitalRedeem(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3PhygitalRedeemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3PhygitalRedeemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWeb3PhygitalRedeem(id: String, createWeb3PhygitalRedeemRequest: CreateWeb3PhygitalRedeemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3PhygitalRedeemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3PhygitalRedeemWithRequestBuilder(id: id, createWeb3PhygitalRedeemRequest: createWeb3PhygitalRedeemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -831,15 +850,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWeb3PhygitalRedeemRequest: (body)  
      - returns: RequestBuilder<CreateWeb3PhygitalRedeemResponse> 
      */
-    open class func createWeb3PhygitalRedeemWithRequestBuilder(id: String) -> RequestBuilder<CreateWeb3PhygitalRedeemResponse> {
+    open class func createWeb3PhygitalRedeemWithRequestBuilder(id: String, createWeb3PhygitalRedeemRequest: CreateWeb3PhygitalRedeemRequest) -> RequestBuilder<CreateWeb3PhygitalRedeemResponse> {
         var localVariablePath = "/v1/web3/phygitals/{id}/redeem"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3PhygitalRedeemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -858,12 +878,13 @@ open class Web3API {
      Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
      
      - parameter id: (path)  
+     - parameter createWeb3PhygitalRedemptionShipRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3PhygitalRedemptionShip(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3PhygitalRedemptionShipWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWeb3PhygitalRedemptionShip(id: String, createWeb3PhygitalRedemptionShipRequest: CreateWeb3PhygitalRedemptionShipRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3PhygitalRedemptionShipWithRequestBuilder(id: id, createWeb3PhygitalRedemptionShipRequest: createWeb3PhygitalRedemptionShipRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -880,15 +901,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWeb3PhygitalRedemptionShipRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func createWeb3PhygitalRedemptionShipWithRequestBuilder(id: String) -> RequestBuilder<OkResponse> {
+    open class func createWeb3PhygitalRedemptionShipWithRequestBuilder(id: String, createWeb3PhygitalRedemptionShipRequest: CreateWeb3PhygitalRedemptionShipRequest) -> RequestBuilder<OkResponse> {
         var localVariablePath = "/v1/web3/phygitals/redemptions/{id}/ship"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3PhygitalRedemptionShipRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -906,12 +928,13 @@ open class Web3API {
     /**
      Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
      
+     - parameter createWeb3RaribleDraftRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3RaribleDraft(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3RaribleDraftResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3RaribleDraftWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3RaribleDraft(createWeb3RaribleDraftRequest: CreateWeb3RaribleDraftRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3RaribleDraftResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3RaribleDraftWithRequestBuilder(createWeb3RaribleDraftRequest: createWeb3RaribleDraftRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -927,12 +950,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3RaribleDraftRequest: (body)  
      - returns: RequestBuilder<CreateWeb3RaribleDraftResponse> 
      */
-    open class func createWeb3RaribleDraftWithRequestBuilder() -> RequestBuilder<CreateWeb3RaribleDraftResponse> {
+    open class func createWeb3RaribleDraftWithRequestBuilder(createWeb3RaribleDraftRequest: CreateWeb3RaribleDraftRequest) -> RequestBuilder<CreateWeb3RaribleDraftResponse> {
         let localVariablePath = "/v1/web3/rarible/draft"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3RaribleDraftRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -950,12 +974,13 @@ open class Web3API {
     /**
      Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
      
+     - parameter createWeb3RaribleListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3RaribleListing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OrderHashResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3RaribleListingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3RaribleListing(createWeb3RaribleListingRequest: CreateWeb3RaribleListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OrderHashResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3RaribleListingWithRequestBuilder(createWeb3RaribleListingRequest: createWeb3RaribleListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -971,12 +996,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3RaribleListingRequest: (body)  
      - returns: RequestBuilder<OrderHashResponse> 
      */
-    open class func createWeb3RaribleListingWithRequestBuilder() -> RequestBuilder<OrderHashResponse> {
+    open class func createWeb3RaribleListingWithRequestBuilder(createWeb3RaribleListingRequest: CreateWeb3RaribleListingRequest) -> RequestBuilder<OrderHashResponse> {
         let localVariablePath = "/v1/web3/rarible/listings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3RaribleListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1004,12 +1030,13 @@ open class Web3API {
      Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
      
      - parameter marketplace: (path)  
+     - parameter createWeb3SolanaListTxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaListTx(marketplace: Marketplace_createWeb3SolanaListTx, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaListTxWithRequestBuilder(marketplace: marketplace).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaListTx(marketplace: Marketplace_createWeb3SolanaListTx, createWeb3SolanaListTxRequest: CreateWeb3SolanaListTxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaListTxWithRequestBuilder(marketplace: marketplace, createWeb3SolanaListTxRequest: createWeb3SolanaListTxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1026,15 +1053,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter marketplace: (path)  
+     - parameter createWeb3SolanaListTxRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaListTxResponse> 
      */
-    open class func createWeb3SolanaListTxWithRequestBuilder(marketplace: Marketplace_createWeb3SolanaListTx) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
+    open class func createWeb3SolanaListTxWithRequestBuilder(marketplace: Marketplace_createWeb3SolanaListTx, createWeb3SolanaListTxRequest: CreateWeb3SolanaListTxRequest) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
         var localVariablePath = "/v1/web3/solana/{marketplace}/list-tx"
         let marketplacePreEscape = "\(marketplace.rawValue)"
         let marketplacePostEscape = marketplacePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{marketplace}", with: marketplacePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaListTxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1062,12 +1090,13 @@ open class Web3API {
      Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
      
      - parameter marketplace: (path)  
+     - parameter createWeb3SolanaListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaListing(marketplace: Marketplace_createWeb3SolanaListing, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OrderHashResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaListingWithRequestBuilder(marketplace: marketplace).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaListing(marketplace: Marketplace_createWeb3SolanaListing, createWeb3SolanaListingRequest: CreateWeb3SolanaListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OrderHashResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaListingWithRequestBuilder(marketplace: marketplace, createWeb3SolanaListingRequest: createWeb3SolanaListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1084,15 +1113,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter marketplace: (path)  
+     - parameter createWeb3SolanaListingRequest: (body)  
      - returns: RequestBuilder<OrderHashResponse> 
      */
-    open class func createWeb3SolanaListingWithRequestBuilder(marketplace: Marketplace_createWeb3SolanaListing) -> RequestBuilder<OrderHashResponse> {
+    open class func createWeb3SolanaListingWithRequestBuilder(marketplace: Marketplace_createWeb3SolanaListing, createWeb3SolanaListingRequest: CreateWeb3SolanaListingRequest) -> RequestBuilder<OrderHashResponse> {
         var localVariablePath = "/v1/web3/solana/{marketplace}/listings"
         let marketplacePreEscape = "\(marketplace.rawValue)"
         let marketplacePostEscape = marketplacePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{marketplace}", with: marketplacePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1110,12 +1140,13 @@ open class Web3API {
     /**
      Record a sent bid; it is recorded only once its trade state exists on chain.
      
+     - parameter createWeb3SolanaOfferRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOffer(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OrderHashResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOfferWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOffer(createWeb3SolanaOfferRequest: CreateWeb3SolanaOfferRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OrderHashResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOfferWithRequestBuilder(createWeb3SolanaOfferRequest: createWeb3SolanaOfferRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1131,12 +1162,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3SolanaOfferRequest: (body)  
      - returns: RequestBuilder<OrderHashResponse> 
      */
-    open class func createWeb3SolanaOfferWithRequestBuilder() -> RequestBuilder<OrderHashResponse> {
+    open class func createWeb3SolanaOfferWithRequestBuilder(createWeb3SolanaOfferRequest: CreateWeb3SolanaOfferRequest) -> RequestBuilder<OrderHashResponse> {
         let localVariablePath = "/v1/web3/solana/offers"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOfferRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1155,12 +1187,13 @@ open class Web3API {
      Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
      
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferAcceptTxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOfferAcceptTx(hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOfferAcceptTxWithRequestBuilder(hash: hash).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOfferAcceptTx(hash: String, createWeb3SolanaOfferAcceptTxRequest: CreateWeb3SolanaOfferAcceptTxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOfferAcceptTxWithRequestBuilder(hash: hash, createWeb3SolanaOfferAcceptTxRequest: createWeb3SolanaOfferAcceptTxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1177,15 +1210,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferAcceptTxRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaListTxResponse> 
      */
-    open class func createWeb3SolanaOfferAcceptTxWithRequestBuilder(hash: String) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
+    open class func createWeb3SolanaOfferAcceptTxWithRequestBuilder(hash: String, createWeb3SolanaOfferAcceptTxRequest: CreateWeb3SolanaOfferAcceptTxRequest) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
         var localVariablePath = "/v1/web3/solana/offers/{hash}/accept-tx"
         let hashPreEscape = "\(APIHelper.mapValueToPathItem(hash))"
         let hashPostEscape = hashPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{hash}", with: hashPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOfferAcceptTxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1204,12 +1238,13 @@ open class Web3API {
      Build the cancel of your bid: the SOL your other bids do not need comes back.
      
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferCancelTxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOfferCancelTx(hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOfferCancelTxWithRequestBuilder(hash: hash).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOfferCancelTx(hash: String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOfferCancelTxWithRequestBuilder(hash: hash, createWeb3SolanaOfferCancelTxRequest: createWeb3SolanaOfferCancelTxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1226,15 +1261,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferCancelTxRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaListTxResponse> 
      */
-    open class func createWeb3SolanaOfferCancelTxWithRequestBuilder(hash: String) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
+    open class func createWeb3SolanaOfferCancelTxWithRequestBuilder(hash: String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
         var localVariablePath = "/v1/web3/solana/offers/{hash}/cancel-tx"
         let hashPreEscape = "\(APIHelper.mapValueToPathItem(hash))"
         let hashPostEscape = hashPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{hash}", with: hashPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOfferCancelTxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1253,12 +1289,13 @@ open class Web3API {
      Apply a sent accept or cancel once the chain shows the bid closed.
      
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferConfirmRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOfferConfirm(hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOfferConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOfferConfirmWithRequestBuilder(hash: hash).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOfferConfirm(hash: String, createWeb3SolanaOfferConfirmRequest: CreateWeb3SolanaOfferConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOfferConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOfferConfirmWithRequestBuilder(hash: hash, createWeb3SolanaOfferConfirmRequest: createWeb3SolanaOfferConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1275,15 +1312,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferConfirmRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaOfferConfirmResponse> 
      */
-    open class func createWeb3SolanaOfferConfirmWithRequestBuilder(hash: String) -> RequestBuilder<CreateWeb3SolanaOfferConfirmResponse> {
+    open class func createWeb3SolanaOfferConfirmWithRequestBuilder(hash: String, createWeb3SolanaOfferConfirmRequest: CreateWeb3SolanaOfferConfirmRequest) -> RequestBuilder<CreateWeb3SolanaOfferConfirmResponse> {
         var localVariablePath = "/v1/web3/solana/offers/{hash}/confirm"
         let hashPreEscape = "\(APIHelper.mapValueToPathItem(hash))"
         let hashPostEscape = hashPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{hash}", with: hashPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOfferConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1301,12 +1339,13 @@ open class Web3API {
     /**
      Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
      
+     - parameter createWeb3SolanaOfferTxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOfferTx(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOfferTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOfferTxWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOfferTx(createWeb3SolanaOfferTxRequest: CreateWeb3SolanaOfferTxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOfferTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOfferTxWithRequestBuilder(createWeb3SolanaOfferTxRequest: createWeb3SolanaOfferTxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1322,12 +1361,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3SolanaOfferTxRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaOfferTxResponse> 
      */
-    open class func createWeb3SolanaOfferTxWithRequestBuilder() -> RequestBuilder<CreateWeb3SolanaOfferTxResponse> {
+    open class func createWeb3SolanaOfferTxWithRequestBuilder(createWeb3SolanaOfferTxRequest: CreateWeb3SolanaOfferTxRequest) -> RequestBuilder<CreateWeb3SolanaOfferTxResponse> {
         let localVariablePath = "/v1/web3/solana/offers/tx"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOfferTxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1346,12 +1386,13 @@ open class Web3API {
      Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
      
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOrderBuyTxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOrderBuyTx(hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOrderBuyTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOrderBuyTxWithRequestBuilder(hash: hash).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOrderBuyTx(hash: String, createWeb3SolanaOrderBuyTxRequest: CreateWeb3SolanaOrderBuyTxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOrderBuyTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOrderBuyTxWithRequestBuilder(hash: hash, createWeb3SolanaOrderBuyTxRequest: createWeb3SolanaOrderBuyTxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1368,15 +1409,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOrderBuyTxRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaOrderBuyTxResponse> 
      */
-    open class func createWeb3SolanaOrderBuyTxWithRequestBuilder(hash: String) -> RequestBuilder<CreateWeb3SolanaOrderBuyTxResponse> {
+    open class func createWeb3SolanaOrderBuyTxWithRequestBuilder(hash: String, createWeb3SolanaOrderBuyTxRequest: CreateWeb3SolanaOrderBuyTxRequest) -> RequestBuilder<CreateWeb3SolanaOrderBuyTxResponse> {
         var localVariablePath = "/v1/web3/solana/orders/{hash}/buy-tx"
         let hashPreEscape = "\(APIHelper.mapValueToPathItem(hash))"
         let hashPostEscape = hashPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{hash}", with: hashPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOrderBuyTxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1395,12 +1437,13 @@ open class Web3API {
      Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
      
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOrderConfirmRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOrderConfirm(hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOfferConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOrderConfirmWithRequestBuilder(hash: hash).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOrderConfirm(hash: String, createWeb3SolanaOrderConfirmRequest: CreateWeb3SolanaOrderConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaOfferConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOrderConfirmWithRequestBuilder(hash: hash, createWeb3SolanaOrderConfirmRequest: createWeb3SolanaOrderConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1417,15 +1460,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOrderConfirmRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaOfferConfirmResponse> 
      */
-    open class func createWeb3SolanaOrderConfirmWithRequestBuilder(hash: String) -> RequestBuilder<CreateWeb3SolanaOfferConfirmResponse> {
+    open class func createWeb3SolanaOrderConfirmWithRequestBuilder(hash: String, createWeb3SolanaOrderConfirmRequest: CreateWeb3SolanaOrderConfirmRequest) -> RequestBuilder<CreateWeb3SolanaOfferConfirmResponse> {
         var localVariablePath = "/v1/web3/solana/orders/{hash}/confirm"
         let hashPreEscape = "\(APIHelper.mapValueToPathItem(hash))"
         let hashPostEscape = hashPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{hash}", with: hashPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOrderConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1444,12 +1488,13 @@ open class Web3API {
      Build the unsigned transaction that takes your Solana listing down.
      
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferCancelTxRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3SolanaOrderDelistTx(hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3SolanaOrderDelistTxWithRequestBuilder(hash: hash).execute(apiResponseQueue) { result in
+    open class func createWeb3SolanaOrderDelistTx(hash: String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3SolanaListTxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3SolanaOrderDelistTxWithRequestBuilder(hash: hash, createWeb3SolanaOfferCancelTxRequest: createWeb3SolanaOfferCancelTxRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1466,15 +1511,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter hash: (path)  
+     - parameter createWeb3SolanaOfferCancelTxRequest: (body)  
      - returns: RequestBuilder<CreateWeb3SolanaListTxResponse> 
      */
-    open class func createWeb3SolanaOrderDelistTxWithRequestBuilder(hash: String) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
+    open class func createWeb3SolanaOrderDelistTxWithRequestBuilder(hash: String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) -> RequestBuilder<CreateWeb3SolanaListTxResponse> {
         var localVariablePath = "/v1/web3/solana/orders/{hash}/delist-tx"
         let hashPreEscape = "\(APIHelper.mapValueToPathItem(hash))"
         let hashPostEscape = hashPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{hash}", with: hashPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3SolanaOfferCancelTxRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1756,12 +1802,13 @@ open class Web3API {
     /**
      Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
      
+     - parameter createWeb3StoreWalletRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3StoreWallet(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3StoreWalletWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3StoreWallet(createWeb3StoreWalletRequest: CreateWeb3StoreWalletRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3StoreWalletWithRequestBuilder(createWeb3StoreWalletRequest: createWeb3StoreWalletRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1777,12 +1824,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3StoreWalletRequest: (body)  
      - returns: RequestBuilder<CreateWeb3StoreWalletResponse> 
      */
-    open class func createWeb3StoreWalletWithRequestBuilder() -> RequestBuilder<CreateWeb3StoreWalletResponse> {
+    open class func createWeb3StoreWalletWithRequestBuilder(createWeb3StoreWalletRequest: CreateWeb3StoreWalletRequest) -> RequestBuilder<CreateWeb3StoreWalletResponse> {
         let localVariablePath = "/v1/web3/store-wallets"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3StoreWalletRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1800,12 +1848,13 @@ open class Web3API {
     /**
      Start adding a selling wallet to the store: the message the wallet signs.
      
+     - parameter createWeb3WalletChallengeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3StoreWalletChallenge(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletChallengeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3StoreWalletChallengeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3StoreWalletChallenge(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletChallengeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3StoreWalletChallengeWithRequestBuilder(createWeb3WalletChallengeRequest: createWeb3WalletChallengeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1821,12 +1870,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3WalletChallengeRequest: (body)  
      - returns: RequestBuilder<CreateWeb3WalletChallengeResponse> 
      */
-    open class func createWeb3StoreWalletChallengeWithRequestBuilder() -> RequestBuilder<CreateWeb3WalletChallengeResponse> {
+    open class func createWeb3StoreWalletChallengeWithRequestBuilder(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) -> RequestBuilder<CreateWeb3WalletChallengeResponse> {
         let localVariablePath = "/v1/web3/store-wallets/challenge"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3WalletChallengeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1845,12 +1895,13 @@ open class Web3API {
      Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
      
      - parameter walletId: (path)  
+     - parameter createWeb3StoreWalletImportRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3StoreWalletImport(walletId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3StoreWalletImportWithRequestBuilder(walletId: walletId).execute(apiResponseQueue) { result in
+    open class func createWeb3StoreWalletImport(walletId: UUID, createWeb3StoreWalletImportRequest: CreateWeb3StoreWalletImportRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3StoreWalletImportWithRequestBuilder(walletId: walletId, createWeb3StoreWalletImportRequest: createWeb3StoreWalletImportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1867,15 +1918,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter walletId: (path)  
+     - parameter createWeb3StoreWalletImportRequest: (body)  
      - returns: RequestBuilder<CreateWeb3WalletImportResponse> 
      */
-    open class func createWeb3StoreWalletImportWithRequestBuilder(walletId: UUID) -> RequestBuilder<CreateWeb3WalletImportResponse> {
+    open class func createWeb3StoreWalletImportWithRequestBuilder(walletId: UUID, createWeb3StoreWalletImportRequest: CreateWeb3StoreWalletImportRequest) -> RequestBuilder<CreateWeb3WalletImportResponse> {
         var localVariablePath = "/v1/web3/store-wallets/{walletId}/import"
         let walletIdPreEscape = "\(APIHelper.mapValueToPathItem(walletId))"
         let walletIdPostEscape = walletIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{walletId}", with: walletIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3StoreWalletImportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1942,12 +1994,13 @@ open class Web3API {
     /**
      Finish adding a selling wallet: verify its signature and link it to the store.
      
+     - parameter createWeb3StoreWalletVerifyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3StoreWalletVerify(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3StoreWalletVerifyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3StoreWalletVerify(createWeb3StoreWalletVerifyRequest: CreateWeb3StoreWalletVerifyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3StoreWalletVerifyWithRequestBuilder(createWeb3StoreWalletVerifyRequest: createWeb3StoreWalletVerifyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1963,12 +2016,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3StoreWalletVerifyRequest: (body)  
      - returns: RequestBuilder<CreateWeb3StoreWalletResponse> 
      */
-    open class func createWeb3StoreWalletVerifyWithRequestBuilder() -> RequestBuilder<CreateWeb3StoreWalletResponse> {
+    open class func createWeb3StoreWalletVerifyWithRequestBuilder(createWeb3StoreWalletVerifyRequest: CreateWeb3StoreWalletVerifyRequest) -> RequestBuilder<CreateWeb3StoreWalletResponse> {
         let localVariablePath = "/v1/web3/store-wallets/verify"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3StoreWalletVerifyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2045,12 +2099,13 @@ open class Web3API {
     /**
      Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
      
+     - parameter createWeb3TransactionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3Transaction(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3TransactionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3TransactionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3Transaction(createWeb3TransactionRequest: CreateWeb3TransactionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3TransactionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3TransactionWithRequestBuilder(createWeb3TransactionRequest: createWeb3TransactionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2066,12 +2121,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3TransactionRequest: (body)  
      - returns: RequestBuilder<CreateWeb3TransactionResponse> 
      */
-    open class func createWeb3TransactionWithRequestBuilder() -> RequestBuilder<CreateWeb3TransactionResponse> {
+    open class func createWeb3TransactionWithRequestBuilder(createWeb3TransactionRequest: CreateWeb3TransactionRequest) -> RequestBuilder<CreateWeb3TransactionResponse> {
         let localVariablePath = "/v1/web3/transactions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3TransactionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2089,12 +2145,13 @@ open class Web3API {
     /**
      Start linking a wallet: returns the message the wallet must sign.
      
+     - parameter createWeb3WalletChallengeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3WalletChallenge(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletChallengeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3WalletChallengeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3WalletChallenge(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletChallengeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3WalletChallengeWithRequestBuilder(createWeb3WalletChallengeRequest: createWeb3WalletChallengeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2110,12 +2167,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3WalletChallengeRequest: (body)  
      - returns: RequestBuilder<CreateWeb3WalletChallengeResponse> 
      */
-    open class func createWeb3WalletChallengeWithRequestBuilder() -> RequestBuilder<CreateWeb3WalletChallengeResponse> {
+    open class func createWeb3WalletChallengeWithRequestBuilder(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) -> RequestBuilder<CreateWeb3WalletChallengeResponse> {
         let localVariablePath = "/v1/web3/wallets/challenge"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3WalletChallengeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2231,12 +2289,13 @@ open class Web3API {
     /**
      Finish linking a wallet with its signature over the challenge message.
      
+     - parameter createWeb3WalletVerifyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWeb3WalletVerify(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletVerifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWeb3WalletVerifyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWeb3WalletVerify(createWeb3WalletVerifyRequest: CreateWeb3WalletVerifyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWeb3WalletVerifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWeb3WalletVerifyWithRequestBuilder(createWeb3WalletVerifyRequest: createWeb3WalletVerifyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2252,12 +2311,13 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWeb3WalletVerifyRequest: (body)  
      - returns: RequestBuilder<CreateWeb3WalletVerifyResponse> 
      */
-    open class func createWeb3WalletVerifyWithRequestBuilder() -> RequestBuilder<CreateWeb3WalletVerifyResponse> {
+    open class func createWeb3WalletVerifyWithRequestBuilder(createWeb3WalletVerifyRequest: CreateWeb3WalletVerifyRequest) -> RequestBuilder<CreateWeb3WalletVerifyResponse> {
         let localVariablePath = "/v1/web3/wallets/verify"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWeb3WalletVerifyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2781,14 +2841,44 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_getWeb3Browse: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
+     * enum for parameter category
+     */
+    public enum Category_getWeb3Browse: String, CaseIterable {
+        case pfps = "pfps"
+        case art = "art"
+        case gaming = "gaming"
+        case memberships = "memberships"
+        case music = "music"
+        case photography = "photography"
+        case sportsCollectibles = "sports-collectibles"
+        case physicalCollectibles = "physical-collectibles"
+        case virtualWorlds = "virtual-worlds"
+        case domains = "domains"
+    }
+
+    /**
      The Web3 directory's categories and chains, with how many collections each holds.
      
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWeb3Browse(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3BrowseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWeb3BrowseWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getWeb3Browse(chain: Chain_getWeb3Browse? = nil, category: Category_getWeb3Browse? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3BrowseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWeb3BrowseWithRequestBuilder(chain: chain, category: category).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2804,14 +2894,20 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
      - returns: RequestBuilder<GetWeb3BrowseResponse> 
      */
-    open class func getWeb3BrowseWithRequestBuilder() -> RequestBuilder<GetWeb3BrowseResponse> {
+    open class func getWeb3BrowseWithRequestBuilder(chain: Chain_getWeb3Browse? = nil, category: Category_getWeb3Browse? = nil) -> RequestBuilder<GetWeb3BrowseResponse> {
         let localVariablePath = "/v1/web3/browse"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -2987,16 +3083,32 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter sort
+     */
+    public enum Sort_getWeb3CollectionItem: String, CaseIterable {
+        case id = "id"
+        case price = "price"
+        case rarity = "rarity"
+    }
+
+    /**
      A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
      
      - parameter chain: (path)  
      - parameter contract: (path)  
+     - parameter offset: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter trait: (query)  (optional)
+     - parameter listed: (query)  (optional)
+     - parameter pageKey: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWeb3CollectionItem(chain: String, contract: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3CollectionItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWeb3CollectionItemWithRequestBuilder(chain: chain, contract: contract).execute(apiResponseQueue) { result in
+    open class func getWeb3CollectionItem(chain: String, contract: String, offset: Double? = nil, limit: Double? = nil, q: String? = nil, sort: Sort_getWeb3CollectionItem? = nil, trait: String? = nil, listed: Bool? = nil, pageKey: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3CollectionItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWeb3CollectionItemWithRequestBuilder(chain: chain, contract: contract, offset: offset, limit: limit, q: q, sort: sort, trait: trait, listed: listed, pageKey: pageKey).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3014,9 +3126,16 @@ open class Web3API {
        - name: PersonalAccessToken
      - parameter chain: (path)  
      - parameter contract: (path)  
+     - parameter offset: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter trait: (query)  (optional)
+     - parameter listed: (query)  (optional)
+     - parameter pageKey: (query)  (optional)
      - returns: RequestBuilder<GetWeb3CollectionItemResponse> 
      */
-    open class func getWeb3CollectionItemWithRequestBuilder(chain: String, contract: String) -> RequestBuilder<GetWeb3CollectionItemResponse> {
+    open class func getWeb3CollectionItemWithRequestBuilder(chain: String, contract: String, offset: Double? = nil, limit: Double? = nil, q: String? = nil, sort: Sort_getWeb3CollectionItem? = nil, trait: String? = nil, listed: Bool? = nil, pageKey: String? = nil) -> RequestBuilder<GetWeb3CollectionItemResponse> {
         var localVariablePath = "/v1/web3/collections/{chain}/{contract}/items"
         let chainPreEscape = "\(APIHelper.mapValueToPathItem(chain))"
         let chainPostEscape = chainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -3027,7 +3146,16 @@ open class Web3API {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "offset": offset?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "trait": trait?.encodeToJSON(),
+            "listed": listed?.encodeToJSON(),
+            "pageKey": pageKey?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -3099,12 +3227,14 @@ open class Web3API {
      
      - parameter chain: (path)  
      - parameter contract: (path)  
+     - parameter type: (query)  
+     - parameter value: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWeb3CollectionTraitToken(chain: String, contract: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3CollectionTraitTokenResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWeb3CollectionTraitTokenWithRequestBuilder(chain: chain, contract: contract).execute(apiResponseQueue) { result in
+    open class func getWeb3CollectionTraitToken(chain: String, contract: String, type: String, value: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3CollectionTraitTokenResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWeb3CollectionTraitTokenWithRequestBuilder(chain: chain, contract: contract, type: type, value: value).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3122,9 +3252,11 @@ open class Web3API {
        - name: PersonalAccessToken
      - parameter chain: (path)  
      - parameter contract: (path)  
+     - parameter type: (query)  
+     - parameter value: (query)  
      - returns: RequestBuilder<GetWeb3CollectionTraitTokenResponse> 
      */
-    open class func getWeb3CollectionTraitTokenWithRequestBuilder(chain: String, contract: String) -> RequestBuilder<GetWeb3CollectionTraitTokenResponse> {
+    open class func getWeb3CollectionTraitTokenWithRequestBuilder(chain: String, contract: String, type: String, value: String) -> RequestBuilder<GetWeb3CollectionTraitTokenResponse> {
         var localVariablePath = "/v1/web3/collections/{chain}/{contract}/trait-tokens"
         let chainPreEscape = "\(APIHelper.mapValueToPathItem(chain))"
         let chainPostEscape = chainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -3135,7 +3267,11 @@ open class Web3API {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "type": type.encodeToJSON(),
+            "value": value.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -3247,14 +3383,29 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_getWeb3CrosslistQuote: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
      Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
      
+     - parameter chain: (query)  
+     - parameter contract: (query)  
+     - parameter tokenId: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWeb3CrosslistQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3CrosslistQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWeb3CrosslistQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getWeb3CrosslistQuote(chain: Chain_getWeb3CrosslistQuote, contract: String, tokenId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3CrosslistQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWeb3CrosslistQuoteWithRequestBuilder(chain: chain, contract: contract, tokenId: tokenId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3270,14 +3421,22 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  
+     - parameter contract: (query)  
+     - parameter tokenId: (query)  
      - returns: RequestBuilder<GetWeb3CrosslistQuoteResponse> 
      */
-    open class func getWeb3CrosslistQuoteWithRequestBuilder() -> RequestBuilder<GetWeb3CrosslistQuoteResponse> {
+    open class func getWeb3CrosslistQuoteWithRequestBuilder(chain: Chain_getWeb3CrosslistQuote, contract: String, tokenId: String) -> RequestBuilder<GetWeb3CrosslistQuoteResponse> {
         let localVariablePath = "/v1/web3/crosslist/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain.encodeToJSON(),
+            "contract": contract.encodeToJSON(),
+            "tokenId": tokenId.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -3584,12 +3743,13 @@ open class Web3API {
      
      - parameter chain: (path)  
      - parameter hash: (path)  
+     - parameter tokenId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWeb3OrderFulfillment(chain: String, hash: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3OrderFulfillmentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWeb3OrderFulfillmentWithRequestBuilder(chain: chain, hash: hash).execute(apiResponseQueue) { result in
+    open class func getWeb3OrderFulfillment(chain: String, hash: String, tokenId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3OrderFulfillmentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWeb3OrderFulfillmentWithRequestBuilder(chain: chain, hash: hash, tokenId: tokenId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3607,9 +3767,10 @@ open class Web3API {
        - name: PersonalAccessToken
      - parameter chain: (path)  
      - parameter hash: (path)  
+     - parameter tokenId: (query)  (optional)
      - returns: RequestBuilder<GetWeb3OrderFulfillmentResponse> 
      */
-    open class func getWeb3OrderFulfillmentWithRequestBuilder(chain: String, hash: String) -> RequestBuilder<GetWeb3OrderFulfillmentResponse> {
+    open class func getWeb3OrderFulfillmentWithRequestBuilder(chain: String, hash: String, tokenId: String? = nil) -> RequestBuilder<GetWeb3OrderFulfillmentResponse> {
         var localVariablePath = "/v1/web3/orders/{chain}/{hash}/fulfillment"
         let chainPreEscape = "\(APIHelper.mapValueToPathItem(chain))"
         let chainPostEscape = chainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -3620,7 +3781,10 @@ open class Web3API {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "tokenId": tokenId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -3783,12 +3947,13 @@ open class Web3API {
     /**
      One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
      
+     - parameter year: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWeb3PortfolioTax(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3PortfolioTaxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWeb3PortfolioTaxWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getWeb3PortfolioTax(year: Double, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWeb3PortfolioTaxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWeb3PortfolioTaxWithRequestBuilder(year: year).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3804,14 +3969,18 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter year: (query)  
      - returns: RequestBuilder<GetWeb3PortfolioTaxResponse> 
      */
-    open class func getWeb3PortfolioTaxWithRequestBuilder() -> RequestBuilder<GetWeb3PortfolioTaxResponse> {
+    open class func getWeb3PortfolioTaxWithRequestBuilder(year: Double) -> RequestBuilder<GetWeb3PortfolioTaxResponse> {
         let localVariablePath = "/v1/web3/portfolio/tax"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "year": year.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4223,14 +4392,30 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Activity: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
      Listings, offers, sales and cancels in the Crossly book, newest first.
      
+     - parameter chain: (query)  (optional)
+     - parameter contract: (query)  (optional)
+     - parameter tokenId: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Activity(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3ActivityResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3ActivityWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Activity(chain: Chain_listWeb3Activity? = nil, contract: String? = nil, tokenId: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3ActivityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3ActivityWithRequestBuilder(chain: chain, contract: contract, tokenId: tokenId, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4246,14 +4431,24 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter contract: (query)  (optional)
+     - parameter tokenId: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3ActivityResponse> 
      */
-    open class func listWeb3ActivityWithRequestBuilder() -> RequestBuilder<ListWeb3ActivityResponse> {
+    open class func listWeb3ActivityWithRequestBuilder(chain: Chain_listWeb3Activity? = nil, contract: String? = nil, tokenId: String? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3ActivityResponse> {
         let localVariablePath = "/v1/web3/activity"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "contract": contract?.encodeToJSON(),
+            "tokenId": tokenId?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4355,14 +4550,28 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Auctions: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
      Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
      
+     - parameter chain: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Auctions(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3AuctionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3AuctionsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Auctions(chain: Chain_listWeb3Auctions? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3AuctionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3AuctionsWithRequestBuilder(chain: chain, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4378,14 +4587,20 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3AuctionsResponse> 
      */
-    open class func listWeb3AuctionsWithRequestBuilder() -> RequestBuilder<ListWeb3AuctionsResponse> {
+    open class func listWeb3AuctionsWithRequestBuilder(chain: Chain_listWeb3Auctions? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3AuctionsResponse> {
         let localVariablePath = "/v1/web3/auctions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4399,14 +4614,63 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3BrowseCollections: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
+     * enum for parameter category
+     */
+    public enum Category_listWeb3BrowseCollections: String, CaseIterable {
+        case pfps = "pfps"
+        case art = "art"
+        case gaming = "gaming"
+        case memberships = "memberships"
+        case music = "music"
+        case photography = "photography"
+        case sportsCollectibles = "sports-collectibles"
+        case physicalCollectibles = "physical-collectibles"
+        case virtualWorlds = "virtual-worlds"
+        case domains = "domains"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listWeb3BrowseCollections: String, CaseIterable {
+        case name = "name"
+        case new = "new"
+        case hot = "hot"
+        case floor = "floor"
+        case volume = "volume"
+    }
+
+    /**
      Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
      
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter listed: (query)  (optional)
+     - parameter verified: (query)  (optional)
+     - parameter floorMin: (query) Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     - parameter floorMax: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3BrowseCollections(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3BrowseCollectionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3BrowseCollectionsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3BrowseCollections(chain: Chain_listWeb3BrowseCollections? = nil, category: Category_listWeb3BrowseCollections? = nil, q: String? = nil, sort: Sort_listWeb3BrowseCollections? = nil, listed: Bool? = nil, verified: Bool? = nil, floorMin: String? = nil, floorMax: String? = nil, limit: Double? = nil, offset: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3BrowseCollectionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3BrowseCollectionsWithRequestBuilder(chain: chain, category: category, q: q, sort: sort, listed: listed, verified: verified, floorMin: floorMin, floorMax: floorMax, limit: limit, offset: offset).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4422,14 +4686,36 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter listed: (query)  (optional)
+     - parameter verified: (query)  (optional)
+     - parameter floorMin: (query) Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     - parameter floorMax: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
      - returns: RequestBuilder<ListWeb3BrowseCollectionsResponse> 
      */
-    open class func listWeb3BrowseCollectionsWithRequestBuilder() -> RequestBuilder<ListWeb3BrowseCollectionsResponse> {
+    open class func listWeb3BrowseCollectionsWithRequestBuilder(chain: Chain_listWeb3BrowseCollections? = nil, category: Category_listWeb3BrowseCollections? = nil, q: String? = nil, sort: Sort_listWeb3BrowseCollections? = nil, listed: Bool? = nil, verified: Bool? = nil, floorMin: String? = nil, floorMax: String? = nil, limit: Double? = nil, offset: Double? = nil) -> RequestBuilder<ListWeb3BrowseCollectionsResponse> {
         let localVariablePath = "/v1/web3/browse/collections"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "listed": listed?.encodeToJSON(),
+            "verified": verified?.encodeToJSON(),
+            "floorMin": floorMin?.encodeToJSON(),
+            "floorMax": floorMax?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "offset": offset?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4443,14 +4729,45 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3BrowseTokens: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
+     * enum for parameter category
+     */
+    public enum Category_listWeb3BrowseTokens: String, CaseIterable {
+        case pfps = "pfps"
+        case art = "art"
+        case gaming = "gaming"
+        case memberships = "memberships"
+        case music = "music"
+        case photography = "photography"
+        case sportsCollectibles = "sports-collectibles"
+        case physicalCollectibles = "physical-collectibles"
+        case virtualWorlds = "virtual-worlds"
+        case domains = "domains"
+    }
+
+    /**
      Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
      
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3BrowseTokens(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3BrowseTokensResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3BrowseTokensWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3BrowseTokens(chain: Chain_listWeb3BrowseTokens? = nil, category: Category_listWeb3BrowseTokens? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3BrowseTokensResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3BrowseTokensWithRequestBuilder(chain: chain, category: category, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4466,14 +4783,22 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3BrowseTokensResponse> 
      */
-    open class func listWeb3BrowseTokensWithRequestBuilder() -> RequestBuilder<ListWeb3BrowseTokensResponse> {
+    open class func listWeb3BrowseTokensWithRequestBuilder(chain: Chain_listWeb3BrowseTokens? = nil, category: Category_listWeb3BrowseTokens? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3BrowseTokensResponse> {
         let localVariablePath = "/v1/web3/browse/tokens"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4487,14 +4812,29 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Bundles: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
      Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
      
+     - parameter chain: (query)  (optional)
+     - parameter contract: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Bundles(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3BundlesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3BundlesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Bundles(chain: Chain_listWeb3Bundles? = nil, contract: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3BundlesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3BundlesWithRequestBuilder(chain: chain, contract: contract, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4510,14 +4850,22 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter contract: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3BundlesResponse> 
      */
-    open class func listWeb3BundlesWithRequestBuilder() -> RequestBuilder<ListWeb3BundlesResponse> {
+    open class func listWeb3BundlesWithRequestBuilder(chain: Chain_listWeb3Bundles? = nil, contract: String? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3BundlesResponse> {
         let localVariablePath = "/v1/web3/bundles"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "contract": contract?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4535,12 +4883,13 @@ open class Web3API {
      
      - parameter chain: (path)  
      - parameter contract: (path)  
+     - parameter days: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3CollectionHistory(chain: String, contract: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3CollectionHistoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3CollectionHistoryWithRequestBuilder(chain: chain, contract: contract).execute(apiResponseQueue) { result in
+    open class func listWeb3CollectionHistory(chain: String, contract: String, days: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3CollectionHistoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3CollectionHistoryWithRequestBuilder(chain: chain, contract: contract, days: days).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4558,9 +4907,10 @@ open class Web3API {
        - name: PersonalAccessToken
      - parameter chain: (path)  
      - parameter contract: (path)  
+     - parameter days: (query)  (optional)
      - returns: RequestBuilder<ListWeb3CollectionHistoryResponse> 
      */
-    open class func listWeb3CollectionHistoryWithRequestBuilder(chain: String, contract: String) -> RequestBuilder<ListWeb3CollectionHistoryResponse> {
+    open class func listWeb3CollectionHistoryWithRequestBuilder(chain: String, contract: String, days: Double? = nil) -> RequestBuilder<ListWeb3CollectionHistoryResponse> {
         var localVariablePath = "/v1/web3/collections/{chain}/{contract}/history"
         let chainPreEscape = "\(APIHelper.mapValueToPathItem(chain))"
         let chainPostEscape = chainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -4571,7 +4921,10 @@ open class Web3API {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "days": days?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4585,14 +4938,28 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Collections: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
      Collections ranked by 30-day Crossly volume, with floor and listed count.
      
+     - parameter chain: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Collections(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3CollectionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3CollectionsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Collections(chain: Chain_listWeb3Collections? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3CollectionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3CollectionsWithRequestBuilder(chain: chain, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4608,14 +4975,20 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3CollectionsResponse> 
      */
-    open class func listWeb3CollectionsWithRequestBuilder() -> RequestBuilder<ListWeb3CollectionsResponse> {
+    open class func listWeb3CollectionsWithRequestBuilder(chain: Chain_listWeb3Collections? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3CollectionsResponse> {
         let localVariablePath = "/v1/web3/collections"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -4856,14 +5229,40 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Listings: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listWeb3Listings: String, CaseIterable {
+        case priceAsc = "price_asc"
+        case priceDesc = "price_desc"
+        case recent = "recent"
+    }
+
+    /**
      Open NFT listings in the Crossly book — the cheapest per token.
      
+     - parameter chain: (query)  (optional)
+     - parameter contract: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Listings(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3ListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3ListingsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Listings(chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, page: Double? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3ListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3ListingsWithRequestBuilder(chain: chain, contract: contract, sort: sort, page: page, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4879,14 +5278,26 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter contract: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3ListingsResponse> 
      */
-    open class func listWeb3ListingsWithRequestBuilder() -> RequestBuilder<ListWeb3ListingsResponse> {
+    open class func listWeb3ListingsWithRequestBuilder(chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, page: Double? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3ListingsResponse> {
         let localVariablePath = "/v1/web3/listings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "contract": contract?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -5102,14 +5513,55 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter window
+     */
+    public enum Window_listWeb3Rankings: String, CaseIterable {
+        case _7d = "7d"
+        case _30d = "30d"
+        case _24h = "24h"
+    }
+
+    /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Rankings: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
+     * enum for parameter category
+     */
+    public enum Category_listWeb3Rankings: String, CaseIterable {
+        case pfps = "pfps"
+        case art = "art"
+        case gaming = "gaming"
+        case memberships = "memberships"
+        case music = "music"
+        case photography = "photography"
+        case sportsCollectibles = "sports-collectibles"
+        case physicalCollectibles = "physical-collectibles"
+        case virtualWorlds = "virtual-worlds"
+        case domains = "domains"
+    }
+
+    /**
      Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
      
+     - parameter window: (query)  (optional)
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Rankings(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3RankingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3RankingsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Rankings(window: Window_listWeb3Rankings? = nil, chain: Chain_listWeb3Rankings? = nil, category: Category_listWeb3Rankings? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3RankingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3RankingsWithRequestBuilder(window: window, chain: chain, category: category, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5125,14 +5577,24 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter window: (query)  (optional)
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3RankingsResponse> 
      */
-    open class func listWeb3RankingsWithRequestBuilder() -> RequestBuilder<ListWeb3RankingsResponse> {
+    open class func listWeb3RankingsWithRequestBuilder(window: Window_listWeb3Rankings? = nil, chain: Chain_listWeb3Rankings? = nil, category: Category_listWeb3Rankings? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3RankingsResponse> {
         let localVariablePath = "/v1/web3/rankings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "window": window?.encodeToJSON(),
+            "chain": chain?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -5190,14 +5652,46 @@ open class Web3API {
     }
 
     /**
+     * enum for parameter chain
+     */
+    public enum Chain_listWeb3Sales: String, CaseIterable {
+        case ethereum = "ethereum"
+        case base = "base"
+        case polygon = "polygon"
+        case arbitrum = "arbitrum"
+        case optimism = "optimism"
+        case solana = "solana"
+    }
+
+    /**
+     * enum for parameter category
+     */
+    public enum Category_listWeb3Sales: String, CaseIterable {
+        case pfps = "pfps"
+        case art = "art"
+        case gaming = "gaming"
+        case memberships = "memberships"
+        case music = "music"
+        case photography = "photography"
+        case sportsCollectibles = "sports-collectibles"
+        case physicalCollectibles = "physical-collectibles"
+        case virtualWorlds = "virtual-worlds"
+        case domains = "domains"
+    }
+
+    /**
      The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
      
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Sales(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3SalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3SalesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Sales(chain: Chain_listWeb3Sales? = nil, category: Category_listWeb3Sales? = nil, limit: Double? = nil, before: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3SalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3SalesWithRequestBuilder(chain: chain, category: category, limit: limit, before: before).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5213,14 +5707,24 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter chain: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
      - returns: RequestBuilder<ListWeb3SalesResponse> 
      */
-    open class func listWeb3SalesWithRequestBuilder() -> RequestBuilder<ListWeb3SalesResponse> {
+    open class func listWeb3SalesWithRequestBuilder(chain: Chain_listWeb3Sales? = nil, category: Category_listWeb3Sales? = nil, limit: Double? = nil, before: String? = nil) -> RequestBuilder<ListWeb3SalesResponse> {
         let localVariablePath = "/v1/web3/sales"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chain": chain?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "before": before?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -5236,12 +5740,13 @@ open class Web3API {
     /**
      Find collections by contract address (every chain) or by name.
      
+     - parameter q: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Search(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3SearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3SearchWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3Search(q: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3SearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3SearchWithRequestBuilder(q: q).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5257,14 +5762,18 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  
      - returns: RequestBuilder<ListWeb3SearchResponse> 
      */
-    open class func listWeb3SearchWithRequestBuilder() -> RequestBuilder<ListWeb3SearchResponse> {
+    open class func listWeb3SearchWithRequestBuilder(q: String) -> RequestBuilder<ListWeb3SearchResponse> {
         let localVariablePath = "/v1/web3/search"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -5280,12 +5789,13 @@ open class Web3API {
     /**
      Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
      
+     - parameter q: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3SearchTokens(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3SearchTokensResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3SearchTokensWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWeb3SearchTokens(q: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3SearchTokensResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3SearchTokensWithRequestBuilder(q: q).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5301,14 +5811,18 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  
      - returns: RequestBuilder<ListWeb3SearchTokensResponse> 
      */
-    open class func listWeb3SearchTokensWithRequestBuilder() -> RequestBuilder<ListWeb3SearchTokensResponse> {
+    open class func listWeb3SearchTokensWithRequestBuilder(q: String) -> RequestBuilder<ListWeb3SearchTokensResponse> {
         let localVariablePath = "/v1/web3/search/tokens"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -5361,6 +5875,50 @@ open class Web3API {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListWeb3StoreWalletBalancesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listWeb3StoreWalletMarketplaces(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3StoreWalletMarketplacesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3StoreWalletMarketplacesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+     - GET /v1/web3/store-wallets/marketplaces
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListWeb3StoreWalletMarketplacesResponse> 
+     */
+    open class func listWeb3StoreWalletMarketplacesWithRequestBuilder() -> RequestBuilder<ListWeb3StoreWalletMarketplacesResponse> {
+        let localVariablePath = "/v1/web3/store-wallets/marketplaces"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListWeb3StoreWalletMarketplacesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -5500,13 +6058,14 @@ open class Web3API {
     /**
      DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
      
+     - parameter updateWeb3HolderPerkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func updateWeb3HolderPerk(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWeb3HolderPerkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWeb3HolderPerkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWeb3HolderPerk(updateWeb3HolderPerkRequest: UpdateWeb3HolderPerkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWeb3HolderPerkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWeb3HolderPerkWithRequestBuilder(updateWeb3HolderPerkRequest: updateWeb3HolderPerkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5522,13 +6081,14 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWeb3HolderPerkRequest: (body)  
      - returns: RequestBuilder<UpdateWeb3HolderPerkResponse> 
      */
     @available(*, deprecated, message: "This operation is deprecated.")
-    open class func updateWeb3HolderPerkWithRequestBuilder() -> RequestBuilder<UpdateWeb3HolderPerkResponse> {
+    open class func updateWeb3HolderPerkWithRequestBuilder(updateWeb3HolderPerkRequest: UpdateWeb3HolderPerkRequest) -> RequestBuilder<UpdateWeb3HolderPerkResponse> {
         let localVariablePath = "/v1/web3/holder-perks"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWeb3HolderPerkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5704,12 +6264,13 @@ open class Web3API {
      Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
      
      - parameter marketplace: (path)  
+     - parameter updateWeb3MarketplaceKeyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWeb3MarketplaceKey(marketplace: Marketplace_updateWeb3MarketplaceKey, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3MarketplaceKeysItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWeb3MarketplaceKeyWithRequestBuilder(marketplace: marketplace).execute(apiResponseQueue) { result in
+    open class func updateWeb3MarketplaceKey(marketplace: Marketplace_updateWeb3MarketplaceKey, updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3MarketplaceKeysItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWeb3MarketplaceKeyWithRequestBuilder(marketplace: marketplace, updateWeb3MarketplaceKeyRequest: updateWeb3MarketplaceKeyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5726,15 +6287,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter marketplace: (path)  
+     - parameter updateWeb3MarketplaceKeyRequest: (body)  
      - returns: RequestBuilder<ListWeb3MarketplaceKeysItem> 
      */
-    open class func updateWeb3MarketplaceKeyWithRequestBuilder(marketplace: Marketplace_updateWeb3MarketplaceKey) -> RequestBuilder<ListWeb3MarketplaceKeysItem> {
+    open class func updateWeb3MarketplaceKeyWithRequestBuilder(marketplace: Marketplace_updateWeb3MarketplaceKey, updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) -> RequestBuilder<ListWeb3MarketplaceKeysItem> {
         var localVariablePath = "/v1/web3/marketplace-keys/{marketplace}"
         let marketplacePreEscape = "\(marketplace.rawValue)"
         let marketplacePostEscape = marketplacePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{marketplace}", with: marketplacePostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWeb3MarketplaceKeyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5753,12 +6315,13 @@ open class Web3API {
      Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
      
      - parameter walletId: (path)  
+     - parameter updateWeb3StoreWalletRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWeb3StoreWallet(walletId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWeb3StoreWalletWithRequestBuilder(walletId: walletId).execute(apiResponseQueue) { result in
+    open class func updateWeb3StoreWallet(walletId: UUID, updateWeb3StoreWalletRequest: UpdateWeb3StoreWalletRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWeb3StoreWalletWithRequestBuilder(walletId: walletId, updateWeb3StoreWalletRequest: updateWeb3StoreWalletRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5775,15 +6338,16 @@ open class Web3API {
        - type: http
        - name: PersonalAccessToken
      - parameter walletId: (path)  
+     - parameter updateWeb3StoreWalletRequest: (body)  
      - returns: RequestBuilder<UpdateWeb3StoreWalletResponse> 
      */
-    open class func updateWeb3StoreWalletWithRequestBuilder(walletId: UUID) -> RequestBuilder<UpdateWeb3StoreWalletResponse> {
+    open class func updateWeb3StoreWalletWithRequestBuilder(walletId: UUID, updateWeb3StoreWalletRequest: UpdateWeb3StoreWalletRequest) -> RequestBuilder<UpdateWeb3StoreWalletResponse> {
         var localVariablePath = "/v1/web3/store-wallets/{walletId}"
         let walletIdPreEscape = "\(APIHelper.mapValueToPathItem(walletId))"
         let walletIdPostEscape = walletIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{walletId}", with: walletIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWeb3StoreWalletRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5843,6 +6407,72 @@ open class Web3API {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListWeb3StoreWalletsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter marketplace
+     */
+    public enum Marketplace_updateWeb3StoreWalletMarketplace: String, CaseIterable {
+        case opensea = "opensea"
+        case rarible = "rarible"
+        case magicEden = "magic_eden"
+        case tensor = "tensor"
+    }
+
+    /**
+     Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+     
+     - parameter walletId: (path)  
+     - parameter marketplace: (path)  
+     - parameter enabledRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateWeb3StoreWalletMarketplace(walletId: UUID, marketplace: Marketplace_updateWeb3StoreWalletMarketplace, enabledRequest: EnabledRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWeb3StoreWalletResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWeb3StoreWalletMarketplaceWithRequestBuilder(walletId: walletId, marketplace: marketplace, enabledRequest: enabledRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+     - PUT /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter walletId: (path)  
+     - parameter marketplace: (path)  
+     - parameter enabledRequest: (body)  
+     - returns: RequestBuilder<UpdateWeb3StoreWalletResponse> 
+     */
+    open class func updateWeb3StoreWalletMarketplaceWithRequestBuilder(walletId: UUID, marketplace: Marketplace_updateWeb3StoreWalletMarketplace, enabledRequest: EnabledRequest) -> RequestBuilder<UpdateWeb3StoreWalletResponse> {
+        var localVariablePath = "/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}"
+        let walletIdPreEscape = "\(APIHelper.mapValueToPathItem(walletId))"
+        let walletIdPostEscape = walletIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{walletId}", with: walletIdPostEscape, options: .literal, range: nil)
+        let marketplacePreEscape = "\(marketplace.rawValue)"
+        let marketplacePostEscape = marketplacePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{marketplace}", with: marketplacePostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: enabledRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateWeb3StoreWalletResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

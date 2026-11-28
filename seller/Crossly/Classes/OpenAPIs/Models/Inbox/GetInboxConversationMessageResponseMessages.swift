@@ -13,10 +13,10 @@ import AnyCodable
 public struct GetInboxConversationMessageResponseMessages: Codable, JSONEncodable, Hashable {
 
     public enum OfferStatus: String, Codable, CaseIterable {
+        case expired = "expired"
         case pending = "pending"
         case accepted = "accepted"
         case declined = "declined"
-        case expired = "expired"
         case voided = "voided"
     }
     public var id: String

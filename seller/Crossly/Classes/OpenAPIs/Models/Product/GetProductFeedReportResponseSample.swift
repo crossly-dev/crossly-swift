@@ -32,7 +32,7 @@ public struct GetProductFeedReportResponseSample: Codable, JSONEncodable, Hashab
     public var link: String
     public var imageLink: String?
     public var additionalImageLinks: [String]
-    /** \"12.50 USD\". */
+    /** \"12.50 USD\" (or the feed's currency). */
     public var price: String?
     public var salePrice: String?
     /** ISO 8601 interval \"start/end\" when a sale runs. */
@@ -48,6 +48,7 @@ public struct GetProductFeedReportResponseSample: Codable, JSONEncodable, Hashab
     /** Our own category path, \"Main > Sub > Leaf\". */
     public var productType: String?
     public var itemGroupId: String?
+    public var sku: String?
     public var color: String?
     public var size: String?
     public var material: String?
@@ -55,9 +56,19 @@ public struct GetProductFeedReportResponseSample: Codable, JSONEncodable, Hashab
     /** \"1.5 lb\". */
     public var shippingWeight: String?
     public var identifierExists: Bool
+    /** custom_label_0..4 (mapping or per-item override). */
+    public var customLabels: [String]
+    /** Per-item shipping rates, already in the feed's currency (\"4.95 USD\"). */
+    public var shipping: [[String: AnyCodable]]
+    /** The listing's tags and dates, for generic feeds. */
+    public var tags: [String]
+    public var publishedAt: String?
+    public var updatedAt: String?
+    /** Values a field mapping produced for columns that have no typed field (generic feeds). */
+    public var extra: [String: AnyCodable]
     public var issues: [[String: AnyCodable]]
 
-    public init(id: String, title: String, description: String, link: String, imageLink: String? = nil, additionalImageLinks: [String], price: String? = nil, salePrice: String? = nil, salePriceEffectiveDate: String? = nil, availability: Availability, quantity: Double, condition: Condition, brand: String? = nil, gtin: String? = nil, mpn: String? = nil, googleProductCategory: String? = nil, productType: String? = nil, itemGroupId: String? = nil, color: String? = nil, size: String? = nil, material: String? = nil, gender: Gender? = nil, shippingWeight: String? = nil, identifierExists: Bool, issues: [[String: AnyCodable]]) {
+    public init(id: String, title: String, description: String, link: String, imageLink: String? = nil, additionalImageLinks: [String], price: String? = nil, salePrice: String? = nil, salePriceEffectiveDate: String? = nil, availability: Availability, quantity: Double, condition: Condition, brand: String? = nil, gtin: String? = nil, mpn: String? = nil, googleProductCategory: String? = nil, productType: String? = nil, itemGroupId: String? = nil, sku: String? = nil, color: String? = nil, size: String? = nil, material: String? = nil, gender: Gender? = nil, shippingWeight: String? = nil, identifierExists: Bool, customLabels: [String], shipping: [[String: AnyCodable]], tags: [String], publishedAt: String? = nil, updatedAt: String? = nil, extra: [String: AnyCodable], issues: [[String: AnyCodable]]) {
         self.id = id
         self.title = title
         self.description = description
@@ -76,12 +87,19 @@ public struct GetProductFeedReportResponseSample: Codable, JSONEncodable, Hashab
         self.googleProductCategory = googleProductCategory
         self.productType = productType
         self.itemGroupId = itemGroupId
+        self.sku = sku
         self.color = color
         self.size = size
         self.material = material
         self.gender = gender
         self.shippingWeight = shippingWeight
         self.identifierExists = identifierExists
+        self.customLabels = customLabels
+        self.shipping = shipping
+        self.tags = tags
+        self.publishedAt = publishedAt
+        self.updatedAt = updatedAt
+        self.extra = extra
         self.issues = issues
     }
 
@@ -104,12 +122,19 @@ public struct GetProductFeedReportResponseSample: Codable, JSONEncodable, Hashab
         case googleProductCategory
         case productType
         case itemGroupId
+        case sku
         case color
         case size
         case material
         case gender
         case shippingWeight
         case identifierExists
+        case customLabels
+        case shipping
+        case tags
+        case publishedAt
+        case updatedAt
+        case extra
         case issues
     }
 
@@ -135,12 +160,19 @@ public struct GetProductFeedReportResponseSample: Codable, JSONEncodable, Hashab
         try container.encodeIfPresent(googleProductCategory, forKey: .googleProductCategory)
         try container.encodeIfPresent(productType, forKey: .productType)
         try container.encodeIfPresent(itemGroupId, forKey: .itemGroupId)
+        try container.encodeIfPresent(sku, forKey: .sku)
         try container.encodeIfPresent(color, forKey: .color)
         try container.encodeIfPresent(size, forKey: .size)
         try container.encodeIfPresent(material, forKey: .material)
         try container.encodeIfPresent(gender, forKey: .gender)
         try container.encodeIfPresent(shippingWeight, forKey: .shippingWeight)
         try container.encode(identifierExists, forKey: .identifierExists)
+        try container.encode(customLabels, forKey: .customLabels)
+        try container.encode(shipping, forKey: .shipping)
+        try container.encode(tags, forKey: .tags)
+        try container.encodeIfPresent(publishedAt, forKey: .publishedAt)
+        try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
+        try container.encode(extra, forKey: .extra)
         try container.encode(issues, forKey: .issues)
     }
 }

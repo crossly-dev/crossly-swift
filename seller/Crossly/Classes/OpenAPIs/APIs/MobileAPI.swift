@@ -59,12 +59,13 @@ open class MobileAPI {
     /**
      Register an Expo push token for this user.
      
+     - parameter createMobilePushTokenRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMobilePushToken(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMobilePushTokenWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createMobilePushToken(createMobilePushTokenRequest: CreateMobilePushTokenRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMobilePushTokenWithRequestBuilder(createMobilePushTokenRequest: createMobilePushTokenRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +81,13 @@ open class MobileAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createMobilePushTokenRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func createMobilePushTokenWithRequestBuilder() -> RequestBuilder<OkResponse> {
+    open class func createMobilePushTokenWithRequestBuilder(createMobilePushTokenRequest: CreateMobilePushTokenRequest) -> RequestBuilder<OkResponse> {
         let localVariablePath = "/v1/mobile/push-token"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMobilePushTokenRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

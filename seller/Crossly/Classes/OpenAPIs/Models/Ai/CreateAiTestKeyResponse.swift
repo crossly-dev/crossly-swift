@@ -13,13 +13,16 @@ import AnyCodable
 public struct CreateAiTestKeyResponse: Codable, JSONEncodable, Hashable {
 
     public var valid: Bool
+    public var message: String
 
-    public init(valid: Bool) {
+    public init(valid: Bool, message: String) {
         self.valid = valid
+        self.message = message
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case valid
+        case message
     }
 
     // Encodable protocol methods
@@ -27,6 +30,7 @@ public struct CreateAiTestKeyResponse: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(valid, forKey: .valid)
+        try container.encode(message, forKey: .message)
     }
 }
 

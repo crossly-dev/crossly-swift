@@ -15,12 +15,13 @@ open class FundingAPI {
     /**
      Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
      
+     - parameter createFundingApplyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingApply(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingApplyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingApply(createFundingApplyRequest: CreateFundingApplyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingApplyWithRequestBuilder(createFundingApplyRequest: createFundingApplyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingApplyRequest: (body)  
      - returns: RequestBuilder<CreateFundingApplyResponse> 
      */
-    open class func createFundingApplyWithRequestBuilder() -> RequestBuilder<CreateFundingApplyResponse> {
+    open class func createFundingApplyWithRequestBuilder(createFundingApplyRequest: CreateFundingApplyRequest) -> RequestBuilder<CreateFundingApplyResponse> {
         let localVariablePath = "/v1/funding/apply"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingApplyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class FundingAPI {
     /**
      Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
      
+     - parameter createFundingDrawRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingDraw(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingDrawWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingDraw(createFundingDrawRequest: CreateFundingDrawRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingDrawWithRequestBuilder(createFundingDrawRequest: createFundingDrawRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingDrawRequest: (body)  
      - returns: RequestBuilder<CreateFundingDrawResponse> 
      */
-    open class func createFundingDrawWithRequestBuilder() -> RequestBuilder<CreateFundingDrawResponse> {
+    open class func createFundingDrawWithRequestBuilder(createFundingDrawRequest: CreateFundingDrawRequest) -> RequestBuilder<CreateFundingDrawResponse> {
         let localVariablePath = "/v1/funding/draws"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingDrawRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -104,12 +108,13 @@ open class FundingAPI {
      Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
      
      - parameter id: (path)  
+     - parameter noteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingDrawApprove(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingDrawApproveWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createFundingDrawApprove(id: String, noteRequest: NoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingDrawApproveWithRequestBuilder(id: id, noteRequest: noteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -126,15 +131,16 @@ open class FundingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter noteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateFundingDrawRejectResponse> 
      */
-    open class func createFundingDrawApproveWithRequestBuilder(id: String) -> RequestBuilder<CreateFundingDrawRejectResponse> {
+    open class func createFundingDrawApproveWithRequestBuilder(id: String, noteRequest: NoteRequest? = nil) -> RequestBuilder<CreateFundingDrawRejectResponse> {
         var localVariablePath = "/v1/funding/draws/{id}/approve"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: noteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -152,12 +158,13 @@ open class FundingAPI {
     /**
      The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
      
+     - parameter createFundingDrawQuoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingDrawQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingDrawQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingDrawQuote(createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingDrawQuoteWithRequestBuilder(createFundingDrawQuoteRequest: createFundingDrawQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -173,12 +180,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingDrawQuoteRequest: (body)  
      - returns: RequestBuilder<CreateFundingDrawQuoteResponse> 
      */
-    open class func createFundingDrawQuoteWithRequestBuilder() -> RequestBuilder<CreateFundingDrawQuoteResponse> {
+    open class func createFundingDrawQuoteWithRequestBuilder(createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest) -> RequestBuilder<CreateFundingDrawQuoteResponse> {
         let localVariablePath = "/v1/funding/draws/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingDrawQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -197,12 +205,13 @@ open class FundingAPI {
      Reject a held draw. Nothing was drawn, so nothing is owed.
      
      - parameter id: (path)  
+     - parameter noteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingDrawReject(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingDrawRejectWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createFundingDrawReject(id: String, noteRequest: NoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingDrawRejectWithRequestBuilder(id: id, noteRequest: noteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -219,15 +228,16 @@ open class FundingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter noteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateFundingDrawRejectResponse> 
      */
-    open class func createFundingDrawRejectWithRequestBuilder(id: String) -> RequestBuilder<CreateFundingDrawRejectResponse> {
+    open class func createFundingDrawRejectWithRequestBuilder(id: String, noteRequest: NoteRequest? = nil) -> RequestBuilder<CreateFundingDrawRejectResponse> {
         var localVariablePath = "/v1/funding/draws/{id}/reject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: noteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -245,12 +255,13 @@ open class FundingAPI {
     /**
      Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
      
+     - parameter createFundingDrawUseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingDrawUse(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawUseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingDrawUseWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingDrawUse(createFundingDrawUseRequest: CreateFundingDrawUseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingDrawUseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingDrawUseWithRequestBuilder(createFundingDrawUseRequest: createFundingDrawUseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -266,12 +277,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingDrawUseRequest: (body)  
      - returns: RequestBuilder<CreateFundingDrawUseResponse> 
      */
-    open class func createFundingDrawUseWithRequestBuilder() -> RequestBuilder<CreateFundingDrawUseResponse> {
+    open class func createFundingDrawUseWithRequestBuilder(createFundingDrawUseRequest: CreateFundingDrawUseRequest) -> RequestBuilder<CreateFundingDrawUseResponse> {
         let localVariablePath = "/v1/funding/draws/use"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingDrawUseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -289,12 +301,13 @@ open class FundingAPI {
     /**
      Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
      
+     - parameter createFundingInvoiceFileRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingInvoiceFile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingInvoiceFileResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingInvoiceFileWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingInvoiceFile(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingInvoiceFileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingInvoiceFileWithRequestBuilder(createFundingInvoiceFileRequest: createFundingInvoiceFileRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -310,12 +323,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingInvoiceFileRequest: (body)  
      - returns: RequestBuilder<CreateFundingInvoiceFileResponse> 
      */
-    open class func createFundingInvoiceFileWithRequestBuilder() -> RequestBuilder<CreateFundingInvoiceFileResponse> {
+    open class func createFundingInvoiceFileWithRequestBuilder(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) -> RequestBuilder<CreateFundingInvoiceFileResponse> {
         let localVariablePath = "/v1/funding/invoice-files"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingInvoiceFileRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -333,12 +347,13 @@ open class FundingAPI {
     /**
      Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
      
+     - parameter createFundingPayCrosslyFeeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingPayCrosslyFee(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPayCrosslyFeeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingPayCrosslyFeeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingPayCrosslyFee(createFundingPayCrosslyFeeRequest: CreateFundingPayCrosslyFeeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPayCrosslyFeeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingPayCrosslyFeeWithRequestBuilder(createFundingPayCrosslyFeeRequest: createFundingPayCrosslyFeeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -354,12 +369,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingPayCrosslyFeeRequest: (body)  
      - returns: RequestBuilder<CreateFundingPayCrosslyFeeResponse> 
      */
-    open class func createFundingPayCrosslyFeeWithRequestBuilder() -> RequestBuilder<CreateFundingPayCrosslyFeeResponse> {
+    open class func createFundingPayCrosslyFeeWithRequestBuilder(createFundingPayCrosslyFeeRequest: CreateFundingPayCrosslyFeeRequest) -> RequestBuilder<CreateFundingPayCrosslyFeeResponse> {
         let localVariablePath = "/v1/funding/pay/crossly-fees"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingPayCrosslyFeeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -377,12 +393,13 @@ open class FundingAPI {
     /**
      Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
      
+     - parameter createFundingPayShippingLabelRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingPayShippingLabel(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPayShippingLabelResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingPayShippingLabelWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingPayShippingLabel(createFundingPayShippingLabelRequest: CreateFundingPayShippingLabelRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPayShippingLabelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingPayShippingLabelWithRequestBuilder(createFundingPayShippingLabelRequest: createFundingPayShippingLabelRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -398,12 +415,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingPayShippingLabelRequest: (body)  
      - returns: RequestBuilder<CreateFundingPayShippingLabelResponse> 
      */
-    open class func createFundingPayShippingLabelWithRequestBuilder() -> RequestBuilder<CreateFundingPayShippingLabelResponse> {
+    open class func createFundingPayShippingLabelWithRequestBuilder(createFundingPayShippingLabelRequest: CreateFundingPayShippingLabelRequest) -> RequestBuilder<CreateFundingPayShippingLabelResponse> {
         let localVariablePath = "/v1/funding/pay/shipping-labels"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingPayShippingLabelRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -421,12 +439,13 @@ open class FundingAPI {
     /**
      Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
      
+     - parameter createFundingPayVaultFeeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingPayVaultFee(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPayVaultFeeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingPayVaultFeeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingPayVaultFee(createFundingPayVaultFeeRequest: CreateFundingPayVaultFeeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPayVaultFeeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingPayVaultFeeWithRequestBuilder(createFundingPayVaultFeeRequest: createFundingPayVaultFeeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -442,12 +461,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingPayVaultFeeRequest: (body)  
      - returns: RequestBuilder<CreateFundingPayVaultFeeResponse> 
      */
-    open class func createFundingPayVaultFeeWithRequestBuilder() -> RequestBuilder<CreateFundingPayVaultFeeResponse> {
+    open class func createFundingPayVaultFeeWithRequestBuilder(createFundingPayVaultFeeRequest: CreateFundingPayVaultFeeRequest) -> RequestBuilder<CreateFundingPayVaultFeeResponse> {
         let localVariablePath = "/v1/funding/pay/vault-fees"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingPayVaultFeeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -465,12 +485,13 @@ open class FundingAPI {
     /**
      Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
      
+     - parameter createFundingPoolStakeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingPoolStake(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPoolStakeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingPoolStakeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingPoolStake(createFundingPoolStakeRequest: CreateFundingPoolStakeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingPoolStakeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingPoolStakeWithRequestBuilder(createFundingPoolStakeRequest: createFundingPoolStakeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -486,12 +507,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingPoolStakeRequest: (body)  
      - returns: RequestBuilder<CreateFundingPoolStakeResponse> 
      */
-    open class func createFundingPoolStakeWithRequestBuilder() -> RequestBuilder<CreateFundingPoolStakeResponse> {
+    open class func createFundingPoolStakeWithRequestBuilder(createFundingPoolStakeRequest: CreateFundingPoolStakeRequest) -> RequestBuilder<CreateFundingPoolStakeResponse> {
         let localVariablePath = "/v1/funding/pool/stake"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingPoolStakeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -509,12 +531,13 @@ open class FundingAPI {
     /**
      Queue an unstake. Paid first-in first-out once your lockup has passed.
      
+     - parameter createFundingPoolUnstakeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingPoolUnstake(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: FundingPoolResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingPoolUnstakeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingPoolUnstake(createFundingPoolUnstakeRequest: CreateFundingPoolUnstakeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: FundingPoolResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingPoolUnstakeWithRequestBuilder(createFundingPoolUnstakeRequest: createFundingPoolUnstakeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -530,12 +553,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingPoolUnstakeRequest: (body)  
      - returns: RequestBuilder<FundingPoolResponse> 
      */
-    open class func createFundingPoolUnstakeWithRequestBuilder() -> RequestBuilder<FundingPoolResponse> {
+    open class func createFundingPoolUnstakeWithRequestBuilder(createFundingPoolUnstakeRequest: CreateFundingPoolUnstakeRequest) -> RequestBuilder<FundingPoolResponse> {
         let localVariablePath = "/v1/funding/pool/unstake"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingPoolUnstakeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -646,12 +670,13 @@ open class FundingAPI {
     /**
      Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
      
+     - parameter createFundingRepayRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFundingRepay(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingRepayResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFundingRepayWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFundingRepay(createFundingRepayRequest: CreateFundingRepayRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingRepayResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingRepayWithRequestBuilder(createFundingRepayRequest: createFundingRepayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -667,12 +692,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingRepayRequest: (body)  
      - returns: RequestBuilder<CreateFundingRepayResponse> 
      */
-    open class func createFundingRepayWithRequestBuilder() -> RequestBuilder<CreateFundingRepayResponse> {
+    open class func createFundingRepayWithRequestBuilder(createFundingRepayRequest: CreateFundingRepayRequest) -> RequestBuilder<CreateFundingRepayResponse> {
         let localVariablePath = "/v1/funding/repay"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingRepayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -874,6 +900,50 @@ open class FundingAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetFundingDrawInvoiceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getFundingInvoiceAdvanceEligibility(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetFundingInvoiceAdvanceEligibilityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getFundingInvoiceAdvanceEligibilityWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     - GET /v1/funding/invoice-advance-eligibility
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetFundingInvoiceAdvanceEligibilityResponse> 
+     */
+    open class func getFundingInvoiceAdvanceEligibilityWithRequestBuilder() -> RequestBuilder<GetFundingInvoiceAdvanceEligibilityResponse> {
+        let localVariablePath = "/v1/funding/invoice-advance-eligibility"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetFundingInvoiceAdvanceEligibilityResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1233,12 +1303,13 @@ open class FundingAPI {
     /**
      Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
      
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listFundingReceipts(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListFundingReceiptsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listFundingReceiptsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listFundingReceipts(limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListFundingReceiptsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listFundingReceiptsWithRequestBuilder(limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1254,14 +1325,18 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListFundingReceiptsResponse> 
      */
-    open class func listFundingReceiptsWithRequestBuilder() -> RequestBuilder<ListFundingReceiptsResponse> {
+    open class func listFundingReceiptsWithRequestBuilder(limit: Double? = nil) -> RequestBuilder<ListFundingReceiptsResponse> {
         let localVariablePath = "/v1/funding/receipts"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1321,12 +1396,13 @@ open class FundingAPI {
     /**
      Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
      
+     - parameter updateFundingAutorepayRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateFundingAutorepay(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateFundingAutorepayResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateFundingAutorepayWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateFundingAutorepay(updateFundingAutorepayRequest: UpdateFundingAutorepayRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateFundingAutorepayResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateFundingAutorepayWithRequestBuilder(updateFundingAutorepayRequest: updateFundingAutorepayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1342,12 +1418,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateFundingAutorepayRequest: (body)  
      - returns: RequestBuilder<UpdateFundingAutorepayResponse> 
      */
-    open class func updateFundingAutorepayWithRequestBuilder() -> RequestBuilder<UpdateFundingAutorepayResponse> {
+    open class func updateFundingAutorepayWithRequestBuilder(updateFundingAutorepayRequest: UpdateFundingAutorepayRequest) -> RequestBuilder<UpdateFundingAutorepayResponse> {
         let localVariablePath = "/v1/funding/autorepay"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateFundingAutorepayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1365,12 +1442,13 @@ open class FundingAPI {
     /**
      Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
      
+     - parameter updateFundingControlRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateFundingControl(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateFundingControlResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateFundingControlWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateFundingControl(updateFundingControlRequest: UpdateFundingControlRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateFundingControlResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateFundingControlWithRequestBuilder(updateFundingControlRequest: updateFundingControlRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1386,12 +1464,13 @@ open class FundingAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateFundingControlRequest: (body)  
      - returns: RequestBuilder<UpdateFundingControlResponse> 
      */
-    open class func updateFundingControlWithRequestBuilder() -> RequestBuilder<UpdateFundingControlResponse> {
+    open class func updateFundingControlWithRequestBuilder(updateFundingControlRequest: UpdateFundingControlRequest) -> RequestBuilder<UpdateFundingControlResponse> {
         let localVariablePath = "/v1/funding/controls"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateFundingControlRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1410,12 +1489,13 @@ open class FundingAPI {
      Set a team member’s funding limit (per draw or per month).
      
      - parameter memberUserId: (path)  
+     - parameter updateFundingMemberRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateFundingMember(memberUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateFundingMemberResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateFundingMemberWithRequestBuilder(memberUserId: memberUserId).execute(apiResponseQueue) { result in
+    open class func updateFundingMember(memberUserId: String, updateFundingMemberRequest: UpdateFundingMemberRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateFundingMemberResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateFundingMemberWithRequestBuilder(memberUserId: memberUserId, updateFundingMemberRequest: updateFundingMemberRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1432,15 +1512,16 @@ open class FundingAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter memberUserId: (path)  
+     - parameter updateFundingMemberRequest: (body)  
      - returns: RequestBuilder<UpdateFundingMemberResponse> 
      */
-    open class func updateFundingMemberWithRequestBuilder(memberUserId: String) -> RequestBuilder<UpdateFundingMemberResponse> {
+    open class func updateFundingMemberWithRequestBuilder(memberUserId: String, updateFundingMemberRequest: UpdateFundingMemberRequest) -> RequestBuilder<UpdateFundingMemberResponse> {
         var localVariablePath = "/v1/funding/members/{memberUserId}"
         let memberUserIdPreEscape = "\(APIHelper.mapValueToPathItem(memberUserId))"
         let memberUserIdPostEscape = memberUserIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{memberUserId}", with: memberUserIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateFundingMemberRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

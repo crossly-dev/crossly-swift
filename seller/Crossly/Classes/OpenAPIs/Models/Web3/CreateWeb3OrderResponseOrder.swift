@@ -13,16 +13,16 @@ import AnyCodable
 public struct CreateWeb3OrderResponseOrder: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case cancelled = "cancelled"
         case _open = "open"
-        case expired = "expired"
         case filled = "filled"
         case invalid = "invalid"
     }
     public enum Kind: String, Codable, CaseIterable {
+        case listing = "listing"
         case bundle = "bundle"
         case offer = "offer"
-        case listing = "listing"
         case privateListing = "private_listing"
         case collectionOffer = "collection_offer"
         case traitOffer = "trait_offer"
@@ -32,13 +32,13 @@ public struct CreateWeb3OrderResponseOrder: Codable, JSONEncodable, Hashable {
     public var updatedAt: Date
     public var userId: String?
     public var status: Status
-    public var quantity: Double
-    public var inventoryItemId: String?
     public var currency: String
-    public var bundle: [CreateWeb3OrderResponseOrderBundle]?
-    public var lastCheckedAt: Date?
     public var storefrontId: String?
     public var kind: Kind
+    public var quantity: Double
+    public var inventoryItemId: String?
+    public var bundle: [CreateWeb3OrderResponseOrderBundle]?
+    public var lastCheckedAt: Date?
     public var marketplace: String
     public var tokenId: String?
     public var externalUrl: String?
@@ -62,19 +62,19 @@ public struct CreateWeb3OrderResponseOrder: Codable, JSONEncodable, Hashable {
     public var criteria: CreateWeb3OrderResponseOrderCriteria?
     public var reservedFor: String?
 
-    public init(id: String, createdAt: Date, updatedAt: Date, userId: String? = nil, status: Status, quantity: Double, inventoryItemId: String? = nil, currency: String, bundle: [CreateWeb3OrderResponseOrderBundle]? = nil, lastCheckedAt: Date? = nil, storefrontId: String? = nil, kind: Kind, marketplace: String, tokenId: String? = nil, externalUrl: String? = nil, chain: String, contract: String, orderHash: String, walletId: String? = nil, maker: String, priceWei: String, endPriceWei: String? = nil, startTime: Date, endTime: Date, signature: String, statusReason: String? = nil, itemName: String? = nil, itemImage: String? = nil, collectionName: String? = nil, taker: String? = nil, filledTx: String? = nil, filledAt: Date? = nil, criteria: CreateWeb3OrderResponseOrderCriteria? = nil, reservedFor: String? = nil) {
+    public init(id: String, createdAt: Date, updatedAt: Date, userId: String? = nil, status: Status, currency: String, storefrontId: String? = nil, kind: Kind, quantity: Double, inventoryItemId: String? = nil, bundle: [CreateWeb3OrderResponseOrderBundle]? = nil, lastCheckedAt: Date? = nil, marketplace: String, tokenId: String? = nil, externalUrl: String? = nil, chain: String, contract: String, orderHash: String, walletId: String? = nil, maker: String, priceWei: String, endPriceWei: String? = nil, startTime: Date, endTime: Date, signature: String, statusReason: String? = nil, itemName: String? = nil, itemImage: String? = nil, collectionName: String? = nil, taker: String? = nil, filledTx: String? = nil, filledAt: Date? = nil, criteria: CreateWeb3OrderResponseOrderCriteria? = nil, reservedFor: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.userId = userId
         self.status = status
-        self.quantity = quantity
-        self.inventoryItemId = inventoryItemId
         self.currency = currency
-        self.bundle = bundle
-        self.lastCheckedAt = lastCheckedAt
         self.storefrontId = storefrontId
         self.kind = kind
+        self.quantity = quantity
+        self.inventoryItemId = inventoryItemId
+        self.bundle = bundle
+        self.lastCheckedAt = lastCheckedAt
         self.marketplace = marketplace
         self.tokenId = tokenId
         self.externalUrl = externalUrl
@@ -105,13 +105,13 @@ public struct CreateWeb3OrderResponseOrder: Codable, JSONEncodable, Hashable {
         case updatedAt
         case userId
         case status
-        case quantity
-        case inventoryItemId
         case currency
-        case bundle
-        case lastCheckedAt
         case storefrontId
         case kind
+        case quantity
+        case inventoryItemId
+        case bundle
+        case lastCheckedAt
         case marketplace
         case tokenId
         case externalUrl
@@ -145,13 +145,13 @@ public struct CreateWeb3OrderResponseOrder: Codable, JSONEncodable, Hashable {
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(userId, forKey: .userId)
         try container.encode(status, forKey: .status)
-        try container.encode(quantity, forKey: .quantity)
-        try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
         try container.encode(currency, forKey: .currency)
-        try container.encodeIfPresent(bundle, forKey: .bundle)
-        try container.encodeIfPresent(lastCheckedAt, forKey: .lastCheckedAt)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(kind, forKey: .kind)
+        try container.encode(quantity, forKey: .quantity)
+        try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
+        try container.encodeIfPresent(bundle, forKey: .bundle)
+        try container.encodeIfPresent(lastCheckedAt, forKey: .lastCheckedAt)
         try container.encode(marketplace, forKey: .marketplace)
         try container.encodeIfPresent(tokenId, forKey: .tokenId)
         try container.encodeIfPresent(externalUrl, forKey: .externalUrl)

@@ -30,8 +30,8 @@ public struct CreateWorldConventionResponseData: Codable, JSONEncodable, Hashabl
     public var updatedAt: Date
     public var description: String?
     public var status: Status
-    public var title: String
     public var storefrontId: String?
+    public var title: String
     public var endsAt: Date
     public var startsAt: Date
     public var timezone: String
@@ -51,14 +51,14 @@ public struct CreateWorldConventionResponseData: Codable, JSONEncodable, Hashabl
     public var bookingMode: String
     public var walkIns: Double
 
-    public init(id: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: Status, title: String, storefrontId: String? = nil, endsAt: Date, startsAt: Date, timezone: String, categorySlug: String? = nil, theme: String, sellerEventId: String? = nil, sceneId: String, hostUserId: String, entryModel: EntryModel, entryFeeCents: Double? = nil, revenueShareBps: Double? = nil, tableCount: Double, venueBookingId: String? = nil, opensHour: Double, closesHour: Double, floorPlanVersion: Double, bookingMode: String, walkIns: Double) {
+    public init(id: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: Status, storefrontId: String? = nil, title: String, endsAt: Date, startsAt: Date, timezone: String, categorySlug: String? = nil, theme: String, sellerEventId: String? = nil, sceneId: String, hostUserId: String, entryModel: EntryModel, entryFeeCents: Double? = nil, revenueShareBps: Double? = nil, tableCount: Double, venueBookingId: String? = nil, opensHour: Double, closesHour: Double, floorPlanVersion: Double, bookingMode: String, walkIns: Double) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
         self.status = status
-        self.title = title
         self.storefrontId = storefrontId
+        self.title = title
         self.endsAt = endsAt
         self.startsAt = startsAt
         self.timezone = timezone
@@ -85,8 +85,8 @@ public struct CreateWorldConventionResponseData: Codable, JSONEncodable, Hashabl
         case updatedAt
         case description
         case status
-        case title
         case storefrontId
+        case title
         case endsAt
         case startsAt
         case timezone
@@ -116,8 +116,8 @@ public struct CreateWorldConventionResponseData: Codable, JSONEncodable, Hashabl
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encode(status, forKey: .status)
-        try container.encode(title, forKey: .title)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encode(title, forKey: .title)
         try container.encode(endsAt, forKey: .endsAt)
         try container.encode(startsAt, forKey: .startsAt)
         try container.encode(timezone, forKey: .timezone)

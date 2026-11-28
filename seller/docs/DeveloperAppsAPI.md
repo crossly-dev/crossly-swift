@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createDeveloperApp**](DeveloperAppsAPI.md#createdeveloperapp) | **POST** /v1/developer/apps | Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 [**createDeveloperAppCertificationSubmit**](DeveloperAppsAPI.md#createdeveloperappcertificationsubmit) | **POST** /v1/developer/apps/{appId}/certification/submit | Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
 [**createDeveloperAppCertificationWithdraw**](DeveloperAppsAPI.md#createdeveloperappcertificationwithdraw) | **POST** /v1/developer/apps/{appId}/certification/withdraw | Take the application out of review to edit it.
 [**createDeveloperAppClientVersion**](DeveloperAppsAPI.md#createdeveloperappclientversion) | **POST** /v1/developer/apps/{appId}/client-versions | Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**createDeveloperAppVerificationCheckDomain**](DeveloperAppsAPI.md#createdeveloperappverificationcheckdomain) | **POST** /v1/developer/apps/{appId}/verification/check-domain | Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
 [**createDeveloperAppVerificationSubmit**](DeveloperAppsAPI.md#createdeveloperappverificationsubmit) | **POST** /v1/developer/apps/{appId}/verification/submit | Send the verification to Crossly review (each scope is decided separately).
 [**createDeveloperAppVerificationWithdraw**](DeveloperAppsAPI.md#createdeveloperappverificationwithdraw) | **POST** /v1/developer/apps/{appId}/verification/withdraw | Take the verification out of review to edit it.
+[**getDeveloperApp**](DeveloperAppsAPI.md#getdeveloperapp) | **GET** /v1/developer/apps/{appId} | One of your OAuth apps, with the store that owns it.
 [**getDeveloperAppCertification**](DeveloperAppsAPI.md#getdeveloperappcertification) | **GET** /v1/developer/apps/{appId}/certification | The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
 [**getDeveloperAppClientVersion**](DeveloperAppsAPI.md#getdeveloperappclientversion) | **GET** /v1/developer/apps/{appId}/client-versions/{versionId} | One client release and its re-certification.
 [**getDeveloperAppConformanceRun**](DeveloperAppsAPI.md#getdeveloperappconformancerun) | **GET** /v1/developer/apps/{appId}/conformance-runs/{runId} | A run&#39;s step, instruction and every check with its verdict.
@@ -22,11 +24,58 @@ Method | HTTP request | Description
 [**getDeveloperAppVerification**](DeveloperAppsAPI.md#getdeveloperappverification) | **GET** /v1/developer/apps/{appId}/verification | The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
 [**listDeveloperAppClientVersions**](DeveloperAppsAPI.md#listdeveloperappclientversions) | **GET** /v1/developer/apps/{appId}/client-versions | Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
 [**listDeveloperAppConformanceRuns**](DeveloperAppsAPI.md#listdeveloperappconformanceruns) | **GET** /v1/developer/apps/{appId}/conformance-runs | Your app&#39;s conformance runs, newest first.
+[**listDeveloperApps**](DeveloperAppsAPI.md#listdeveloperapps) | **GET** /v1/developer/apps | Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+[**updateDeveloperApp**](DeveloperAppsAPI.md#updatedeveloperapp) | **PATCH** /v1/developer/apps/{appId} | Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 [**updateDeveloperAppCertification**](DeveloperAppsAPI.md#updatedeveloperappcertification) | **PUT** /v1/developer/apps/{appId}/certification | Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
 [**updateDeveloperAppListing**](DeveloperAppsAPI.md#updatedeveloperapplisting) | **PUT** /v1/developer/apps/{appId}/listing | Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 [**updateDeveloperAppProfile**](DeveloperAppsAPI.md#updatedeveloperappprofile) | **PATCH** /v1/developer/apps/{appId}/profile | Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+[**updateDeveloperAppStore**](DeveloperAppsAPI.md#updatedeveloperappstore) | **PUT** /v1/developer/apps/{appId}/store | Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
 [**updateDeveloperAppVerification**](DeveloperAppsAPI.md#updatedeveloperappverification) | **PUT** /v1/developer/apps/{appId}/verification | Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
 
+
+# **createDeveloperApp**
+```swift
+    open class func createDeveloperApp(completion: @escaping (_ data: CreateDeveloperAppResponse?, _ error: Error?) -> Void)
+```
+
+Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+DeveloperAppsAPI.createDeveloperApp() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDeveloperAppCertificationSubmit**
 ```swift
@@ -452,6 +501,54 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeveloperAppVerificationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getDeveloperApp**
+```swift
+    open class func getDeveloperApp(appId: UUID, completion: @escaping (_ data: GetDeveloperAppResponse?, _ error: Error?) -> Void)
+```
+
+One of your OAuth apps, with the store that owns it.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let appId = 987 // UUID | 
+
+// One of your OAuth apps, with the store that owns it.
+DeveloperAppsAPI.getDeveloperApp(appId: appId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **UUID** |  | 
+
+### Return type
+
+**GetDeveloperAppResponse**
 
 ### Authorization
 
@@ -900,6 +997,110 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listDeveloperApps**
+```swift
+    open class func listDeveloperApps(storefrontId: UUID? = nil, q: String? = nil, status: Status_listDeveloperApps? = nil, page: Int? = nil, pageSize: Int? = nil, completion: @escaping (_ data: ListDeveloperAppsResponse?, _ error: Error?) -> Void)
+```
+
+Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let storefrontId = 987 // UUID |  (optional)
+let q = "q_example" // String |  (optional)
+let status = "status_example" // String |  (optional)
+let page = 987 // Int |  (optional)
+let pageSize = 987 // Int |  (optional)
+
+// Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+DeveloperAppsAPI.listDeveloperApps(storefrontId: storefrontId, q: q, status: status, page: page, pageSize: pageSize) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **UUID** |  | [optional] 
+ **q** | **String** |  | [optional] 
+ **status** | **String** |  | [optional] 
+ **page** | **Int** |  | [optional] 
+ **pageSize** | **Int** |  | [optional] 
+
+### Return type
+
+**ListDeveloperAppsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateDeveloperApp**
+```swift
+    open class func updateDeveloperApp(appId: UUID, completion: @escaping (_ data: UpdateDeveloperAppResponse?, _ error: Error?) -> Void)
+```
+
+Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let appId = 987 // UUID | 
+
+// Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+DeveloperAppsAPI.updateDeveloperApp(appId: appId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **UUID** |  | 
+
+### Return type
+
+**UpdateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateDeveloperAppCertification**
 ```swift
     open class func updateDeveloperAppCertification(appId: String, completion: @escaping (_ data: DeveloperAppCertificationResponse?, _ error: Error?) -> Void)
@@ -950,7 +1151,7 @@ Name | Type | Description  | Notes
 
 # **updateDeveloperAppListing**
 ```swift
-    open class func updateDeveloperAppListing(appId: String, completion: @escaping (_ data: UpdateDeveloperAppListingResponse?, _ error: Error?) -> Void)
+    open class func updateDeveloperAppListing(appId: String, updateDeveloperAppListingRequest: UpdateDeveloperAppListingRequest? = nil, completion: @escaping (_ data: UpdateDeveloperAppListingResponse?, _ error: Error?) -> Void)
 ```
 
 Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
@@ -961,9 +1162,10 @@ Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scop
 import Crossly
 
 let appId = "appId_example" // String | 
+let updateDeveloperAppListingRequest = UpdateDeveloperAppListingRequest(listed: false) // UpdateDeveloperAppListingRequest |  (optional)
 
 // Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
-DeveloperAppsAPI.updateDeveloperAppListing(appId: appId) { (response, error) in
+DeveloperAppsAPI.updateDeveloperAppListing(appId: appId, updateDeveloperAppListingRequest: updateDeveloperAppListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -980,6 +1182,7 @@ DeveloperAppsAPI.updateDeveloperAppListing(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String** |  | 
+ **updateDeveloperAppListingRequest** | **UpdateDeveloperAppListingRequest** |  | [optional] 
 
 ### Return type
 
@@ -991,7 +1194,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1040,6 +1243,56 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateDeveloperAppStore**
+```swift
+    open class func updateDeveloperAppStore(appId: UUID, updateDeveloperAppStoreRequest: UpdateDeveloperAppStoreRequest, completion: @escaping (_ data: UpdateDeveloperAppStoreResponse?, _ error: Error?) -> Void)
+```
+
+Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let appId = 987 // UUID | 
+let updateDeveloperAppStoreRequest = UpdateDeveloperAppStoreRequest(storefrontId: "storefrontId_example") // UpdateDeveloperAppStoreRequest | 
+
+// Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+DeveloperAppsAPI.updateDeveloperAppStore(appId: appId, updateDeveloperAppStoreRequest: updateDeveloperAppStoreRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **UUID** |  | 
+ **updateDeveloperAppStoreRequest** | **UpdateDeveloperAppStoreRequest** |  | 
+
+### Return type
+
+**UpdateDeveloperAppStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

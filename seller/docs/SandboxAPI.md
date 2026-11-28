@@ -62,7 +62,7 @@ This endpoint does not need any parameter.
 
 # **createSandboxSimulateInventory**
 ```swift
-    open class func createSandboxSimulateInventory(completion: @escaping (_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateInventory(createSandboxSimulateInventoryRequest: CreateSandboxSimulateInventoryRequest, completion: @escaping (_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)
 ```
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
@@ -72,9 +72,10 @@ Change stock (set, increase or decrease); the new quantity is pushed to every ch
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSandboxSimulateInventoryRequest = CreateSandboxSimulateInventoryRequest(mode: "mode_example", value: 123, inventoryItemId: "inventoryItemId_example", sku: "sku_example") // CreateSandboxSimulateInventoryRequest | 
 
 // Change stock (set, increase or decrease); the new quantity is pushed to every channel.
-SandboxAPI.createSandboxSimulateInventory() { (response, error) in
+SandboxAPI.createSandboxSimulateInventory(createSandboxSimulateInventoryRequest: createSandboxSimulateInventoryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -87,7 +88,10 @@ SandboxAPI.createSandboxSimulateInventory() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateInventoryRequest** | **CreateSandboxSimulateInventoryRequest** |  | 
 
 ### Return type
 
@@ -99,14 +103,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateListingSoldOut**
 ```swift
-    open class func createSandboxSimulateListingSoldOut(completion: @escaping (_ data: CreateSandboxSimulateListingSoldOutResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest: CreateSandboxSimulateListingSoldOutRequest, completion: @escaping (_ data: CreateSandboxSimulateListingSoldOutResponse?, _ error: Error?) -> Void)
 ```
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
@@ -116,9 +120,10 @@ A listing sells out on a marketplace with no order (stock moves, other channels 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSandboxSimulateListingSoldOutRequest = CreateSandboxSimulateListing.soldOutRequest(listingId: "listingId_example", platform: "platform_example") // CreateSandboxSimulateListingSoldOutRequest | 
 
 // A listing sells out on a marketplace with no order (stock moves, other channels delist).
-SandboxAPI.createSandboxSimulateListingSoldOut() { (response, error) in
+SandboxAPI.createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest: createSandboxSimulateListingSoldOutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -131,7 +136,10 @@ SandboxAPI.createSandboxSimulateListingSoldOut() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateListingSoldOutRequest** | **CreateSandboxSimulateListingSoldOutRequest** |  | 
 
 ### Return type
 
@@ -143,14 +151,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrder**
 ```swift
-    open class func createSandboxSimulateOrder(completion: @escaping (_ data: CreateSandboxSimulateOrderResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateOrder(createSandboxSimulateOrderRequest: CreateSandboxSimulateOrderRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderResponse?, _ error: Error?) -> Void)
 ```
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
@@ -160,9 +168,10 @@ Simulate a sale through the real sale pipeline (order.created, sale.detected, st
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSandboxSimulateOrderRequest = CreateSandboxSimulateOrderRequest(lines: [CreateSandboxSimulateOrderRequestLines(listingId: "listingId_example", sku: "sku_example", quantity: 123, unitPrice: 123)], platform: "platform_example", address: "address_example", buyer: CreateSandboxSimulateOrderRequestBuyer(username: "username_example", email: "email_example", address: CreateSandboxSimulateOrder.addressRequestAddress(name: "name_example", line1: "line1_example", city: "city_example", state: "state_example", zip: "zip_example", country: "country_example", line2: "line2_example", phone: "phone_example")), shippingCharged: 123) // CreateSandboxSimulateOrderRequest | 
 
 // Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
-SandboxAPI.createSandboxSimulateOrder() { (response, error) in
+SandboxAPI.createSandboxSimulateOrder(createSandboxSimulateOrderRequest: createSandboxSimulateOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -175,7 +184,10 @@ SandboxAPI.createSandboxSimulateOrder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderRequest** | **CreateSandboxSimulateOrderRequest** |  | 
 
 ### Return type
 
@@ -187,14 +199,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrderAddress**
 ```swift
-    open class func createSandboxSimulateOrderAddress(completion: @escaping (_ data: CreateSandboxSimulateOrderAddressResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest: CreateSandboxSimulateOrderAddressRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderAddressResponse?, _ error: Error?) -> Void)
 ```
 
 The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
@@ -204,9 +216,10 @@ The buyer address of an order simulated with address \"delayed\" arrives now (or
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSandboxSimulateOrderAddressRequest = CreateSandboxSimulateOrder.addressRequest(orderId: "orderId_example", address: CreateSandboxSimulateOrder.addressRequestAddress(name: "name_example", line1: "line1_example", city: "city_example", state: "state_example", zip: "zip_example", country: "country_example", line2: "line2_example", phone: "phone_example")) // CreateSandboxSimulateOrderAddressRequest | 
 
 // The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
-SandboxAPI.createSandboxSimulateOrderAddress() { (response, error) in
+SandboxAPI.createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest: createSandboxSimulateOrderAddressRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -219,7 +232,10 @@ SandboxAPI.createSandboxSimulateOrderAddress() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderAddressRequest** | **CreateSandboxSimulateOrderAddressRequest** |  | 
 
 ### Return type
 
@@ -231,14 +247,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrderCancelled**
 ```swift
-    open class func createSandboxSimulateOrderCancelled(completion: @escaping (_ data: CreateSandboxSimulateOrderCancelledResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateOrderCancelled(orderIdReasonRequest: OrderIdReasonRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderCancelledResponse?, _ error: Error?) -> Void)
 ```
 
 The buyer or the marketplace cancels an order (order.cancelled).
@@ -248,9 +264,10 @@ The buyer or the marketplace cancels an order (order.cancelled).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let orderIdReasonRequest = OrderIdReasonRequest(orderId: "orderId_example", reason: "reason_example") // OrderIdReasonRequest | 
 
 // The buyer or the marketplace cancels an order (order.cancelled).
-SandboxAPI.createSandboxSimulateOrderCancelled() { (response, error) in
+SandboxAPI.createSandboxSimulateOrderCancelled(orderIdReasonRequest: orderIdReasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -263,7 +280,10 @@ SandboxAPI.createSandboxSimulateOrderCancelled() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
 
 ### Return type
 
@@ -275,14 +295,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrderDelivered**
 ```swift
-    open class func createSandboxSimulateOrderDelivered(completion: @escaping (_ data: CreateSandboxSimulateOrderDeliveredResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateOrderDelivered(orderIdReasonRequest: OrderIdReasonRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderDeliveredResponse?, _ error: Error?) -> Void)
 ```
 
 The carrier delivers a shipped order (order.delivered).
@@ -292,9 +312,10 @@ The carrier delivers a shipped order (order.delivered).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let orderIdReasonRequest = OrderIdReasonRequest(orderId: "orderId_example", reason: "reason_example") // OrderIdReasonRequest | 
 
 // The carrier delivers a shipped order (order.delivered).
-SandboxAPI.createSandboxSimulateOrderDelivered() { (response, error) in
+SandboxAPI.createSandboxSimulateOrderDelivered(orderIdReasonRequest: orderIdReasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -307,7 +328,10 @@ SandboxAPI.createSandboxSimulateOrderDelivered() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
 
 ### Return type
 
@@ -319,14 +343,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateRefund**
 ```swift
-    open class func createSandboxSimulateRefund(completion: @escaping (_ data: CreateSandboxSimulateRefundResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateRefund(createSandboxSimulateRefundRequest: CreateSandboxSimulateRefundRequest, completion: @escaping (_ data: CreateSandboxSimulateRefundResponse?, _ error: Error?) -> Void)
 ```
 
 Refund an order in full or in part (refund.issued).
@@ -336,9 +360,10 @@ Refund an order in full or in part (refund.issued).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSandboxSimulateRefundRequest = CreateSandboxSimulateRefundRequest(orderId: "orderId_example", reason: "reason_example", amount: 123) // CreateSandboxSimulateRefundRequest | 
 
 // Refund an order in full or in part (refund.issued).
-SandboxAPI.createSandboxSimulateRefund() { (response, error) in
+SandboxAPI.createSandboxSimulateRefund(createSandboxSimulateRefundRequest: createSandboxSimulateRefundRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -351,7 +376,10 @@ SandboxAPI.createSandboxSimulateRefund() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateRefundRequest** | **CreateSandboxSimulateRefundRequest** |  | 
 
 ### Return type
 
@@ -363,7 +391,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -414,7 +442,7 @@ This endpoint does not need any parameter.
 
 # **listSandboxEvents**
 ```swift
-    open class func listSandboxEvents(completion: @escaping (_ data: ListSandboxEventsResponse?, _ error: Error?) -> Void)
+    open class func listSandboxEvents(limit: Double? = nil, completion: @escaping (_ data: ListSandboxEventsResponse?, _ error: Error?) -> Void)
 ```
 
 The simulated marketplaces' call log: verb, channel, outcome, latency.
@@ -424,9 +452,10 @@ The simulated marketplaces' call log: verb, channel, outcome, latency.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let limit = 987 // Double |  (optional)
 
 // The simulated marketplaces' call log: verb, channel, outcome, latency.
-SandboxAPI.listSandboxEvents() { (response, error) in
+SandboxAPI.listSandboxEvents(limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -439,7 +468,10 @@ SandboxAPI.listSandboxEvents() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 

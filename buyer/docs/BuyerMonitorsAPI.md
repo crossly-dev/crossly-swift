@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **createBuyerMonitor**
 ```swift
-    open class func createBuyerMonitor(completion: @escaping (_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)
+    open class func createBuyerMonitor(createBuyerMonitorRequest: CreateBuyerMonitorRequest, completion: @escaping (_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)
 ```
 
 Watch a search, and be told when it matches.
@@ -25,9 +25,10 @@ Works immediately — there is no review step. The signing secret is returned ON
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerMonitorRequest = CreateBuyerMonitorRequest(name: "name_example", kind: "kind_example", query: CreateBuyerMonitorRequestQuery(slug: "slug_example", q: "q_example", brand: "brand_example", category: "category_example", condition: "condition_example", seller: "seller_example", minPriceCents: 123, maxPriceCents: 123), delivery: "delivery_example", webhookUrl: "webhookUrl_example") // CreateBuyerMonitorRequest | 
 
 // Watch a search, and be told when it matches.
-BuyerMonitorsAPI.createBuyerMonitor() { (response, error) in
+BuyerMonitorsAPI.createBuyerMonitor(createBuyerMonitorRequest: createBuyerMonitorRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,7 +41,10 @@ BuyerMonitorsAPI.createBuyerMonitor() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerMonitorRequest** | **CreateBuyerMonitorRequest** |  | 
 
 ### Return type
 
@@ -52,7 +56,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -201,7 +205,7 @@ This endpoint does not need any parameter.
 
 # **updateBuyerMonitor**
 ```swift
-    open class func updateBuyerMonitor(id: UUID, completion: @escaping (_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)
+    open class func updateBuyerMonitor(id: UUID, updateBuyerMonitorRequest: UpdateBuyerMonitorRequest? = nil, completion: @escaping (_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)
 ```
 
 Pause, resume or rename a monitor.
@@ -212,9 +216,10 @@ Pause, resume or rename a monitor.
 import CrosslyBuyer
 
 let id = 987 // UUID | 
+let updateBuyerMonitorRequest = UpdateBuyerMonitorRequest(name: "name_example", active: false) // UpdateBuyerMonitorRequest |  (optional)
 
 // Pause, resume or rename a monitor.
-BuyerMonitorsAPI.updateBuyerMonitor(id: id) { (response, error) in
+BuyerMonitorsAPI.updateBuyerMonitor(id: id, updateBuyerMonitorRequest: updateBuyerMonitorRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -231,6 +236,7 @@ BuyerMonitorsAPI.updateBuyerMonitor(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateBuyerMonitorRequest** | **UpdateBuyerMonitorRequest** |  | [optional] 
 
 ### Return type
 
@@ -242,7 +248,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

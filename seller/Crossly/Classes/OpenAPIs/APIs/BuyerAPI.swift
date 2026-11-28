@@ -16,12 +16,13 @@ open class BuyerAPI {
      Bid on the lot currently up in a room.
      
      - parameter sceneId: (path)  
+     - parameter createSpatialAuctionRoomBidRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialAuctionRoomBid(sceneId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialAuctionRoomBidResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialAuctionRoomBidWithRequestBuilder(sceneId: sceneId).execute(apiResponseQueue) { result in
+    open class func createSpatialAuctionRoomBid(sceneId: UUID, createSpatialAuctionRoomBidRequest: CreateSpatialAuctionRoomBidRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialAuctionRoomBidResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialAuctionRoomBidWithRequestBuilder(sceneId: sceneId, createSpatialAuctionRoomBidRequest: createSpatialAuctionRoomBidRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -39,15 +40,16 @@ open class BuyerAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter sceneId: (path)  
+     - parameter createSpatialAuctionRoomBidRequest: (body)  
      - returns: RequestBuilder<CreateSpatialAuctionRoomBidResponse> 
      */
-    open class func createSpatialAuctionRoomBidWithRequestBuilder(sceneId: UUID) -> RequestBuilder<CreateSpatialAuctionRoomBidResponse> {
+    open class func createSpatialAuctionRoomBidWithRequestBuilder(sceneId: UUID, createSpatialAuctionRoomBidRequest: CreateSpatialAuctionRoomBidRequest) -> RequestBuilder<CreateSpatialAuctionRoomBidResponse> {
         var localVariablePath = "/v1/spatial/auction/rooms/{sceneId}/bid"
         let sceneIdPreEscape = "\(APIHelper.mapValueToPathItem(sceneId))"
         let sceneIdPostEscape = sceneIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{sceneId}", with: sceneIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialAuctionRoomBidRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

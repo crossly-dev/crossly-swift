@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct GetWorldMePrefResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: GetWorldMePrefResponseData
+    public var data: UpdateWorldMePrefRequest
 
-    public init(data: GetWorldMePrefResponseData) {
+    public init(data: UpdateWorldMePrefRequest) {
         self.data = data
     }
 

@@ -14,10 +14,10 @@ public struct CreateWorldSpaceEventResponseData: Codable, JSONEncodable, Hashabl
 
     public var id: String
     public var createdAt: Date
+    public var kind: String
     public var title: String
     public var endsAt: Date
     public var cancelledAt: Date?
-    public var kind: String
     public var startsAt: Date
     public var createdBy: String?
     public var about: String?
@@ -25,13 +25,13 @@ public struct CreateWorldSpaceEventResponseData: Codable, JSONEncodable, Hashabl
     public var remindedAt: Date?
     public var clubOnly: Bool
 
-    public init(id: String, createdAt: Date, title: String, endsAt: Date, cancelledAt: Date? = nil, kind: String, startsAt: Date, createdBy: String? = nil, about: String? = nil, spaceId: String, remindedAt: Date? = nil, clubOnly: Bool) {
+    public init(id: String, createdAt: Date, kind: String, title: String, endsAt: Date, cancelledAt: Date? = nil, startsAt: Date, createdBy: String? = nil, about: String? = nil, spaceId: String, remindedAt: Date? = nil, clubOnly: Bool) {
         self.id = id
         self.createdAt = createdAt
+        self.kind = kind
         self.title = title
         self.endsAt = endsAt
         self.cancelledAt = cancelledAt
-        self.kind = kind
         self.startsAt = startsAt
         self.createdBy = createdBy
         self.about = about
@@ -43,10 +43,10 @@ public struct CreateWorldSpaceEventResponseData: Codable, JSONEncodable, Hashabl
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case createdAt
+        case kind
         case title
         case endsAt
         case cancelledAt
-        case kind
         case startsAt
         case createdBy
         case about
@@ -61,10 +61,10 @@ public struct CreateWorldSpaceEventResponseData: Codable, JSONEncodable, Hashabl
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(createdAt, forKey: .createdAt)
+        try container.encode(kind, forKey: .kind)
         try container.encode(title, forKey: .title)
         try container.encode(endsAt, forKey: .endsAt)
         try container.encodeIfPresent(cancelledAt, forKey: .cancelledAt)
-        try container.encode(kind, forKey: .kind)
         try container.encode(startsAt, forKey: .startsAt)
         try container.encodeIfPresent(createdBy, forKey: .createdBy)
         try container.encodeIfPresent(about, forKey: .about)

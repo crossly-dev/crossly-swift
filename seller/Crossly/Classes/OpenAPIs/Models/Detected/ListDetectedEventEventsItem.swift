@@ -14,6 +14,7 @@ public struct ListDetectedEventEventsItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
         case confirmed = "confirmed"
+        case dismissed = "dismissed"
         case failed = "failed"
         case acted = "acted"
         case held = "held"
@@ -33,9 +34,17 @@ public struct ListDetectedEventEventsItem: Codable, JSONEncodable, Hashable {
     public var canUndo: Bool
     public var candidateTitles: [String: AnyCodable]?
     public var title: String?
+    /** A legacy event_policy_decisions row shown in History (read-only, no actions). */
+    public var legacy: Bool?
+    /** Dismiss on an ask (status dismissed). */
+    public var dismissedAt: String?
+    /** orders.id the event is about (1460). */
+    public var orderId: String?
+    /** listings.id (the master listing, not the platform row) the event is about: the event page links to it. */
+    public var listingId: String?
     public var createdAt: String
 
-    public init(id: String, status: Status, ruleId: String? = nil, ruleName: String? = nil, reports: [ListDetectedEventEventsItemReports], guards: [ListDetectedEventEventsItemGuards], plan: [ListDetectedEventEventsItemPlan], actions: [ListDetectedEventEventsItemActions], canConfirm: Bool, canUndo: Bool, candidateTitles: [String: AnyCodable]? = nil, title: String? = nil, createdAt: String) {
+    public init(id: String, status: Status, ruleId: String? = nil, ruleName: String? = nil, reports: [ListDetectedEventEventsItemReports], guards: [ListDetectedEventEventsItemGuards], plan: [ListDetectedEventEventsItemPlan], actions: [ListDetectedEventEventsItemActions], canConfirm: Bool, canUndo: Bool, candidateTitles: [String: AnyCodable]? = nil, title: String? = nil, legacy: Bool? = nil, dismissedAt: String? = nil, orderId: String? = nil, listingId: String? = nil, createdAt: String) {
         self.id = id
         self.status = status
         self.ruleId = ruleId
@@ -48,6 +57,10 @@ public struct ListDetectedEventEventsItem: Codable, JSONEncodable, Hashable {
         self.canUndo = canUndo
         self.candidateTitles = candidateTitles
         self.title = title
+        self.legacy = legacy
+        self.dismissedAt = dismissedAt
+        self.orderId = orderId
+        self.listingId = listingId
         self.createdAt = createdAt
     }
 
@@ -64,6 +77,10 @@ public struct ListDetectedEventEventsItem: Codable, JSONEncodable, Hashable {
         case canUndo
         case candidateTitles
         case title
+        case legacy
+        case dismissedAt
+        case orderId
+        case listingId
         case createdAt
     }
 
@@ -83,6 +100,10 @@ public struct ListDetectedEventEventsItem: Codable, JSONEncodable, Hashable {
         try container.encode(canUndo, forKey: .canUndo)
         try container.encodeIfPresent(candidateTitles, forKey: .candidateTitles)
         try container.encodeIfPresent(title, forKey: .title)
+        try container.encodeIfPresent(legacy, forKey: .legacy)
+        try container.encodeIfPresent(dismissedAt, forKey: .dismissedAt)
+        try container.encodeIfPresent(orderId, forKey: .orderId)
+        try container.encodeIfPresent(listingId, forKey: .listingId)
         try container.encode(createdAt, forKey: .createdAt)
     }
 }

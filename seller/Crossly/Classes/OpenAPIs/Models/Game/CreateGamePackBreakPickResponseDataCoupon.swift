@@ -14,8 +14,8 @@ import AnyCodable
 public struct CreateGamePackBreakPickResponseDataCoupon: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
-        case live = "live"
         case expired = "expired"
+        case live = "live"
         case redeemed = "redeemed"
     }
     public var id: String

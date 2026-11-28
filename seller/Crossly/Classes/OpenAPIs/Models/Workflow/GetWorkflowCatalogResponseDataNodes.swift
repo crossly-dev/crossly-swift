@@ -21,6 +21,7 @@ public struct GetWorkflowCatalogResponseDataNodes: Codable, JSONEncodable, Hasha
     }
     public enum Group: String, Codable, CaseIterable {
         case data = "data"
+        case storefront = "storefront"
         case listings = "listings"
         case inventory = "inventory"
         case orders = "orders"
@@ -29,7 +30,6 @@ public struct GetWorkflowCatalogResponseDataNodes: Codable, JSONEncodable, Hasha
         case offers = "offers"
         case sales = "sales"
         case inbox = "inbox"
-        case storefront = "storefront"
         case notify = "notify"
         case flow = "flow"
         case triggers = "triggers"
@@ -56,8 +56,8 @@ public struct GetWorkflowCatalogResponseDataNodes: Codable, JSONEncodable, Hasha
         case abSplit = "ab_split"
     }
     public enum Status: String, Codable, CaseIterable {
-        case ready = "ready"
         case beta = "beta"
+        case ready = "ready"
     }
     /** Key, `<namespace>.<verb>` — triggers start with `on.`, flow nodes `flow.`, data nodes `data.`, lookups `get.`/`find.`. */
     public var type: String

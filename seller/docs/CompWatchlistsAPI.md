@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **createCompWatchlist**
 ```swift
-    open class func createCompWatchlist(completion: @escaping (_ data: ListCompWatchlistsItem?, _ error: Error?) -> Void)
+    open class func createCompWatchlist(createCompWatchlistRequest: CreateCompWatchlistRequest, completion: @escaping (_ data: ListCompWatchlistsItem?, _ error: Error?) -> Void)
 ```
 
 Create a sold-comp watchlist.
@@ -23,9 +23,10 @@ Create a sold-comp watchlist.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCompWatchlistRequest = CreateCompWatchlistRequest(name: "name_example", brand: "TODO", categoryMain: "TODO", platform: "TODO", condition: "TODO", minPrice: 123, maxPrice: 123) // CreateCompWatchlistRequest | 
 
 // Create a sold-comp watchlist.
-CompWatchlistsAPI.createCompWatchlist() { (response, error) in
+CompWatchlistsAPI.createCompWatchlist(createCompWatchlistRequest: createCompWatchlistRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -38,7 +39,10 @@ CompWatchlistsAPI.createCompWatchlist() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCompWatchlistRequest** | **CreateCompWatchlistRequest** |  | 
 
 ### Return type
 
@@ -50,7 +54,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

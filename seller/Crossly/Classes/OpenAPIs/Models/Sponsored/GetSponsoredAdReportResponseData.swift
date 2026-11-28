@@ -12,14 +12,14 @@ import AnyCodable
 
 public struct GetSponsoredAdReportResponseData: Codable, JSONEncodable, Hashable {
 
-    public var range: FromTo2
+    public var range: CreateListingTagRenameRequest
     public var totals: SponsoredAdCampaignResponseDataStats
     public var daily: [GetSponsoredAdReportResponseDataDaily]
     public var campaigns: [GetSponsoredAdReportResponseDataCampaignsItem]
     /** Per boosted catalog: impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS. */
     public var catalogs: [GetSponsoredAdReportResponseDataCatalogs]
 
-    public init(range: FromTo2, totals: SponsoredAdCampaignResponseDataStats, daily: [GetSponsoredAdReportResponseDataDaily], campaigns: [GetSponsoredAdReportResponseDataCampaignsItem], catalogs: [GetSponsoredAdReportResponseDataCatalogs]) {
+    public init(range: CreateListingTagRenameRequest, totals: SponsoredAdCampaignResponseDataStats, daily: [GetSponsoredAdReportResponseDataDaily], campaigns: [GetSponsoredAdReportResponseDataCampaignsItem], catalogs: [GetSponsoredAdReportResponseDataCatalogs]) {
         self.range = range
         self.totals = totals
         self.daily = daily

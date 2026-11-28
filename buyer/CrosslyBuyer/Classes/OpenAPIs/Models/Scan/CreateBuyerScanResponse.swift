@@ -33,10 +33,10 @@ public struct CreateBuyerScanResponse: Codable, JSONEncodable, Hashable {
     public var matchMethod: String
     public var comparable: Bool
     public var confidence: Double
-    public var identifier: CreateBuyerScanResponseIdentifier
+    public var identifier: NsValue
     public var visualMatches: [AnyCodable]
 
-    public init(verdict: Verdict, recommended: Recommended? = nil, crossly: CreateBuyerLockonConfirmResponseCrossly? = nil, offsite: CreateBuyerLockonConfirmResponseOffsite? = nil, alternates: [CreateBuyerLockonConfirmResponseAlternates], savingCents: Double? = nil, shippingUnknown: Bool, coupon: CreateBuyerLockonConfirmResponseCoupon? = nil, matchMethod: String, comparable: Bool, confidence: Double, identifier: CreateBuyerScanResponseIdentifier, visualMatches: [AnyCodable]) {
+    public init(verdict: Verdict, recommended: Recommended? = nil, crossly: CreateBuyerLockonConfirmResponseCrossly? = nil, offsite: CreateBuyerLockonConfirmResponseOffsite? = nil, alternates: [CreateBuyerLockonConfirmResponseAlternates], savingCents: Double? = nil, shippingUnknown: Bool, coupon: CreateBuyerLockonConfirmResponseCoupon? = nil, matchMethod: String, comparable: Bool, confidence: Double, identifier: NsValue, visualMatches: [AnyCodable]) {
         self.verdict = verdict
         self.recommended = recommended
         self.crossly = crossly

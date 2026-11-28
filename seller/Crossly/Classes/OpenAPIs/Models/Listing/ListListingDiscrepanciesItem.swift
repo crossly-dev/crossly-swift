@@ -19,9 +19,9 @@ public struct ListListingDiscrepanciesItem: Codable, JSONEncodable, Hashable {
     public var platform: String
     public var accountSlot: Double
     public var marketplaceId: String
-    public var lastError: String?
     public var source: String
     public var listingId: String
+    public var lastError: String?
     public var field: String
     public var ourValue: String?
     public var remoteValue: String?
@@ -30,7 +30,7 @@ public struct ListListingDiscrepanciesItem: Codable, JSONEncodable, Hashable {
     public var dismissedAt: Date?
     public var dismissedRemoteValue: String?
 
-    public init(id: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, accountSlot: Double, marketplaceId: String, lastError: String? = nil, source: String, listingId: String, field: String, ourValue: String? = nil, remoteValue: String? = nil, firstDetectedAt: Date, lastDetectedAt: Date, dismissedAt: Date? = nil, dismissedRemoteValue: String? = nil) {
+    public init(id: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, accountSlot: Double, marketplaceId: String, source: String, listingId: String, lastError: String? = nil, field: String, ourValue: String? = nil, remoteValue: String? = nil, firstDetectedAt: Date, lastDetectedAt: Date, dismissedAt: Date? = nil, dismissedRemoteValue: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -38,9 +38,9 @@ public struct ListListingDiscrepanciesItem: Codable, JSONEncodable, Hashable {
         self.platform = platform
         self.accountSlot = accountSlot
         self.marketplaceId = marketplaceId
-        self.lastError = lastError
         self.source = source
         self.listingId = listingId
+        self.lastError = lastError
         self.field = field
         self.ourValue = ourValue
         self.remoteValue = remoteValue
@@ -58,9 +58,9 @@ public struct ListListingDiscrepanciesItem: Codable, JSONEncodable, Hashable {
         case platform
         case accountSlot
         case marketplaceId
-        case lastError
         case source
         case listingId
+        case lastError
         case field
         case ourValue
         case remoteValue
@@ -81,9 +81,9 @@ public struct ListListingDiscrepanciesItem: Codable, JSONEncodable, Hashable {
         try container.encode(platform, forKey: .platform)
         try container.encode(accountSlot, forKey: .accountSlot)
         try container.encode(marketplaceId, forKey: .marketplaceId)
-        try container.encodeIfPresent(lastError, forKey: .lastError)
         try container.encode(source, forKey: .source)
         try container.encode(listingId, forKey: .listingId)
+        try container.encodeIfPresent(lastError, forKey: .lastError)
         try container.encode(field, forKey: .field)
         try container.encodeIfPresent(ourValue, forKey: .ourValue)
         try container.encodeIfPresent(remoteValue, forKey: .remoteValue)

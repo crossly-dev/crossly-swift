@@ -221,7 +221,7 @@ Name | Type | Description  | Notes
 
 # **getAnalyticBookkeeping**
 ```swift
-    open class func getAnalyticBookkeeping(completion: @escaping (_ data: GetAnalyticBookkeepingResponse?, _ error: Error?) -> Void)
+    open class func getAnalyticBookkeeping(year: Double? = nil, completion: @escaping (_ data: GetAnalyticBookkeepingResponse?, _ error: Error?) -> Void)
 ```
 
 Monthly P&L + per-platform breakdown for a calendar year.
@@ -231,9 +231,10 @@ Monthly P&L + per-platform breakdown for a calendar year.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let year = 987 // Double |  (optional)
 
 // Monthly P&L + per-platform breakdown for a calendar year.
-AnalyticsAPI.getAnalyticBookkeeping() { (response, error) in
+AnalyticsAPI.getAnalyticBookkeeping(year: year) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -246,7 +247,10 @@ AnalyticsAPI.getAnalyticBookkeeping() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -369,7 +373,7 @@ Name | Type | Description  | Notes
 
 # **getAnalyticDashboard**
 ```swift
-    open class func getAnalyticDashboard(completion: @escaping (_ data: GetAnalyticDashboardResponse?, _ error: Error?) -> Void)
+    open class func getAnalyticDashboard(range: ModelRange_getAnalyticDashboard? = nil, startDate: String? = nil, endDate: String? = nil, labels: String? = nil, tz: String? = nil, completion: @escaping (_ data: GetAnalyticDashboardResponse?, _ error: Error?) -> Void)
 ```
 
 Composite dashboard: KPIs + breakdowns + recent activity.
@@ -379,9 +383,14 @@ Composite dashboard: KPIs + breakdowns + recent activity.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let range = "range_example" // String |  (optional)
+let startDate = "startDate_example" // String |  (optional)
+let endDate = "endDate_example" // String |  (optional)
+let labels = "labels_example" // String |  (optional)
+let tz = "tz_example" // String |  (optional)
 
 // Composite dashboard: KPIs + breakdowns + recent activity.
-AnalyticsAPI.getAnalyticDashboard() { (response, error) in
+AnalyticsAPI.getAnalyticDashboard(range: range, startDate: startDate, endDate: endDate, labels: labels, tz: tz) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -394,7 +403,14 @@ AnalyticsAPI.getAnalyticDashboard() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **range** | **String** |  | [optional] 
+ **startDate** | **String** |  | [optional] 
+ **endDate** | **String** |  | [optional] 
+ **labels** | **String** |  | [optional] 
+ **tz** | **String** |  | [optional] 
 
 ### Return type
 
@@ -583,7 +599,7 @@ Name | Type | Description  | Notes
 
 # **getAnalyticItem**
 ```swift
-    open class func getAnalyticItem(completion: @escaping (_ data: GetAnalyticItemResponse?, _ error: Error?) -> Void)
+    open class func getAnalyticItem(page: Double? = nil, limit: Double? = nil, sortBy: SortBy_getAnalyticItem? = nil, sortOrder: SortOrder_getAnalyticItem? = nil, completion: @escaping (_ data: GetAnalyticItemResponse?, _ error: Error?) -> Void)
 ```
 
 Per-item P&L for sold inventory.
@@ -593,9 +609,13 @@ Per-item P&L for sold inventory.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let page = 987 // Double |  (optional)
+let limit = 987 // Double |  (optional)
+let sortBy = "sortBy_example" // String |  (optional)
+let sortOrder = "sortOrder_example" // String |  (optional)
 
 // Per-item P&L for sold inventory.
-AnalyticsAPI.getAnalyticItem() { (response, error) in
+AnalyticsAPI.getAnalyticItem(page: page, limit: limit, sortBy: sortBy, sortOrder: sortOrder) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -608,7 +628,13 @@ AnalyticsAPI.getAnalyticItem() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **Double** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **sortBy** | **String** |  | [optional] 
+ **sortOrder** | **String** |  | [optional] 
 
 ### Return type
 

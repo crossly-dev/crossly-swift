@@ -18,23 +18,24 @@ public struct GetCreatorImportResponseDataResult: Codable, JSONEncodable, Hashab
         case model = "model"
         case decor = "decor"
         case interactive = "interactive"
+        case cardGame = "card_game"
     }
+    public var ok: Bool
     public var format: Format?
     public var issues: [GetCreatorImportResponseDataResultIssues]
-    public var ok: Bool
     public var preview: [GetCreatorImportResponseDataResultPreview]
 
-    public init(format: Format? = nil, issues: [GetCreatorImportResponseDataResultIssues], ok: Bool, preview: [GetCreatorImportResponseDataResultPreview]) {
+    public init(ok: Bool, format: Format? = nil, issues: [GetCreatorImportResponseDataResultIssues], preview: [GetCreatorImportResponseDataResultPreview]) {
+        self.ok = ok
         self.format = format
         self.issues = issues
-        self.ok = ok
         self.preview = preview
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case ok
         case format
         case issues
-        case ok
         case preview
     }
 
@@ -42,9 +43,9 @@ public struct GetCreatorImportResponseDataResult: Codable, JSONEncodable, Hashab
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(ok, forKey: .ok)
         try container.encodeIfPresent(format, forKey: .format)
         try container.encode(issues, forKey: .issues)
-        try container.encode(ok, forKey: .ok)
         try container.encode(preview, forKey: .preview)
     }
 }

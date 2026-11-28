@@ -18,6 +18,7 @@ public struct GetCreatorImportResponseDataResultPreview: Codable, JSONEncodable,
         case model = "model"
         case decor = "decor"
         case interactive = "interactive"
+        case cardGame = "card_game"
     }
     public var index: Double
     public var name: String

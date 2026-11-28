@@ -15,10 +15,10 @@ public struct GetStorefrontProfileResponseDataProfileBlocks: Codable, JSONEncoda
     public enum Kind: String, Codable, CaseIterable {
         case events = "events"
         case shelves = "shelves"
+        case about = "about"
         case reviews = "reviews"
         case club = "club"
         case policies = "policies"
-        case about = "about"
         case lookbooks = "lookbooks"
         case highlights = "highlights"
         case catalogs = "catalogs"

@@ -63,7 +63,7 @@ This endpoint does not need any parameter.
 
 # **createBulkBatchIdentify**
 ```swift
-    open class func createBulkBatchIdentify(id: UUID, completion: @escaping (_ data: CreateBulkBatchIdentifyResponse?, _ error: Error?) -> Void)
+    open class func createBulkBatchIdentify(id: UUID, createBulkBatchIdentifyRequest: CreateBulkBatchIdentifyRequest? = nil, completion: @escaping (_ data: CreateBulkBatchIdentifyResponse?, _ error: Error?) -> Void)
 ```
 
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
@@ -74,9 +74,10 @@ Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs i
 import Crossly
 
 let id = 987 // UUID | 
+let createBulkBatchIdentifyRequest = CreateBulkBatchIdentifyRequest(route: "route_example", itemIds: ["itemIds_example"], magicMode: "magicMode_example") // CreateBulkBatchIdentifyRequest |  (optional)
 
 // Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
-BulkBatchesAPI.createBulkBatchIdentify(id: id) { (response, error) in
+BulkBatchesAPI.createBulkBatchIdentify(id: id, createBulkBatchIdentifyRequest: createBulkBatchIdentifyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -93,6 +94,7 @@ BulkBatchesAPI.createBulkBatchIdentify(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBulkBatchIdentifyRequest** | **CreateBulkBatchIdentifyRequest** |  | [optional] 
 
 ### Return type
 
@@ -104,14 +106,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchItem**
 ```swift
-    open class func createBulkBatchItem(id: UUID, completion: @escaping (_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)
+    open class func createBulkBatchItem(id: UUID, createBulkBatchItemRequest: CreateBulkBatchItemRequest, completion: @escaping (_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)
 ```
 
 Append one item (every photo of it, primary first).
@@ -122,9 +124,10 @@ Append one item (every photo of it, primary first).
 import Crossly
 
 let id = 987 // UUID | 
+let createBulkBatchItemRequest = CreateBulkBatchItemRequest(imageUrls: ["imageUrls_example"], backImageUrl: "backImageUrl_example", scanCaptureId: "scanCaptureId_example", identifyRoute: "identifyRoute_example", title: "title_example", position: 123) // CreateBulkBatchItemRequest | 
 
 // Append one item (every photo of it, primary first).
-BulkBatchesAPI.createBulkBatchItem(id: id) { (response, error) in
+BulkBatchesAPI.createBulkBatchItem(id: id, createBulkBatchItemRequest: createBulkBatchItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -141,6 +144,7 @@ BulkBatchesAPI.createBulkBatchItem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBulkBatchItemRequest** | **CreateBulkBatchItemRequest** |  | 
 
 ### Return type
 
@@ -152,14 +156,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchItemBulk**
 ```swift
-    open class func createBulkBatchItemBulk(id: UUID, completion: @escaping (_ data: UpdatedResponse?, _ error: Error?) -> Void)
+    open class func createBulkBatchItemBulk(id: UUID, createBulkBatchItemBulkRequest: CreateBulkBatchItemBulkRequest, completion: @escaping (_ data: UpdatedResponse?, _ error: Error?) -> Void)
 ```
 
 Set price/quantity/condition/status on many items.
@@ -170,9 +174,10 @@ Set price/quantity/condition/status on many items.
 import Crossly
 
 let id = 987 // UUID | 
+let createBulkBatchItemBulkRequest = CreateBulkBatchItemBulkRequest(itemIds: ["itemIds_example"], patch: CreateBulkBatchItemBulkRequestPatch(priceCents: 123, quantity: 123, costBasisCents: 123, condition: "condition_example", status: "status_example", identifyRoute: "identifyRoute_example")) // CreateBulkBatchItemBulkRequest | 
 
 // Set price/quantity/condition/status on many items.
-BulkBatchesAPI.createBulkBatchItemBulk(id: id) { (response, error) in
+BulkBatchesAPI.createBulkBatchItemBulk(id: id, createBulkBatchItemBulkRequest: createBulkBatchItemBulkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -189,6 +194,7 @@ BulkBatchesAPI.createBulkBatchItemBulk(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBulkBatchItemBulkRequest** | **CreateBulkBatchItemBulkRequest** |  | 
 
 ### Return type
 
@@ -200,14 +206,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchPublish**
 ```swift
-    open class func createBulkBatchPublish(id: UUID, completion: @escaping (_ data: CreateBulkBatchPublishResponse?, _ error: Error?) -> Void)
+    open class func createBulkBatchPublish(id: UUID, createBulkBatchPublishRequest: CreateBulkBatchPublishRequest? = nil, completion: @escaping (_ data: CreateBulkBatchPublishResponse?, _ error: Error?) -> Void)
 ```
 
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
@@ -218,9 +224,10 @@ Publish reviewed items: drafts only (default) or live on destinations; adds quan
 import Crossly
 
 let id = 987 // UUID | 
+let createBulkBatchPublishRequest = CreateBulkBatchPublishRequest(itemIds: ["itemIds_example"], destinations: ["destinations_example"], live: false, mergeDuplicates: false) // CreateBulkBatchPublishRequest |  (optional)
 
 // Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
-BulkBatchesAPI.createBulkBatchPublish(id: id) { (response, error) in
+BulkBatchesAPI.createBulkBatchPublish(id: id, createBulkBatchPublishRequest: createBulkBatchPublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -237,6 +244,7 @@ BulkBatchesAPI.createBulkBatchPublish(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBulkBatchPublishRequest** | **CreateBulkBatchPublishRequest** |  | [optional] 
 
 ### Return type
 
@@ -248,7 +256,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -447,7 +455,7 @@ Name | Type | Description  | Notes
 
 # **updateBulkBatch**
 ```swift
-    open class func updateBulkBatch(id: UUID, completion: @escaping (_ data: ListBulkBatchesItem?, _ error: Error?) -> Void)
+    open class func updateBulkBatch(id: UUID, updateBulkBatchRequest: UpdateBulkBatchRequest, completion: @escaping (_ data: ListBulkBatchesItem?, _ error: Error?) -> Void)
 ```
 
 Change batch settings, or set stage \"identify\" when capture is done.
@@ -458,9 +466,10 @@ Change batch settings, or set stage \"identify\" when capture is done.
 import Crossly
 
 let id = 987 // UUID | 
+let updateBulkBatchRequest = UpdateBulkBatchRequest(preset: "preset_example", identifyRoute: "identifyRoute_example", destinations: ["destinations_example"], options: UpdateBulkBatchRequestOptions(rows: 123, cols: 123, detailCrops: false, pricingRule: UpdateBulkBatchRequestOptionsPricingRule(percentOfMarket: 123, floorCents: 123, ceilingCents: 123, roundToCents: 123, bands: ["TODO"]), condition: "condition_example", priceRule: UpdateBulkBatchRequestOptionsPriceRule(kind: "kind_example", pct: 123), templateId: "templateId_example", grouping: "grouping_example", photosPerItem: 123, magicMode: "magicMode_example"), stage: "stage_example") // UpdateBulkBatchRequest | 
 
 // Change batch settings, or set stage \"identify\" when capture is done.
-BulkBatchesAPI.updateBulkBatch(id: id) { (response, error) in
+BulkBatchesAPI.updateBulkBatch(id: id, updateBulkBatchRequest: updateBulkBatchRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -477,6 +486,7 @@ BulkBatchesAPI.updateBulkBatch(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateBulkBatchRequest** | **UpdateBulkBatchRequest** |  | 
 
 ### Return type
 
@@ -488,14 +498,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBulkBatchItem**
 ```swift
-    open class func updateBulkBatchItem(id: UUID, completion: @escaping (_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)
+    open class func updateBulkBatchItem(id: UUID, updateBulkBatchItemRequest: UpdateBulkBatchItemRequest, completion: @escaping (_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)
 ```
 
 Correct one item (match, title, price, photos…).
@@ -506,9 +516,10 @@ Correct one item (match, title, price, photos…).
 import Crossly
 
 let id = 987 // UUID | 
+let updateBulkBatchItemRequest = UpdateBulkBatchItemRequest(skuId: "skuId_example", variantId: "variantId_example", priceCents: 123, quantity: 123, costBasisCents: 123, condition: "condition_example", status: "status_example", imageUrls: ["imageUrls_example"], backImageUrl: "backImageUrl_example", title: "title_example", identifyRoute: "identifyRoute_example", magicDraftId: "magicDraftId_example", scanCaptureId: "scanCaptureId_example", position: 123) // UpdateBulkBatchItemRequest | 
 
 // Correct one item (match, title, price, photos…).
-BulkBatchesAPI.updateBulkBatchItem(id: id) { (response, error) in
+BulkBatchesAPI.updateBulkBatchItem(id: id, updateBulkBatchItemRequest: updateBulkBatchItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -525,6 +536,7 @@ BulkBatchesAPI.updateBulkBatchItem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateBulkBatchItemRequest** | **UpdateBulkBatchItemRequest** |  | 
 
 ### Return type
 
@@ -536,7 +548,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

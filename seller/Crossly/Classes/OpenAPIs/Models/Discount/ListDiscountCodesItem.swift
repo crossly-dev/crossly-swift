@@ -22,9 +22,9 @@ public struct ListDiscountCodesItem: Codable, JSONEncodable, Hashable {
     }
     public enum Status: String, Codable, CaseIterable {
         case active = "active"
+        case expired = "expired"
         case paused = "paused"
         case archived = "archived"
-        case expired = "expired"
         case scheduled = "scheduled"
         case exhausted = "exhausted"
     }

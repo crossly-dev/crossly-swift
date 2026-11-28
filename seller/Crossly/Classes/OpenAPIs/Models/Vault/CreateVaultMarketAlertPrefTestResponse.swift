@@ -13,10 +13,11 @@ import AnyCodable
 public struct CreateVaultMarketAlertPrefTestResponse: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
+        case fill = "fill"
         case account = "account"
         case price = "price"
-        case fill = "fill"
         case auction = "auction"
+        case follow = "follow"
         case prediction = "prediction"
         case optionExpiry = "option_expiry"
         case marginCall = "margin_call"
@@ -25,7 +26,6 @@ public struct CreateVaultMarketAlertPrefTestResponse: Codable, JSONEncodable, Ha
         case marketOpen = "market_open"
         case receiptToken = "receipt_token"
         case setGoal = "set_goal"
-        case follow = "follow"
         case shareOffering = "share_offering"
         case shareVote = "share_vote"
         case optionSettlement = "option_settlement"

@@ -15,12 +15,13 @@ open class BrandDropsAPI {
     /**
      Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
      
+     - parameter createBrandDropRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBrandDrop(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: BrandDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBrandDropWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBrandDrop(createBrandDropRequest: CreateBrandDropRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: BrandDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBrandDropWithRequestBuilder(createBrandDropRequest: createBrandDropRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class BrandDropsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createBrandDropRequest: (body)  
      - returns: RequestBuilder<BrandDropResponse> 
      */
-    open class func createBrandDropWithRequestBuilder() -> RequestBuilder<BrandDropResponse> {
+    open class func createBrandDropWithRequestBuilder(createBrandDropRequest: CreateBrandDropRequest) -> RequestBuilder<BrandDropResponse> {
         let localVariablePath = "/v1/brand-drops"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBrandDropRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -199,14 +201,29 @@ open class BrandDropsAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listBrandDrops: String, CaseIterable {
+        case draft = "draft"
+        case live = "live"
+        case cancelled = "cancelled"
+        case scheduled = "scheduled"
+        case ended = "ended"
+        case soldOut = "sold_out"
+        case pendingReview = "pending_review"
+    }
+
+    /**
      Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
      
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listBrandDrops(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBrandDropsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listBrandDropsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listBrandDrops(status: Status_listBrandDrops? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBrandDropsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBrandDropsWithRequestBuilder(status: status, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -222,14 +239,20 @@ open class BrandDropsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListBrandDropsResponse> 
      */
-    open class func listBrandDropsWithRequestBuilder() -> RequestBuilder<ListBrandDropsResponse> {
+    open class func listBrandDropsWithRequestBuilder(status: Status_listBrandDrops? = nil, limit: Double? = nil) -> RequestBuilder<ListBrandDropsResponse> {
         let localVariablePath = "/v1/brand-drops"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -246,12 +269,13 @@ open class BrandDropsAPI {
      Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
      
      - parameter id: (path)  
+     - parameter updateBrandDropRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBrandDrop(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: BrandDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBrandDropWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBrandDrop(id: UUID, updateBrandDropRequest: UpdateBrandDropRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: BrandDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBrandDropWithRequestBuilder(id: id, updateBrandDropRequest: updateBrandDropRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -268,15 +292,16 @@ open class BrandDropsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateBrandDropRequest: (body)  (optional)
      - returns: RequestBuilder<BrandDropResponse> 
      */
-    open class func updateBrandDropWithRequestBuilder(id: UUID) -> RequestBuilder<BrandDropResponse> {
+    open class func updateBrandDropWithRequestBuilder(id: UUID, updateBrandDropRequest: UpdateBrandDropRequest? = nil) -> RequestBuilder<BrandDropResponse> {
         var localVariablePath = "/v1/brand-drops/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBrandDropRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -295,12 +320,13 @@ open class BrandDropsAPI {
      Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
      
      - parameter id: (path)  
+     - parameter updateBrandDropListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBrandDropListing(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBrandDropListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBrandDropListingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBrandDropListing(id: UUID, updateBrandDropListingRequest: UpdateBrandDropListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBrandDropListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBrandDropListingWithRequestBuilder(id: id, updateBrandDropListingRequest: updateBrandDropListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -317,15 +343,16 @@ open class BrandDropsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateBrandDropListingRequest: (body)  
      - returns: RequestBuilder<ListBrandDropListingsResponse> 
      */
-    open class func updateBrandDropListingWithRequestBuilder(id: UUID) -> RequestBuilder<ListBrandDropListingsResponse> {
+    open class func updateBrandDropListingWithRequestBuilder(id: UUID, updateBrandDropListingRequest: UpdateBrandDropListingRequest) -> RequestBuilder<ListBrandDropListingsResponse> {
         var localVariablePath = "/v1/brand-drops/{id}/listings"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBrandDropListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

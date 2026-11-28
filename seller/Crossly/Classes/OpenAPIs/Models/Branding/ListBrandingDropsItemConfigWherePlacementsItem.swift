@@ -11,8 +11,8 @@ import AnyCodable
 #endif
 
 public enum ListBrandingDropsItemConfigWherePlacementsItem: String, Codable, CaseIterable {
-    case live = "live"
     case storefront = "storefront"
+    case live = "live"
     case wholesale = "wholesale"
     case world = "world"
     case shop = "shop"

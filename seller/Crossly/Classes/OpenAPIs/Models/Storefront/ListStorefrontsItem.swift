@@ -28,8 +28,9 @@ public struct ListStorefrontsItem: Codable, JSONEncodable, Hashable {
     public var slug: String
     public var nameAuto: Bool
     public var onboardedAt: Date?
+    public var currency: String?
 
-    public init(id: String, name: String, createdAt: Date, updatedAt: Date, status: Status, isDefault: Bool, ownerUserId: String, slug: String, nameAuto: Bool, onboardedAt: Date? = nil) {
+    public init(id: String, name: String, createdAt: Date, updatedAt: Date, status: Status, isDefault: Bool, ownerUserId: String, slug: String, nameAuto: Bool, onboardedAt: Date? = nil, currency: String? = nil) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
@@ -40,6 +41,7 @@ public struct ListStorefrontsItem: Codable, JSONEncodable, Hashable {
         self.slug = slug
         self.nameAuto = nameAuto
         self.onboardedAt = onboardedAt
+        self.currency = currency
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -53,6 +55,7 @@ public struct ListStorefrontsItem: Codable, JSONEncodable, Hashable {
         case slug
         case nameAuto
         case onboardedAt
+        case currency
     }
 
     // Encodable protocol methods
@@ -69,6 +72,7 @@ public struct ListStorefrontsItem: Codable, JSONEncodable, Hashable {
         try container.encode(slug, forKey: .slug)
         try container.encode(nameAuto, forKey: .nameAuto)
         try container.encodeIfPresent(onboardedAt, forKey: .onboardedAt)
+        try container.encodeIfPresent(currency, forKey: .currency)
     }
 }
 

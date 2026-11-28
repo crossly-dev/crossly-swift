@@ -13,15 +13,15 @@ import AnyCodable
 public struct CreateActionLogSearchTranslateResponse: Codable, JSONEncodable, Hashable {
 
     /** The search for the list filter `q`; null when none parsed. */
-    public var q: AnyCodable?
+    public var q: String?
     /** What the search does, in one or two sentences. */
     public var explanation: String
     /** Every guess that was made. */
     public var assumptions: [String]
     /** Why there is no `q`, when there is none. */
-    public var error: AnyCodable?
+    public var error: String?
 
-    public init(q: AnyCodable?, explanation: String, assumptions: [String], error: AnyCodable?) {
+    public init(q: String?, explanation: String, assumptions: [String], error: String?) {
         self.q = q
         self.explanation = explanation
         self.assumptions = assumptions

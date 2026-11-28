@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListVaultMarketOptionComboRfqItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case cancelled = "cancelled"
         case _open = "open"
-        case expired = "expired"
         case filled = "filled"
     }
     public enum Side: String, Codable, CaseIterable {
@@ -26,11 +26,11 @@ public struct ListVaultMarketOptionComboRfqItem: Codable, JSONEncodable, Hashabl
     public var createdAt: Date
     public var expiresAt: Date
     public var status: Status
-    public var strategy: String
     public var closedAt: Date?
     public var holderAccountId: String?
     public var side: Side
     public var seriesId: String
+    public var strategy: String
     public var comboKey: String
     public var legs: [ListVaultMarketOptionCombosItemLegs]
     public var qtyMilli: Double
@@ -38,16 +38,16 @@ public struct ListVaultMarketOptionComboRfqItem: Codable, JSONEncodable, Hashabl
     public var requesterUserId: String
     public var comboFillId: String?
 
-    public init(id: String, createdAt: Date, expiresAt: Date, status: Status, strategy: String, closedAt: Date? = nil, holderAccountId: String? = nil, side: Side, seriesId: String, comboKey: String, legs: [ListVaultMarketOptionCombosItemLegs], qtyMilli: Double, limitCents: Double? = nil, requesterUserId: String, comboFillId: String? = nil) {
+    public init(id: String, createdAt: Date, expiresAt: Date, status: Status, closedAt: Date? = nil, holderAccountId: String? = nil, side: Side, seriesId: String, strategy: String, comboKey: String, legs: [ListVaultMarketOptionCombosItemLegs], qtyMilli: Double, limitCents: Double? = nil, requesterUserId: String, comboFillId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.expiresAt = expiresAt
         self.status = status
-        self.strategy = strategy
         self.closedAt = closedAt
         self.holderAccountId = holderAccountId
         self.side = side
         self.seriesId = seriesId
+        self.strategy = strategy
         self.comboKey = comboKey
         self.legs = legs
         self.qtyMilli = qtyMilli
@@ -61,11 +61,11 @@ public struct ListVaultMarketOptionComboRfqItem: Codable, JSONEncodable, Hashabl
         case createdAt
         case expiresAt
         case status
-        case strategy
         case closedAt
         case holderAccountId
         case side
         case seriesId
+        case strategy
         case comboKey
         case legs
         case qtyMilli
@@ -82,11 +82,11 @@ public struct ListVaultMarketOptionComboRfqItem: Codable, JSONEncodable, Hashabl
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(expiresAt, forKey: .expiresAt)
         try container.encode(status, forKey: .status)
-        try container.encode(strategy, forKey: .strategy)
         try container.encodeIfPresent(closedAt, forKey: .closedAt)
         try container.encodeIfPresent(holderAccountId, forKey: .holderAccountId)
         try container.encode(side, forKey: .side)
         try container.encode(seriesId, forKey: .seriesId)
+        try container.encode(strategy, forKey: .strategy)
         try container.encode(comboKey, forKey: .comboKey)
         try container.encode(legs, forKey: .legs)
         try container.encode(qtyMilli, forKey: .qtyMilli)

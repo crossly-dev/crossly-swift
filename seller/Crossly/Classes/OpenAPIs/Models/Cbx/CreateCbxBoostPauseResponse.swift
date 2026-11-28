@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct CreateCbxBoostPauseResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: CreateCbxBoostPauseResponseData
+    public var data: CreateDiscountCodePauseAllRequest
 
-    public init(data: CreateCbxBoostPauseResponseData) {
+    public init(data: CreateDiscountCodePauseAllRequest) {
         self.data = data
     }
 

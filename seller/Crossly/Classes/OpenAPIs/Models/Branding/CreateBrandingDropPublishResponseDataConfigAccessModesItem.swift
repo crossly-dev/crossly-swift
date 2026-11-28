@@ -12,10 +12,10 @@ import AnyCodable
 
 public enum CreateBrandingDropPublishResponseDataConfigAccessModesItem: String, Codable, CaseIterable {
     case _public = "public"
-    case loyaltyTier = "loyalty_tier"
     case followers = "followers"
+    case loyaltyTier = "loyalty_tier"
+    case wholesaleBuyers = "wholesale_buyers"
     case tokenHolders = "token_holders"
     case invite = "invite"
-    case wholesaleBuyers = "wholesale_buyers"
     case verifiedBuyers = "verified_buyers"
 }

@@ -11,9 +11,9 @@ import AnyCodable
 #endif
 
 public enum GetDiscountHolderResponseDataChannelsItem: String, Codable, CaseIterable {
+    case storefront = "storefront"
     case live = "live"
     case marketplace = "marketplace"
-    case storefront = "storefront"
     case rentals = "rentals"
     case world = "world"
     case website = "website"

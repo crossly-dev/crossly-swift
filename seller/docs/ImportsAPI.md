@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **createImport**
 ```swift
-    open class func createImport(completion: @escaping (_ data: CreateImportResponse?, _ error: Error?) -> Void)
+    open class func createImport(createImportRequest: CreateImportRequest, completion: @escaping (_ data: CreateImportResponse?, _ error: Error?) -> Void)
 ```
 
 Start a bulk-import job for an existing platform connection.
@@ -22,9 +22,10 @@ Start a bulk-import job for an existing platform connection.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createImportRequest = CreateImportRequest(platform: "platform_example", marketplaces: ["marketplaces_example"], listOnCrossly: false) // CreateImportRequest | 
 
 // Start a bulk-import job for an existing platform connection.
-ImportsAPI.createImport() { (response, error) in
+ImportsAPI.createImport(createImportRequest: createImportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -37,7 +38,10 @@ ImportsAPI.createImport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportRequest** | **CreateImportRequest** |  | 
 
 ### Return type
 
@@ -49,7 +53,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

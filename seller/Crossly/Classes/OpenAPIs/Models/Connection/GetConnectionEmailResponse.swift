@@ -12,20 +12,14 @@ import AnyCodable
 
 public struct GetConnectionEmailResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: [GetConnectionEmailResponseData]
-    public var imap: [GetConnectionEmailResponseData]
-    public var oauth: [GetConnectionEmailResponseOauth]
+    public var data: GetConnectionEmailResponseData
 
-    public init(data: [GetConnectionEmailResponseData], imap: [GetConnectionEmailResponseData], oauth: [GetConnectionEmailResponseOauth]) {
+    public init(data: GetConnectionEmailResponseData) {
         self.data = data
-        self.imap = imap
-        self.oauth = oauth
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case data
-        case imap
-        case oauth
     }
 
     // Encodable protocol methods
@@ -33,8 +27,6 @@ public struct GetConnectionEmailResponse: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(data, forKey: .data)
-        try container.encode(imap, forKey: .imap)
-        try container.encode(oauth, forKey: .oauth)
     }
 }
 

@@ -656,12 +656,13 @@ open class VaultMarketsAPI {
     /**
      Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
      
+     - parameter createVaultMarketBlockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketBlock(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketBlockWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketBlock(createVaultMarketBlockRequest: CreateVaultMarketBlockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketBlockWithRequestBuilder(createVaultMarketBlockRequest: createVaultMarketBlockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -677,12 +678,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketBlockRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketBlocksItem> 
      */
-    open class func createVaultMarketBlockWithRequestBuilder() -> RequestBuilder<ListVaultMarketBlocksItem> {
+    open class func createVaultMarketBlockWithRequestBuilder(createVaultMarketBlockRequest: CreateVaultMarketBlockRequest) -> RequestBuilder<ListVaultMarketBlocksItem> {
         let localVariablePath = "/v1/vault-markets/blocks"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketBlockRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1023,12 +1025,13 @@ open class VaultMarketsAPI {
     /**
      Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
      
+     - parameter createVaultMarketDcmLinkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketDcmLink(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketDcmLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketDcmLinkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketDcmLink(createVaultMarketDcmLinkRequest: CreateVaultMarketDcmLinkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketDcmLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketDcmLinkWithRequestBuilder(createVaultMarketDcmLinkRequest: createVaultMarketDcmLinkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1044,12 +1047,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketDcmLinkRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketDcmLinkResponse> 
      */
-    open class func createVaultMarketDcmLinkWithRequestBuilder() -> RequestBuilder<CreateVaultMarketDcmLinkResponse> {
+    open class func createVaultMarketDcmLinkWithRequestBuilder(createVaultMarketDcmLinkRequest: CreateVaultMarketDcmLinkRequest) -> RequestBuilder<CreateVaultMarketDcmLinkResponse> {
         let localVariablePath = "/v1/vault-markets/dcm/link"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketDcmLinkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1067,12 +1071,13 @@ open class VaultMarketsAPI {
     /**
      Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
      
+     - parameter createVaultMarketDcmUnlinkRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketDcmUnlink(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketDcmUnlinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketDcmUnlinkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest: CreateVaultMarketDcmUnlinkRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketDcmUnlinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketDcmUnlinkWithRequestBuilder(createVaultMarketDcmUnlinkRequest: createVaultMarketDcmUnlinkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1088,12 +1093,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketDcmUnlinkRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketDcmUnlinkResponse> 
      */
-    open class func createVaultMarketDcmUnlinkWithRequestBuilder() -> RequestBuilder<CreateVaultMarketDcmUnlinkResponse> {
+    open class func createVaultMarketDcmUnlinkWithRequestBuilder(createVaultMarketDcmUnlinkRequest: CreateVaultMarketDcmUnlinkRequest? = nil) -> RequestBuilder<CreateVaultMarketDcmUnlinkResponse> {
         let localVariablePath = "/v1/vault-markets/dcm/unlink"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketDcmUnlinkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1424,12 +1430,13 @@ open class VaultMarketsAPI {
     /**
      Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
      
+     - parameter createVaultMarketEntityRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketEntity(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketEntityResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketEntityWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketEntity(createVaultMarketEntityRequest: CreateVaultMarketEntityRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketEntityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketEntityWithRequestBuilder(createVaultMarketEntityRequest: createVaultMarketEntityRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1445,12 +1452,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketEntityRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketEntityResponse> 
      */
-    open class func createVaultMarketEntityWithRequestBuilder() -> RequestBuilder<CreateVaultMarketEntityResponse> {
+    open class func createVaultMarketEntityWithRequestBuilder(createVaultMarketEntityRequest: CreateVaultMarketEntityRequest) -> RequestBuilder<CreateVaultMarketEntityResponse> {
         let localVariablePath = "/v1/vault-markets/entities"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketEntityRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1518,12 +1526,13 @@ open class VaultMarketsAPI {
      Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
      
      - parameter id: (path)  
+     - parameter createVaultMarketEntityHaltRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketEntityHalt(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketEntityHaltResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketEntityHaltWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketEntityHalt(id: String, createVaultMarketEntityHaltRequest: CreateVaultMarketEntityHaltRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketEntityHaltResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketEntityHaltWithRequestBuilder(id: id, createVaultMarketEntityHaltRequest: createVaultMarketEntityHaltRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1540,15 +1549,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketEntityHaltRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketEntityHaltResponse> 
      */
-    open class func createVaultMarketEntityHaltWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketEntityHaltResponse> {
+    open class func createVaultMarketEntityHaltWithRequestBuilder(id: String, createVaultMarketEntityHaltRequest: CreateVaultMarketEntityHaltRequest) -> RequestBuilder<CreateVaultMarketEntityHaltResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/halts"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketEntityHaltRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1621,12 +1631,13 @@ open class VaultMarketsAPI {
      Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
      
      - parameter id: (path)  
+     - parameter createWorldSpaceRequestByUserIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketEntityInvitation(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketEntityInvitationWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketEntityInvitation(id: String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketEntityInvitationWithRequestBuilder(id: id, createWorldSpaceRequestByUserIdRequest: createWorldSpaceRequestByUserIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1643,15 +1654,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldSpaceRequestByUserIdRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketEntityResponse> 
      */
-    open class func createVaultMarketEntityInvitationWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketEntityResponse> {
+    open class func createVaultMarketEntityInvitationWithRequestBuilder(id: String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest) -> RequestBuilder<GetVaultMarketEntityResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/invitation"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldSpaceRequestByUserIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1719,12 +1731,13 @@ open class VaultMarketsAPI {
      Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
      
      - parameter id: (path)  
+     - parameter createVaultMarketEntityMemberRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketEntityMember(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketEntityMemberWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketEntityMember(id: String, createVaultMarketEntityMemberRequest: CreateVaultMarketEntityMemberRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketEntityMemberWithRequestBuilder(id: id, createVaultMarketEntityMemberRequest: createVaultMarketEntityMemberRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1741,15 +1754,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketEntityMemberRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketEntityByIdResponse> 
      */
-    open class func createVaultMarketEntityMemberWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
+    open class func createVaultMarketEntityMemberWithRequestBuilder(id: String, createVaultMarketEntityMemberRequest: CreateVaultMarketEntityMemberRequest) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/members"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketEntityMemberRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1768,12 +1782,13 @@ open class VaultMarketsAPI {
      Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
      
      - parameter id: (path)  
+     - parameter createVaultMarketEntitySubaccountRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketEntitySubaccount(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketEntitySubaccountWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketEntitySubaccount(id: String, createVaultMarketEntitySubaccountRequest: CreateVaultMarketEntitySubaccountRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketEntitySubaccountWithRequestBuilder(id: id, createVaultMarketEntitySubaccountRequest: createVaultMarketEntitySubaccountRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1790,15 +1805,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketEntitySubaccountRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketEntityByIdResponse> 
      */
-    open class func createVaultMarketEntitySubaccountWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
+    open class func createVaultMarketEntitySubaccountWithRequestBuilder(id: String, createVaultMarketEntitySubaccountRequest: CreateVaultMarketEntitySubaccountRequest) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/subaccounts"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketEntitySubaccountRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2105,12 +2121,13 @@ open class VaultMarketsAPI {
     /**
      Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
      
+     - parameter createVaultMarketGradeToVaultRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradeToVault(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradeToVaultWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest: CreateVaultMarketGradeToVaultRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradeToVaultWithRequestBuilder(createVaultMarketGradeToVaultRequest: createVaultMarketGradeToVaultRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2126,12 +2143,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketGradeToVaultRequest: (body)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradeToVaultItem> 
      */
-    open class func createVaultMarketGradeToVaultWithRequestBuilder() -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
+    open class func createVaultMarketGradeToVaultWithRequestBuilder(createVaultMarketGradeToVaultRequest: CreateVaultMarketGradeToVaultRequest? = nil) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
         let localVariablePath = "/v1/vault-markets/grade-to-vault"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketGradeToVaultRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2150,12 +2168,13 @@ open class VaultMarketsAPI {
      Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
      
      - parameter id: (path)  
+     - parameter createVaultMarketGradeToVaultBookRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradeToVaultBook(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradeToVaultBookWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradeToVaultBook(id: String, createVaultMarketGradeToVaultBookRequest: CreateVaultMarketGradeToVaultBookRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradeToVaultBookWithRequestBuilder(id: id, createVaultMarketGradeToVaultBookRequest: createVaultMarketGradeToVaultBookRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2172,15 +2191,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketGradeToVaultBookRequest: (body)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradeToVaultItem> 
      */
-    open class func createVaultMarketGradeToVaultBookWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
+    open class func createVaultMarketGradeToVaultBookWithRequestBuilder(id: String, createVaultMarketGradeToVaultBookRequest: CreateVaultMarketGradeToVaultBookRequest? = nil) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
         var localVariablePath = "/v1/vault-markets/grade-to-vault/{id}/book"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketGradeToVaultBookRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2297,12 +2317,13 @@ open class VaultMarketsAPI {
      Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
      
      - parameter id: (path)  
+     - parameter createVaultMarketGradeToVaultListRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradeToVaultList(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradeToVaultListWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradeToVaultList(id: String, createVaultMarketGradeToVaultListRequest: CreateVaultMarketGradeToVaultListRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradeToVaultListWithRequestBuilder(id: id, createVaultMarketGradeToVaultListRequest: createVaultMarketGradeToVaultListRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2319,15 +2340,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketGradeToVaultListRequest: (body)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradeToVaultItem> 
      */
-    open class func createVaultMarketGradeToVaultListWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
+    open class func createVaultMarketGradeToVaultListWithRequestBuilder(id: String, createVaultMarketGradeToVaultListRequest: CreateVaultMarketGradeToVaultListRequest? = nil) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
         var localVariablePath = "/v1/vault-markets/grade-to-vault/{id}/list"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketGradeToVaultListRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2346,12 +2368,13 @@ open class VaultMarketsAPI {
      You mailed the card to the grading hub (an inventory card, once its run locked).
      
      - parameter id: (path)  
+     - parameter createGradingSubmissionShippedRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketGradeToVaultShipped(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketGradeToVaultShippedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketGradeToVaultShipped(id: String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketGradeToVaultShippedWithRequestBuilder(id: id, createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2368,15 +2391,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createGradingSubmissionShippedRequest: (body)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradeToVaultItem> 
      */
-    open class func createVaultMarketGradeToVaultShippedWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
+    open class func createVaultMarketGradeToVaultShippedWithRequestBuilder(id: String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = nil) -> RequestBuilder<ListVaultMarketGradeToVaultItem> {
         var localVariablePath = "/v1/vault-markets/grade-to-vault/{id}/shipped"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGradingSubmissionShippedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4304,12 +4328,13 @@ open class VaultMarketsAPI {
     /**
      Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
      
+     - parameter createVaultMarketOptionComboRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketOptionCombo(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionComboResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketOptionComboWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketOptionCombo(createVaultMarketOptionComboRequest: CreateVaultMarketOptionComboRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionComboResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketOptionComboWithRequestBuilder(createVaultMarketOptionComboRequest: createVaultMarketOptionComboRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4325,12 +4350,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketOptionComboRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketOptionComboResponse> 
      */
-    open class func createVaultMarketOptionComboWithRequestBuilder() -> RequestBuilder<CreateVaultMarketOptionComboResponse> {
+    open class func createVaultMarketOptionComboWithRequestBuilder(createVaultMarketOptionComboRequest: CreateVaultMarketOptionComboRequest) -> RequestBuilder<CreateVaultMarketOptionComboResponse> {
         let localVariablePath = "/v1/vault-markets/options/combos"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketOptionComboRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4637,12 +4663,13 @@ open class VaultMarketsAPI {
     /**
      Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
      
+     - parameter createVaultMarketOptionCoveredCallRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketOptionCoveredCall(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionCoveredCallResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketOptionCoveredCallWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest: CreateVaultMarketOptionCoveredCallRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionCoveredCallResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketOptionCoveredCallWithRequestBuilder(createVaultMarketOptionCoveredCallRequest: createVaultMarketOptionCoveredCallRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4658,12 +4685,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketOptionCoveredCallRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketOptionCoveredCallResponse> 
      */
-    open class func createVaultMarketOptionCoveredCallWithRequestBuilder() -> RequestBuilder<CreateVaultMarketOptionCoveredCallResponse> {
+    open class func createVaultMarketOptionCoveredCallWithRequestBuilder(createVaultMarketOptionCoveredCallRequest: CreateVaultMarketOptionCoveredCallRequest) -> RequestBuilder<CreateVaultMarketOptionCoveredCallResponse> {
         let localVariablePath = "/v1/vault-markets/options/covered-calls"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketOptionCoveredCallRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4862,12 +4890,13 @@ open class VaultMarketsAPI {
     /**
      Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
      
+     - parameter createVaultMarketOptionOrderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketOptionOrder(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketOptionOrderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest: CreateVaultMarketOptionOrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketOptionOrderWithRequestBuilder(createVaultMarketOptionOrderRequest: createVaultMarketOptionOrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4883,12 +4912,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketOptionOrderRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketOptionOrderResponse> 
      */
-    open class func createVaultMarketOptionOrderWithRequestBuilder() -> RequestBuilder<CreateVaultMarketOptionOrderResponse> {
+    open class func createVaultMarketOptionOrderWithRequestBuilder(createVaultMarketOptionOrderRequest: CreateVaultMarketOptionOrderRequest) -> RequestBuilder<CreateVaultMarketOptionOrderResponse> {
         let localVariablePath = "/v1/vault-markets/options/orders"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketOptionOrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5136,12 +5166,13 @@ open class VaultMarketsAPI {
     /**
      Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
      
+     - parameter createVaultMarketOptionQuoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketOptionQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketOptionQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest: CreateVaultMarketOptionQuoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketOptionQuoteWithRequestBuilder(createVaultMarketOptionQuoteRequest: createVaultMarketOptionQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5157,12 +5188,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketOptionQuoteRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketOptionQuoteResponse> 
      */
-    open class func createVaultMarketOptionQuoteWithRequestBuilder() -> RequestBuilder<CreateVaultMarketOptionQuoteResponse> {
+    open class func createVaultMarketOptionQuoteWithRequestBuilder(createVaultMarketOptionQuoteRequest: CreateVaultMarketOptionQuoteRequest) -> RequestBuilder<CreateVaultMarketOptionQuoteResponse> {
         let localVariablePath = "/v1/vault-markets/options/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketOptionQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5420,12 +5452,13 @@ open class VaultMarketsAPI {
     /**
      Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
      
+     - parameter createVaultMarketOptionRollRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketOptionRoll(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionRollResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketOptionRollWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketOptionRoll(createVaultMarketOptionRollRequest: CreateVaultMarketOptionRollRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketOptionRollResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketOptionRollWithRequestBuilder(createVaultMarketOptionRollRequest: createVaultMarketOptionRollRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5441,12 +5474,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketOptionRollRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketOptionRollResponse> 
      */
-    open class func createVaultMarketOptionRollWithRequestBuilder() -> RequestBuilder<CreateVaultMarketOptionRollResponse> {
+    open class func createVaultMarketOptionRollWithRequestBuilder(createVaultMarketOptionRollRequest: CreateVaultMarketOptionRollRequest) -> RequestBuilder<CreateVaultMarketOptionRollResponse> {
         let localVariablePath = "/v1/vault-markets/options/roll"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketOptionRollRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5607,12 +5641,13 @@ open class VaultMarketsAPI {
      Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
      
      - parameter id: (path)  
+     - parameter createVaultMarketP2pLoanRefiAuctionRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketP2pLoanRefiAuction(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketP2pLoanRefiAuctionWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketP2pLoanRefiAuction(id: String, createVaultMarketP2pLoanRefiAuctionRequest: CreateVaultMarketP2pLoanRefiAuctionRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketP2pLoanRefiAuctionWithRequestBuilder(id: id, createVaultMarketP2pLoanRefiAuctionRequest: createVaultMarketP2pLoanRefiAuctionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5629,15 +5664,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketP2pLoanRefiAuctionRequest: (body)  (optional)
      - returns: RequestBuilder<GetVaultMarketP2pLoanResponse> 
      */
-    open class func createVaultMarketP2pLoanRefiAuctionWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
+    open class func createVaultMarketP2pLoanRefiAuctionWithRequestBuilder(id: String, createVaultMarketP2pLoanRefiAuctionRequest: CreateVaultMarketP2pLoanRefiAuctionRequest? = nil) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
         var localVariablePath = "/v1/vault-markets/p2p/loans/{id}/refi-auction"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketP2pLoanRefiAuctionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5705,12 +5741,13 @@ open class VaultMarketsAPI {
      Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
      
      - parameter id: (path)  
+     - parameter createVaultMarketP2pLoanRefinanceRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketP2pLoanRefinance(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketP2pLoanRefinanceWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketP2pLoanRefinance(id: String, createVaultMarketP2pLoanRefinanceRequest: CreateVaultMarketP2pLoanRefinanceRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketP2pLoanRefinanceWithRequestBuilder(id: id, createVaultMarketP2pLoanRefinanceRequest: createVaultMarketP2pLoanRefinanceRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5727,15 +5764,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketP2pLoanRefinanceRequest: (body)  (optional)
      - returns: RequestBuilder<GetVaultMarketP2pLoanResponse> 
      */
-    open class func createVaultMarketP2pLoanRefinanceWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
+    open class func createVaultMarketP2pLoanRefinanceWithRequestBuilder(id: String, createVaultMarketP2pLoanRefinanceRequest: CreateVaultMarketP2pLoanRefinanceRequest? = nil) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
         var localVariablePath = "/v1/vault-markets/p2p/loans/{id}/refinance"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketP2pLoanRefinanceRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5754,12 +5792,13 @@ open class VaultMarketsAPI {
      Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
      
      - parameter id: (path)  
+     - parameter createVaultMarketP2pLoanRepayRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketP2pLoanRepay(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketP2pLoanRepayWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketP2pLoanRepay(id: String, createVaultMarketP2pLoanRepayRequest: CreateVaultMarketP2pLoanRepayRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketP2pLoanRepayWithRequestBuilder(id: id, createVaultMarketP2pLoanRepayRequest: createVaultMarketP2pLoanRepayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5776,15 +5815,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketP2pLoanRepayRequest: (body)  (optional)
      - returns: RequestBuilder<GetVaultMarketP2pLoanResponse> 
      */
-    open class func createVaultMarketP2pLoanRepayWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
+    open class func createVaultMarketP2pLoanRepayWithRequestBuilder(id: String, createVaultMarketP2pLoanRepayRequest: CreateVaultMarketP2pLoanRepayRequest? = nil) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
         var localVariablePath = "/v1/vault-markets/p2p/loans/{id}/repay"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketP2pLoanRepayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5802,12 +5842,13 @@ open class VaultMarketsAPI {
     /**
      Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
      
+     - parameter createVaultMarketP2pOfferRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketP2pOffer(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketP2pOffersItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketP2pOfferWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest: CreateVaultMarketP2pOfferRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketP2pOffersItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketP2pOfferWithRequestBuilder(createVaultMarketP2pOfferRequest: createVaultMarketP2pOfferRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5823,12 +5864,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketP2pOfferRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketP2pOffersItem> 
      */
-    open class func createVaultMarketP2pOfferWithRequestBuilder() -> RequestBuilder<ListVaultMarketP2pOffersItem> {
+    open class func createVaultMarketP2pOfferWithRequestBuilder(createVaultMarketP2pOfferRequest: CreateVaultMarketP2pOfferRequest) -> RequestBuilder<ListVaultMarketP2pOffersItem> {
         let localVariablePath = "/v1/vault-markets/p2p/offers"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketP2pOfferRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5896,12 +5938,13 @@ open class VaultMarketsAPI {
      Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
      
      - parameter id: (path)  
+     - parameter createVaultMarketP2pOfferTakeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketP2pOfferTake(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketP2pOfferTakeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketP2pOfferTake(id: String, createVaultMarketP2pOfferTakeRequest: CreateVaultMarketP2pOfferTakeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketP2pLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketP2pOfferTakeWithRequestBuilder(id: id, createVaultMarketP2pOfferTakeRequest: createVaultMarketP2pOfferTakeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5918,15 +5961,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketP2pOfferTakeRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketP2pLoanResponse> 
      */
-    open class func createVaultMarketP2pOfferTakeWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
+    open class func createVaultMarketP2pOfferTakeWithRequestBuilder(id: String, createVaultMarketP2pOfferTakeRequest: CreateVaultMarketP2pOfferTakeRequest) -> RequestBuilder<GetVaultMarketP2pLoanResponse> {
         var localVariablePath = "/v1/vault-markets/p2p/offers/{id}/take"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketP2pOfferTakeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -6306,12 +6350,13 @@ open class VaultMarketsAPI {
     /**
      Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
      
+     - parameter createVaultMarketPortfolioMarginLeaveRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketPortfolioMarginEnroll(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketPortfolioMarginEnrollResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketPortfolioMarginEnrollWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketPortfolioMarginEnrollResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketPortfolioMarginEnrollWithRequestBuilder(createVaultMarketPortfolioMarginLeaveRequest: createVaultMarketPortfolioMarginLeaveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -6327,12 +6372,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketPortfolioMarginLeaveRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketPortfolioMarginEnrollResponse> 
      */
-    open class func createVaultMarketPortfolioMarginEnrollWithRequestBuilder() -> RequestBuilder<CreateVaultMarketPortfolioMarginEnrollResponse> {
+    open class func createVaultMarketPortfolioMarginEnrollWithRequestBuilder(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) -> RequestBuilder<CreateVaultMarketPortfolioMarginEnrollResponse> {
         let localVariablePath = "/v1/vault-markets/portfolio-margin/enroll"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketPortfolioMarginLeaveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -6350,12 +6396,13 @@ open class VaultMarketsAPI {
     /**
      Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
      
+     - parameter createVaultMarketPortfolioMarginLeaveRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketPortfolioMarginLeave(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketPortfolioMarginLeaveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketPortfolioMarginLeaveWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketPortfolioMarginLeaveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketPortfolioMarginLeaveWithRequestBuilder(createVaultMarketPortfolioMarginLeaveRequest: createVaultMarketPortfolioMarginLeaveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -6371,12 +6418,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketPortfolioMarginLeaveRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketPortfolioMarginLeaveResponse> 
      */
-    open class func createVaultMarketPortfolioMarginLeaveWithRequestBuilder() -> RequestBuilder<CreateVaultMarketPortfolioMarginLeaveResponse> {
+    open class func createVaultMarketPortfolioMarginLeaveWithRequestBuilder(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) -> RequestBuilder<CreateVaultMarketPortfolioMarginLeaveResponse> {
         let localVariablePath = "/v1/vault-markets/portfolio-margin/leave"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketPortfolioMarginLeaveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -8136,12 +8184,13 @@ open class VaultMarketsAPI {
     /**
      Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
      
+     - parameter createVaultMarketProOrderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketProOrder(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketProOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketProOrderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketProOrder(createVaultMarketProOrderRequest: CreateVaultMarketProOrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketProOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketProOrderWithRequestBuilder(createVaultMarketProOrderRequest: createVaultMarketProOrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -8157,12 +8206,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketProOrderRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketProOrderResponse> 
      */
-    open class func createVaultMarketProOrderWithRequestBuilder() -> RequestBuilder<CreateVaultMarketProOrderResponse> {
+    open class func createVaultMarketProOrderWithRequestBuilder(createVaultMarketProOrderRequest: CreateVaultMarketProOrderRequest) -> RequestBuilder<CreateVaultMarketProOrderResponse> {
         let localVariablePath = "/v1/vault-markets/pro/orders"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketProOrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -8229,12 +8279,13 @@ open class VaultMarketsAPI {
     /**
      Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
      
+     - parameter createVaultMarketProOrderCancelAllRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketProOrderCancelAll(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketProOrderCancelAllResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketProOrderCancelAllWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest: CreateVaultMarketProOrderCancelAllRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketProOrderCancelAllResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketProOrderCancelAllWithRequestBuilder(createVaultMarketProOrderCancelAllRequest: createVaultMarketProOrderCancelAllRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -8250,12 +8301,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketProOrderCancelAllRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketProOrderCancelAllResponse> 
      */
-    open class func createVaultMarketProOrderCancelAllWithRequestBuilder() -> RequestBuilder<CreateVaultMarketProOrderCancelAllResponse> {
+    open class func createVaultMarketProOrderCancelAllWithRequestBuilder(createVaultMarketProOrderCancelAllRequest: CreateVaultMarketProOrderCancelAllRequest? = nil) -> RequestBuilder<CreateVaultMarketProOrderCancelAllResponse> {
         let localVariablePath = "/v1/vault-markets/pro/orders/cancel-all"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketProOrderCancelAllRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -8929,12 +8981,13 @@ open class VaultMarketsAPI {
     /**
      Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
      
+     - parameter createVaultMarketShareAutoInvestRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareAutoInvest(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareAutoInvestWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest: CreateVaultMarketShareAutoInvestRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareAutoInvestWithRequestBuilder(createVaultMarketShareAutoInvestRequest: createVaultMarketShareAutoInvestRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -8950,12 +9003,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketShareAutoInvestRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketShareAutoInvestItem> 
      */
-    open class func createVaultMarketShareAutoInvestWithRequestBuilder() -> RequestBuilder<ListVaultMarketShareAutoInvestItem> {
+    open class func createVaultMarketShareAutoInvestWithRequestBuilder(createVaultMarketShareAutoInvestRequest: CreateVaultMarketShareAutoInvestRequest) -> RequestBuilder<ListVaultMarketShareAutoInvestItem> {
         let localVariablePath = "/v1/vault-markets/shares/auto-invest"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareAutoInvestRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9023,12 +9077,13 @@ open class VaultMarketsAPI {
      Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareAutoInvestUpdateRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareAutoInvestUpdate(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareAutoInvestUpdateWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareAutoInvestUpdate(id: String, createVaultMarketShareAutoInvestUpdateRequest: CreateVaultMarketShareAutoInvestUpdateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareAutoInvestItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareAutoInvestUpdateWithRequestBuilder(id: id, createVaultMarketShareAutoInvestUpdateRequest: createVaultMarketShareAutoInvestUpdateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9045,15 +9100,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareAutoInvestUpdateRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketShareAutoInvestItem> 
      */
-    open class func createVaultMarketShareAutoInvestUpdateWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketShareAutoInvestItem> {
+    open class func createVaultMarketShareAutoInvestUpdateWithRequestBuilder(id: String, createVaultMarketShareAutoInvestUpdateRequest: CreateVaultMarketShareAutoInvestUpdateRequest) -> RequestBuilder<ListVaultMarketShareAutoInvestItem> {
         var localVariablePath = "/v1/vault-markets/shares/auto-invest/{id}/update"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareAutoInvestUpdateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9072,12 +9128,13 @@ open class VaultMarketsAPI {
      Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareBasketBuyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareBasketBuy(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareBasketBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareBasketBuyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareBasketBuy(id: String, createVaultMarketShareBasketBuyRequest: CreateVaultMarketShareBasketBuyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareBasketBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareBasketBuyWithRequestBuilder(id: id, createVaultMarketShareBasketBuyRequest: createVaultMarketShareBasketBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9094,15 +9151,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareBasketBuyRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketShareBasketBuyResponse> 
      */
-    open class func createVaultMarketShareBasketBuyWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareBasketBuyResponse> {
+    open class func createVaultMarketShareBasketBuyWithRequestBuilder(id: String, createVaultMarketShareBasketBuyRequest: CreateVaultMarketShareBasketBuyRequest) -> RequestBuilder<CreateVaultMarketShareBasketBuyResponse> {
         var localVariablePath = "/v1/vault-markets/shares/baskets/{id}/buy"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareBasketBuyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9170,12 +9228,13 @@ open class VaultMarketsAPI {
      Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareBuyoutVoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareBuyoutVote(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareBuyoutVoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareBuyoutVote(id: String, createVaultMarketShareBuyoutVoteRequest: CreateVaultMarketShareBuyoutVoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareBuyoutVoteWithRequestBuilder(id: id, createVaultMarketShareBuyoutVoteRequest: createVaultMarketShareBuyoutVoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9192,15 +9251,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareBuyoutVoteRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketShareBuyoutFundResponse> 
      */
-    open class func createVaultMarketShareBuyoutVoteWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareBuyoutFundResponse> {
+    open class func createVaultMarketShareBuyoutVoteWithRequestBuilder(id: String, createVaultMarketShareBuyoutVoteRequest: CreateVaultMarketShareBuyoutVoteRequest) -> RequestBuilder<CreateVaultMarketShareBuyoutFundResponse> {
         var localVariablePath = "/v1/vault-markets/shares/buyouts/{id}/vote"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareBuyoutVoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9458,12 +9518,13 @@ open class VaultMarketsAPI {
     /**
      Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
      
+     - parameter createVaultMarketShareInvestorRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareInvestor(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketShareInvestorResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareInvestorWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest: CreateVaultMarketShareInvestorRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketShareInvestorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareInvestorWithRequestBuilder(createVaultMarketShareInvestorRequest: createVaultMarketShareInvestorRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9479,12 +9540,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketShareInvestorRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketShareInvestorResponse> 
      */
-    open class func createVaultMarketShareInvestorWithRequestBuilder() -> RequestBuilder<GetVaultMarketShareInvestorResponse> {
+    open class func createVaultMarketShareInvestorWithRequestBuilder(createVaultMarketShareInvestorRequest: CreateVaultMarketShareInvestorRequest) -> RequestBuilder<GetVaultMarketShareInvestorResponse> {
         let localVariablePath = "/v1/vault-markets/shares/investor"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareInvestorRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9645,12 +9707,13 @@ open class VaultMarketsAPI {
      Place a practice order (play money) with the same rules as the real share book.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryOrderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketSharePaperSeryOrder(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketSharePaperSeryOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketSharePaperSeryOrderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketSharePaperSeryOrder(id: String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketSharePaperSeryOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketSharePaperSeryOrderWithRequestBuilder(id: id, createVaultMarketShareSeryOrderRequest: createVaultMarketShareSeryOrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9667,15 +9730,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryOrderRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketSharePaperSeryOrderResponse> 
      */
-    open class func createVaultMarketSharePaperSeryOrderWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketSharePaperSeryOrderResponse> {
+    open class func createVaultMarketSharePaperSeryOrderWithRequestBuilder(id: String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) -> RequestBuilder<CreateVaultMarketSharePaperSeryOrderResponse> {
         var localVariablePath = "/v1/vault-markets/shares/paper/series/{id}/orders"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryOrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9694,12 +9758,13 @@ open class VaultMarketsAPI {
      Subscribe with play money to a practice series’ offering.
      
      - parameter id: (path)  
+     - parameter createVaultMarketSharePaperSerySubscribeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketSharePaperSerySubscribe(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketSharePaperResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketSharePaperSerySubscribeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketSharePaperSerySubscribe(id: String, createVaultMarketSharePaperSerySubscribeRequest: CreateVaultMarketSharePaperSerySubscribeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketSharePaperResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketSharePaperSerySubscribeWithRequestBuilder(id: id, createVaultMarketSharePaperSerySubscribeRequest: createVaultMarketSharePaperSerySubscribeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9716,15 +9781,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketSharePaperSerySubscribeRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketSharePaperResponse> 
      */
-    open class func createVaultMarketSharePaperSerySubscribeWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketSharePaperResponse> {
+    open class func createVaultMarketSharePaperSerySubscribeWithRequestBuilder(id: String, createVaultMarketSharePaperSerySubscribeRequest: CreateVaultMarketSharePaperSerySubscribeRequest) -> RequestBuilder<GetVaultMarketSharePaperResponse> {
         var localVariablePath = "/v1/vault-markets/shares/paper/series/{id}/subscribe"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketSharePaperSerySubscribeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9743,12 +9809,13 @@ open class VaultMarketsAPI {
      Take down one of your own holder-room posts (`reason`).
      
      - parameter id: (path)  
+     - parameter reasonRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareRoomHide(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareRoomHideResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareRoomHideWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareRoomHide(id: String, reasonRequest: ReasonRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareRoomHideResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareRoomHideWithRequestBuilder(id: id, reasonRequest: reasonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9765,15 +9832,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter reasonRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketShareRoomHideResponse> 
      */
-    open class func createVaultMarketShareRoomHideWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareRoomHideResponse> {
+    open class func createVaultMarketShareRoomHideWithRequestBuilder(id: String, reasonRequest: ReasonRequest) -> RequestBuilder<CreateVaultMarketShareRoomHideResponse> {
         var localVariablePath = "/v1/vault-markets/shares/room/{id}/hide"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9791,12 +9859,13 @@ open class VaultMarketsAPI {
     /**
      Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
      
+     - parameter createVaultMarketShareSeryRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSery(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareSeriesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSery(createVaultMarketShareSeryRequest: CreateVaultMarketShareSeryRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareSeriesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryWithRequestBuilder(createVaultMarketShareSeryRequest: createVaultMarketShareSeryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9812,12 +9881,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketShareSeryRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketShareSeriesItem> 
      */
-    open class func createVaultMarketShareSeryWithRequestBuilder() -> RequestBuilder<ListVaultMarketShareSeriesItem> {
+    open class func createVaultMarketShareSeryWithRequestBuilder(createVaultMarketShareSeryRequest: CreateVaultMarketShareSeryRequest) -> RequestBuilder<ListVaultMarketShareSeriesItem> {
         let localVariablePath = "/v1/vault-markets/shares/series"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9836,12 +9906,13 @@ open class VaultMarketsAPI {
      Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryBuyoutRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryBuyout(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryBuyoutWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryBuyout(id: String, createVaultMarketShareSeryBuyoutRequest: CreateVaultMarketShareSeryBuyoutRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareBuyoutFundResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryBuyoutWithRequestBuilder(id: id, createVaultMarketShareSeryBuyoutRequest: createVaultMarketShareSeryBuyoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9858,15 +9929,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryBuyoutRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketShareBuyoutFundResponse> 
      */
-    open class func createVaultMarketShareSeryBuyoutWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareBuyoutFundResponse> {
+    open class func createVaultMarketShareSeryBuyoutWithRequestBuilder(id: String, createVaultMarketShareSeryBuyoutRequest: CreateVaultMarketShareSeryBuyoutRequest) -> RequestBuilder<CreateVaultMarketShareBuyoutFundResponse> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/buyouts"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryBuyoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9885,12 +9957,13 @@ open class VaultMarketsAPI {
      Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryGiftRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryGift(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareGiftsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryGiftWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryGift(id: String, createVaultMarketShareSeryGiftRequest: CreateVaultMarketShareSeryGiftRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareGiftsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryGiftWithRequestBuilder(id: id, createVaultMarketShareSeryGiftRequest: createVaultMarketShareSeryGiftRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9907,15 +9980,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryGiftRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketShareGiftsItem> 
      */
-    open class func createVaultMarketShareSeryGiftWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketShareGiftsItem> {
+    open class func createVaultMarketShareSeryGiftWithRequestBuilder(id: String, createVaultMarketShareSeryGiftRequest: CreateVaultMarketShareSeryGiftRequest) -> RequestBuilder<ListVaultMarketShareGiftsItem> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/gifts"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryGiftRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9934,12 +10008,13 @@ open class VaultMarketsAPI {
      Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryOrderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryOrder(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareOrdersItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryOrderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryOrder(id: String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareOrdersItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryOrderWithRequestBuilder(id: id, createVaultMarketShareSeryOrderRequest: createVaultMarketShareSeryOrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -9956,15 +10031,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryOrderRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketShareOrdersItem> 
      */
-    open class func createVaultMarketShareSeryOrderWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketShareOrdersItem> {
+    open class func createVaultMarketShareSeryOrderWithRequestBuilder(id: String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) -> RequestBuilder<ListVaultMarketShareOrdersItem> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/orders"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryOrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -9983,12 +10059,13 @@ open class VaultMarketsAPI {
      You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryRecombineRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryRecombine(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryRecombineResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryRecombineWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryRecombine(id: String, createVaultMarketShareSeryRecombineRequest: CreateVaultMarketShareSeryRecombineRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryRecombineResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryRecombineWithRequestBuilder(id: id, createVaultMarketShareSeryRecombineRequest: createVaultMarketShareSeryRecombineRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10005,15 +10082,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryRecombineRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketShareSeryRecombineResponse> 
      */
-    open class func createVaultMarketShareSeryRecombineWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareSeryRecombineResponse> {
+    open class func createVaultMarketShareSeryRecombineWithRequestBuilder(id: String, createVaultMarketShareSeryRecombineRequest: CreateVaultMarketShareSeryRecombineRequest? = nil) -> RequestBuilder<CreateVaultMarketShareSeryRecombineResponse> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/recombine"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryRecombineRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10032,12 +10110,13 @@ open class VaultMarketsAPI {
      Post in the holder room (shareholders only), up to 1,000 characters.
      
      - parameter id: (path)  
+     - parameter bodyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryRoom(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryRoomResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryRoomWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryRoom(id: String, bodyRequest: BodyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryRoomResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryRoomWithRequestBuilder(id: id, bodyRequest: bodyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10054,15 +10133,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter bodyRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketShareSeryRoomResponse> 
      */
-    open class func createVaultMarketShareSeryRoomWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareSeryRoomResponse> {
+    open class func createVaultMarketShareSeryRoomWithRequestBuilder(id: String, bodyRequest: BodyRequest) -> RequestBuilder<CreateVaultMarketShareSeryRoomResponse> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/room"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bodyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10081,12 +10161,13 @@ open class VaultMarketsAPI {
      Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSerySubscribeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSerySubscribe(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareSubscriptionsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSerySubscribeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSerySubscribe(id: String, createVaultMarketShareSerySubscribeRequest: CreateVaultMarketShareSerySubscribeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketShareSubscriptionsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSerySubscribeWithRequestBuilder(id: id, createVaultMarketShareSerySubscribeRequest: createVaultMarketShareSerySubscribeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10103,15 +10184,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSerySubscribeRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketShareSubscriptionsItem> 
      */
-    open class func createVaultMarketShareSerySubscribeWithRequestBuilder(id: String) -> RequestBuilder<ListVaultMarketShareSubscriptionsItem> {
+    open class func createVaultMarketShareSerySubscribeWithRequestBuilder(id: String, createVaultMarketShareSerySubscribeRequest: CreateVaultMarketShareSerySubscribeRequest) -> RequestBuilder<ListVaultMarketShareSubscriptionsItem> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/subscribe"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSerySubscribeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10130,12 +10212,13 @@ open class VaultMarketsAPI {
      Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryUnwatchRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryUnwatch(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryUnwatchWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryUnwatch(id: String, createVaultMarketShareSeryUnwatchRequest: CreateVaultMarketShareSeryUnwatchRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryUnwatchWithRequestBuilder(id: id, createVaultMarketShareSeryUnwatchRequest: createVaultMarketShareSeryUnwatchRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10152,15 +10235,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryUnwatchRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketShareSeryWatchResponse> 
      */
-    open class func createVaultMarketShareSeryUnwatchWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareSeryWatchResponse> {
+    open class func createVaultMarketShareSeryUnwatchWithRequestBuilder(id: String, createVaultMarketShareSeryUnwatchRequest: CreateVaultMarketShareSeryUnwatchRequest? = nil) -> RequestBuilder<CreateVaultMarketShareSeryWatchResponse> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/unwatch"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryUnwatchRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10179,12 +10263,13 @@ open class VaultMarketsAPI {
      Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryUpdateRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryUpdate(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryUpdateWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryUpdate(id: String, createVaultMarketShareSeryUpdateRequest: CreateVaultMarketShareSeryUpdateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryUpdateWithRequestBuilder(id: id, createVaultMarketShareSeryUpdateRequest: createVaultMarketShareSeryUpdateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10201,15 +10286,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryUpdateRequest: (body)  
      - returns: RequestBuilder<IdResponse> 
      */
-    open class func createVaultMarketShareSeryUpdateWithRequestBuilder(id: String) -> RequestBuilder<IdResponse> {
+    open class func createVaultMarketShareSeryUpdateWithRequestBuilder(id: String, createVaultMarketShareSeryUpdateRequest: CreateVaultMarketShareSeryUpdateRequest) -> RequestBuilder<IdResponse> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/updates"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryUpdateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10228,12 +10314,13 @@ open class VaultMarketsAPI {
      Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryWatchRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareSeryWatch(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareSeryWatchWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareSeryWatch(id: String, createVaultMarketShareSeryWatchRequest: CreateVaultMarketShareSeryWatchRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareSeryWatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareSeryWatchWithRequestBuilder(id: id, createVaultMarketShareSeryWatchRequest: createVaultMarketShareSeryWatchRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10250,15 +10337,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareSeryWatchRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketShareSeryWatchResponse> 
      */
-    open class func createVaultMarketShareSeryWatchWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareSeryWatchResponse> {
+    open class func createVaultMarketShareSeryWatchWithRequestBuilder(id: String, createVaultMarketShareSeryWatchRequest: CreateVaultMarketShareSeryWatchRequest) -> RequestBuilder<CreateVaultMarketShareSeryWatchResponse> {
         var localVariablePath = "/v1/vault-markets/shares/series/{id}/watch"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareSeryWatchRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10375,12 +10463,13 @@ open class VaultMarketsAPI {
      Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
      
      - parameter id: (path)  
+     - parameter createVaultMarketShareViewingBookRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketShareViewingBook(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareViewingBookResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketShareViewingBookWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketShareViewingBook(id: String, createVaultMarketShareViewingBookRequest: CreateVaultMarketShareViewingBookRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketShareViewingBookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketShareViewingBookWithRequestBuilder(id: id, createVaultMarketShareViewingBookRequest: createVaultMarketShareViewingBookRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10397,15 +10486,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketShareViewingBookRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketShareViewingBookResponse> 
      */
-    open class func createVaultMarketShareViewingBookWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultMarketShareViewingBookResponse> {
+    open class func createVaultMarketShareViewingBookWithRequestBuilder(id: String, createVaultMarketShareViewingBookRequest: CreateVaultMarketShareViewingBookRequest? = nil) -> RequestBuilder<CreateVaultMarketShareViewingBookResponse> {
         var localVariablePath = "/v1/vault-markets/shares/viewings/{id}/book"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketShareViewingBookRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10517,12 +10607,13 @@ open class VaultMarketsAPI {
      Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
      
      - parameter id: (path)  
+     - parameter createVaultMarketSupplyBatchLabelRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketSupplyBatchLabel(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketSupplyBatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketSupplyBatchLabelWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultMarketSupplyBatchLabel(id: String, createVaultMarketSupplyBatchLabelRequest: CreateVaultMarketSupplyBatchLabelRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketSupplyBatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketSupplyBatchLabelWithRequestBuilder(id: id, createVaultMarketSupplyBatchLabelRequest: createVaultMarketSupplyBatchLabelRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10539,15 +10630,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultMarketSupplyBatchLabelRequest: (body)  (optional)
      - returns: RequestBuilder<GetVaultMarketSupplyBatchResponse> 
      */
-    open class func createVaultMarketSupplyBatchLabelWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketSupplyBatchResponse> {
+    open class func createVaultMarketSupplyBatchLabelWithRequestBuilder(id: String, createVaultMarketSupplyBatchLabelRequest: CreateVaultMarketSupplyBatchLabelRequest? = nil) -> RequestBuilder<GetVaultMarketSupplyBatchResponse> {
         var localVariablePath = "/v1/vault-markets/supply/batches/{id}/label"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketSupplyBatchLabelRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10614,12 +10706,13 @@ open class VaultMarketsAPI {
     /**
      Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
      
+     - parameter createVaultMarketSupplySendRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketSupplySend(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketSupplySendResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketSupplySendWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketSupplySend(createVaultMarketSupplySendRequest: CreateVaultMarketSupplySendRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketSupplySendResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketSupplySendWithRequestBuilder(createVaultMarketSupplySendRequest: createVaultMarketSupplySendRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10635,12 +10728,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketSupplySendRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketSupplySendResponse> 
      */
-    open class func createVaultMarketSupplySendWithRequestBuilder() -> RequestBuilder<CreateVaultMarketSupplySendResponse> {
+    open class func createVaultMarketSupplySendWithRequestBuilder(createVaultMarketSupplySendRequest: CreateVaultMarketSupplySendRequest) -> RequestBuilder<CreateVaultMarketSupplySendResponse> {
         let localVariablePath = "/v1/vault-markets/supply/send"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketSupplySendRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -10658,12 +10752,13 @@ open class VaultMarketsAPI {
     /**
      Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
      
+     - parameter createVaultMarketSupplySendInRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketSupplySendIn(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketSupplySendInResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketSupplySendInWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest: CreateVaultMarketSupplySendInRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketSupplySendInResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketSupplySendInWithRequestBuilder(createVaultMarketSupplySendInRequest: createVaultMarketSupplySendInRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10679,12 +10774,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketSupplySendInRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketSupplySendInResponse> 
      */
-    open class func createVaultMarketSupplySendInWithRequestBuilder() -> RequestBuilder<CreateVaultMarketSupplySendInResponse> {
+    open class func createVaultMarketSupplySendInWithRequestBuilder(createVaultMarketSupplySendInRequest: CreateVaultMarketSupplySendInRequest) -> RequestBuilder<CreateVaultMarketSupplySendInResponse> {
         let localVariablePath = "/v1/vault-markets/supply/send-in"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketSupplySendInRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11128,12 +11224,13 @@ open class VaultMarketsAPI {
     /**
      Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
      
+     - parameter createVaultMarketValuationStatementRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketValuationStatement(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketValuationStatementResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketValuationStatementWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest: CreateVaultMarketValuationStatementRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketValuationStatementResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketValuationStatementWithRequestBuilder(createVaultMarketValuationStatementRequest: createVaultMarketValuationStatementRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11149,12 +11246,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketValuationStatementRequest: (body)  
      - returns: RequestBuilder<CreateVaultMarketValuationStatementResponse> 
      */
-    open class func createVaultMarketValuationStatementWithRequestBuilder() -> RequestBuilder<CreateVaultMarketValuationStatementResponse> {
+    open class func createVaultMarketValuationStatementWithRequestBuilder(createVaultMarketValuationStatementRequest: CreateVaultMarketValuationStatementRequest) -> RequestBuilder<CreateVaultMarketValuationStatementResponse> {
         let localVariablePath = "/v1/vault-markets/valuation-statements"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketValuationStatementRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11216,12 +11314,13 @@ open class VaultMarketsAPI {
     /**
      Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
      
+     - parameter createVaultMarketWidgetTokenRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultMarketWidgetToken(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketWidgetTokenResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultMarketWidgetTokenWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest: CreateVaultMarketWidgetTokenRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultMarketWidgetTokenResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultMarketWidgetTokenWithRequestBuilder(createVaultMarketWidgetTokenRequest: createVaultMarketWidgetTokenRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11237,12 +11336,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultMarketWidgetTokenRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultMarketWidgetTokenResponse> 
      */
-    open class func createVaultMarketWidgetTokenWithRequestBuilder() -> RequestBuilder<CreateVaultMarketWidgetTokenResponse> {
+    open class func createVaultMarketWidgetTokenWithRequestBuilder(createVaultMarketWidgetTokenRequest: CreateVaultMarketWidgetTokenRequest? = nil) -> RequestBuilder<CreateVaultMarketWidgetTokenResponse> {
         let localVariablePath = "/v1/vault-markets/widget/tokens"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultMarketWidgetTokenRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11261,12 +11361,13 @@ open class VaultMarketsAPI {
      After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
      
      - parameter id: (path)  
+     - parameter createVaultReceiptTokenConfirmRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultReceiptTokenConfirm(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultReceiptTokenConfirmWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultReceiptTokenConfirm(id: String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultReceiptTokenConfirmWithRequestBuilder(id: id, createVaultReceiptTokenConfirmRequest: createVaultReceiptTokenConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11283,15 +11384,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultReceiptTokenConfirmRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultReceiptTokenConfirmResponse> 
      */
-    open class func createVaultReceiptTokenConfirmWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultReceiptTokenConfirmResponse> {
+    open class func createVaultReceiptTokenConfirmWithRequestBuilder(id: String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = nil) -> RequestBuilder<CreateVaultReceiptTokenConfirmResponse> {
         var localVariablePath = "/v1/vault/receipt-tokens/{id}/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultReceiptTokenConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11309,12 +11411,13 @@ open class VaultMarketsAPI {
     /**
      Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
      
+     - parameter createVaultReceiptTokenExportRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultReceiptTokenExport(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenExportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultReceiptTokenExportWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest: CreateVaultReceiptTokenExportRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenExportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultReceiptTokenExportWithRequestBuilder(createVaultReceiptTokenExportRequest: createVaultReceiptTokenExportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11330,12 +11433,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultReceiptTokenExportRequest: (body)  
      - returns: RequestBuilder<CreateVaultReceiptTokenExportResponse> 
      */
-    open class func createVaultReceiptTokenExportWithRequestBuilder() -> RequestBuilder<CreateVaultReceiptTokenExportResponse> {
+    open class func createVaultReceiptTokenExportWithRequestBuilder(createVaultReceiptTokenExportRequest: CreateVaultReceiptTokenExportRequest) -> RequestBuilder<CreateVaultReceiptTokenExportResponse> {
         let localVariablePath = "/v1/vault/receipt-tokens/export"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultReceiptTokenExportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11354,12 +11458,13 @@ open class VaultMarketsAPI {
      Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
      
      - parameter id: (path)  
+     - parameter createVaultReceiptTokenRedeemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultReceiptTokenRedeem(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenRedeemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultReceiptTokenRedeemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultReceiptTokenRedeem(id: String, createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenRedeemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultReceiptTokenRedeemWithRequestBuilder(id: id, createVaultReceiptTokenRedeemRequest: createVaultReceiptTokenRedeemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11376,15 +11481,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultReceiptTokenRedeemRequest: (body)  
      - returns: RequestBuilder<CreateVaultReceiptTokenRedeemResponse> 
      */
-    open class func createVaultReceiptTokenRedeemWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultReceiptTokenRedeemResponse> {
+    open class func createVaultReceiptTokenRedeemWithRequestBuilder(id: String, createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) -> RequestBuilder<CreateVaultReceiptTokenRedeemResponse> {
         var localVariablePath = "/v1/vault/receipt-tokens/{id}/redeem"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultReceiptTokenRedeemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11403,12 +11509,13 @@ open class VaultMarketsAPI {
      After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
      
      - parameter id: (path)  
+     - parameter createVaultReceiptTokenConfirmRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultReceiptTokenRedeemConfirm(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenRedeemConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultReceiptTokenRedeemConfirmWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVaultReceiptTokenRedeemConfirm(id: String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenRedeemConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultReceiptTokenRedeemConfirmWithRequestBuilder(id: id, createVaultReceiptTokenConfirmRequest: createVaultReceiptTokenConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11425,15 +11532,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVaultReceiptTokenConfirmRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVaultReceiptTokenRedeemConfirmResponse> 
      */
-    open class func createVaultReceiptTokenRedeemConfirmWithRequestBuilder(id: String) -> RequestBuilder<CreateVaultReceiptTokenRedeemConfirmResponse> {
+    open class func createVaultReceiptTokenRedeemConfirmWithRequestBuilder(id: String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = nil) -> RequestBuilder<CreateVaultReceiptTokenRedeemConfirmResponse> {
         var localVariablePath = "/v1/vault/receipt-tokens/{id}/redeem/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultReceiptTokenConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -11451,12 +11559,13 @@ open class VaultMarketsAPI {
     /**
      Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
      
+     - parameter createVaultReceiptTokenRedeemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVaultReceiptTokenWalletAllow(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenWalletAllowResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVaultReceiptTokenWalletAllowWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVaultReceiptTokenWalletAllowResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVaultReceiptTokenWalletAllowWithRequestBuilder(createVaultReceiptTokenRedeemRequest: createVaultReceiptTokenRedeemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11472,12 +11581,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createVaultReceiptTokenRedeemRequest: (body)  
      - returns: RequestBuilder<CreateVaultReceiptTokenWalletAllowResponse> 
      */
-    open class func createVaultReceiptTokenWalletAllowWithRequestBuilder() -> RequestBuilder<CreateVaultReceiptTokenWalletAllowResponse> {
+    open class func createVaultReceiptTokenWalletAllowWithRequestBuilder(createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) -> RequestBuilder<CreateVaultReceiptTokenWalletAllowResponse> {
         let localVariablePath = "/v1/vault/receipt-tokens/wallets/allow"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVaultReceiptTokenRedeemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15288,12 +15398,14 @@ open class VaultMarketsAPI {
      Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
      
      - parameter slug: (path)  
+     - parameter premiumBps: (query)  
+     - parameter interestBps: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getVaultMarketIndexFeedFunding(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketIndexFeedFundingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getVaultMarketIndexFeedFundingWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func getVaultMarketIndexFeedFunding(slug: String, premiumBps: Double, interestBps: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketIndexFeedFundingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getVaultMarketIndexFeedFundingWithRequestBuilder(slug: slug, premiumBps: premiumBps, interestBps: interestBps).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15310,9 +15422,11 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter premiumBps: (query)  
+     - parameter interestBps: (query)  (optional)
      - returns: RequestBuilder<GetVaultMarketIndexFeedFundingResponse> 
      */
-    open class func getVaultMarketIndexFeedFundingWithRequestBuilder(slug: String) -> RequestBuilder<GetVaultMarketIndexFeedFundingResponse> {
+    open class func getVaultMarketIndexFeedFundingWithRequestBuilder(slug: String, premiumBps: Double, interestBps: Double? = nil) -> RequestBuilder<GetVaultMarketIndexFeedFundingResponse> {
         var localVariablePath = "/v1/vault-markets/index-feed/{slug}/funding"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -15320,7 +15434,11 @@ open class VaultMarketsAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "premiumBps": premiumBps.encodeToJSON(),
+            "interestBps": interestBps?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -15337,12 +15455,13 @@ open class VaultMarketsAPI {
      The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
      
      - parameter slug: (path)  
+     - parameter days: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getVaultMarketIndexFeedSettlement(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketIndexFeedSettlementResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getVaultMarketIndexFeedSettlementWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func getVaultMarketIndexFeedSettlement(slug: String, days: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketIndexFeedSettlementResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getVaultMarketIndexFeedSettlementWithRequestBuilder(slug: slug, days: days).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15359,9 +15478,10 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter days: (query)  (optional)
      - returns: RequestBuilder<GetVaultMarketIndexFeedSettlementResponse> 
      */
-    open class func getVaultMarketIndexFeedSettlementWithRequestBuilder(slug: String) -> RequestBuilder<GetVaultMarketIndexFeedSettlementResponse> {
+    open class func getVaultMarketIndexFeedSettlementWithRequestBuilder(slug: String, days: Double? = nil) -> RequestBuilder<GetVaultMarketIndexFeedSettlementResponse> {
         var localVariablePath = "/v1/vault-markets/index-feed/{slug}/settlement"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -15369,7 +15489,10 @@ open class VaultMarketsAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "days": days?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -19124,12 +19247,13 @@ open class VaultMarketsAPI {
     /**
      A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
      
+     - parameter markets: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getVaultMarketPredictionStream(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: String?, _ error: Error?) -> Void)) -> RequestTask {
-        return getVaultMarketPredictionStreamWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getVaultMarketPredictionStream(markets: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: String?, _ error: Error?) -> Void)) -> RequestTask {
+        return getVaultMarketPredictionStreamWithRequestBuilder(markets: markets).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -19145,14 +19269,18 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter markets: (query)  
      - returns: RequestBuilder<String> 
      */
-    open class func getVaultMarketPredictionStreamWithRequestBuilder() -> RequestBuilder<String> {
+    open class func getVaultMarketPredictionStreamWithRequestBuilder(markets: String) -> RequestBuilder<String> {
         let localVariablePath = "/v1/vault-markets/predictions/stream"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "markets": markets.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -19530,12 +19658,13 @@ open class VaultMarketsAPI {
     /**
      A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
      
+     - parameter bookKey: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getVaultMarketProStream(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: String?, _ error: Error?) -> Void)) -> RequestTask {
-        return getVaultMarketProStreamWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getVaultMarketProStream(bookKey: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: String?, _ error: Error?) -> Void)) -> RequestTask {
+        return getVaultMarketProStreamWithRequestBuilder(bookKey: bookKey).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -19551,14 +19680,18 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter bookKey: (query)  
      - returns: RequestBuilder<String> 
      */
-    open class func getVaultMarketProStreamWithRequestBuilder() -> RequestBuilder<String> {
+    open class func getVaultMarketProStreamWithRequestBuilder(bookKey: String) -> RequestBuilder<String> {
         let localVariablePath = "/v1/vault-markets/pro/stream"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "bookKey": bookKey.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -24069,14 +24202,23 @@ open class VaultMarketsAPI {
     }
 
     /**
+     * enum for parameter live
+     */
+    public enum Live_listVaultMarketGradeToVault: String, CaseIterable {
+        case _0 = "0"
+        case _1 = "1"
+    }
+
+    /**
      Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
      
+     - parameter live: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketGradeToVault(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketGradeToVaultWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketGradeToVault(live: Live_listVaultMarketGradeToVault? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketGradeToVaultResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketGradeToVaultWithRequestBuilder(live: live).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -24092,14 +24234,18 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter live: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketGradeToVaultResponse> 
      */
-    open class func listVaultMarketGradeToVaultWithRequestBuilder() -> RequestBuilder<ListVaultMarketGradeToVaultResponse> {
+    open class func listVaultMarketGradeToVaultWithRequestBuilder(live: Live_listVaultMarketGradeToVault? = nil) -> RequestBuilder<ListVaultMarketGradeToVaultResponse> {
         let localVariablePath = "/v1/vault-markets/grade-to-vault"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "live": live?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -26436,14 +26582,27 @@ open class VaultMarketsAPI {
     }
 
     /**
+     * enum for parameter service
+     */
+    public enum Service_listVaultMarketPartnerFinder: String, CaseIterable {
+        case consignment = "consignment"
+        case photography = "photography"
+        case authentication = "authentication"
+        case walkIn = "walk_in"
+        case gradingPrep = "grading_prep"
+    }
+
+    /**
      Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
      
+     - parameter postalCode: (query)  (optional)
+     - parameter service: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketPartnerFinder(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketPartnerFinderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketPartnerFinderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketPartnerFinder(postalCode: String? = nil, service: Service_listVaultMarketPartnerFinder? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketPartnerFinderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketPartnerFinderWithRequestBuilder(postalCode: postalCode, service: service).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -26459,14 +26618,20 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter postalCode: (query)  (optional)
+     - parameter service: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketPartnerFinderResponse> 
      */
-    open class func listVaultMarketPartnerFinderWithRequestBuilder() -> RequestBuilder<ListVaultMarketPartnerFinderResponse> {
+    open class func listVaultMarketPartnerFinderWithRequestBuilder(postalCode: String? = nil, service: Service_listVaultMarketPartnerFinder? = nil) -> RequestBuilder<ListVaultMarketPartnerFinderResponse> {
         let localVariablePath = "/v1/vault-markets/partners/finder"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "postalCode": postalCode?.encodeToJSON(),
+            "service": service?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -28722,12 +28887,13 @@ open class VaultMarketsAPI {
     /**
      What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
      
+     - parameter inventoryItemIds: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketSupplyDeclaredValues(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketSupplyDeclaredValuesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketSupplyDeclaredValuesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketSupplyDeclaredValues(inventoryItemIds: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketSupplyDeclaredValuesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketSupplyDeclaredValuesWithRequestBuilder(inventoryItemIds: inventoryItemIds).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -28743,14 +28909,18 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter inventoryItemIds: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketSupplyDeclaredValuesResponse> 
      */
-    open class func listVaultMarketSupplyDeclaredValuesWithRequestBuilder() -> RequestBuilder<ListVaultMarketSupplyDeclaredValuesResponse> {
+    open class func listVaultMarketSupplyDeclaredValuesWithRequestBuilder(inventoryItemIds: String? = nil) -> RequestBuilder<ListVaultMarketSupplyDeclaredValuesResponse> {
         let localVariablePath = "/v1/vault-markets/supply/declared-values"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "inventoryItemIds": inventoryItemIds?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -28766,12 +28936,13 @@ open class VaultMarketsAPI {
     /**
      Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
      
+     - parameter inventoryItemIds: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketSupplyDeposits(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketSupplyDepositsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketSupplyDepositsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketSupplyDeposits(inventoryItemIds: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketSupplyDepositsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketSupplyDepositsWithRequestBuilder(inventoryItemIds: inventoryItemIds).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -28787,14 +28958,18 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter inventoryItemIds: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketSupplyDepositsResponse> 
      */
-    open class func listVaultMarketSupplyDepositsWithRequestBuilder() -> RequestBuilder<ListVaultMarketSupplyDepositsResponse> {
+    open class func listVaultMarketSupplyDepositsWithRequestBuilder(inventoryItemIds: String? = nil) -> RequestBuilder<ListVaultMarketSupplyDepositsResponse> {
         let localVariablePath = "/v1/vault-markets/supply/deposits"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "inventoryItemIds": inventoryItemIds?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -28810,12 +28985,14 @@ open class VaultMarketsAPI {
     /**
      Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
      
+     - parameter inventoryItemIds: (query)  (optional)
+     - parameter listingId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVaultMarketSupplyEligibility(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketSupplyEligibilityResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVaultMarketSupplyEligibilityWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVaultMarketSupplyEligibility(inventoryItemIds: String? = nil, listingId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketSupplyEligibilityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketSupplyEligibilityWithRequestBuilder(inventoryItemIds: inventoryItemIds, listingId: listingId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -28831,14 +29008,20 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter inventoryItemIds: (query)  (optional)
+     - parameter listingId: (query)  (optional)
      - returns: RequestBuilder<ListVaultMarketSupplyEligibilityResponse> 
      */
-    open class func listVaultMarketSupplyEligibilityWithRequestBuilder() -> RequestBuilder<ListVaultMarketSupplyEligibilityResponse> {
+    open class func listVaultMarketSupplyEligibilityWithRequestBuilder(inventoryItemIds: String? = nil, listingId: String? = nil) -> RequestBuilder<ListVaultMarketSupplyEligibilityResponse> {
         let localVariablePath = "/v1/vault-markets/supply/eligibility"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "inventoryItemIds": inventoryItemIds?.encodeToJSON(),
+            "listingId": listingId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -29470,12 +29653,13 @@ open class VaultMarketsAPI {
     /**
      Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
      
+     - parameter updateVaultMarketAutoBuyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketAutoBuy(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateVaultMarketAutoBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketAutoBuyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest: UpdateVaultMarketAutoBuyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateVaultMarketAutoBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketAutoBuyWithRequestBuilder(updateVaultMarketAutoBuyRequest: updateVaultMarketAutoBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -29491,12 +29675,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateVaultMarketAutoBuyRequest: (body)  
      - returns: RequestBuilder<UpdateVaultMarketAutoBuyResponse> 
      */
-    open class func updateVaultMarketAutoBuyWithRequestBuilder() -> RequestBuilder<UpdateVaultMarketAutoBuyResponse> {
+    open class func updateVaultMarketAutoBuyWithRequestBuilder(updateVaultMarketAutoBuyRequest: UpdateVaultMarketAutoBuyRequest) -> RequestBuilder<UpdateVaultMarketAutoBuyResponse> {
         let localVariablePath = "/v1/vault-markets/auto-buy"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketAutoBuyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -29515,12 +29700,13 @@ open class VaultMarketsAPI {
      Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
      
      - parameter orderId: (path)  
+     - parameter updateVaultMarketBlockAllocationRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketBlockAllocation(orderId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketBlockAllocationWithRequestBuilder(orderId: orderId).execute(apiResponseQueue) { result in
+    open class func updateVaultMarketBlockAllocation(orderId: String, updateVaultMarketBlockAllocationRequest: UpdateVaultMarketBlockAllocationRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketBlocksItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketBlockAllocationWithRequestBuilder(orderId: orderId, updateVaultMarketBlockAllocationRequest: updateVaultMarketBlockAllocationRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -29537,15 +29723,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter orderId: (path)  
+     - parameter updateVaultMarketBlockAllocationRequest: (body)  
      - returns: RequestBuilder<ListVaultMarketBlocksItem> 
      */
-    open class func updateVaultMarketBlockAllocationWithRequestBuilder(orderId: String) -> RequestBuilder<ListVaultMarketBlocksItem> {
+    open class func updateVaultMarketBlockAllocationWithRequestBuilder(orderId: String, updateVaultMarketBlockAllocationRequest: UpdateVaultMarketBlockAllocationRequest) -> RequestBuilder<ListVaultMarketBlocksItem> {
         var localVariablePath = "/v1/vault-markets/blocks/{orderId}/allocation"
         let orderIdPreEscape = "\(APIHelper.mapValueToPathItem(orderId))"
         let orderIdPostEscape = orderIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orderId}", with: orderIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketBlockAllocationRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -29702,12 +29889,13 @@ open class VaultMarketsAPI {
      
      - parameter id: (path)  
      - parameter memberId: (path)  
+     - parameter updateVaultMarketEntityMemberRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketEntityMember(id: String, memberId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketEntityMemberWithRequestBuilder(id: id, memberId: memberId).execute(apiResponseQueue) { result in
+    open class func updateVaultMarketEntityMember(id: String, memberId: String, updateVaultMarketEntityMemberRequest: UpdateVaultMarketEntityMemberRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketEntityMemberWithRequestBuilder(id: id, memberId: memberId, updateVaultMarketEntityMemberRequest: updateVaultMarketEntityMemberRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -29725,9 +29913,10 @@ open class VaultMarketsAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter memberId: (path)  
+     - parameter updateVaultMarketEntityMemberRequest: (body)  (optional)
      - returns: RequestBuilder<GetVaultMarketEntityByIdResponse> 
      */
-    open class func updateVaultMarketEntityMemberWithRequestBuilder(id: String, memberId: String) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
+    open class func updateVaultMarketEntityMemberWithRequestBuilder(id: String, memberId: String, updateVaultMarketEntityMemberRequest: UpdateVaultMarketEntityMemberRequest? = nil) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/members/{memberId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -29736,7 +29925,7 @@ open class VaultMarketsAPI {
         let memberIdPostEscape = memberIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{memberId}", with: memberIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketEntityMemberRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -29756,12 +29945,13 @@ open class VaultMarketsAPI {
      
      - parameter id: (path)  
      - parameter subId: (path)  
+     - parameter updateVaultMarketEntitySubaccountLimitRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketEntitySubaccountLimit(id: String, subId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketEntitySubaccountLimitWithRequestBuilder(id: id, subId: subId).execute(apiResponseQueue) { result in
+    open class func updateVaultMarketEntitySubaccountLimit(id: String, subId: String, updateVaultMarketEntitySubaccountLimitRequest: UpdateVaultMarketEntitySubaccountLimitRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketEntitySubaccountLimitWithRequestBuilder(id: id, subId: subId, updateVaultMarketEntitySubaccountLimitRequest: updateVaultMarketEntitySubaccountLimitRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -29779,9 +29969,10 @@ open class VaultMarketsAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter subId: (path)  
+     - parameter updateVaultMarketEntitySubaccountLimitRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketEntityByIdResponse> 
      */
-    open class func updateVaultMarketEntitySubaccountLimitWithRequestBuilder(id: String, subId: String) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
+    open class func updateVaultMarketEntitySubaccountLimitWithRequestBuilder(id: String, subId: String, updateVaultMarketEntitySubaccountLimitRequest: UpdateVaultMarketEntitySubaccountLimitRequest) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/subaccounts/{subId}/limits"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -29790,7 +29981,7 @@ open class VaultMarketsAPI {
         let subIdPostEscape = subIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{subId}", with: subIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketEntitySubaccountLimitRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -29809,12 +30000,13 @@ open class VaultMarketsAPI {
      Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
      
      - parameter id: (path)  
+     - parameter updateVaultMarketEntityUsdElectionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketEntityUsdElection(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketEntityUsdElectionWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateVaultMarketEntityUsdElection(id: String, updateVaultMarketEntityUsdElectionRequest: UpdateVaultMarketEntityUsdElectionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketEntityByIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketEntityUsdElectionWithRequestBuilder(id: id, updateVaultMarketEntityUsdElectionRequest: updateVaultMarketEntityUsdElectionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -29831,15 +30023,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateVaultMarketEntityUsdElectionRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketEntityByIdResponse> 
      */
-    open class func updateVaultMarketEntityUsdElectionWithRequestBuilder(id: String) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
+    open class func updateVaultMarketEntityUsdElectionWithRequestBuilder(id: String, updateVaultMarketEntityUsdElectionRequest: UpdateVaultMarketEntityUsdElectionRequest) -> RequestBuilder<GetVaultMarketEntityByIdResponse> {
         var localVariablePath = "/v1/vault-markets/entities/{id}/usd-election"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketEntityUsdElectionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -30044,12 +30237,13 @@ open class VaultMarketsAPI {
      Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
      
      - parameter inventoryItemId: (path)  
+     - parameter updateVaultMarketItemSellFromRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketItemSellFrom(inventoryItemId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketItemLocationResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketItemSellFromWithRequestBuilder(inventoryItemId: inventoryItemId).execute(apiResponseQueue) { result in
+    open class func updateVaultMarketItemSellFrom(inventoryItemId: String, updateVaultMarketItemSellFromRequest: UpdateVaultMarketItemSellFromRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketItemLocationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketItemSellFromWithRequestBuilder(inventoryItemId: inventoryItemId, updateVaultMarketItemSellFromRequest: updateVaultMarketItemSellFromRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -30066,15 +30260,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter inventoryItemId: (path)  
+     - parameter updateVaultMarketItemSellFromRequest: (body)  
      - returns: RequestBuilder<GetVaultMarketItemLocationResponse> 
      */
-    open class func updateVaultMarketItemSellFromWithRequestBuilder(inventoryItemId: String) -> RequestBuilder<GetVaultMarketItemLocationResponse> {
+    open class func updateVaultMarketItemSellFromWithRequestBuilder(inventoryItemId: String, updateVaultMarketItemSellFromRequest: UpdateVaultMarketItemSellFromRequest) -> RequestBuilder<GetVaultMarketItemLocationResponse> {
         var localVariablePath = "/v1/vault-markets/items/{inventoryItemId}/sell-from"
         let inventoryItemIdPreEscape = "\(APIHelper.mapValueToPathItem(inventoryItemId))"
         let inventoryItemIdPostEscape = inventoryItemIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{inventoryItemId}", with: inventoryItemIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketItemSellFromRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -30356,12 +30551,13 @@ open class VaultMarketsAPI {
     /**
      Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
      
+     - parameter updateVaultMarketPartnerMeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketPartnerMe(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateVaultMarketPartnerMeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketPartnerMeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest: UpdateVaultMarketPartnerMeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateVaultMarketPartnerMeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketPartnerMeWithRequestBuilder(updateVaultMarketPartnerMeRequest: updateVaultMarketPartnerMeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -30377,12 +30573,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateVaultMarketPartnerMeRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateVaultMarketPartnerMeResponse> 
      */
-    open class func updateVaultMarketPartnerMeWithRequestBuilder() -> RequestBuilder<UpdateVaultMarketPartnerMeResponse> {
+    open class func updateVaultMarketPartnerMeWithRequestBuilder(updateVaultMarketPartnerMeRequest: UpdateVaultMarketPartnerMeRequest? = nil) -> RequestBuilder<UpdateVaultMarketPartnerMeResponse> {
         let localVariablePath = "/v1/vault-markets/partners/me"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketPartnerMeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -30777,12 +30974,13 @@ open class VaultMarketsAPI {
     /**
      Change your vault defaults; send only the fields you change.
      
+     - parameter updateVaultMarketSettingRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateVaultMarketSetting(updateVaultMarketSettingRequest: UpdateVaultMarketSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetVaultMarketSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketSettingWithRequestBuilder(updateVaultMarketSettingRequest: updateVaultMarketSettingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -30798,12 +30996,13 @@ open class VaultMarketsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateVaultMarketSettingRequest: (body)  (optional)
      - returns: RequestBuilder<GetVaultMarketSettingResponse> 
      */
-    open class func updateVaultMarketSettingWithRequestBuilder() -> RequestBuilder<GetVaultMarketSettingResponse> {
+    open class func updateVaultMarketSettingWithRequestBuilder(updateVaultMarketSettingRequest: UpdateVaultMarketSettingRequest? = nil) -> RequestBuilder<GetVaultMarketSettingResponse> {
         let localVariablePath = "/v1/vault-markets/settings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketSettingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -30871,12 +31070,13 @@ open class VaultMarketsAPI {
      Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
      
      - parameter id: (path)  
+     - parameter updateVaultMarketSupplyDepositRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateVaultMarketSupplyDeposit(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateVaultMarketSupplyDepositResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateVaultMarketSupplyDepositWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateVaultMarketSupplyDeposit(id: String, updateVaultMarketSupplyDepositRequest: UpdateVaultMarketSupplyDepositRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateVaultMarketSupplyDepositResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateVaultMarketSupplyDepositWithRequestBuilder(id: id, updateVaultMarketSupplyDepositRequest: updateVaultMarketSupplyDepositRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -30893,15 +31093,16 @@ open class VaultMarketsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateVaultMarketSupplyDepositRequest: (body)  
      - returns: RequestBuilder<UpdateVaultMarketSupplyDepositResponse> 
      */
-    open class func updateVaultMarketSupplyDepositWithRequestBuilder(id: String) -> RequestBuilder<UpdateVaultMarketSupplyDepositResponse> {
+    open class func updateVaultMarketSupplyDepositWithRequestBuilder(id: String, updateVaultMarketSupplyDepositRequest: UpdateVaultMarketSupplyDepositRequest) -> RequestBuilder<UpdateVaultMarketSupplyDepositResponse> {
         var localVariablePath = "/v1/vault-markets/supply/deposits/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateVaultMarketSupplyDepositRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

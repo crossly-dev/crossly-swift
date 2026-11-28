@@ -17,13 +17,13 @@ public struct GetTaxonomyRequiredFieldResponse: Codable, JSONEncodable, Hashable
         case etsy = "etsy"
         case poshmark = "poshmark"
         case mercari = "mercari"
+        case facebook = "facebook"
         case depop = "depop"
         case grailed = "grailed"
         case vinted = "vinted"
         case whatnot = "whatnot"
         case vestiaire = "vestiaire"
         case offerup = "offerup"
-        case facebook = "facebook"
         case curtsy = "curtsy"
     }
     public var platform: Platform

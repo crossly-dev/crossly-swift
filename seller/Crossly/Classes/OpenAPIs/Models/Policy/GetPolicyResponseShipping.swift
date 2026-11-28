@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetPolicyResponseShipping: Codable, JSONEncodable, Hashable {
 
     public var defaultPresetId: String?
-    public var presets: [ListPolicyPresetsItem]
+    public var presets: [GetPolicyResponseShippingPresets]
 
-    public init(defaultPresetId: String? = nil, presets: [ListPolicyPresetsItem]) {
+    public init(defaultPresetId: String? = nil, presets: [GetPolicyResponseShippingPresets]) {
         self.defaultPresetId = defaultPresetId
         self.presets = presets
     }

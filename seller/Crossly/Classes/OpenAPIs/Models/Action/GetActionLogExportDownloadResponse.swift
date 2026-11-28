@@ -25,9 +25,9 @@ public struct GetActionLogExportDownloadResponse: Codable, JSONEncodable, Hashab
     /** The **`tee()`** method of the two-element array containing the two resulting branches as new ReadableStream instances.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/tee) */
     public var tee: [String: AnyCodable]
     public var values: [String: AnyCodable]
-    public var asyncIterator6022: [String: AnyCodable]
+    public var asyncIterator5986: [String: AnyCodable]
 
-    public init(locked: Bool, cancel: [String: AnyCodable], getReader: [String: AnyCodable], pipeThrough: [String: AnyCodable], pipeTo: [String: AnyCodable], tee: [String: AnyCodable], values: [String: AnyCodable], asyncIterator6022: [String: AnyCodable]) {
+    public init(locked: Bool, cancel: [String: AnyCodable], getReader: [String: AnyCodable], pipeThrough: [String: AnyCodable], pipeTo: [String: AnyCodable], tee: [String: AnyCodable], values: [String: AnyCodable], asyncIterator5986: [String: AnyCodable]) {
         self.locked = locked
         self.cancel = cancel
         self.getReader = getReader
@@ -35,7 +35,7 @@ public struct GetActionLogExportDownloadResponse: Codable, JSONEncodable, Hashab
         self.pipeTo = pipeTo
         self.tee = tee
         self.values = values
-        self.asyncIterator6022 = asyncIterator6022
+        self.asyncIterator5986 = asyncIterator5986
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -46,7 +46,7 @@ public struct GetActionLogExportDownloadResponse: Codable, JSONEncodable, Hashab
         case pipeTo
         case tee
         case values
-        case asyncIterator6022 = "__@asyncIterator@6022"
+        case asyncIterator5986 = "__@asyncIterator@5986"
     }
 
     // Encodable protocol methods
@@ -60,7 +60,7 @@ public struct GetActionLogExportDownloadResponse: Codable, JSONEncodable, Hashab
         try container.encode(pipeTo, forKey: .pipeTo)
         try container.encode(tee, forKey: .tee)
         try container.encode(values, forKey: .values)
-        try container.encode(asyncIterator6022, forKey: .asyncIterator6022)
+        try container.encode(asyncIterator5986, forKey: .asyncIterator5986)
     }
 }
 

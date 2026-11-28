@@ -14,8 +14,8 @@ public struct GetNetworkPoolResponseMember: Codable, JSONEncodable, Hashable {
 
     public var id: String
     public var userId: String
-    public var platforms: String
     public var joinedAt: Date
+    public var platforms: String
     public var shareEnabled: Bool
     public var followEnabled: Bool
     public var likeEnabled: Bool
@@ -24,11 +24,11 @@ public struct GetNetworkPoolResponseMember: Codable, JSONEncodable, Hashable {
     public var engagementsReceived: Double
     public var flaggedUntil: Date?
 
-    public init(id: String, userId: String, platforms: String, joinedAt: Date, shareEnabled: Bool, followEnabled: Bool, likeEnabled: Bool, lastEngagementAt: Date? = nil, engagementsPerformed: Double, engagementsReceived: Double, flaggedUntil: Date? = nil) {
+    public init(id: String, userId: String, joinedAt: Date, platforms: String, shareEnabled: Bool, followEnabled: Bool, likeEnabled: Bool, lastEngagementAt: Date? = nil, engagementsPerformed: Double, engagementsReceived: Double, flaggedUntil: Date? = nil) {
         self.id = id
         self.userId = userId
-        self.platforms = platforms
         self.joinedAt = joinedAt
+        self.platforms = platforms
         self.shareEnabled = shareEnabled
         self.followEnabled = followEnabled
         self.likeEnabled = likeEnabled
@@ -41,8 +41,8 @@ public struct GetNetworkPoolResponseMember: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case userId
-        case platforms
         case joinedAt
+        case platforms
         case shareEnabled
         case followEnabled
         case likeEnabled
@@ -58,8 +58,8 @@ public struct GetNetworkPoolResponseMember: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(userId, forKey: .userId)
-        try container.encode(platforms, forKey: .platforms)
         try container.encode(joinedAt, forKey: .joinedAt)
+        try container.encode(platforms, forKey: .platforms)
         try container.encode(shareEnabled, forKey: .shareEnabled)
         try container.encode(followEnabled, forKey: .followEnabled)
         try container.encode(likeEnabled, forKey: .likeEnabled)

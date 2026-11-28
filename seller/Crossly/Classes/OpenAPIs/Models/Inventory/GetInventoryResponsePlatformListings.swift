@@ -31,12 +31,14 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
     public var accountSlot: Double
     public var status: String
     public var marketplaceId: String?
+    public var currency: String?
+    public var storefrontId: String?
+    public var platformConnectionId: String?
     public var origin: Origin
     public var views: Double
     public var favorites: Double
     public var quantity: Double
     public var inventoryItemId: String?
-    public var currency: String?
     public var delistedAt: Date?
     public var soldAt: Date?
     public var listingId: String
@@ -62,7 +64,6 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
     public var crosslyPriceUsdCents: Double?
     public var crosslyPriceFxAsOf: String?
     public var bundlePromo: GetInventoryResponsePlatformListingsBundlePromo?
-    public var storefrontId: String?
     public var hashtags: [String]?
     public var isDraft: Bool
     public var scheduledPublishAt: Date?
@@ -119,19 +120,21 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
     public var lastDriftCheckedAt: Date?
     public var web3OrderId: String?
 
-    public init(id: String, userId: String, platform: String, accountSlot: Double, status: String, marketplaceId: String? = nil, origin: Origin, views: Double, favorites: Double, quantity: Double, inventoryItemId: String? = nil, currency: String? = nil, delistedAt: Date? = nil, soldAt: Date? = nil, listingId: String, platformListingId: String, platformListingUrl: String? = nil, stockLocation: String, listedAt: Date? = nil, sharedAt: Date? = nil, delistReason: String? = nil, lastCheckedAt: Date? = nil, commentsCount: Double, impressions: Double? = nil, ctrBps: Double? = nil, viewsSemantics: ViewsSemantics? = nil, lastStatsSyncedAt: Date? = nil, errorMessage: String? = nil, delistRequestedAt: Date? = nil, delistRequestedReason: String? = nil, delistFailedAt: Date? = nil, delistError: String? = nil, delistErrorCode: String? = nil, listedPrice: String? = nil, crosslyPriceUsdCents: Double? = nil, crosslyPriceFxAsOf: String? = nil, bundlePromo: GetInventoryResponsePlatformListingsBundlePromo? = nil, storefrontId: String? = nil, hashtags: [String]? = nil, isDraft: Bool, scheduledPublishAt: Date? = nil, isDutchAuction: Bool, dutchStartCents: Double? = nil, dutchFloorCents: Double? = nil, dutchEndsAt: Date? = nil, isPreOrder: Bool, expectedShipBy: String? = nil, preorderDepositPercentBps: Double? = nil, boostedAt: Date? = nil, imageCaption: String? = nil, durationDays: Double? = nil, endsAt: Date? = nil, bestOfferEnabled: Bool, bestOfferAutoAcceptCents: Double? = nil, bestOfferAutoDeclineCents: Double? = nil, aestheticTags: [String]? = nil, personalization: GetInventoryResponsePlatformListingsPersonalization? = nil, tryDays: Double? = nil, tryFeeCents: Double? = nil, subscribeDiscountBps: Double? = nil, measurements: GetInventoryResponsePlatformListingsMeasurements? = nil, allowsLocalPickup: Bool, pickupRadiusMiles: Double? = nil, pickupLat: String? = nil, pickupLng: String? = nil, refurbishedTier: String? = nil, refurbWarrantyMonths: Double? = nil, refurbBatteryPct: Double? = nil, charitySlug: String? = nil, charityPercentBps: Double? = nil, crosslyReturnPolicyId: String? = nil, crosslyShippingPolicyId: String? = nil, crosslyPaymentPolicyId: String? = nil, retailPriceCents: Double? = nil, restrictedCountries: [String]? = nil, auctionExtendSeconds: Double? = nil, authenticationProviderSlug: String? = nil, authenticationRequired: Bool, hasVariants: Bool, charityId: String? = nil, minOrderQuantity: Double, wholesaleUnitPriceCents: Double? = nil, wholesaleMinQuantity: Double? = nil, auctionReserveCents: Double? = nil, isGtc: Bool, handlingTimeDays: Double, itemLocation: String? = nil, itemLocationZip: String? = nil, itemLocationCountry: String? = nil, declaredShippingCost: String? = nil, returnPolicyText: String? = nil, lastDriftCheckedAt: Date? = nil, web3OrderId: String? = nil) {
+    public init(id: String, userId: String, platform: String, accountSlot: Double, status: String, marketplaceId: String? = nil, currency: String? = nil, storefrontId: String? = nil, platformConnectionId: String? = nil, origin: Origin, views: Double, favorites: Double, quantity: Double, inventoryItemId: String? = nil, delistedAt: Date? = nil, soldAt: Date? = nil, listingId: String, platformListingId: String, platformListingUrl: String? = nil, stockLocation: String, listedAt: Date? = nil, sharedAt: Date? = nil, delistReason: String? = nil, lastCheckedAt: Date? = nil, commentsCount: Double, impressions: Double? = nil, ctrBps: Double? = nil, viewsSemantics: ViewsSemantics? = nil, lastStatsSyncedAt: Date? = nil, errorMessage: String? = nil, delistRequestedAt: Date? = nil, delistRequestedReason: String? = nil, delistFailedAt: Date? = nil, delistError: String? = nil, delistErrorCode: String? = nil, listedPrice: String? = nil, crosslyPriceUsdCents: Double? = nil, crosslyPriceFxAsOf: String? = nil, bundlePromo: GetInventoryResponsePlatformListingsBundlePromo? = nil, hashtags: [String]? = nil, isDraft: Bool, scheduledPublishAt: Date? = nil, isDutchAuction: Bool, dutchStartCents: Double? = nil, dutchFloorCents: Double? = nil, dutchEndsAt: Date? = nil, isPreOrder: Bool, expectedShipBy: String? = nil, preorderDepositPercentBps: Double? = nil, boostedAt: Date? = nil, imageCaption: String? = nil, durationDays: Double? = nil, endsAt: Date? = nil, bestOfferEnabled: Bool, bestOfferAutoAcceptCents: Double? = nil, bestOfferAutoDeclineCents: Double? = nil, aestheticTags: [String]? = nil, personalization: GetInventoryResponsePlatformListingsPersonalization? = nil, tryDays: Double? = nil, tryFeeCents: Double? = nil, subscribeDiscountBps: Double? = nil, measurements: GetInventoryResponsePlatformListingsMeasurements? = nil, allowsLocalPickup: Bool, pickupRadiusMiles: Double? = nil, pickupLat: String? = nil, pickupLng: String? = nil, refurbishedTier: String? = nil, refurbWarrantyMonths: Double? = nil, refurbBatteryPct: Double? = nil, charitySlug: String? = nil, charityPercentBps: Double? = nil, crosslyReturnPolicyId: String? = nil, crosslyShippingPolicyId: String? = nil, crosslyPaymentPolicyId: String? = nil, retailPriceCents: Double? = nil, restrictedCountries: [String]? = nil, auctionExtendSeconds: Double? = nil, authenticationProviderSlug: String? = nil, authenticationRequired: Bool, hasVariants: Bool, charityId: String? = nil, minOrderQuantity: Double, wholesaleUnitPriceCents: Double? = nil, wholesaleMinQuantity: Double? = nil, auctionReserveCents: Double? = nil, isGtc: Bool, handlingTimeDays: Double, itemLocation: String? = nil, itemLocationZip: String? = nil, itemLocationCountry: String? = nil, declaredShippingCost: String? = nil, returnPolicyText: String? = nil, lastDriftCheckedAt: Date? = nil, web3OrderId: String? = nil) {
         self.id = id
         self.userId = userId
         self.platform = platform
         self.accountSlot = accountSlot
         self.status = status
         self.marketplaceId = marketplaceId
+        self.currency = currency
+        self.storefrontId = storefrontId
+        self.platformConnectionId = platformConnectionId
         self.origin = origin
         self.views = views
         self.favorites = favorites
         self.quantity = quantity
         self.inventoryItemId = inventoryItemId
-        self.currency = currency
         self.delistedAt = delistedAt
         self.soldAt = soldAt
         self.listingId = listingId
@@ -157,7 +160,6 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
         self.crosslyPriceUsdCents = crosslyPriceUsdCents
         self.crosslyPriceFxAsOf = crosslyPriceFxAsOf
         self.bundlePromo = bundlePromo
-        self.storefrontId = storefrontId
         self.hashtags = hashtags
         self.isDraft = isDraft
         self.scheduledPublishAt = scheduledPublishAt
@@ -222,12 +224,14 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
         case accountSlot
         case status
         case marketplaceId
+        case currency
+        case storefrontId
+        case platformConnectionId
         case origin
         case views
         case favorites
         case quantity
         case inventoryItemId
-        case currency
         case delistedAt
         case soldAt
         case listingId
@@ -253,7 +257,6 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
         case crosslyPriceUsdCents
         case crosslyPriceFxAsOf
         case bundlePromo
-        case storefrontId
         case hashtags
         case isDraft
         case scheduledPublishAt
@@ -321,12 +324,14 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
         try container.encode(accountSlot, forKey: .accountSlot)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(marketplaceId, forKey: .marketplaceId)
+        try container.encodeIfPresent(currency, forKey: .currency)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encodeIfPresent(platformConnectionId, forKey: .platformConnectionId)
         try container.encode(origin, forKey: .origin)
         try container.encode(views, forKey: .views)
         try container.encode(favorites, forKey: .favorites)
         try container.encode(quantity, forKey: .quantity)
         try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
-        try container.encodeIfPresent(currency, forKey: .currency)
         try container.encodeIfPresent(delistedAt, forKey: .delistedAt)
         try container.encodeIfPresent(soldAt, forKey: .soldAt)
         try container.encode(listingId, forKey: .listingId)
@@ -352,7 +357,6 @@ public struct GetInventoryResponsePlatformListings: Codable, JSONEncodable, Hash
         try container.encodeIfPresent(crosslyPriceUsdCents, forKey: .crosslyPriceUsdCents)
         try container.encodeIfPresent(crosslyPriceFxAsOf, forKey: .crosslyPriceFxAsOf)
         try container.encodeIfPresent(bundlePromo, forKey: .bundlePromo)
-        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encodeIfPresent(hashtags, forKey: .hashtags)
         try container.encode(isDraft, forKey: .isDraft)
         try container.encodeIfPresent(scheduledPublishAt, forKey: .scheduledPublishAt)

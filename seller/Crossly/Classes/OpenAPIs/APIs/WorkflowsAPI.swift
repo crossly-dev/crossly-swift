@@ -161,13 +161,14 @@ open class WorkflowsAPI {
     /**
      Create a multi-step workflow chain.
      
+     - parameter createWorkflowChainRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func createWorkflowChain(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorkflowChainWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorkflowChain(createWorkflowChainRequest: CreateWorkflowChainRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorkflowChainWithRequestBuilder(createWorkflowChainRequest: createWorkflowChainRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -184,13 +185,14 @@ open class WorkflowsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorkflowChainRequest: (body)  
      - returns: RequestBuilder<IdResponse> 
      */
     @available(*, deprecated, message: "This operation is deprecated.")
-    open class func createWorkflowChainWithRequestBuilder() -> RequestBuilder<IdResponse> {
+    open class func createWorkflowChainWithRequestBuilder(createWorkflowChainRequest: CreateWorkflowChainRequest) -> RequestBuilder<IdResponse> {
         let localVariablePath = "/v1/workflow-chains"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorkflowChainRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -458,13 +460,13 @@ open class WorkflowsAPI {
     /**
      Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
      
-     - parameter requestBody: (body)  
+     - parameter createWorkflowImportRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorkflowImport(requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorkflowImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorkflowImportWithRequestBuilder(requestBody: requestBody).execute(apiResponseQueue) { result in
+    open class func createWorkflowImport(createWorkflowImportRequest: CreateWorkflowImportRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorkflowImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorkflowImportWithRequestBuilder(createWorkflowImportRequest: createWorkflowImportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -480,13 +482,13 @@ open class WorkflowsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter requestBody: (body)  
+     - parameter createWorkflowImportRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorkflowImportResponse> 
      */
-    open class func createWorkflowImportWithRequestBuilder(requestBody: [String: AnyCodable]) -> RequestBuilder<CreateWorkflowImportResponse> {
+    open class func createWorkflowImportWithRequestBuilder(createWorkflowImportRequest: CreateWorkflowImportRequest? = nil) -> RequestBuilder<CreateWorkflowImportResponse> {
         let localVariablePath = "/v1/workflows/import"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorkflowImportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -898,12 +900,13 @@ open class WorkflowsAPI {
      
      - parameter id: (path) Workflow id. 
      - parameter v: (path) The version number to restore. 
+     - parameter createWorkflowVersionRestoreRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorkflowVersionRestore(id: UUID, v: Int, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorkflowResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorkflowVersionRestoreWithRequestBuilder(id: id, v: v).execute(apiResponseQueue) { result in
+    open class func createWorkflowVersionRestore(id: UUID, v: Int, createWorkflowVersionRestoreRequest: CreateWorkflowVersionRestoreRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorkflowResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorkflowVersionRestoreWithRequestBuilder(id: id, v: v, createWorkflowVersionRestoreRequest: createWorkflowVersionRestoreRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -921,9 +924,10 @@ open class WorkflowsAPI {
        - name: PersonalAccessToken
      - parameter id: (path) Workflow id. 
      - parameter v: (path) The version number to restore. 
+     - parameter createWorkflowVersionRestoreRequest: (body)  (optional)
      - returns: RequestBuilder<WorkflowResponse> 
      */
-    open class func createWorkflowVersionRestoreWithRequestBuilder(id: UUID, v: Int) -> RequestBuilder<WorkflowResponse> {
+    open class func createWorkflowVersionRestoreWithRequestBuilder(id: UUID, v: Int, createWorkflowVersionRestoreRequest: CreateWorkflowVersionRestoreRequest? = nil) -> RequestBuilder<WorkflowResponse> {
         var localVariablePath = "/v1/workflows/{id}/versions/{v}/restore"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -932,7 +936,7 @@ open class WorkflowsAPI {
         let vPostEscape = vPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{v}", with: vPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorkflowVersionRestoreRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1942,13 +1946,14 @@ open class WorkflowsAPI {
      Replace a workflow chain wholesale.
      
      - parameter id: (path)  
+     - parameter createWorkflowChainRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func updateWorkflowChain(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorkflowChainWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorkflowChain(id: UUID, createWorkflowChainRequest: CreateWorkflowChainRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorkflowChainWithRequestBuilder(id: id, createWorkflowChainRequest: createWorkflowChainRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1966,16 +1971,17 @@ open class WorkflowsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorkflowChainRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
     @available(*, deprecated, message: "This operation is deprecated.")
-    open class func updateWorkflowChainWithRequestBuilder(id: UUID) -> RequestBuilder<OkResponse> {
+    open class func updateWorkflowChainWithRequestBuilder(id: UUID, createWorkflowChainRequest: CreateWorkflowChainRequest) -> RequestBuilder<OkResponse> {
         var localVariablePath = "/v1/workflow-chains/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorkflowChainRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

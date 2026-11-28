@@ -19,13 +19,13 @@ public struct ListFieldRulesItem: Codable, JSONEncodable, Hashable {
     public var userId: String
     public var platform: String
     public var accountSlot: Double?
+    public var enabled: Bool
     public var position: Double
     public var target: String
-    public var enabled: Bool
     public var targetKey: String?
     public var stopAfter: Bool
 
-    public init(id: String, name: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, accountSlot: Double? = nil, position: Double, target: String, enabled: Bool, targetKey: String? = nil, stopAfter: Bool) {
+    public init(id: String, name: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, accountSlot: Double? = nil, enabled: Bool, position: Double, target: String, targetKey: String? = nil, stopAfter: Bool) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
@@ -33,9 +33,9 @@ public struct ListFieldRulesItem: Codable, JSONEncodable, Hashable {
         self.userId = userId
         self.platform = platform
         self.accountSlot = accountSlot
+        self.enabled = enabled
         self.position = position
         self.target = target
-        self.enabled = enabled
         self.targetKey = targetKey
         self.stopAfter = stopAfter
     }
@@ -48,9 +48,9 @@ public struct ListFieldRulesItem: Codable, JSONEncodable, Hashable {
         case userId
         case platform
         case accountSlot
+        case enabled
         case position
         case target
-        case enabled
         case targetKey
         case stopAfter
     }
@@ -66,9 +66,9 @@ public struct ListFieldRulesItem: Codable, JSONEncodable, Hashable {
         try container.encode(userId, forKey: .userId)
         try container.encode(platform, forKey: .platform)
         try container.encodeIfPresent(accountSlot, forKey: .accountSlot)
+        try container.encode(enabled, forKey: .enabled)
         try container.encode(position, forKey: .position)
         try container.encode(target, forKey: .target)
-        try container.encode(enabled, forKey: .enabled)
         try container.encodeIfPresent(targetKey, forKey: .targetKey)
         try container.encode(stopAfter, forKey: .stopAfter)
     }

@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**createWorldExperienceExperimentStart**](WorldsAPI.md#createworldexperienceexperimentstart) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/start | Start: running servers begin assigning players by their per-experience id.
 [**createWorldExperienceExperimentStop**](WorldsAPI.md#createworldexperienceexperimentstop) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/stop | Stop: every player sees the base config again.
 [**createWorldExperienceJoin**](WorldsAPI.md#createworldexperiencejoin) | **POST** /v1/worlds/experiences/{experienceId}/join | Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
+[**createWorldExperienceLocalizationImport**](WorldsAPI.md#createworldexperiencelocalizationimport) | **POST** /v1/worlds/experiences/{experienceId}/localization/import | Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
 [**createWorldExperienceModerationAppeal**](WorldsAPI.md#createworldexperiencemoderationappeal) | **POST** /v1/worlds/experiences/{experienceId}/moderation/appeals | Appeal a moderation decision on your game within 6 months (183 days): { kind: action | game | version | asset, targetId (from GET …/moderation/appeals targets), reason (20-4000 characters), evidence?: up to 5 https links }. The older shape { actionId, statement } still appeals an action. One open appeal per decision; a different reviewer answers and you are notified.
 [**createWorldExperienceOpen**](WorldsAPI.md#createworldexperienceopen) | **POST** /v1/worlds/experiences/{experienceId}/open | Open the experience to players (needs a published start place).
 [**createWorldExperiencePlace**](WorldsAPI.md#createworldexperienceplace) | **POST** /v1/worlds/experiences/{experienceId}/places | Add a place (at most 10 per experience in P1).
@@ -50,6 +51,7 @@ Method | HTTP request | Description
 [**createWorldTransferRequestDecline**](WorldsAPI.md#createworldtransferrequestdecline) | **POST** /v1/worlds/transfer-requests/{requestId}/decline | Decline a transfer asked of you; nothing changes.
 [**deleteWorldExperience**](WorldsAPI.md#deleteworldexperience) | **DELETE** /v1/worlds/experiences/{experienceId} | Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
 [**deleteWorldExperienceBan**](WorldsAPI.md#deleteworldexperienceban) | **DELETE** /v1/worlds/experiences/{experienceId}/bans/{sub} | Lift your experience&#39;s ban on a player. Bans placed by Crossly safety are lifted only by appeal.
+[**deleteWorldExperienceLocalization**](WorldsAPI.md#deleteworldexperiencelocalization) | **DELETE** /v1/worlds/experiences/{experienceId}/localization/{locale} | Remove one language (its name, description and strings).
 [**deleteWorldExperiencePlaytester**](WorldsAPI.md#deleteworldexperienceplaytester) | **DELETE** /v1/worlds/experiences/{experienceId}/playtesters/{userId} | Remove a playtester.
 [**deleteWorldParentalInvite**](WorldsAPI.md#deleteworldparentalinvite) | **DELETE** /v1/worlds/parental/invite | Withdraw a pending parent invite.
 [**getWorldChart**](WorldsAPI.md#getworldchart) | **GET** /v1/worlds/charts/{chart} | A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
@@ -63,6 +65,8 @@ Method | HTTP request | Description
 [**getWorldExperienceChatSetting**](WorldsAPI.md#getworldexperiencechatsetting) | **GET** /v1/worlds/experiences/{experienceId}/chat-settings | The game&#39;s text chat setting and filter level.
 [**getWorldExperienceConfig**](WorldsAPI.md#getworldexperienceconfig) | **GET** /v1/worlds/experiences/{experienceId}/configs | The remote config document ({ values, rules }) and its version.
 [**getWorldExperienceExperiment**](WorldsAPI.md#getworldexperienceexperiment) | **GET** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Results per variant: n, mean, lift, fixed and always-valid 95% intervals, the verdict and a sample-size estimate.
+[**getWorldExperienceLocalization**](WorldsAPI.md#getworldexperiencelocalization) | **GET** /v1/worlds/experiences/{experienceId}/localization | A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+[**getWorldExperienceLocalizationExport**](WorldsAPI.md#getworldexperiencelocalizationexport) | **GET** /v1/worlds/experiences/{experienceId}/localization/export | The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
 [**getWorldExperienceMaturity**](WorldsAPI.md#getworldexperiencematurity) | **GET** /v1/worlds/experiences/{experienceId}/maturity | The content maturity questionnaire: questions, answers, the published rating and any rating waiting for the next publish.
 [**getWorldExperienceModeration**](WorldsAPI.md#getworldexperiencemoderation) | **GET** /v1/worlds/experiences/{experienceId}/moderation | Moderation status of your experience: holds (unlisted / taken down), the latest review, the automated scan, strikes, trusted-lane status, open reports and live bans.
 [**getWorldExperienceModerationAppeal**](WorldsAPI.md#getworldexperiencemoderationappeal) | **GET** /v1/worlds/experiences/{experienceId}/moderation/appeals | What you can appeal on your game and every appeal of it: data.targets (Crossly&#39;s actions, a moderation hold, rejected versions, blocked assets; each with appealableUntil and its latest appeal) and data.appeals (newest first: kind, status open | upheld | overturned, reason, evidence, the reviewer&#39;s note).
@@ -118,6 +122,7 @@ Method | HTTP request | Description
 [**updateWorldExperienceConfigValue**](WorldsAPI.md#updateworldexperienceconfigvalue) | **PATCH** /v1/worlds/experiences/{experienceId}/configs/values | Set and/or remove individual config keys.
 [**updateWorldExperienceEvent**](WorldsAPI.md#updateworldexperienceevent) | **PATCH** /v1/worlds/experiences/{experienceId}/events/{eventId} | Reschedule or change a scheduled event; a live event may only move its end.
 [**updateWorldExperienceExperiment**](WorldsAPI.md#updateworldexperienceexperiment) | **PATCH** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Edit a draft (a running experiment may only rename or reword).
+[**updateWorldExperienceLocalization**](WorldsAPI.md#updateworldexperiencelocalization) | **PUT** /v1/worlds/experiences/{experienceId}/localization | Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
 [**updateWorldExperienceMaturity**](WorldsAPI.md#updateworldexperiencematurity) | **PUT** /v1/worlds/experiences/{experienceId}/maturity | Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 [**updateWorldExperiencePlace**](WorldsAPI.md#updateworldexperienceplace) | **PATCH** /v1/worlds/experiences/{experienceId}/places/{placeId} | Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 [**updateWorldExperiencePlaceDraft**](WorldsAPI.md#updateworldexperienceplacedraft) | **PUT** /v1/worlds/experiences/{experienceId}/places/{placeId}/draft | Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -133,7 +138,7 @@ Method | HTTP request | Description
 
 # **createWorldExperience**
 ```swift
-    open class func createWorldExperience(completion: @escaping (_ data: CreateWorldExperienceResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperience(createWorldExperienceRequest: CreateWorldExperienceRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceResponse?, _ error: Error?) -> Void)
 ```
 
 Create an experience with a start place (no version yet). Counts against the plan's experience limit.
@@ -143,9 +148,10 @@ Create an experience with a start place (no version yet). Counts against the pla
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldExperienceRequest = CreateWorldExperienceRequest(name: "name_example", description: "description_example", genre: "genre_example", rating: "rating_example", iconUrl: "iconUrl_example", tags: ["tags_example"], devices: ["devices_example"], languages: ["languages_example"], socialLinks: [KindUrl(kind: "kind_example", url: "url_example")], template: "template_example") // CreateWorldExperienceRequest |  (optional)
 
 // Create an experience with a start place (no version yet). Counts against the plan's experience limit.
-WorldsAPI.createWorldExperience() { (response, error) in
+WorldsAPI.createWorldExperience(createWorldExperienceRequest: createWorldExperienceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -158,7 +164,10 @@ WorldsAPI.createWorldExperience() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldExperienceRequest** | **CreateWorldExperienceRequest** |  | [optional] 
 
 ### Return type
 
@@ -170,14 +179,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceAccess**
 ```swift
-    open class func createWorldExperienceAccess(experienceId: String, completion: @escaping (_ data: WorldExperienceResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceAccess(experienceId: String, createWorldExperienceAccessRequest: CreateWorldExperienceAccessRequest? = nil, completion: @escaping (_ data: WorldExperienceResponse?, _ error: Error?) -> Void)
 ```
 
 Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
@@ -188,9 +197,10 @@ Who can play: private, friends, unlisted or public (public/unlisted need a revie
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceAccessRequest = CreateWorldExperienceAccessRequest(visibility: "visibility_example") // CreateWorldExperienceAccessRequest |  (optional)
 
 // Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
-WorldsAPI.createWorldExperienceAccess(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceAccess(experienceId: experienceId, createWorldExperienceAccessRequest: createWorldExperienceAccessRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -207,6 +217,7 @@ WorldsAPI.createWorldExperienceAccess(experienceId: experienceId) { (response, e
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceAccessRequest** | **CreateWorldExperienceAccessRequest** |  | [optional] 
 
 ### Return type
 
@@ -218,7 +229,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -275,7 +286,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceAnalyticQuery**
 ```swift
-    open class func createWorldExperienceAnalyticQuery(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceAnalyticQueryResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceAnalyticQuery(experienceId: String, createWorldExperienceAnalyticQueryRequest: CreateWorldExperienceAnalyticQueryRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceAnalyticQueryResponse?, _ error: Error?) -> Void)
 ```
 
 Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
@@ -286,9 +297,10 @@ Query one custom event over ≤ 31 days: count, sum, avg or players, by day or h
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceAnalyticQueryRequest = CreateWorldExperienceAnalyticQueryRequest(name: "name_example", from: "from_example", to: "to_example", agg: "agg_example", groupBy: "groupBy_example", interval: "interval_example") // CreateWorldExperienceAnalyticQueryRequest |  (optional)
 
 // Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
-WorldsAPI.createWorldExperienceAnalyticQuery(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceAnalyticQuery(experienceId: experienceId, createWorldExperienceAnalyticQueryRequest: createWorldExperienceAnalyticQueryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -305,6 +317,7 @@ WorldsAPI.createWorldExperienceAnalyticQuery(experienceId: experienceId) { (resp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceAnalyticQueryRequest** | **CreateWorldExperienceAnalyticQueryRequest** |  | [optional] 
 
 ### Return type
 
@@ -316,7 +329,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -371,7 +384,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceBan**
 ```swift
-    open class func createWorldExperienceBan(experienceId: String, completion: @escaping (_ data: GetWorldExperienceBanResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceBan(experienceId: String, createWorldExperienceBanRequest: CreateWorldExperienceBanRequest? = nil, completion: @escaping (_ data: GetWorldExperienceBanResponse?, _ error: Error?) -> Void)
 ```
 
 Ban a player from your experience: { sub, duration (seconds, null = permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
@@ -382,9 +395,10 @@ Ban a player from your experience: { sub, duration (seconds, null = permanent), 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceBanRequest = CreateWorldExperienceBanRequest(sub: "sub_example", reason: "reason_example", duration: "TODO", displayReason: "displayReason_example", applyToAlts: false) // CreateWorldExperienceBanRequest |  (optional)
 
 // Ban a player from your experience: { sub, duration (seconds, null = permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
-WorldsAPI.createWorldExperienceBan(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceBan(experienceId: experienceId, createWorldExperienceBanRequest: createWorldExperienceBanRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -401,6 +415,7 @@ WorldsAPI.createWorldExperienceBan(experienceId: experienceId) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceBanRequest** | **CreateWorldExperienceBanRequest** |  | [optional] 
 
 ### Return type
 
@@ -412,7 +427,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -467,7 +482,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceConfigRollback**
 ```swift
-    open class func createWorldExperienceConfigRollback(experienceId: String, completion: @escaping (_ data: WorldExperienceConfigResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceConfigRollback(experienceId: String, createWorldExperienceConfigRollbackRequest: CreateWorldExperienceConfigRollbackRequest? = nil, completion: @escaping (_ data: WorldExperienceConfigResponse?, _ error: Error?) -> Void)
 ```
 
 Instant rollback: an earlier version becomes the newest one.
@@ -478,9 +493,10 @@ Instant rollback: an earlier version becomes the newest one.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceConfigRollbackRequest = CreateWorldExperienceConfigRollbackRequest(version: 123) // CreateWorldExperienceConfigRollbackRequest |  (optional)
 
 // Instant rollback: an earlier version becomes the newest one.
-WorldsAPI.createWorldExperienceConfigRollback(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceConfigRollback(experienceId: experienceId, createWorldExperienceConfigRollbackRequest: createWorldExperienceConfigRollbackRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -497,6 +513,7 @@ WorldsAPI.createWorldExperienceConfigRollback(experienceId: experienceId) { (res
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceConfigRollbackRequest** | **CreateWorldExperienceConfigRollbackRequest** |  | [optional] 
 
 ### Return type
 
@@ -508,14 +525,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceEvent**
 ```swift
-    open class func createWorldExperienceEvent(experienceId: String, completion: @escaping (_ data: WorldExperienceEventResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceEvent(experienceId: String, createWorldExperienceEventRequest: CreateWorldExperienceEventRequest? = nil, completion: @escaping (_ data: WorldExperienceEventResponse?, _ error: Error?) -> Void)
 ```
 
 Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
@@ -526,9 +543,10 @@ Schedule a live event: start and end, config values while live, an optional Mess
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceEventRequest = CreateWorldExperienceEventRequest(name: "name_example", startsAt: "startsAt_example", endsAt: "endsAt_example", values: "TODO", topic: "topic_example") // CreateWorldExperienceEventRequest |  (optional)
 
 // Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
-WorldsAPI.createWorldExperienceEvent(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceEvent(experienceId: experienceId, createWorldExperienceEventRequest: createWorldExperienceEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -545,6 +563,7 @@ WorldsAPI.createWorldExperienceEvent(experienceId: experienceId) { (response, er
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceEventRequest** | **CreateWorldExperienceEventRequest** |  | [optional] 
 
 ### Return type
 
@@ -556,7 +575,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -613,7 +632,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceExperiment**
 ```swift
-    open class func createWorldExperienceExperiment(experienceId: String, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceExperiment(experienceId: String, createWorldExperienceExperimentRequest: CreateWorldExperienceExperimentRequest? = nil, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
 ```
 
 Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout = 100), targeting, a primary metric and guardrails, minimum 7 days.
@@ -624,9 +643,10 @@ Create a draft experiment: 2–5 variants of config values with traffic weights 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceExperimentRequest = CreateWorldExperienceExperimentRequest(key: "key_example", variants: [CreateWorldExperienceExperimentRequestVariants(name: "name_example", weight: 123, values: "TODO")], name: "name_example", hypothesis: "hypothesis_example", holdoutPct: 123, targeting: "TODO", primaryMetric: "primaryMetric_example", guardrails: [CreateWorldExperienceExperimentRequestGuardrails(metric: "metric_example", tolerance: 123)], minDays: 123) // CreateWorldExperienceExperimentRequest |  (optional)
 
 // Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout = 100), targeting, a primary metric and guardrails, minimum 7 days.
-WorldsAPI.createWorldExperienceExperiment(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceExperiment(experienceId: experienceId, createWorldExperienceExperimentRequest: createWorldExperienceExperimentRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -643,6 +663,7 @@ WorldsAPI.createWorldExperienceExperiment(experienceId: experienceId) { (respons
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceExperimentRequest** | **CreateWorldExperienceExperimentRequest** |  | [optional] 
 
 ### Return type
 
@@ -654,14 +675,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceExperimentShip**
 ```swift
-    open class func createWorldExperienceExperimentShip(experienceId: String, experimentId: String, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceExperimentShip(experienceId: String, experimentId: String, createWorldExperienceExperimentShipRequest: CreateWorldExperienceExperimentShipRequest? = nil, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
 ```
 
 Ship a variant: its values become the base config for everyone and the experiment ends.
@@ -673,9 +694,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let experimentId = "experimentId_example" // String | 
+let createWorldExperienceExperimentShipRequest = CreateWorldExperienceExperimentShipRequest(variant: "variant_example") // CreateWorldExperienceExperimentShipRequest |  (optional)
 
 // Ship a variant: its values become the base config for everyone and the experiment ends.
-WorldsAPI.createWorldExperienceExperimentShip(experienceId: experienceId, experimentId: experimentId) { (response, error) in
+WorldsAPI.createWorldExperienceExperimentShip(experienceId: experienceId, experimentId: experimentId, createWorldExperienceExperimentShipRequest: createWorldExperienceExperimentShipRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -693,6 +715,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **experimentId** | **String** |  | 
+ **createWorldExperienceExperimentShipRequest** | **CreateWorldExperienceExperimentShipRequest** |  | [optional] 
 
 ### Return type
 
@@ -704,7 +727,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -761,7 +784,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceExperimentStop**
 ```swift
-    open class func createWorldExperienceExperimentStop(experienceId: String, experimentId: String, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceExperimentStop(experienceId: String, experimentId: String, reasonRequest2: ReasonRequest2? = nil, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
 ```
 
 Stop: every player sees the base config again.
@@ -773,9 +796,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let experimentId = "experimentId_example" // String | 
+let reasonRequest2 = ReasonRequest2(reason: "reason_example") // ReasonRequest2 |  (optional)
 
 // Stop: every player sees the base config again.
-WorldsAPI.createWorldExperienceExperimentStop(experienceId: experienceId, experimentId: experimentId) { (response, error) in
+WorldsAPI.createWorldExperienceExperimentStop(experienceId: experienceId, experimentId: experimentId, reasonRequest2: reasonRequest2) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -793,6 +817,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **experimentId** | **String** |  | 
+ **reasonRequest2** | **ReasonRequest2** |  | [optional] 
 
 ### Return type
 
@@ -804,14 +829,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceJoin**
 ```swift
-    open class func createWorldExperienceJoin(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceJoinResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceJoin(experienceId: String, createWorldExperienceJoinRequest: CreateWorldExperienceJoinRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceJoinResponse?, _ error: Error?) -> Void)
 ```
 
 Join as the token's owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
@@ -822,9 +847,10 @@ Join as the token's owner: a server and a 60-second single-use ticket for wss �
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceJoinRequest = CreateWorldExperienceJoinRequest(placeId: "placeId_example", followUserId: "followUserId_example", reservedCode: "reservedCode_example", testVersionId: "testVersionId_example", serverId: "serverId_example", platform: "platform_example", clientScripts: false, source: "source_example", pings: "TODO") // CreateWorldExperienceJoinRequest |  (optional)
 
 // Join as the token's owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
-WorldsAPI.createWorldExperienceJoin(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceJoin(experienceId: experienceId, createWorldExperienceJoinRequest: createWorldExperienceJoinRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -841,6 +867,7 @@ WorldsAPI.createWorldExperienceJoin(experienceId: experienceId) { (response, err
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceJoinRequest** | **CreateWorldExperienceJoinRequest** |  | [optional] 
 
 ### Return type
 
@@ -852,7 +879,57 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createWorldExperienceLocalizationImport**
+```swift
+    open class func createWorldExperienceLocalizationImport(experienceId: String, createInventoryCsvImportRequest: CreateInventoryCsvImportRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceLocalizationImportResponse?, _ error: Error?) -> Void)
+```
+
+Import a sheet: { csv } with a \"key\" column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let experienceId = "experienceId_example" // String | 
+let createInventoryCsvImportRequest = CreateInventoryCsvImportRequest(csv: "csv_example", dryRun: false) // CreateInventoryCsvImportRequest |  (optional)
+
+// Import a sheet: { csv } with a \"key\" column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+WorldsAPI.createWorldExperienceLocalizationImport(experienceId: experienceId, createInventoryCsvImportRequest: createInventoryCsvImportRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String** |  | 
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest** |  | [optional] 
+
+### Return type
+
+**CreateWorldExperienceLocalizationImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -955,7 +1032,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePlace**
 ```swift
-    open class func createWorldExperiencePlace(experienceId: String, completion: @escaping (_ data: WorldExperiencePlaceResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlace(experienceId: String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = nil, completion: @escaping (_ data: WorldExperiencePlaceResponse?, _ error: Error?) -> Void)
 ```
 
 Add a place (at most 10 per experience in P1).
@@ -966,9 +1043,10 @@ Add a place (at most 10 per experience in P1).
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperiencePlaceRequest = CreateWorldExperiencePlaceRequest(name: "name_example", maxPlayers: 123, fillTargetPct: 123, socialSlots: 123, emptyShutdownS: 123) // CreateWorldExperiencePlaceRequest |  (optional)
 
 // Add a place (at most 10 per experience in P1).
-WorldsAPI.createWorldExperiencePlace(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperiencePlace(experienceId: experienceId, createWorldExperiencePlaceRequest: createWorldExperiencePlaceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -985,6 +1063,7 @@ WorldsAPI.createWorldExperiencePlace(experienceId: experienceId) { (response, er
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest** |  | [optional] 
 
 ### Return type
 
@@ -996,14 +1075,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceCheck**
 ```swift
-    open class func createWorldExperiencePlaceCheck(experienceId: String, placeId: String, completion: @escaping (_ data: CreateWorldExperiencePlaceCheckResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceCheck(experienceId: String, placeId: String, createWorldExperiencePlaceCheckRequest: CreateWorldExperiencePlaceCheckRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaceCheckResponse?, _ error: Error?) -> Void)
 ```
 
 Run the publish checks (script lint, budgets, shop-object listings) on a project. Writes nothing.
@@ -1015,9 +1094,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceCheckRequest = CreateWorldExperiencePlaceCheckRequest(project: "TODO") // CreateWorldExperiencePlaceCheckRequest |  (optional)
 
 // Run the publish checks (script lint, budgets, shop-object listings) on a project. Writes nothing.
-WorldsAPI.createWorldExperiencePlaceCheck(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsAPI.createWorldExperiencePlaceCheck(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceCheckRequest: createWorldExperiencePlaceCheckRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1035,6 +1115,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceCheckRequest** | **CreateWorldExperiencePlaceCheckRequest** |  | [optional] 
 
 ### Return type
 
@@ -1046,14 +1127,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlacePublish**
 ```swift
-    open class func createWorldExperiencePlacePublish(experienceId: String, placeId: String, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlacePublish(experienceId: String, placeId: String, createWorldExperiencePlacePublishRequest: CreateWorldExperiencePlacePublishRequest? = nil, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
 ```
 
 Step 1: run checks and freeze a version (the saved draft, or an uploaded versionId). Blocking problems answer 400 with the list.
@@ -1065,9 +1146,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlacePublishRequest = CreateWorldExperiencePlacePublishRequest(versionId: "versionId_example", notes: "notes_example") // CreateWorldExperiencePlacePublishRequest |  (optional)
 
 // Step 1: run checks and freeze a version (the saved draft, or an uploaded versionId). Blocking problems answer 400 with the list.
-WorldsAPI.createWorldExperiencePlacePublish(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsAPI.createWorldExperiencePlacePublish(experienceId: experienceId, placeId: placeId, createWorldExperiencePlacePublishRequest: createWorldExperiencePlacePublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1085,6 +1167,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlacePublishRequest** | **CreateWorldExperiencePlacePublishRequest** |  | [optional] 
 
 ### Return type
 
@@ -1096,7 +1179,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1203,7 +1286,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePlaceVersion**
 ```swift
-    open class func createWorldExperiencePlaceVersion(experienceId: String, placeId: String, completion: @escaping (_ data: WorldExperiencePlaceVersionResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaceVersion(experienceId: String, placeId: String, createWorldExperiencePlaceVersionRequest: CreateWorldExperiencePlaceVersionRequest? = nil, completion: @escaping (_ data: WorldExperiencePlaceVersionResponse?, _ error: Error?) -> Void)
 ```
 
 Upload a version bundle (crossly-worlds-project/1). Not live until published.
@@ -1215,9 +1298,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceVersionRequest = CreateWorldExperiencePlaceVersionRequest(bundle: "TODO", notes: "notes_example") // CreateWorldExperiencePlaceVersionRequest |  (optional)
 
 // Upload a version bundle (crossly-worlds-project/1). Not live until published.
-WorldsAPI.createWorldExperiencePlaceVersion(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsAPI.createWorldExperiencePlaceVersion(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceVersionRequest: createWorldExperiencePlaceVersionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1235,6 +1319,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceVersionRequest** | **CreateWorldExperiencePlaceVersionRequest** |  | [optional] 
 
 ### Return type
 
@@ -1246,7 +1331,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1357,7 +1442,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePlaytester**
 ```swift
-    open class func createWorldExperiencePlaytester(experienceId: String, completion: @escaping (_ data: CreateWorldExperiencePlaytesterResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePlaytester(experienceId: String, createWorldExperiencePlaytesterRequest: CreateWorldExperiencePlaytesterRequest? = nil, completion: @escaping (_ data: CreateWorldExperiencePlaytesterResponse?, _ error: Error?) -> Void)
 ```
 
 Add a playtester by Crossly handle (max 200 per game).
@@ -1368,9 +1453,10 @@ Add a playtester by Crossly handle (max 200 per game).
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperiencePlaytesterRequest = CreateWorldExperiencePlaytesterRequest(handle: "handle_example") // CreateWorldExperiencePlaytesterRequest |  (optional)
 
 // Add a playtester by Crossly handle (max 200 per game).
-WorldsAPI.createWorldExperiencePlaytester(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperiencePlaytester(experienceId: experienceId, createWorldExperiencePlaytesterRequest: createWorldExperiencePlaytesterRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1387,6 +1473,7 @@ WorldsAPI.createWorldExperiencePlaytester(experienceId: experienceId) { (respons
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperiencePlaytesterRequest** | **CreateWorldExperiencePlaytesterRequest** |  | [optional] 
 
 ### Return type
 
@@ -1398,7 +1485,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1455,7 +1542,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperiencePublishHalt**
 ```swift
-    open class func createWorldExperiencePublishHalt(experienceId: String, requestId: String, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePublishHalt(experienceId: String, requestId: String, reasonRequest2: ReasonRequest2? = nil, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
 ```
 
 Stop a rollout: new joins go back to the current version.
@@ -1467,9 +1554,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let requestId = "requestId_example" // String | 
+let reasonRequest2 = ReasonRequest2(reason: "reason_example") // ReasonRequest2 |  (optional)
 
 // Stop a rollout: new joins go back to the current version.
-WorldsAPI.createWorldExperiencePublishHalt(experienceId: experienceId, requestId: requestId) { (response, error) in
+WorldsAPI.createWorldExperiencePublishHalt(experienceId: experienceId, requestId: requestId, reasonRequest2: reasonRequest2) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1487,6 +1575,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **requestId** | **String** |  | 
+ **reasonRequest2** | **ReasonRequest2** |  | [optional] 
 
 ### Return type
 
@@ -1498,14 +1587,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePublishRollout**
 ```swift
-    open class func createWorldExperiencePublishRollout(experienceId: String, requestId: String, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
+    open class func createWorldExperiencePublishRollout(experienceId: String, requestId: String, createWorldExperiencePublishRolloutRequest: CreateWorldExperiencePublishRolloutRequest? = nil, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
 ```
 
 Step 7: serve the approved version to percent (1–100) of new joins; 100 makes it current. Crash-heavy rollouts halt automatically.
@@ -1517,9 +1606,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let requestId = "requestId_example" // String | 
+let createWorldExperiencePublishRolloutRequest = CreateWorldExperiencePublishRolloutRequest(percent: 123) // CreateWorldExperiencePublishRolloutRequest |  (optional)
 
 // Step 7: serve the approved version to percent (1–100) of new joins; 100 makes it current. Crash-heavy rollouts halt automatically.
-WorldsAPI.createWorldExperiencePublishRollout(experienceId: experienceId, requestId: requestId) { (response, error) in
+WorldsAPI.createWorldExperiencePublishRollout(experienceId: experienceId, requestId: requestId, createWorldExperiencePublishRolloutRequest: createWorldExperiencePublishRolloutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1537,6 +1627,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **requestId** | **String** |  | 
+ **createWorldExperiencePublishRolloutRequest** | **CreateWorldExperiencePublishRolloutRequest** |  | [optional] 
 
 ### Return type
 
@@ -1548,7 +1639,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1605,7 +1696,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceReservedServer**
 ```swift
-    open class func createWorldExperienceReservedServer(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceReservedServerResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceReservedServer(experienceId: String, createWorldExperienceReservedServerRequest: CreateWorldExperienceReservedServerRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceReservedServerResponse?, _ error: Error?) -> Void)
 ```
 
 An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
@@ -1616,9 +1707,10 @@ An access code for a reserved server of a place (teleports, matches, tournaments
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceReservedServerRequest = CreateWorldExperienceReservedServerRequest(placeId: "placeId_example", label: "label_example", ttlHours: 123) // CreateWorldExperienceReservedServerRequest |  (optional)
 
 // An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
-WorldsAPI.createWorldExperienceReservedServer(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceReservedServer(experienceId: experienceId, createWorldExperienceReservedServerRequest: createWorldExperienceReservedServerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1635,6 +1727,7 @@ WorldsAPI.createWorldExperienceReservedServer(experienceId: experienceId) { (res
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceReservedServerRequest** | **CreateWorldExperienceReservedServerRequest** |  | [optional] 
 
 ### Return type
 
@@ -1646,7 +1739,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1701,7 +1794,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceServerShutdown**
 ```swift
-    open class func createWorldExperienceServerShutdown(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceServerShutdownResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceServerShutdown(experienceId: String, createWorldExperienceServerShutdownRequest: CreateWorldExperienceServerShutdownRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceServerShutdownResponse?, _ error: Error?) -> Void)
 ```
 
 Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
@@ -1712,9 +1805,10 @@ Shut down servers: mode soft (default) teleports players to fresh servers of the
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceServerShutdownRequest = CreateWorldExperienceServerShutdownRequest(mode: "mode_example", scope: "scope_example", placeId: "placeId_example", deadlineS: 123, reason: "reason_example") // CreateWorldExperienceServerShutdownRequest |  (optional)
 
 // Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
-WorldsAPI.createWorldExperienceServerShutdown(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceServerShutdown(experienceId: experienceId, createWorldExperienceServerShutdownRequest: createWorldExperienceServerShutdownRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1731,6 +1825,7 @@ WorldsAPI.createWorldExperienceServerShutdown(experienceId: experienceId) { (res
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceServerShutdownRequest** | **CreateWorldExperienceServerShutdownRequest** |  | [optional] 
 
 ### Return type
 
@@ -1742,14 +1837,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceTransferRequest**
 ```swift
-    open class func createWorldExperienceTransferRequest(experienceId: String, completion: @escaping (_ data: WorldResponse2?, _ error: Error?) -> Void)
+    open class func createWorldExperienceTransferRequest(experienceId: String, createWorldExperienceTransferRequestRequest: CreateWorldExperienceTransferRequestRequest? = nil, completion: @escaping (_ data: WorldResponse2?, _ error: Error?) -> Void)
 ```
 
 Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
@@ -1760,9 +1855,10 @@ Ask another Crossly account (handle or email) to take over a 3D game you own. On
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceTransferRequestRequest = CreateWorldExperienceTransferRequestRequest(to: "to_example", note: "note_example") // CreateWorldExperienceTransferRequestRequest |  (optional)
 
 // Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
-WorldsAPI.createWorldExperienceTransferRequest(experienceId: experienceId) { (response, error) in
+WorldsAPI.createWorldExperienceTransferRequest(experienceId: experienceId, createWorldExperienceTransferRequestRequest: createWorldExperienceTransferRequestRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1779,6 +1875,7 @@ WorldsAPI.createWorldExperienceTransferRequest(experienceId: experienceId) { (re
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceTransferRequestRequest** | **CreateWorldExperienceTransferRequestRequest** |  | [optional] 
 
 ### Return type
 
@@ -1790,14 +1887,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMatureVerify**
 ```swift
-    open class func createWorldMatureVerify(completion: @escaping (_ data: CreateWorldMatureVerifyResponse?, _ error: Error?) -> Void)
+    open class func createWorldMatureVerify(createWorldMatureVerifyRequest: CreateWorldMatureVerifyRequest? = nil, completion: @escaping (_ data: CreateWorldMatureVerifyResponse?, _ error: Error?) -> Void)
 ```
 
 Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
@@ -1807,9 +1904,10 @@ Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldMatureVerifyRequest = CreateWorldMatureVerifyRequest(returnPath: "returnPath_example") // CreateWorldMatureVerifyRequest |  (optional)
 
 // Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
-WorldsAPI.createWorldMatureVerify() { (response, error) in
+WorldsAPI.createWorldMatureVerify(createWorldMatureVerifyRequest: createWorldMatureVerifyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1822,7 +1920,10 @@ WorldsAPI.createWorldMatureVerify() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMatureVerifyRequest** | **CreateWorldMatureVerifyRequest** |  | [optional] 
 
 ### Return type
 
@@ -1834,14 +1935,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldParentalAccept**
 ```swift
-    open class func createWorldParentalAccept(completion: @escaping (_ data: WorldParentalResponse?, _ error: Error?) -> Void)
+    open class func createWorldParentalAccept(createWorldParentalAcceptRequest: CreateWorldParentalAcceptRequest? = nil, completion: @escaping (_ data: WorldParentalResponse?, _ error: Error?) -> Void)
 ```
 
 Accept a child's invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
@@ -1851,9 +1952,10 @@ Accept a child's invite as the parent: { code, pin }. The parent must be an ID-v
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldParentalAcceptRequest = CreateWorldParentalAcceptRequest(code: "code_example", pin: "pin_example") // CreateWorldParentalAcceptRequest |  (optional)
 
 // Accept a child's invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
-WorldsAPI.createWorldParentalAccept() { (response, error) in
+WorldsAPI.createWorldParentalAccept(createWorldParentalAcceptRequest: createWorldParentalAcceptRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1866,7 +1968,10 @@ WorldsAPI.createWorldParentalAccept() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldParentalAcceptRequest** | **CreateWorldParentalAcceptRequest** |  | [optional] 
 
 ### Return type
 
@@ -1878,14 +1983,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldParentalChildrenPin**
 ```swift
-    open class func createWorldParentalChildrenPin(childId: String, completion: @escaping (_ data: CreateWorldParentalChildrenPinResponse?, _ error: Error?) -> Void)
+    open class func createWorldParentalChildrenPin(childId: String, createWorldParentalChildrenPinRequest: CreateWorldParentalChildrenPinRequest? = nil, completion: @escaping (_ data: CreateWorldParentalChildrenPinResponse?, _ error: Error?) -> Void)
 ```
 
 Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
@@ -1896,9 +2001,10 @@ Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock change
 import Crossly
 
 let childId = "childId_example" // String | 
+let createWorldParentalChildrenPinRequest = CreateWorldParentalChildrenPinRequest(pin: "pin_example", newPin: "newPin_example") // CreateWorldParentalChildrenPinRequest |  (optional)
 
 // Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
-WorldsAPI.createWorldParentalChildrenPin(childId: childId) { (response, error) in
+WorldsAPI.createWorldParentalChildrenPin(childId: childId, createWorldParentalChildrenPinRequest: createWorldParentalChildrenPinRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1915,6 +2021,7 @@ WorldsAPI.createWorldParentalChildrenPin(childId: childId) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String** |  | 
+ **createWorldParentalChildrenPinRequest** | **CreateWorldParentalChildrenPinRequest** |  | [optional] 
 
 ### Return type
 
@@ -1926,14 +2033,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldParentalChildrenUnlink**
 ```swift
-    open class func createWorldParentalChildrenUnlink(childId: String, completion: @escaping (_ data: CreateWorldParentalChildrenUnlinkResponse?, _ error: Error?) -> Void)
+    open class func createWorldParentalChildrenUnlink(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil, completion: @escaping (_ data: CreateWorldParentalChildrenUnlinkResponse?, _ error: Error?) -> Void)
 ```
 
 Remove the parent link (and its limits) with your PIN: { pin }.
@@ -1944,9 +2051,10 @@ Remove the parent link (and its limits) with your PIN: { pin }.
 import Crossly
 
 let childId = "childId_example" // String | 
+let createWorldParentalChildrenUnlinkRequest = CreateWorldParentalChildrenUnlinkRequest(pin: "pin_example") // CreateWorldParentalChildrenUnlinkRequest |  (optional)
 
 // Remove the parent link (and its limits) with your PIN: { pin }.
-WorldsAPI.createWorldParentalChildrenUnlink(childId: childId) { (response, error) in
+WorldsAPI.createWorldParentalChildrenUnlink(childId: childId, createWorldParentalChildrenUnlinkRequest: createWorldParentalChildrenUnlinkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1963,6 +2071,7 @@ WorldsAPI.createWorldParentalChildrenUnlink(childId: childId) { (response, error
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String** |  | 
+ **createWorldParentalChildrenUnlinkRequest** | **CreateWorldParentalChildrenUnlinkRequest** |  | [optional] 
 
 ### Return type
 
@@ -1974,7 +2083,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2025,7 +2134,7 @@ This endpoint does not need any parameter.
 
 # **createWorldRatingCompute**
 ```swift
-    open class func createWorldRatingCompute(completion: @escaping (_ data: CreateWorldRatingComputeResponse?, _ error: Error?) -> Void)
+    open class func createWorldRatingCompute(createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = nil, completion: @escaping (_ data: CreateWorldRatingComputeResponse?, _ error: Error?) -> Void)
 ```
 
 Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
@@ -2035,9 +2144,10 @@ Rate a set of questionnaire answers exactly as publishing does: { answers } → 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWorldRatingComputeRequest = CreateWorldRatingComputeRequest(answers: "TODO") // CreateWorldRatingComputeRequest |  (optional)
 
 // Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
-WorldsAPI.createWorldRatingCompute() { (response, error) in
+WorldsAPI.createWorldRatingCompute(createWorldRatingComputeRequest: createWorldRatingComputeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2050,7 +2160,10 @@ WorldsAPI.createWorldRatingCompute() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest** |  | [optional] 
 
 ### Return type
 
@@ -2062,7 +2175,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2257,7 +2370,7 @@ Name | Type | Description  | Notes
 
 # **deleteWorldExperience**
 ```swift
-    open class func deleteWorldExperience(experienceId: String, completion: @escaping (_ data: DeleteWorldExperienceResponse?, _ error: Error?) -> Void)
+    open class func deleteWorldExperience(experienceId: String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = nil, completion: @escaping (_ data: DeleteWorldExperienceResponse?, _ error: Error?) -> Void)
 ```
 
 Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the game's name.
@@ -2268,9 +2381,10 @@ Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let deleteWorldExperienceRequest = DeleteWorldExperienceRequest(confirmName: "confirmName_example") // DeleteWorldExperienceRequest |  (optional)
 
 // Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the game's name.
-WorldsAPI.deleteWorldExperience(experienceId: experienceId) { (response, error) in
+WorldsAPI.deleteWorldExperience(experienceId: experienceId, deleteWorldExperienceRequest: deleteWorldExperienceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2287,6 +2401,7 @@ WorldsAPI.deleteWorldExperience(experienceId: experienceId) { (response, error) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest** |  | [optional] 
 
 ### Return type
 
@@ -2298,7 +2413,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2341,6 +2456,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeleteWorldExperienceBanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteWorldExperienceLocalization**
+```swift
+    open class func deleteWorldExperienceLocalization(experienceId: String, locale: String, completion: @escaping (_ data: WorldExperienceLocalizationResponse?, _ error: Error?) -> Void)
+```
+
+Remove one language (its name, description and strings).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let experienceId = "experienceId_example" // String | 
+let locale = "locale_example" // String | 
+
+// Remove one language (its name, description and strings).
+WorldsAPI.deleteWorldExperienceLocalization(experienceId: experienceId, locale: locale) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String** |  | 
+ **locale** | **String** |  | 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
 
 ### Authorization
 
@@ -2449,7 +2614,7 @@ This endpoint does not need any parameter.
 
 # **getWorldChart**
 ```swift
-    open class func getWorldChart(chart: String, completion: @escaping (_ data: GetWorldChartResponse?, _ error: Error?) -> Void)
+    open class func getWorldChart(chart: String, genre: Genre_getWorldChart? = nil, limit: Double? = nil, completion: @escaping (_ data: GetWorldChartResponse?, _ error: Error?) -> Void)
 ```
 
 A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre= cuts it to one genre. Organic only: nothing paid.
@@ -2460,9 +2625,11 @@ A chart: top-playing (players now), trending (this week vs last, retention-weigh
 import Crossly
 
 let chart = "chart_example" // String | 
+let genre = "genre_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre= cuts it to one genre. Organic only: nothing paid.
-WorldsAPI.getWorldChart(chart: chart) { (response, error) in
+WorldsAPI.getWorldChart(chart: chart, genre: genre, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2479,6 +2646,8 @@ WorldsAPI.getWorldChart(chart: chart) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chart** | **String** |  | 
+ **genre** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -2733,7 +2902,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperienceAnalytic**
 ```swift
-    open class func getWorldExperienceAnalytic(experienceId: String, report: String, completion: @escaping (_ data: GetWorldExperienceAnalyticResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperienceAnalytic(experienceId: String, report: String, from: String? = nil, to: String? = nil, segment: String? = nil, funnel: String? = nil, currency: String? = nil, completion: @escaping (_ data: GetWorldExperienceAnalyticResponse?, _ error: Error?) -> Void)
 ```
 
 An analytics report: overview, engagement, retention, monetization, funnels, economy, performance, custom or costs (fleet CPU-minutes, egress, estimated cost). ?from=&to= (YYYY-MM-DD), retention ?segment=, funnels ?funnel=, economy ?currency=.
@@ -2745,9 +2914,14 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let report = "report_example" // String | 
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
+let segment = "segment_example" // String |  (optional)
+let funnel = "funnel_example" // String |  (optional)
+let currency = "currency_example" // String |  (optional)
 
 // An analytics report: overview, engagement, retention, monetization, funnels, economy, performance, custom or costs (fleet CPU-minutes, egress, estimated cost). ?from=&to= (YYYY-MM-DD), retention ?segment=, funnels ?funnel=, economy ?currency=.
-WorldsAPI.getWorldExperienceAnalytic(experienceId: experienceId, report: report) { (response, error) in
+WorldsAPI.getWorldExperienceAnalytic(experienceId: experienceId, report: report, from: from, to: to, segment: segment, funnel: funnel, currency: currency) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2765,6 +2939,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **report** | **String** |  | 
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
+ **segment** | **String** |  | [optional] 
+ **funnel** | **String** |  | [optional] 
+ **currency** | **String** |  | [optional] 
 
 ### Return type
 
@@ -2965,6 +3144,104 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorldExperienceExperimentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getWorldExperienceLocalization**
+```swift
+    open class func getWorldExperienceLocalization(experienceId: String, completion: @escaping (_ data: WorldExperienceLocalizationResponse?, _ error: Error?) -> Void)
+```
+
+A game's translations: per language its name, description and in-game strings (key -> text), the English source (the game's Details and string table) and what each language still misses.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let experienceId = "experienceId_example" // String | 
+
+// A game's translations: per language its name, description and in-game strings (key -> text), the English source (the game's Details and string table) and what each language still misses.
+WorldsAPI.getWorldExperienceLocalization(experienceId: experienceId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String** |  | 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getWorldExperienceLocalizationExport**
+```swift
+    open class func getWorldExperienceLocalizationExport(experienceId: String, locales: String? = nil, completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+```
+
+The game's translations as one CSV sheet (key, en, then each language; ?locales=es,fr picks the columns).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let experienceId = "experienceId_example" // String | 
+let locales = "locales_example" // String |  (optional)
+
+// The game's translations as one CSV sheet (key, en, then each language; ?locales=es,fr picks the columns).
+WorldsAPI.getWorldExperienceLocalizationExport(experienceId: experienceId, locales: locales) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String** |  | 
+ **locales** | **String** |  | [optional] 
+
+### Return type
+
+**String**
 
 ### Authorization
 
@@ -3787,7 +4064,7 @@ This endpoint does not need any parameter.
 
 # **getWorldParentalChildren**
 ```swift
-    open class func getWorldParentalChildren(childId: String, completion: @escaping (_ data: WorldParentalResponse?, _ error: Error?) -> Void)
+    open class func getWorldParentalChildren(childId: String, days: Double? = nil, completion: @escaping (_ data: WorldParentalResponse?, _ error: Error?) -> Void)
 ```
 
 One linked account with ?days= (1-90) of playtime per experience.
@@ -3798,9 +4075,10 @@ One linked account with ?days= (1-90) of playtime per experience.
 import Crossly
 
 let childId = "childId_example" // String | 
+let days = 987 // Double |  (optional)
 
 // One linked account with ?days= (1-90) of playtime per experience.
-WorldsAPI.getWorldParentalChildren(childId: childId) { (response, error) in
+WorldsAPI.getWorldParentalChildren(childId: childId, days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3817,6 +4095,7 @@ WorldsAPI.getWorldParentalChildren(childId: childId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String** |  | 
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -4011,7 +4290,7 @@ This endpoint does not need any parameter.
 
 # **getWorldSearch**
 ```swift
-    open class func getWorldSearch(completion: @escaping (_ data: GetWorldSearchResponse?, _ error: Error?) -> Void)
+    open class func getWorldSearch(q: String? = nil, genre: Genre_getWorldSearch? = nil, rating: Rating_getWorldSearch? = nil, device: Device_getWorldSearch? = nil, players: Double? = nil, minThumbs: Double? = nil, live: Live_getWorldSearch? = nil, friends: Friends_getWorldSearch? = nil, limit: Double? = nil, completion: @escaping (_ data: GetWorldSearchResponse?, _ error: Error?) -> Void)
 ```
 
 Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
@@ -4021,9 +4300,18 @@ Search experiences by title, creator, tags and genre (typo-tolerant, synonyms su
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let q = "q_example" // String |  (optional)
+let genre = "genre_example" // String |  (optional)
+let rating = "rating_example" // String |  (optional)
+let device = "device_example" // String |  (optional)
+let players = 987 // Double |  (optional)
+let minThumbs = 987 // Double |  (optional)
+let live = "live_example" // String |  (optional)
+let friends = "friends_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
-WorldsAPI.getWorldSearch() { (response, error) in
+WorldsAPI.getWorldSearch(q: q, genre: genre, rating: rating, device: device, players: players, minThumbs: minThumbs, live: live, friends: friends, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4036,7 +4324,18 @@ WorldsAPI.getWorldSearch() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
+ **genre** | **String** |  | [optional] 
+ **rating** | **String** |  | [optional] 
+ **device** | **String** |  | [optional] 
+ **players** | **Double** |  | [optional] 
+ **minThumbs** | **Double** |  | [optional] 
+ **live** | **String** |  | [optional] 
+ **friends** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -4195,7 +4494,7 @@ This endpoint does not need any parameter.
 
 # **listWorldExperienceAlerts**
 ```swift
-    open class func listWorldExperienceAlerts(experienceId: String, completion: @escaping (_ data: ListWorldExperienceAlertsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceAlerts(experienceId: String, limit: Double? = nil, cursor: String? = nil, completion: @escaping (_ data: ListWorldExperienceAlertsResponse?, _ error: Error?) -> Void)
 ```
 
 Alerts that fired, newest first.
@@ -4206,9 +4505,11 @@ Alerts that fired, newest first.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let limit = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
 
 // Alerts that fired, newest first.
-WorldsAPI.listWorldExperienceAlerts(experienceId: experienceId) { (response, error) in
+WorldsAPI.listWorldExperienceAlerts(experienceId: experienceId, limit: limit, cursor: cursor) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4225,6 +4526,8 @@ WorldsAPI.listWorldExperienceAlerts(experienceId: experienceId) { (response, err
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **limit** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
 
 ### Return type
 
@@ -4243,7 +4546,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceAudit**
 ```swift
-    open class func listWorldExperienceAudit(experienceId: String, completion: @escaping (_ data: ListWorldExperienceAuditResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceAudit(experienceId: String, limit: Double? = nil, cursor: String? = nil, completion: @escaping (_ data: ListWorldExperienceAuditResponse?, _ error: Error?) -> Void)
 ```
 
 The live-ops audit log: every config, experiment, event and alert change, who made it, when.
@@ -4254,9 +4557,11 @@ The live-ops audit log: every config, experiment, event and alert change, who ma
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let limit = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
 
 // The live-ops audit log: every config, experiment, event and alert change, who made it, when.
-WorldsAPI.listWorldExperienceAudit(experienceId: experienceId) { (response, error) in
+WorldsAPI.listWorldExperienceAudit(experienceId: experienceId, limit: limit, cursor: cursor) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4273,6 +4578,8 @@ WorldsAPI.listWorldExperienceAudit(experienceId: experienceId) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **limit** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
 
 ### Return type
 
@@ -4291,7 +4598,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceBans**
 ```swift
-    open class func listWorldExperienceBans(experienceId: String, completion: @escaping (_ data: ListWorldExperienceBansResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceBans(experienceId: String, cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldExperienceBansResponse?, _ error: Error?) -> Void)
 ```
 
 Players banned from your experience (by pairwise sub), oldest first (cursor).
@@ -4302,9 +4609,11 @@ Players banned from your experience (by pairwise sub), oldest first (cursor).
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Players banned from your experience (by pairwise sub), oldest first (cursor).
-WorldsAPI.listWorldExperienceBans(experienceId: experienceId) { (response, error) in
+WorldsAPI.listWorldExperienceBans(experienceId: experienceId, cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4321,6 +4630,8 @@ WorldsAPI.listWorldExperienceBans(experienceId: experienceId) { (response, error
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -4339,7 +4650,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceConfigVersions**
 ```swift
-    open class func listWorldExperienceConfigVersions(experienceId: String, completion: @escaping (_ data: ListWorldExperienceConfigVersionsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceConfigVersions(experienceId: String, limit: Double? = nil, cursor: String? = nil, completion: @escaping (_ data: ListWorldExperienceConfigVersionsResponse?, _ error: Error?) -> Void)
 ```
 
 Config history, newest first: who changed which keys, when.
@@ -4350,9 +4661,11 @@ Config history, newest first: who changed which keys, when.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let limit = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
 
 // Config history, newest first: who changed which keys, when.
-WorldsAPI.listWorldExperienceConfigVersions(experienceId: experienceId) { (response, error) in
+WorldsAPI.listWorldExperienceConfigVersions(experienceId: experienceId, limit: limit, cursor: cursor) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4369,6 +4682,8 @@ WorldsAPI.listWorldExperienceConfigVersions(experienceId: experienceId) { (respo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **limit** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
 
 ### Return type
 
@@ -4387,7 +4702,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceEvents**
 ```swift
-    open class func listWorldExperienceEvents(experienceId: String, completion: @escaping (_ data: ListWorldExperienceEventsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceEvents(experienceId: String, includeEnded: IncludeEnded_listWorldExperienceEvents? = nil, completion: @escaping (_ data: ListWorldExperienceEventsResponse?, _ error: Error?) -> Void)
 ```
 
 Scheduled and live events (?includeEnded=true for history).
@@ -4398,9 +4713,10 @@ Scheduled and live events (?includeEnded=true for history).
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let includeEnded = "includeEnded_example" // String |  (optional)
 
 // Scheduled and live events (?includeEnded=true for history).
-WorldsAPI.listWorldExperienceEvents(experienceId: experienceId) { (response, error) in
+WorldsAPI.listWorldExperienceEvents(experienceId: experienceId, includeEnded: includeEnded) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4417,6 +4733,7 @@ WorldsAPI.listWorldExperienceEvents(experienceId: experienceId) { (response, err
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **includeEnded** | **String** |  | [optional] 
 
 ### Return type
 
@@ -4483,7 +4800,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceModerationReports**
 ```swift
-    open class func listWorldExperienceModerationReports(experienceId: String, completion: @escaping (_ data: ListWorldExperienceModerationReportsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceModerationReports(experienceId: String, cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldExperienceModerationReportsResponse?, _ error: Error?) -> Void)
 ```
 
 Reports about your experience, newest first (cursor). Reporter identity, account ids and other players' words are removed.
@@ -4494,9 +4811,11 @@ Reports about your experience, newest first (cursor). Reporter identity, account
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Reports about your experience, newest first (cursor). Reporter identity, account ids and other players' words are removed.
-WorldsAPI.listWorldExperienceModerationReports(experienceId: experienceId) { (response, error) in
+WorldsAPI.listWorldExperienceModerationReports(experienceId: experienceId, cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4513,6 +4832,8 @@ WorldsAPI.listWorldExperienceModerationReports(experienceId: experienceId) { (re
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -4775,7 +5096,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperiences**
 ```swift
-    open class func listWorldExperiences(completion: @escaping (_ data: ListWorldExperiencesResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperiences(cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldExperiencesResponse?, _ error: Error?) -> Void)
 ```
 
 Your experiences, newest first; cursor-paged (?cursor=&limit=).
@@ -4785,9 +5106,11 @@ Your experiences, newest first; cursor-paged (?cursor=&limit=).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Your experiences, newest first; cursor-paged (?cursor=&limit=).
-WorldsAPI.listWorldExperiences() { (response, error) in
+WorldsAPI.listWorldExperiences(cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4800,7 +5123,11 @@ WorldsAPI.listWorldExperiences() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -4863,7 +5190,7 @@ This endpoint does not need any parameter.
 
 # **listWorldGameMine**
 ```swift
-    open class func listWorldGameMine(completion: @escaping (_ data: ListWorldGameMineResponse?, _ error: Error?) -> Void)
+    open class func listWorldGameMine(q: String? = nil, status: Status_listWorldGameMine? = nil, engine: Engine_listWorldGameMine? = nil, genre: String? = nil, template: String? = nil, owner: Owner_listWorldGameMine? = nil, flag: Flag_listWorldGameMine? = nil, sort: Sort_listWorldGameMine? = nil, completion: @escaping (_ data: ListWorldGameMineResponse?, _ error: Error?) -> Void)
 ```
 
 Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&status&engine&genre&template&owner&flag&sort; sort=revenue = highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
@@ -4873,9 +5200,17 @@ Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&status
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let q = "q_example" // String |  (optional)
+let status = "status_example" // String |  (optional)
+let engine = "engine_example" // String |  (optional)
+let genre = "genre_example" // String |  (optional)
+let template = "template_example" // String |  (optional)
+let owner = "owner_example" // String |  (optional)
+let flag = "flag_example" // String |  (optional)
+let sort = "sort_example" // String |  (optional)
 
 // Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&status&engine&genre&template&owner&flag&sort; sort=revenue = highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
-WorldsAPI.listWorldGameMine() { (response, error) in
+WorldsAPI.listWorldGameMine(q: q, status: status, engine: engine, genre: genre, template: template, owner: owner, flag: flag, sort: sort) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4888,7 +5223,17 @@ WorldsAPI.listWorldGameMine() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
+ **status** | **String** |  | [optional] 
+ **engine** | **String** |  | [optional] 
+ **genre** | **String** |  | [optional] 
+ **template** | **String** |  | [optional] 
+ **owner** | **String** |  | [optional] 
+ **flag** | **String** |  | [optional] 
+ **sort** | **String** |  | [optional] 
 
 ### Return type
 
@@ -5039,7 +5384,7 @@ This endpoint does not need any parameter.
 
 # **listWorldShopListings**
 ```swift
-    open class func listWorldShopListings(completion: @escaping (_ data: ListWorldShopListingsResponse?, _ error: Error?) -> Void)
+    open class func listWorldShopListings(q: String? = nil, limit: Double? = nil, experienceId: String? = nil, completion: @escaping (_ data: ListWorldShopListingsResponse?, _ error: Error?) -> Void)
 ```
 
 Your live Crossly listings a game can show and sell (shop objects bind to their id).
@@ -5049,9 +5394,12 @@ Your live Crossly listings a game can show and sell (shop objects bind to their 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let q = "q_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let experienceId = "experienceId_example" // String |  (optional)
 
 // Your live Crossly listings a game can show and sell (shop objects bind to their id).
-WorldsAPI.listWorldShopListings() { (response, error) in
+WorldsAPI.listWorldShopListings(q: q, limit: limit, experienceId: experienceId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5064,7 +5412,12 @@ WorldsAPI.listWorldShopListings() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **experienceId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -5083,7 +5436,7 @@ This endpoint does not need any parameter.
 
 # **listWorldTransferRequests**
 ```swift
-    open class func listWorldTransferRequests(completion: @escaping (_ data: ListWorldTransferRequestsResponse?, _ error: Error?) -> Void)
+    open class func listWorldTransferRequests(direction: Direction_listWorldTransferRequests? = nil, status: Status_listWorldTransferRequests? = nil, experienceId: String? = nil, completion: @escaping (_ data: ListWorldTransferRequestsResponse?, _ error: Error?) -> Void)
 ```
 
 Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&status&experienceId).
@@ -5093,9 +5446,12 @@ Ownership transfer requests you were asked (incoming) or sent (outgoing), newest
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let direction = "direction_example" // String |  (optional)
+let status = "status_example" // String |  (optional)
+let experienceId = "experienceId_example" // String |  (optional)
 
 // Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&status&experienceId).
-WorldsAPI.listWorldTransferRequests() { (response, error) in
+WorldsAPI.listWorldTransferRequests(direction: direction, status: status, experienceId: experienceId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5108,7 +5464,12 @@ WorldsAPI.listWorldTransferRequests() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **direction** | **String** |  | [optional] 
+ **status** | **String** |  | [optional] 
+ **experienceId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -5171,7 +5532,7 @@ This endpoint does not need any parameter.
 
 # **updateWorldExperience**
 ```swift
-    open class func updateWorldExperience(experienceId: String, completion: @escaping (_ data: WorldExperienceResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperience(experienceId: String, updateWorldExperienceRequest: UpdateWorldExperienceRequest? = nil, completion: @escaping (_ data: WorldExperienceResponse?, _ error: Error?) -> Void)
 ```
 
 Edit name, description, genre, rating or icon.
@@ -5182,9 +5543,10 @@ Edit name, description, genre, rating or icon.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceRequest = UpdateWorldExperienceRequest(name: "name_example", description: "description_example", genre: "genre_example", rating: "rating_example", iconUrl: "iconUrl_example", tags: ["tags_example"], devices: ["devices_example"], languages: ["languages_example"], socialLinks: [KindUrl(kind: "kind_example", url: "url_example")]) // UpdateWorldExperienceRequest |  (optional)
 
 // Edit name, description, genre, rating or icon.
-WorldsAPI.updateWorldExperience(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperience(experienceId: experienceId, updateWorldExperienceRequest: updateWorldExperienceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5201,6 +5563,7 @@ WorldsAPI.updateWorldExperience(experienceId: experienceId) { (response, error) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceRequest** | **UpdateWorldExperienceRequest** |  | [optional] 
 
 ### Return type
 
@@ -5212,14 +5575,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceAccessLimit**
 ```swift
-    open class func updateWorldExperienceAccessLimit(experienceId: String, completion: @escaping (_ data: GetWorldExperienceAccessLimitResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceAccessLimit(experienceId: String, updateWorldExperienceAccessLimitRequest: UpdateWorldExperienceAccessLimitRequest? = nil, completion: @escaping (_ data: GetWorldExperienceAccessLimitResponse?, _ error: Error?) -> Void)
 ```
 
 Limit who can play: { crewOnly } (only members of the owner's crew), { countryMode: all|allow|block, countries: ['US', ...] }. The owner and team are never limited.
@@ -5230,9 +5593,10 @@ Limit who can play: { crewOnly } (only members of the owner's crew), { countryMo
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceAccessLimitRequest = UpdateWorldExperienceAccessLimitRequest(crewOnly: false, countryMode: "countryMode_example", countries: ["countries_example"]) // UpdateWorldExperienceAccessLimitRequest |  (optional)
 
 // Limit who can play: { crewOnly } (only members of the owner's crew), { countryMode: all|allow|block, countries: ['US', ...] }. The owner and team are never limited.
-WorldsAPI.updateWorldExperienceAccessLimit(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperienceAccessLimit(experienceId: experienceId, updateWorldExperienceAccessLimitRequest: updateWorldExperienceAccessLimitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5249,6 +5613,7 @@ WorldsAPI.updateWorldExperienceAccessLimit(experienceId: experienceId) { (respon
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceAccessLimitRequest** | **UpdateWorldExperienceAccessLimitRequest** |  | [optional] 
 
 ### Return type
 
@@ -5260,14 +5625,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceAlertSetting**
 ```swift
-    open class func updateWorldExperienceAlertSetting(experienceId: String, completion: @escaping (_ data: GetWorldExperienceAlertSettingResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceAlertSetting(experienceId: String, updateWorldExperienceAlertSettingRequest: UpdateWorldExperienceAlertSettingRequest? = nil, completion: @escaping (_ data: GetWorldExperienceAlertSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Change alert rules and quiet hours.
@@ -5278,9 +5643,10 @@ Change alert rules and quiet hours.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceAlertSettingRequest = UpdateWorldExperienceAlertSettingRequest(quietStart: 123, quietEnd: 123, utcOffsetMin: 123, rules: [UpdateWorldExperienceAlertSettingRequestRules(kind: "kind_example", enabled: false, threshold: 123, inbox: false, webhook: false)]) // UpdateWorldExperienceAlertSettingRequest |  (optional)
 
 // Change alert rules and quiet hours.
-WorldsAPI.updateWorldExperienceAlertSetting(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperienceAlertSetting(experienceId: experienceId, updateWorldExperienceAlertSettingRequest: updateWorldExperienceAlertSettingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5297,6 +5663,7 @@ WorldsAPI.updateWorldExperienceAlertSetting(experienceId: experienceId) { (respo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceAlertSettingRequest** | **UpdateWorldExperienceAlertSettingRequest** |  | [optional] 
 
 ### Return type
 
@@ -5308,14 +5675,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceChatSetting**
 ```swift
-    open class func updateWorldExperienceChatSetting(experienceId: String, completion: @escaping (_ data: GetWorldExperienceChatSettingResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceChatSetting(experienceId: String, updateWorldExperienceChatSettingRequest: UpdateWorldExperienceChatSettingRequest? = nil, completion: @escaping (_ data: GetWorldExperienceChatSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Turn text chat off or use the strict filter for everyone (never looser than the platform).
@@ -5326,9 +5693,10 @@ Turn text chat off or use the strict filter for everyone (never looser than the 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceChatSettingRequest = UpdateWorldExperienceChatSettingRequest(textChat: false, filter: "filter_example") // UpdateWorldExperienceChatSettingRequest |  (optional)
 
 // Turn text chat off or use the strict filter for everyone (never looser than the platform).
-WorldsAPI.updateWorldExperienceChatSetting(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperienceChatSetting(experienceId: experienceId, updateWorldExperienceChatSettingRequest: updateWorldExperienceChatSettingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5345,6 +5713,7 @@ WorldsAPI.updateWorldExperienceChatSetting(experienceId: experienceId) { (respon
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceChatSettingRequest** | **UpdateWorldExperienceChatSettingRequest** |  | [optional] 
 
 ### Return type
 
@@ -5356,14 +5725,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceConfig**
 ```swift
-    open class func updateWorldExperienceConfig(experienceId: String, completion: @escaping (_ data: WorldExperienceConfigResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceConfig(experienceId: String, updateWorldExperienceConfigRequest: UpdateWorldExperienceConfigRequest? = nil, completion: @escaping (_ data: WorldExperienceConfigResponse?, _ error: Error?) -> Void)
 ```
 
 Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
@@ -5374,9 +5743,10 @@ Save the whole config document. Running servers get it within seconds (ConfigSer
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceConfigRequest = UpdateWorldExperienceConfigRequest(values: "TODO", rules: ["TODO"], baseVersion: 123, note: "note_example") // UpdateWorldExperienceConfigRequest |  (optional)
 
 // Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
-WorldsAPI.updateWorldExperienceConfig(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperienceConfig(experienceId: experienceId, updateWorldExperienceConfigRequest: updateWorldExperienceConfigRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5393,6 +5763,7 @@ WorldsAPI.updateWorldExperienceConfig(experienceId: experienceId) { (response, e
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceConfigRequest** | **UpdateWorldExperienceConfigRequest** |  | [optional] 
 
 ### Return type
 
@@ -5404,14 +5775,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceConfigValue**
 ```swift
-    open class func updateWorldExperienceConfigValue(experienceId: String, completion: @escaping (_ data: WorldExperienceConfigResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceConfigValue(experienceId: String, updateWorldExperienceConfigValueRequest: UpdateWorldExperienceConfigValueRequest? = nil, completion: @escaping (_ data: WorldExperienceConfigResponse?, _ error: Error?) -> Void)
 ```
 
 Set and/or remove individual config keys.
@@ -5422,9 +5793,10 @@ Set and/or remove individual config keys.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceConfigValueRequest = UpdateWorldExperienceConfigValueRequest(_set: "TODO", remove: ["remove_example"], note: "note_example") // UpdateWorldExperienceConfigValueRequest |  (optional)
 
 // Set and/or remove individual config keys.
-WorldsAPI.updateWorldExperienceConfigValue(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperienceConfigValue(experienceId: experienceId, updateWorldExperienceConfigValueRequest: updateWorldExperienceConfigValueRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5441,6 +5813,7 @@ WorldsAPI.updateWorldExperienceConfigValue(experienceId: experienceId) { (respon
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceConfigValueRequest** | **UpdateWorldExperienceConfigValueRequest** |  | [optional] 
 
 ### Return type
 
@@ -5452,14 +5825,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceEvent**
 ```swift
-    open class func updateWorldExperienceEvent(experienceId: String, eventId: String, completion: @escaping (_ data: WorldExperienceEventResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceEvent(experienceId: String, eventId: String, updateWorldExperienceEventRequest: UpdateWorldExperienceEventRequest? = nil, completion: @escaping (_ data: WorldExperienceEventResponse?, _ error: Error?) -> Void)
 ```
 
 Reschedule or change a scheduled event; a live event may only move its end.
@@ -5471,9 +5844,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let eventId = "eventId_example" // String | 
+let updateWorldExperienceEventRequest = UpdateWorldExperienceEventRequest(name: "name_example", startsAt: "startsAt_example", endsAt: "endsAt_example", values: "TODO", topic: "topic_example") // UpdateWorldExperienceEventRequest |  (optional)
 
 // Reschedule or change a scheduled event; a live event may only move its end.
-WorldsAPI.updateWorldExperienceEvent(experienceId: experienceId, eventId: eventId) { (response, error) in
+WorldsAPI.updateWorldExperienceEvent(experienceId: experienceId, eventId: eventId, updateWorldExperienceEventRequest: updateWorldExperienceEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5491,6 +5865,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **eventId** | **String** |  | 
+ **updateWorldExperienceEventRequest** | **UpdateWorldExperienceEventRequest** |  | [optional] 
 
 ### Return type
 
@@ -5502,14 +5877,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceExperiment**
 ```swift
-    open class func updateWorldExperienceExperiment(experienceId: String, experimentId: String, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceExperiment(experienceId: String, experimentId: String, updateWorldExperienceExperimentRequest: UpdateWorldExperienceExperimentRequest? = nil, completion: @escaping (_ data: WorldExperienceExperimentResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a draft (a running experiment may only rename or reword).
@@ -5521,9 +5896,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let experimentId = "experimentId_example" // String | 
+let updateWorldExperienceExperimentRequest = UpdateWorldExperienceExperimentRequest(name: "name_example", primaryMetric: "primaryMetric_example", variants: [CreateWorldExperienceExperimentRequestVariants(name: "name_example", weight: 123, values: "TODO")], minDays: 123, hypothesis: "hypothesis_example", targeting: "TODO", guardrails: [CreateWorldExperienceExperimentRequestGuardrails(metric: "metric_example", tolerance: 123)], holdoutPct: 123) // UpdateWorldExperienceExperimentRequest |  (optional)
 
 // Edit a draft (a running experiment may only rename or reword).
-WorldsAPI.updateWorldExperienceExperiment(experienceId: experienceId, experimentId: experimentId) { (response, error) in
+WorldsAPI.updateWorldExperienceExperiment(experienceId: experienceId, experimentId: experimentId, updateWorldExperienceExperimentRequest: updateWorldExperienceExperimentRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5541,6 +5917,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **experimentId** | **String** |  | 
+ **updateWorldExperienceExperimentRequest** | **UpdateWorldExperienceExperimentRequest** |  | [optional] 
 
 ### Return type
 
@@ -5552,17 +5929,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **updateWorldExperienceMaturity**
+# **updateWorldExperienceLocalization**
 ```swift
-    open class func updateWorldExperienceMaturity(experienceId: String, completion: @escaping (_ data: UpdateWorldExperienceMaturityResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceLocalization(experienceId: String, updateWorldExperienceLocalizationRequest: UpdateWorldExperienceLocalizationRequest? = nil, completion: @escaping (_ data: WorldExperienceLocalizationResponse?, _ error: Error?) -> Void)
 ```
 
-Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
+Save languages: { locales: { es: { name, description, strings: { \"shop.title\": \"Tienda\" } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
 
 ### Example
 ```swift
@@ -5570,9 +5947,10 @@ Answer the questionnaire: { answers }. A stricter rating applies now; a looser o
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceLocalizationRequest = UpdateWorldExperienceLocalizationRequest(locales: "TODO") // UpdateWorldExperienceLocalizationRequest |  (optional)
 
-// Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
-WorldsAPI.updateWorldExperienceMaturity(experienceId: experienceId) { (response, error) in
+// Save languages: { locales: { es: { name, description, strings: { \"shop.title\": \"Tienda\" } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+WorldsAPI.updateWorldExperienceLocalization(experienceId: experienceId, updateWorldExperienceLocalizationRequest: updateWorldExperienceLocalizationRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5589,6 +5967,57 @@ WorldsAPI.updateWorldExperienceMaturity(experienceId: experienceId) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceLocalizationRequest** | **UpdateWorldExperienceLocalizationRequest** |  | [optional] 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateWorldExperienceMaturity**
+```swift
+    open class func updateWorldExperienceMaturity(experienceId: String, createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceMaturityResponse?, _ error: Error?) -> Void)
+```
+
+Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let experienceId = "experienceId_example" // String | 
+let createWorldRatingComputeRequest = CreateWorldRatingComputeRequest(answers: "TODO") // CreateWorldRatingComputeRequest |  (optional)
+
+// Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
+WorldsAPI.updateWorldExperienceMaturity(experienceId: experienceId, createWorldRatingComputeRequest: createWorldRatingComputeRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String** |  | 
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest** |  | [optional] 
 
 ### Return type
 
@@ -5600,14 +6029,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlace**
 ```swift
-    open class func updateWorldExperiencePlace(experienceId: String, placeId: String, completion: @escaping (_ data: WorldExperiencePlaceResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperiencePlace(experienceId: String, placeId: String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = nil, completion: @escaping (_ data: WorldExperiencePlaceResponse?, _ error: Error?) -> Void)
 ```
 
 Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
@@ -5619,9 +6048,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let createWorldExperiencePlaceRequest = CreateWorldExperiencePlaceRequest(name: "name_example", maxPlayers: 123, fillTargetPct: 123, socialSlots: 123, emptyShutdownS: 123) // CreateWorldExperiencePlaceRequest |  (optional)
 
 // Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
-WorldsAPI.updateWorldExperiencePlace(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsAPI.updateWorldExperiencePlace(experienceId: experienceId, placeId: placeId, createWorldExperiencePlaceRequest: createWorldExperiencePlaceRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5639,6 +6069,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest** |  | [optional] 
 
 ### Return type
 
@@ -5650,14 +6081,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceDraft**
 ```swift
-    open class func updateWorldExperiencePlaceDraft(experienceId: String, placeId: String, completion: @escaping (_ data: GetWorldExperiencePlaceDraftResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperiencePlaceDraft(experienceId: String, placeId: String, updateWorldExperiencePlaceDraftRequest: UpdateWorldExperiencePlaceDraftRequest? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceDraftResponse?, _ error: Error?) -> Void)
 ```
 
 Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -5669,9 +6100,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
+let updateWorldExperiencePlaceDraftRequest = UpdateWorldExperiencePlaceDraftRequest(project: "TODO", baseRevision: 123) // UpdateWorldExperiencePlaceDraftRequest |  (optional)
 
 // Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
-WorldsAPI.updateWorldExperiencePlaceDraft(experienceId: experienceId, placeId: placeId) { (response, error) in
+WorldsAPI.updateWorldExperiencePlaceDraft(experienceId: experienceId, placeId: placeId, updateWorldExperiencePlaceDraftRequest: updateWorldExperiencePlaceDraftRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5689,6 +6121,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
+ **updateWorldExperiencePlaceDraftRequest** | **UpdateWorldExperiencePlaceDraftRequest** |  | [optional] 
 
 ### Return type
 
@@ -5700,14 +6133,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceVersionNote**
 ```swift
-    open class func updateWorldExperiencePlaceVersionNote(experienceId: String, placeId: String, versionId: String, completion: @escaping (_ data: UpdateWorldExperiencePlaceVersionNoteResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperiencePlaceVersionNote(experienceId: String, placeId: String, versionId: String, updateWorldExperiencePlaceVersionNoteRequest: UpdateWorldExperiencePlaceVersionNoteRequest? = nil, completion: @escaping (_ data: UpdateWorldExperiencePlaceVersionNoteResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a release version's changelog (the game page's What's new): { notes } up to 2000 characters.
@@ -5720,9 +6153,10 @@ import Crossly
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
 let versionId = "versionId_example" // String | 
+let updateWorldExperiencePlaceVersionNoteRequest = UpdateWorldExperiencePlaceVersionNoteRequest(notes: "notes_example") // UpdateWorldExperiencePlaceVersionNoteRequest |  (optional)
 
 // Edit a release version's changelog (the game page's What's new): { notes } up to 2000 characters.
-WorldsAPI.updateWorldExperiencePlaceVersionNote(experienceId: experienceId, placeId: placeId, versionId: versionId) { (response, error) in
+WorldsAPI.updateWorldExperiencePlaceVersionNote(experienceId: experienceId, placeId: placeId, versionId: versionId, updateWorldExperiencePlaceVersionNoteRequest: updateWorldExperiencePlaceVersionNoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5741,6 +6175,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
  **versionId** | **String** |  | 
+ **updateWorldExperiencePlaceVersionNoteRequest** | **UpdateWorldExperiencePlaceVersionNoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -5752,14 +6187,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePublish**
 ```swift
-    open class func updateWorldExperiencePublish(experienceId: String, requestId: String, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
+    open class func updateWorldExperiencePublish(experienceId: String, requestId: String, updateWorldExperiencePublishRequest: UpdateWorldExperiencePublishRequest? = nil, completion: @escaping (_ data: WorldExperienceResponse2?, _ error: Error?) -> Void)
 ```
 
 Steps 2–5: details, rating questionnaire answers, access (private | friends | unlisted | public), money review acknowledgement.
@@ -5771,9 +6206,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let requestId = "requestId_example" // String | 
+let updateWorldExperiencePublishRequest = UpdateWorldExperiencePublishRequest(details: UpdateWorldExperiencePublishRequestDetails(name: "name_example", description: "description_example", genre: "genre_example", tags: ["tags_example"], maxPlayers: 123, devices: ["devices_example"], iconUrl: "iconUrl_example", notes: "notes_example"), ratingAnswers: "TODO", access: "access_example", moneyAcknowledged: false) // UpdateWorldExperiencePublishRequest |  (optional)
 
 // Steps 2–5: details, rating questionnaire answers, access (private | friends | unlisted | public), money review acknowledgement.
-WorldsAPI.updateWorldExperiencePublish(experienceId: experienceId, requestId: requestId) { (response, error) in
+WorldsAPI.updateWorldExperiencePublish(experienceId: experienceId, requestId: requestId, updateWorldExperiencePublishRequest: updateWorldExperiencePublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5791,6 +6227,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **requestId** | **String** |  | 
+ **updateWorldExperiencePublishRequest** | **UpdateWorldExperiencePublishRequest** |  | [optional] 
 
 ### Return type
 
@@ -5802,14 +6239,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceShowcase**
 ```swift
-    open class func updateWorldExperienceShowcase(experienceId: String, completion: @escaping (_ data: UpdateWorldExperienceShowcaseResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceShowcase(experienceId: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceShowcaseResponse?, _ error: Error?) -> Void)
 ```
 
 Set the showcased listings: { listingIds } (Crossly shop slugs of the owner's live listings, max 12, in order).
@@ -5820,9 +6257,10 @@ Set the showcased listings: { listingIds } (Crossly shop slugs of the owner's li
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateBrandDropListingRequest = UpdateBrandDropListingRequest(listingIds: ["listingIds_example"]) // UpdateBrandDropListingRequest |  (optional)
 
 // Set the showcased listings: { listingIds } (Crossly shop slugs of the owner's live listings, max 12, in order).
-WorldsAPI.updateWorldExperienceShowcase(experienceId: experienceId) { (response, error) in
+WorldsAPI.updateWorldExperienceShowcase(experienceId: experienceId, updateBrandDropListingRequest: updateBrandDropListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5839,6 +6277,7 @@ WorldsAPI.updateWorldExperienceShowcase(experienceId: experienceId) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | [optional] 
 
 ### Return type
 
@@ -5850,14 +6289,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldFavorite**
 ```swift
-    open class func updateWorldFavorite(completion: @escaping (_ data: WorldResponse3?, _ error: Error?) -> Void)
+    open class func updateWorldFavorite(updateWorldFavoriteRequest: UpdateWorldFavoriteRequest? = nil, completion: @escaping (_ data: WorldResponse3?, _ error: Error?) -> Void)
 ```
 
 Favourite or un-favourite an experience (idempotent).
@@ -5867,9 +6306,10 @@ Favourite or un-favourite an experience (idempotent).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldFavoriteRequest = UpdateWorldFavoriteRequest(key: "key_example", favorite: false) // UpdateWorldFavoriteRequest |  (optional)
 
 // Favourite or un-favourite an experience (idempotent).
-WorldsAPI.updateWorldFavorite() { (response, error) in
+WorldsAPI.updateWorldFavorite(updateWorldFavoriteRequest: updateWorldFavoriteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5882,7 +6322,10 @@ WorldsAPI.updateWorldFavorite() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFavoriteRequest** | **UpdateWorldFavoriteRequest** |  | [optional] 
 
 ### Return type
 
@@ -5894,14 +6337,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldMature**
 ```swift
-    open class func updateWorldMature(completion: @escaping (_ data: GetWorldMatureResponse?, _ error: Error?) -> Void)
+    open class func updateWorldMature(updateWorldMatureRequest: UpdateWorldMatureRequest? = nil, completion: @escaping (_ data: GetWorldMatureResponse?, _ error: Error?) -> Void)
 ```
 
 Switch \"Show Mature experiences\" on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
@@ -5911,9 +6354,10 @@ Switch \"Show Mature experiences\" on or off: { showMature }. On is refused whil
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldMatureRequest = UpdateWorldMatureRequest(showMature: false) // UpdateWorldMatureRequest |  (optional)
 
 // Switch \"Show Mature experiences\" on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
-WorldsAPI.updateWorldMature() { (response, error) in
+WorldsAPI.updateWorldMature(updateWorldMatureRequest: updateWorldMatureRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5926,7 +6370,10 @@ WorldsAPI.updateWorldMature() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMatureRequest** | **UpdateWorldMatureRequest** |  | [optional] 
 
 ### Return type
 
@@ -5938,14 +6385,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldMePref**
 ```swift
-    open class func updateWorldMePref(completion: @escaping (_ data: GetWorldMePrefResponse?, _ error: Error?) -> Void)
+    open class func updateWorldMePref(updateWorldMePrefRequest: UpdateWorldMePrefRequest? = nil, completion: @escaping (_ data: GetWorldMePrefResponse?, _ error: Error?) -> Void)
 ```
 
 Set your Crossly Carnival choices.
@@ -5955,9 +6402,10 @@ Set your Crossly Carnival choices.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldMePrefRequest = UpdateWorldMePrefRequest(shareWalletAddress: false) // UpdateWorldMePrefRequest |  (optional)
 
 // Set your Crossly Carnival choices.
-WorldsAPI.updateWorldMePref() { (response, error) in
+WorldsAPI.updateWorldMePref(updateWorldMePrefRequest: updateWorldMePrefRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5970,7 +6418,10 @@ WorldsAPI.updateWorldMePref() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMePrefRequest** | **UpdateWorldMePrefRequest** |  | [optional] 
 
 ### Return type
 
@@ -5982,14 +6433,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldParentalChildren**
 ```swift
-    open class func updateWorldParentalChildren(childId: String, completion: @escaping (_ data: WorldParentalResponse?, _ error: Error?) -> Void)
+    open class func updateWorldParentalChildren(childId: String, updateWorldParentalChildrenRequest: UpdateWorldParentalChildrenRequest? = nil, completion: @escaping (_ data: WorldParentalResponse?, _ error: Error?) -> Void)
 ```
 
 Change a linked account's limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 = no purchases, null = no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
@@ -6000,9 +6451,10 @@ Change a linked account's limits with your PIN: { pin, settings: { maxRating: ev
 import Crossly
 
 let childId = "childId_example" // String | 
+let updateWorldParentalChildrenRequest = UpdateWorldParentalChildrenRequest(pin: "pin_example", settings: UpdateWorldParentalChildrenRequestSettings(maxRating: "maxRating_example", chat: "chat_example", monthlySpendLimitCents: 123)) // UpdateWorldParentalChildrenRequest |  (optional)
 
 // Change a linked account's limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 = no purchases, null = no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
-WorldsAPI.updateWorldParentalChildren(childId: childId) { (response, error) in
+WorldsAPI.updateWorldParentalChildren(childId: childId, updateWorldParentalChildrenRequest: updateWorldParentalChildrenRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6019,6 +6471,7 @@ WorldsAPI.updateWorldParentalChildren(childId: childId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String** |  | 
+ **updateWorldParentalChildrenRequest** | **UpdateWorldParentalChildrenRequest** |  | [optional] 
 
 ### Return type
 
@@ -6030,14 +6483,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldVote**
 ```swift
-    open class func updateWorldVote(completion: @escaping (_ data: WorldResponse3?, _ error: Error?) -> Void)
+    open class func updateWorldVote(updateWorldVoteRequest: UpdateWorldVoteRequest? = nil, completion: @escaping (_ data: WorldResponse3?, _ error: Error?) -> Void)
 ```
 
 Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
@@ -6047,9 +6500,10 @@ Thumbs up, down, or null to withdraw: one vote per player per experience, counte
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldVoteRequest = UpdateWorldVoteRequest(key: "key_example", vote: "vote_example") // UpdateWorldVoteRequest |  (optional)
 
 // Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
-WorldsAPI.updateWorldVote() { (response, error) in
+WorldsAPI.updateWorldVote(updateWorldVoteRequest: updateWorldVoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -6062,7 +6516,10 @@ WorldsAPI.updateWorldVote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldVoteRequest** | **UpdateWorldVoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -6074,7 +6531,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

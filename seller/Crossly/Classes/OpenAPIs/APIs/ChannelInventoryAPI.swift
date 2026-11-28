@@ -13,15 +13,65 @@ import AnyCodable
 open class ChannelInventoryAPI {
 
     /**
-     Reset a channel's inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
+     Reset a platform account's settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
+     
+     - parameter accountId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteChannelAccountSetting(accountId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteChannelAccountSettingWithRequestBuilder(accountId: accountId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Reset a platform account's settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
+     - DELETE /v1/channel-accounts/{accountId}/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path)  
+     - returns: RequestBuilder<ListChannelAccountsItem> 
+     */
+    open class func deleteChannelAccountSettingWithRequestBuilder(accountId: UUID) -> RequestBuilder<ListChannelAccountsItem> {
+        var localVariablePath = "/v1/channel-accounts/{accountId}/settings"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
      
      - parameter platform: (path)  
      - parameter slot: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func deleteChannelInventory(platform: String, slot: Int, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelInventoryItem?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteChannelInventory(platform: String, slot: Int, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsItem?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteChannelInventoryWithRequestBuilder(platform: platform, slot: slot).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -33,16 +83,17 @@ open class ChannelInventoryAPI {
     }
 
     /**
-     Reset a channel's inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
+     Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
      - DELETE /v1/channel-inventory/{platform}/{slot}
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter platform: (path)  
      - parameter slot: (path)  
-     - returns: RequestBuilder<ListChannelInventoryItem> 
+     - returns: RequestBuilder<ListChannelAccountsItem> 
      */
-    open class func deleteChannelInventoryWithRequestBuilder(platform: String, slot: Int) -> RequestBuilder<ListChannelInventoryItem> {
+    @available(*, deprecated, message: "This operation is deprecated.")
+    open class func deleteChannelInventoryWithRequestBuilder(platform: String, slot: Int) -> RequestBuilder<ListChannelAccountsItem> {
         var localVariablePath = "/v1/channel-inventory/{platform}/{slot}"
         let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -61,21 +112,71 @@ open class ChannelInventoryAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ListChannelInventoryItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
-     Get one channel's inventory controls.
+     Get one platform account's inventory and restock settings in the store.
+     
+     - parameter accountId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getChannelAccountSetting(accountId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return getChannelAccountSettingWithRequestBuilder(accountId: accountId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get one platform account's inventory and restock settings in the store.
+     - GET /v1/channel-accounts/{accountId}/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path)  
+     - returns: RequestBuilder<ListChannelAccountsItem> 
+     */
+    open class func getChannelAccountSettingWithRequestBuilder(accountId: UUID) -> RequestBuilder<ListChannelAccountsItem> {
+        var localVariablePath = "/v1/channel-accounts/{accountId}/settings"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
      
      - parameter platform: (path)  
      - parameter slot: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
+    @available(*, deprecated, message: "This operation is deprecated.")
     @discardableResult
-    open class func getChannelInventory(platform: String, slot: Int, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelInventoryItem?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func getChannelInventory(platform: String, slot: Int, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsItem?, _ error: Error?) -> Void)) -> RequestTask {
         return getChannelInventoryWithRequestBuilder(platform: platform, slot: slot).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -87,16 +188,17 @@ open class ChannelInventoryAPI {
     }
 
     /**
-     Get one channel's inventory controls.
+     Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
      - GET /v1/channel-inventory/{platform}/{slot}
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter platform: (path)  
      - parameter slot: (path)  
-     - returns: RequestBuilder<ListChannelInventoryItem> 
+     - returns: RequestBuilder<ListChannelAccountsItem> 
      */
-    open class func getChannelInventoryWithRequestBuilder(platform: String, slot: Int) -> RequestBuilder<ListChannelInventoryItem> {
+    @available(*, deprecated, message: "This operation is deprecated.")
+    open class func getChannelInventoryWithRequestBuilder(platform: String, slot: Int) -> RequestBuilder<ListChannelAccountsItem> {
         var localVariablePath = "/v1/channel-inventory/{platform}/{slot}"
         let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -115,19 +217,64 @@ open class ChannelInventoryAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ListChannelInventoryItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
-     List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
+     List every platform account of the store with its inventory and restock settings.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listChannelInventory(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelInventoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func listChannelAccounts(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listChannelAccountsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List every platform account of the store with its inventory and restock settings.
+     - GET /v1/channel-accounts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListChannelAccountsResponse> 
+     */
+    open class func listChannelAccountsWithRequestBuilder() -> RequestBuilder<ListChannelAccountsResponse> {
+        let localVariablePath = "/v1/channel-accounts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Deprecated alias of GET /api/v1/channel-accounts (removed next release).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @available(*, deprecated, message: "This operation is deprecated.")
+    @discardableResult
+    open class func listChannelInventory(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return listChannelInventoryWithRequestBuilder().execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -139,14 +286,15 @@ open class ChannelInventoryAPI {
     }
 
     /**
-     List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
+     Deprecated alias of GET /api/v1/channel-accounts (removed next release).
      - GET /v1/channel-inventory
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - returns: RequestBuilder<ListChannelInventoryResponse> 
+     - returns: RequestBuilder<ListChannelAccountsResponse> 
      */
-    open class func listChannelInventoryWithRequestBuilder() -> RequestBuilder<ListChannelInventoryResponse> {
+    @available(*, deprecated, message: "This operation is deprecated.")
+    open class func listChannelInventoryWithRequestBuilder() -> RequestBuilder<ListChannelAccountsResponse> {
         let localVariablePath = "/v1/channel-inventory"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -159,22 +307,22 @@ open class ChannelInventoryAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ListChannelInventoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
-     Set a channel's quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
+     Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
      
-     - parameter platform: (path)  
-     - parameter slot: (path)  
+     - parameter accountId: (path)  
+     - parameter updateChannelInventoryRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateChannelInventory(platform: String, slot: Int, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelInventoryItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateChannelInventoryWithRequestBuilder(platform: platform, slot: slot).execute(apiResponseQueue) { result in
+    open class func updateChannelAccountSetting(accountId: UUID, updateChannelInventoryRequest: UpdateChannelInventoryRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateChannelAccountSettingWithRequestBuilder(accountId: accountId, updateChannelInventoryRequest: updateChannelInventoryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -185,25 +333,22 @@ open class ChannelInventoryAPI {
     }
 
     /**
-     Set a channel's quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
-     - PUT /v1/channel-inventory/{platform}/{slot}
+     Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+     - PUT /v1/channel-accounts/{accountId}/settings
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter platform: (path)  
-     - parameter slot: (path)  
-     - returns: RequestBuilder<ListChannelInventoryItem> 
+     - parameter accountId: (path)  
+     - parameter updateChannelInventoryRequest: (body)  
+     - returns: RequestBuilder<ListChannelAccountsItem> 
      */
-    open class func updateChannelInventoryWithRequestBuilder(platform: String, slot: Int) -> RequestBuilder<ListChannelInventoryItem> {
-        var localVariablePath = "/v1/channel-inventory/{platform}/{slot}"
-        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
-        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
-        let slotPreEscape = "\(APIHelper.mapValueToPathItem(slot))"
-        let slotPostEscape = slotPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{slot}", with: slotPostEscape, options: .literal, range: nil)
+    open class func updateChannelAccountSettingWithRequestBuilder(accountId: UUID, updateChannelInventoryRequest: UpdateChannelInventoryRequest) -> RequestBuilder<ListChannelAccountsItem> {
+        var localVariablePath = "/v1/channel-accounts/{accountId}/settings"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateChannelInventoryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -213,7 +358,65 @@ open class ChannelInventoryAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ListChannelInventoryItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
+     
+     - parameter platform: (path)  
+     - parameter slot: (path)  
+     - parameter updateChannelInventoryRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @available(*, deprecated, message: "This operation is deprecated.")
+    @discardableResult
+    open class func updateChannelInventory(platform: String, slot: Int, updateChannelInventoryRequest: UpdateChannelInventoryRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListChannelAccountsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateChannelInventoryWithRequestBuilder(platform: platform, slot: slot, updateChannelInventoryRequest: updateChannelInventoryRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
+     - PUT /v1/channel-inventory/{platform}/{slot}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - parameter slot: (path)  
+     - parameter updateChannelInventoryRequest: (body)  
+     - returns: RequestBuilder<ListChannelAccountsItem> 
+     */
+    @available(*, deprecated, message: "This operation is deprecated.")
+    open class func updateChannelInventoryWithRequestBuilder(platform: String, slot: Int, updateChannelInventoryRequest: UpdateChannelInventoryRequest) -> RequestBuilder<ListChannelAccountsItem> {
+        var localVariablePath = "/v1/channel-inventory/{platform}/{slot}"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let slotPreEscape = "\(APIHelper.mapValueToPathItem(slot))"
+        let slotPostEscape = slotPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{slot}", with: slotPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateChannelInventoryRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListChannelAccountsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

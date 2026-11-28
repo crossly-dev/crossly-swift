@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **getWorldExperienceAd**
 ```swift
-    open class func getWorldExperienceAd(experienceId: String, completion: @escaping (_ data: GetWorldExperienceAdResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperienceAd(experienceId: String, slots: Double? = nil, completion: @escaping (_ data: GetWorldExperienceAdResponse?, _ error: Error?) -> Void)
 ```
 
 The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
@@ -23,9 +23,10 @@ The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for t
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let slots = 987 // Double |  (optional)
 
 // The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
-WorldsAdsAPI.getWorldExperienceAd(experienceId: experienceId) { (response, error) in
+WorldsAdsAPI.getWorldExperienceAd(experienceId: experienceId, slots: slots) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,6 +43,7 @@ WorldsAdsAPI.getWorldExperienceAd(experienceId: experienceId) { (response, error
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **slots** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperienceAdReport**
 ```swift
-    open class func getWorldExperienceAdReport(experienceId: String, completion: @escaping (_ data: GetWorldExperienceAdReportResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperienceAdReport(experienceId: String, days: Double? = nil, completion: @escaping (_ data: GetWorldExperienceAdReportResponse?, _ error: Error?) -> Void)
 ```
 
 In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
@@ -71,9 +73,10 @@ In-game ads over the last N days (default 30, max 90): impressions, clicks, char
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let days = 987 // Double |  (optional)
 
 // In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
-WorldsAdsAPI.getWorldExperienceAdReport(experienceId: experienceId) { (response, error) in
+WorldsAdsAPI.getWorldExperienceAdReport(experienceId: experienceId, days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +93,7 @@ WorldsAdsAPI.getWorldExperienceAdReport(experienceId: experienceId) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -156,7 +160,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperienceAdSetting**
 ```swift
-    open class func updateWorldExperienceAdSetting(experienceId: String, completion: @escaping (_ data: GetWorldExperienceAdSettingResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceAdSetting(experienceId: String, enabledRequest: EnabledRequest? = nil, completion: @escaping (_ data: GetWorldExperienceAdSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
@@ -167,9 +171,10 @@ Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let enabledRequest = EnabledRequest(enabled: false) // EnabledRequest |  (optional)
 
 // Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
-WorldsAdsAPI.updateWorldExperienceAdSetting(experienceId: experienceId) { (response, error) in
+WorldsAdsAPI.updateWorldExperienceAdSetting(experienceId: experienceId, enabledRequest: enabledRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -186,6 +191,7 @@ WorldsAdsAPI.updateWorldExperienceAdSetting(experienceId: experienceId) { (respo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **enabledRequest** | **EnabledRequest** |  | [optional] 
 
 ### Return type
 
@@ -197,7 +203,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

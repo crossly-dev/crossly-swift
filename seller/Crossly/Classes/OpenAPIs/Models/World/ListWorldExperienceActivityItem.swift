@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListWorldExperienceActivityItem: Codable, JSONEncodable, Hashable {
 
     public enum Via: String, Codable, CaseIterable {
+        case api = "api"
         case system = "system"
         case package = "package"
-        case api = "api"
         case studio = "studio"
         case assistant = "assistant"
         case mcp = "mcp"

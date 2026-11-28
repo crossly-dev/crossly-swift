@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 # **createProductionCandidateAccept**
 ```swift
-    open class func createProductionCandidateAccept(id: String, completion: @escaping (_ data: CreateProductionCandidateAcceptResponse?, _ error: Error?) -> Void)
+    open class func createProductionCandidateAccept(id: String, createProductionCandidateAcceptRequest: CreateProductionCandidateAcceptRequest, completion: @escaping (_ data: CreateProductionCandidateAcceptResponse?, _ error: Error?) -> Void)
 ```
 
 Accept a graduated design's production terms (edition size, cost, holder access).
@@ -39,9 +39,10 @@ Accept a graduated design's production terms (edition size, cost, holder access)
 import Crossly
 
 let id = "id_example" // String | 
+let createProductionCandidateAcceptRequest = CreateProductionCandidateAcceptRequest(editionSize: "TODO", retailPriceCents: "TODO", unitCostCents: "TODO", spec: CreateProductionCandidateAcceptRequestSpec(category: "category_example", materialTier: "materialTier_example", complexity: "complexity_example", packaging: "packaging_example", customHardware: false), designerRoyaltyBps: "TODO", holderPriority: false, holderPriceCents: "TODO") // CreateProductionCandidateAcceptRequest | 
 
 // Accept a graduated design's production terms (edition size, cost, holder access).
-ProductionAPI.createProductionCandidateAccept(id: id) { (response, error) in
+ProductionAPI.createProductionCandidateAccept(id: id, createProductionCandidateAcceptRequest: createProductionCandidateAcceptRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -58,6 +59,7 @@ ProductionAPI.createProductionCandidateAccept(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createProductionCandidateAcceptRequest** | **CreateProductionCandidateAcceptRequest** |  | 
 
 ### Return type
 
@@ -69,7 +71,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -124,7 +126,7 @@ Name | Type | Description  | Notes
 
 # **createProductionCandidateVote**
 ```swift
-    open class func createProductionCandidateVote(id: String, completion: @escaping (_ data: CreateProductionCandidateVoteResponse?, _ error: Error?) -> Void)
+    open class func createProductionCandidateVote(id: String, createProductionCandidateVoteRequest: CreateProductionCandidateVoteRequest? = nil, completion: @escaping (_ data: CreateProductionCandidateVoteResponse?, _ error: Error?) -> Void)
 ```
 
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
@@ -135,9 +137,10 @@ Back (support: true) or un-back a design on the production ballot. One vote per 
 import Crossly
 
 let id = "id_example" // String | 
+let createProductionCandidateVoteRequest = CreateProductionCandidateVoteRequest(support: false) // CreateProductionCandidateVoteRequest |  (optional)
 
 // Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
-ProductionAPI.createProductionCandidateVote(id: id) { (response, error) in
+ProductionAPI.createProductionCandidateVote(id: id, createProductionCandidateVoteRequest: createProductionCandidateVoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -154,6 +157,7 @@ ProductionAPI.createProductionCandidateVote(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createProductionCandidateVoteRequest** | **CreateProductionCandidateVoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -165,14 +169,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionDesignBrief**
 ```swift
-    open class func createProductionDesignBrief(cosmeticId: String, completion: @escaping (_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)
+    open class func createProductionDesignBrief(cosmeticId: String, createProductionDesignBriefRequest: CreateProductionDesignBriefRequest, completion: @escaping (_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)
 ```
 
 Set a design's production brief (materials, finish, box, reference images).
@@ -183,9 +187,10 @@ Set a design's production brief (materials, finish, box, reference images).
 import Crossly
 
 let cosmeticId = "cosmeticId_example" // String | 
+let createProductionDesignBriefRequest = CreateProductionDesignBriefRequest(materials: "materials_example", finish: "finish_example", colorway: "colorway_example", packaging: "packaging_example", dimensions: "dimensions_example", notes: "notes_example", referenceImageUrls: ["referenceImageUrls_example"], box: CreateProductionDesignBriefRequestBox(boxType: "boxType_example", dimensions: "dimensions_example", exteriorFinish: "exteriorFinish_example", exteriorPrint: "exteriorPrint_example", interiorPrint: "interiorPrint_example", insert: "insert_example", closure: "closure_example", hangtag: false, numberedCoa: false, extras: "extras_example", notes: "notes_example")) // CreateProductionDesignBriefRequest | 
 
 // Set a design's production brief (materials, finish, box, reference images).
-ProductionAPI.createProductionDesignBrief(cosmeticId: cosmeticId) { (response, error) in
+ProductionAPI.createProductionDesignBrief(cosmeticId: cosmeticId, createProductionDesignBriefRequest: createProductionDesignBriefRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -202,6 +207,7 @@ ProductionAPI.createProductionDesignBrief(cosmeticId: cosmeticId) { (response, e
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String** |  | 
+ **createProductionDesignBriefRequest** | **CreateProductionDesignBriefRequest** |  | 
 
 ### Return type
 
@@ -213,14 +219,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionDesignConsent**
 ```swift
-    open class func createProductionDesignConsent(cosmeticId: String, completion: @escaping (_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)
+    open class func createProductionDesignConsent(cosmeticId: String, createProductionDesignConsentRequest: CreateProductionDesignConsentRequest, completion: @escaping (_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)
 ```
 
 Opt a design in or out of physical production.
@@ -231,9 +237,10 @@ Opt a design in or out of physical production.
 import Crossly
 
 let cosmeticId = "cosmeticId_example" // String | 
+let createProductionDesignConsentRequest = CreateProductionDesignConsentRequest(optOut: false) // CreateProductionDesignConsentRequest | 
 
 // Opt a design in or out of physical production.
-ProductionAPI.createProductionDesignConsent(cosmeticId: cosmeticId) { (response, error) in
+ProductionAPI.createProductionDesignConsent(cosmeticId: cosmeticId, createProductionDesignConsentRequest: createProductionDesignConsentRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -250,6 +257,7 @@ ProductionAPI.createProductionDesignConsent(cosmeticId: cosmeticId) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String** |  | 
+ **createProductionDesignConsentRequest** | **CreateProductionDesignConsentRequest** |  | 
 
 ### Return type
 
@@ -261,14 +269,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionDesignSpec**
 ```swift
-    open class func createProductionDesignSpec(cosmeticId: String, completion: @escaping (_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)
+    open class func createProductionDesignSpec(cosmeticId: String, createProductionDesignSpecRequest: CreateProductionDesignSpecRequest, completion: @escaping (_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)
 ```
 
 Set a design's production spec (category, materials, complexity, packaging).
@@ -279,9 +287,10 @@ Set a design's production spec (category, materials, complexity, packaging).
 import Crossly
 
 let cosmeticId = "cosmeticId_example" // String | 
+let createProductionDesignSpecRequest = CreateProductionDesignSpecRequest(category: "category_example", materialTier: "materialTier_example", complexity: "complexity_example", packaging: "packaging_example", customHardware: false) // CreateProductionDesignSpecRequest | 
 
 // Set a design's production spec (category, materials, complexity, packaging).
-ProductionAPI.createProductionDesignSpec(cosmeticId: cosmeticId) { (response, error) in
+ProductionAPI.createProductionDesignSpec(cosmeticId: cosmeticId, createProductionDesignSpecRequest: createProductionDesignSpecRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -298,6 +307,7 @@ ProductionAPI.createProductionDesignSpec(cosmeticId: cosmeticId) { (response, er
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String** |  | 
+ **createProductionDesignSpecRequest** | **CreateProductionDesignSpecRequest** |  | 
 
 ### Return type
 
@@ -309,14 +319,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionEstimate**
 ```swift
-    open class func createProductionEstimate(completion: @escaping (_ data: CreateProductionEstimateResponse?, _ error: Error?) -> Void)
+    open class func createProductionEstimate(createProductionEstimateRequest: CreateProductionEstimateRequest, completion: @escaping (_ data: CreateProductionEstimateResponse?, _ error: Error?) -> Void)
 ```
 
 Estimate a run's landed cost from a spec + edition size (overshoots for safety).
@@ -326,9 +336,10 @@ Estimate a run's landed cost from a spec + edition size (overshoots for safety).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createProductionEstimateRequest = CreateProductionEstimateRequest(spec: CreateProductionDesignSpecRequest(category: "category_example", materialTier: "materialTier_example", complexity: "complexity_example", packaging: "packaging_example", customHardware: false), editionSize: "TODO") // CreateProductionEstimateRequest | 
 
 // Estimate a run's landed cost from a spec + edition size (overshoots for safety).
-ProductionAPI.createProductionEstimate() { (response, error) in
+ProductionAPI.createProductionEstimate(createProductionEstimateRequest: createProductionEstimateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -341,7 +352,10 @@ ProductionAPI.createProductionEstimate() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductionEstimateRequest** | **CreateProductionEstimateRequest** |  | 
 
 ### Return type
 
@@ -353,14 +367,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionRunPurchase**
 ```swift
-    open class func createProductionRunPurchase(id: String, completion: @escaping (_ data: CreateProductionRunPurchaseResponse?, _ error: Error?) -> Void)
+    open class func createProductionRunPurchase(id: String, createProductionRunPurchaseRequest: CreateProductionRunPurchaseRequest? = nil, completion: @escaping (_ data: CreateProductionRunPurchaseResponse?, _ error: Error?) -> Void)
 ```
 
 Buy a limited-edition unit of a physical run (holder pricing applies).
@@ -371,9 +385,10 @@ Buy a limited-edition unit of a physical run (holder pricing applies).
 import Crossly
 
 let id = "id_example" // String | 
+let createProductionRunPurchaseRequest = CreateProductionRunPurchaseRequest(paymentRef: "paymentRef_example") // CreateProductionRunPurchaseRequest |  (optional)
 
 // Buy a limited-edition unit of a physical run (holder pricing applies).
-ProductionAPI.createProductionRunPurchase(id: id) { (response, error) in
+ProductionAPI.createProductionRunPurchase(id: id, createProductionRunPurchaseRequest: createProductionRunPurchaseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -390,6 +405,7 @@ ProductionAPI.createProductionRunPurchase(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createProductionRunPurchaseRequest** | **CreateProductionRunPurchaseRequest** |  | [optional] 
 
 ### Return type
 
@@ -401,7 +417,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -912,7 +928,7 @@ Name | Type | Description  | Notes
 
 # **updateProductionPo**
 ```swift
-    open class func updateProductionPo(poId: String, completion: @escaping (_ data: UpdateProductionPoResponse?, _ error: Error?) -> Void)
+    open class func updateProductionPo(poId: String, updateProductionPoRequest: UpdateProductionPoRequest, completion: @escaping (_ data: UpdateProductionPoResponse?, _ error: Error?) -> Void)
 ```
 
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
@@ -923,9 +939,10 @@ Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 import Crossly
 
 let poId = "poId_example" // String | 
+let updateProductionPoRequest = UpdateProductionPoRequest(supplierName: "supplierName_example", supplierContact: "supplierContact_example", freightMode: "freightMode_example", status: "status_example", actualUnitFobCents: "TODO", actualToolingCents: "TODO", actualSamplesCents: "TODO", actualFreightCents: "TODO", actualDutyCents: "TODO", actualQcCents: "TODO", actualThreeplCents: "TODO", sampleRounds: "TODO", qcStatus: "qcStatus_example", qcNotes: "qcNotes_example", trackingCode: "trackingCode_example", notes: "notes_example") // UpdateProductionPoRequest | 
 
 // Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
-ProductionAPI.updateProductionPo(poId: poId) { (response, error) in
+ProductionAPI.updateProductionPo(poId: poId, updateProductionPoRequest: updateProductionPoRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -942,6 +959,7 @@ ProductionAPI.updateProductionPo(poId: poId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **poId** | **String** |  | 
+ **updateProductionPoRequest** | **UpdateProductionPoRequest** |  | 
 
 ### Return type
 
@@ -953,7 +971,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

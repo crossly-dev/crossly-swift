@@ -14,8 +14,8 @@ public struct GetWorldAssistantStatusResponseDataAllowance: Codable, JSONEncodab
 
     public enum Reason: String, Codable, CaseIterable {
         case monthly = "monthly"
-        case daily = "daily"
         case plan = "plan"
+        case daily = "daily"
     }
     public var ok: Bool
     /** Why not (null when ok). */

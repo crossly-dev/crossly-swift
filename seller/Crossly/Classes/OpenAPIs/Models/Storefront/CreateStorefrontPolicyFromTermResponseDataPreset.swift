@@ -18,17 +18,19 @@ public struct CreateStorefrontPolicyFromTermResponseDataPreset: Codable, JSONEnc
     public var updatedAt: Date
     public var userId: String
     public var isDefault: Bool
+    public var storefrontId: String?
     public var kind: String
     public var revision: Double
     public var hasDomesticRules: Bool
 
-    public init(id: String, name: String, createdAt: Date, updatedAt: Date, userId: String, isDefault: Bool, kind: String, revision: Double, hasDomesticRules: Bool) {
+    public init(id: String, name: String, createdAt: Date, updatedAt: Date, userId: String, isDefault: Bool, storefrontId: String? = nil, kind: String, revision: Double, hasDomesticRules: Bool) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.userId = userId
         self.isDefault = isDefault
+        self.storefrontId = storefrontId
         self.kind = kind
         self.revision = revision
         self.hasDomesticRules = hasDomesticRules
@@ -41,6 +43,7 @@ public struct CreateStorefrontPolicyFromTermResponseDataPreset: Codable, JSONEnc
         case updatedAt
         case userId
         case isDefault
+        case storefrontId
         case kind
         case revision
         case hasDomesticRules
@@ -56,6 +59,7 @@ public struct CreateStorefrontPolicyFromTermResponseDataPreset: Codable, JSONEnc
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(userId, forKey: .userId)
         try container.encode(isDefault, forKey: .isDefault)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(kind, forKey: .kind)
         try container.encode(revision, forKey: .revision)
         try container.encode(hasDomesticRules, forKey: .hasDomesticRules)

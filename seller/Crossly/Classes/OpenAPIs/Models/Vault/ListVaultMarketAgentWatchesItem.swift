@@ -23,9 +23,9 @@ public struct ListVaultMarketAgentWatchesItem: Codable, JSONEncodable, Hashable 
         case below = "below"
     }
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case live = "live"
         case cancelled = "cancelled"
-        case expired = "expired"
         case fired = "fired"
     }
     public var id: String

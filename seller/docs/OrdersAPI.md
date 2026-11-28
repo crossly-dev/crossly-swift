@@ -16,10 +16,12 @@ Method | HTTP request | Description
 [**createOrderDispute**](OrdersAPI.md#createorderdispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**createOrderImport**](OrdersAPI.md#createorderimport) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 [**createOrderLabel**](OrdersAPI.md#createorderlabel) | **POST** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**createOrderLabelPrint**](OrdersAPI.md#createorderlabelprint) | **POST** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**createOrderLabelVoid**](OrdersAPI.md#createorderlabelvoid) | **POST** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**createOrderLinkListing**](OrdersAPI.md#createorderlinklisting) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**createOrderMessage**](OrdersAPI.md#createordermessage) | **POST** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 [**createOrderOrderChat**](OrdersAPI.md#createorderorderchat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**createOrderPackScan**](OrdersAPI.md#createorderpackscan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
 [**createOrderPickup**](OrdersAPI.md#createorderpickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**createOrderPickupLabel**](OrdersAPI.md#createorderpickuplabel) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**createOrderPlatformLabelPackage**](OrdersAPI.md#createorderplatformlabelpackage) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -49,6 +51,7 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit**](OrdersAPI.md#createrentalreleasedeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned**](OrdersAPI.md#createrentalreturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped**](OrdersAPI.md#createrentalshipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getDeviceScale**](OrdersAPI.md#getdevicescale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder**](OrdersAPI.md#getorder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility**](OrdersAPI.md#getordercanceleligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
 [**getOrderCount**](OrdersAPI.md#getordercount) | **GET** /v1/orders/counts | Tab badge counts by status.
@@ -57,6 +60,7 @@ Method | HTTP request | Description
 [**getOrderLabelPrint**](OrdersAPI.md#getorderlabelprint) | **GET** /v1/orders/{id}/label/print | The order&#39;s shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**getOrderOrderChat**](OrdersAPI.md#getorderorderchat) | **GET** /v1/orders/{id}/order-chat | The order&#39;s buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**getOrderPackingSlip**](OrdersAPI.md#getorderpackingslip) | **GET** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**getOrderPickList**](OrdersAPI.md#getorderpicklist) | **GET** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
 [**getOrderPlatformLabelOption**](OrdersAPI.md#getorderplatformlabeloption) | **GET** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**getOrderPlatformLabelPackingSlip**](OrdersAPI.md#getorderplatformlabelpackingslip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**getOrderPlatformLabelState**](OrdersAPI.md#getorderplatformlabelstate) | **GET** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
@@ -66,10 +70,12 @@ Method | HTTP request | Description
 [**getOrderSalesTax**](OrdersAPI.md#getordersalestax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getOrderScanForm**](OrdersAPI.md#getorderscanform) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
 [**getOrderShipment**](OrdersAPI.md#getordershipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**getOrderSuggestedParcel**](OrdersAPI.md#getordersuggestedparcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**getOrderWhatnotPackingSlip**](OrdersAPI.md#getorderwhatnotpackingslip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 [**getOrderWhatnotShipment**](OrdersAPI.md#getorderwhatnotshipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**getRental**](OrdersAPI.md#getrental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar**](OrdersAPI.md#getrentalcalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**getRentalInventory**](OrdersAPI.md#getrentalinventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**listLayaways**](OrdersAPI.md#listlayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments**](OrdersAPI.md#listliveshipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
 [**listOrderPickupReady**](OrdersAPI.md#listorderpickupready) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
@@ -81,6 +87,8 @@ Method | HTTP request | Description
 [**listRentalHistory**](OrdersAPI.md#listrentalhistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals**](OrdersAPI.md#listrentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**updateOrder**](OrdersAPI.md#updateorder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
+[**updateOrderAssignee**](OrdersAPI.md#updateorderassignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**updateOrderAssigneeById**](OrdersAPI.md#updateorderassigneebyid) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 # **createLiveShipmentLabel**
@@ -133,7 +141,7 @@ Name | Type | Description  | Notes
 
 # **createLiveShipmentShip**
 ```swift
-    open class func createLiveShipmentShip(id: String, completion: @escaping (_ data: CreateLiveShipmentShipResponse?, _ error: Error?) -> Void)
+    open class func createLiveShipmentShip(id: String, createLiveShipmentShipRequest: CreateLiveShipmentShipRequest, completion: @escaping (_ data: CreateLiveShipmentShipResponse?, _ error: Error?) -> Void)
 ```
 
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
@@ -144,9 +152,10 @@ Ship a show box with your own label: every order is marked shipped with this tra
 import Crossly
 
 let id = "id_example" // String | 
+let createLiveShipmentShipRequest = CreateLiveShipmentShipRequest(trackingNumber: "trackingNumber_example", carrier: "carrier_example") // CreateLiveShipmentShipRequest | 
 
 // Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
-OrdersAPI.createLiveShipmentShip(id: id) { (response, error) in
+OrdersAPI.createLiveShipmentShip(id: id, createLiveShipmentShipRequest: createLiveShipmentShipRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -163,6 +172,7 @@ OrdersAPI.createLiveShipmentShip(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createLiveShipmentShipRequest** | **CreateLiveShipmentShipRequest** |  | 
 
 ### Return type
 
@@ -174,14 +184,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkDelete**
 ```swift
-    open class func createOrderBulkDelete(completion: @escaping (_ data: CreateOrderBulkDeleteResponse?, _ error: Error?) -> Void)
+    open class func createOrderBulkDelete(createOrderBulkDeleteRequest: CreateOrderBulkDeleteRequest, completion: @escaping (_ data: CreateOrderBulkDeleteResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk soft- or hard-delete orders by id.
@@ -191,9 +201,10 @@ Bulk soft- or hard-delete orders by id.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderBulkDeleteRequest = CreateOrderBulkDeleteRequest(orderIds: ["orderIds_example"], hardDelete: false) // CreateOrderBulkDeleteRequest | 
 
 // Bulk soft- or hard-delete orders by id.
-OrdersAPI.createOrderBulkDelete() { (response, error) in
+OrdersAPI.createOrderBulkDelete(createOrderBulkDeleteRequest: createOrderBulkDeleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -206,7 +217,10 @@ OrdersAPI.createOrderBulkDelete() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkDeleteRequest** | **CreateOrderBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -218,14 +232,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkExport**
 ```swift
-    open class func createOrderBulkExport(completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+    open class func createOrderBulkExport(createOrderBulkExportRequest: CreateOrderBulkExportRequest, completion: @escaping (_ data: String?, _ error: Error?) -> Void)
 ```
 
 Bulk export selected orders as CSV.
@@ -235,9 +249,10 @@ Bulk export selected orders as CSV.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderBulkExportRequest = CreateOrderBulkExportRequest(orderIds: ["orderIds_example"]) // CreateOrderBulkExportRequest | 
 
 // Bulk export selected orders as CSV.
-OrdersAPI.createOrderBulkExport() { (response, error) in
+OrdersAPI.createOrderBulkExport(createOrderBulkExportRequest: createOrderBulkExportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -250,7 +265,10 @@ OrdersAPI.createOrderBulkExport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
 
 ### Return type
 
@@ -262,14 +280,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkMarkDisputed**
 ```swift
-    open class func createOrderBulkMarkDisputed(completion: @escaping (_ data: UpdatedResponse?, _ error: Error?) -> Void)
+    open class func createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest: CreateOrderBulkMarkDisputedRequest, completion: @escaping (_ data: UpdatedResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk mark orders as disputed with a shared reason.
@@ -279,9 +297,10 @@ Bulk mark orders as disputed with a shared reason.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderBulkMarkDisputedRequest = CreateOrderBulkMarkDisputedRequest(orderIds: ["orderIds_example"], reason: "reason_example") // CreateOrderBulkMarkDisputedRequest | 
 
 // Bulk mark orders as disputed with a shared reason.
-OrdersAPI.createOrderBulkMarkDisputed() { (response, error) in
+OrdersAPI.createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest: createOrderBulkMarkDisputedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -294,7 +313,10 @@ OrdersAPI.createOrderBulkMarkDisputed() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkDisputedRequest** | **CreateOrderBulkMarkDisputedRequest** |  | 
 
 ### Return type
 
@@ -306,14 +328,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkMarkShipped**
 ```swift
-    open class func createOrderBulkMarkShipped(completion: @escaping (_ data: CreateOrderBulkMarkShippedResponse?, _ error: Error?) -> Void)
+    open class func createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest: CreateOrderBulkMarkShippedRequest, completion: @escaping (_ data: CreateOrderBulkMarkShippedResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
@@ -323,9 +345,10 @@ Bulk flip status=shipped, clear the reserved-stock marker, and notify each platf
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderBulkMarkShippedRequest = CreateOrderBulkMarkShippedRequest(orderIds: ["orderIds_example"], trackingNumber: "trackingNumber_example", carrier: "carrier_example") // CreateOrderBulkMarkShippedRequest | 
 
 // Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
-OrdersAPI.createOrderBulkMarkShipped() { (response, error) in
+OrdersAPI.createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest: createOrderBulkMarkShippedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -338,7 +361,10 @@ OrdersAPI.createOrderBulkMarkShipped() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkShippedRequest** | **CreateOrderBulkMarkShippedRequest** |  | 
 
 ### Return type
 
@@ -350,14 +376,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkPackingSlip**
 ```swift
-    open class func createOrderBulkPackingSlip(completion: @escaping (_ data: URL?, _ error: Error?) -> Void)
+    open class func createOrderBulkPackingSlip(createOrderBulkExportRequest: CreateOrderBulkExportRequest, completion: @escaping (_ data: URL?, _ error: Error?) -> Void)
 ```
 
 Bulk packing slips PDF.
@@ -367,9 +393,10 @@ Bulk packing slips PDF.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderBulkExportRequest = CreateOrderBulkExportRequest(orderIds: ["orderIds_example"]) // CreateOrderBulkExportRequest | 
 
 // Bulk packing slips PDF.
-OrdersAPI.createOrderBulkPackingSlip() { (response, error) in
+OrdersAPI.createOrderBulkPackingSlip(createOrderBulkExportRequest: createOrderBulkExportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -382,7 +409,10 @@ OrdersAPI.createOrderBulkPackingSlip() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
 
 ### Return type
 
@@ -394,14 +424,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/pdf, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderCancel**
 ```swift
-    open class func createOrderCancel(id: UUID, completion: @escaping (_ data: CreateOrderCancelResponse?, _ error: Error?) -> Void)
+    open class func createOrderCancel(id: UUID, createOrderCancelRequest: CreateOrderCancelRequest? = nil, completion: @escaping (_ data: CreateOrderCancelResponse?, _ error: Error?) -> Void)
 ```
 
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
@@ -412,9 +442,10 @@ Cancel an order before it ships. Crossly-marketplace orders refund the buyer (al
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderCancelRequest = CreateOrderCancelRequest(reason: "reason_example", recordOnly: false) // CreateOrderCancelRequest |  (optional)
 
 // Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
-OrdersAPI.createOrderCancel(id: id) { (response, error) in
+OrdersAPI.createOrderCancel(id: id, createOrderCancelRequest: createOrderCancelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -431,6 +462,7 @@ OrdersAPI.createOrderCancel(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderCancelRequest** | **CreateOrderCancelRequest** |  | [optional] 
 
 ### Return type
 
@@ -442,14 +474,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderCorrectTracking**
 ```swift
-    open class func createOrderCorrectTracking(id: UUID, completion: @escaping (_ data: CreateOrderCorrectTrackingResponse?, _ error: Error?) -> Void)
+    open class func createOrderCorrectTracking(id: UUID, createOrderCorrectTrackingRequest: CreateOrderCorrectTrackingRequest? = nil, completion: @escaping (_ data: CreateOrderCorrectTrackingResponse?, _ error: Error?) -> Void)
 ```
 
 Correct a wrong tracking number the marketplace already holds.
@@ -462,9 +494,10 @@ Replaces the order's tracking number with `trackingNumber`, on Crossly and on th
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderCorrectTrackingRequest = CreateOrderCorrectTrackingRequest(trackingNumber: "trackingNumber_example", carrier: "carrier_example", confirm: false) // CreateOrderCorrectTrackingRequest |  (optional)
 
 // Correct a wrong tracking number the marketplace already holds.
-OrdersAPI.createOrderCorrectTracking(id: id) { (response, error) in
+OrdersAPI.createOrderCorrectTracking(id: id, createOrderCorrectTrackingRequest: createOrderCorrectTrackingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -481,6 +514,7 @@ OrdersAPI.createOrderCorrectTracking(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderCorrectTrackingRequest** | **CreateOrderCorrectTrackingRequest** |  | [optional] 
 
 ### Return type
 
@@ -492,14 +526,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderDispute**
 ```swift
-    open class func createOrderDispute(id: UUID, completion: @escaping (_ data: CreateOrderDisputeResponse?, _ error: Error?) -> Void)
+    open class func createOrderDispute(id: UUID, createOrderDisputeRequest: CreateOrderDisputeRequest, completion: @escaping (_ data: CreateOrderDisputeResponse?, _ error: Error?) -> Void)
 ```
 
 Flag an order as disputed.
@@ -510,9 +544,10 @@ Flag an order as disputed.
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderDisputeRequest = CreateOrderDisputeRequest(reason: "reason_example", platformCaseId: "platformCaseId_example") // CreateOrderDisputeRequest | 
 
 // Flag an order as disputed.
-OrdersAPI.createOrderDispute(id: id) { (response, error) in
+OrdersAPI.createOrderDispute(id: id, createOrderDisputeRequest: createOrderDisputeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -529,6 +564,7 @@ OrdersAPI.createOrderDispute(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderDisputeRequest** | **CreateOrderDisputeRequest** |  | 
 
 ### Return type
 
@@ -540,14 +576,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderImport**
 ```swift
-    open class func createOrderImport(completion: @escaping (_ data: CreateOrderImportResponse?, _ error: Error?) -> Void)
+    open class func createOrderImport(createOrderImportRequest: CreateOrderImportRequest, completion: @escaping (_ data: CreateOrderImportResponse?, _ error: Error?) -> Void)
 ```
 
 Manually (re-)pull one or more connected platforms' order history for a day-window.
@@ -557,9 +593,10 @@ Manually (re-)pull one or more connected platforms' order history for a day-wind
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderImportRequest = CreateOrderImportRequest(days: 123, platform: "platform_example", platforms: ["platforms_example"]) // CreateOrderImportRequest | 
 
 // Manually (re-)pull one or more connected platforms' order history for a day-window.
-OrdersAPI.createOrderImport() { (response, error) in
+OrdersAPI.createOrderImport(createOrderImportRequest: createOrderImportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -572,7 +609,10 @@ OrdersAPI.createOrderImport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderImportRequest** | **CreateOrderImportRequest** |  | 
 
 ### Return type
 
@@ -584,14 +624,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderLabel**
 ```swift
-    open class func createOrderLabel(id: UUID, completion: @escaping (_ data: CreateOrderLabelResponse?, _ error: Error?) -> Void)
+    open class func createOrderLabel(id: UUID, createOrderLabelRequest: CreateOrderLabelRequest, completion: @escaping (_ data: CreateOrderLabelResponse?, _ error: Error?) -> Void)
 ```
 
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
@@ -602,9 +642,10 @@ Purchase a Crossly Shipping label. An order that already has a label answers 409
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderLabelRequest = CreateOrderLabelRequest(rateId: "rateId_example", weightOz: 123, labelSize: "labelSize_example", acceptDrift: false, allowSecondLabel: false) // CreateOrderLabelRequest | 
 
 // Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
-OrdersAPI.createOrderLabel(id: id) { (response, error) in
+OrdersAPI.createOrderLabel(id: id, createOrderLabelRequest: createOrderLabelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -621,6 +662,7 @@ OrdersAPI.createOrderLabel(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderLabelRequest** | **CreateOrderLabelRequest** |  | 
 
 ### Return type
 
@@ -632,7 +674,57 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderLabelPrint**
+```swift
+    open class func createOrderLabelPrint(id: UUID, createOrderLabelPrintRequest: CreateOrderLabelPrintRequest? = nil, completion: @escaping (_ data: CreateOrderLabelPrintResponse?, _ error: Error?) -> Void)
+```
+
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let createOrderLabelPrintRequest = CreateOrderLabelPrintRequest(parcelId: "parcelId_example", size: "size_example", agentId: "agentId_example", printerName: "printerName_example", copies: 123, reprint: false) // CreateOrderLabelPrintRequest |  (optional)
+
+// Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+OrdersAPI.createOrderLabelPrint(id: id, createOrderLabelPrintRequest: createOrderLabelPrintRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createOrderLabelPrintRequest** | **CreateOrderLabelPrintRequest** |  | [optional] 
+
+### Return type
+
+**CreateOrderLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -689,7 +781,7 @@ Name | Type | Description  | Notes
 
 # **createOrderLinkListing**
 ```swift
-    open class func createOrderLinkListing(id: UUID, completion: @escaping (_ data: CreateOrderLinkListingResponse?, _ error: Error?) -> Void)
+    open class func createOrderLinkListing(id: UUID, createOrderLinkListingRequest: CreateOrderLinkListingRequest, completion: @escaping (_ data: CreateOrderLinkListingResponse?, _ error: Error?) -> Void)
 ```
 
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
@@ -702,9 +794,10 @@ For an order whose listing is an auto-created external-sale stub. Body: { listin
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderLinkListingRequest = CreateOrderLinkListingRequest(listingId: "listingId_example", platformListingId: "platformListingId_example") // CreateOrderLinkListingRequest | 
 
 // Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
-OrdersAPI.createOrderLinkListing(id: id) { (response, error) in
+OrdersAPI.createOrderLinkListing(id: id, createOrderLinkListingRequest: createOrderLinkListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -721,6 +814,7 @@ OrdersAPI.createOrderLinkListing(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderLinkListingRequest** | **CreateOrderLinkListingRequest** |  | 
 
 ### Return type
 
@@ -732,14 +826,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderMessage**
 ```swift
-    open class func createOrderMessage(id: UUID, completion: @escaping (_ data: CreateOrderMessageResponse?, _ error: Error?) -> Void)
+    open class func createOrderMessage(id: UUID, createOrderMessageRequest: CreateOrderMessageRequest, completion: @escaping (_ data: CreateOrderMessageResponse?, _ error: Error?) -> Void)
 ```
 
 Message the order's buyer on the marketplace.
@@ -750,9 +844,10 @@ Message the order's buyer on the marketplace.
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderMessageRequest = CreateOrderMessageRequest(body: "body_example", subject: "subject_example") // CreateOrderMessageRequest | 
 
 // Message the order's buyer on the marketplace.
-OrdersAPI.createOrderMessage(id: id) { (response, error) in
+OrdersAPI.createOrderMessage(id: id, createOrderMessageRequest: createOrderMessageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -769,6 +864,7 @@ OrdersAPI.createOrderMessage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderMessageRequest** | **CreateOrderMessageRequest** |  | 
 
 ### Return type
 
@@ -780,7 +876,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -835,21 +931,23 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createOrderPickup**
+# **createOrderPackScan**
 ```swift
-    open class func createOrderPickup(completion: @escaping (_ data: CreateOrderPickupResponse?, _ error: Error?) -> Void)
+    open class func createOrderPackScan(id: UUID, createOrderPackScanRequest: CreateOrderPackScanRequest? = nil, completion: @escaping (_ data: CreateOrderPackScanResponse?, _ error: Error?) -> Void)
 ```
 
-Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
+Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let id = 987 // UUID | 
+let createOrderPackScanRequest = CreateOrderPackScanRequest(code: "code_example") // CreateOrderPackScanRequest |  (optional)
 
-// Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
-OrdersAPI.createOrderPickup() { (response, error) in
+// Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+OrdersAPI.createOrderPackScan(id: id, createOrderPackScanRequest: createOrderPackScanRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -862,7 +960,59 @@ OrdersAPI.createOrderPickup() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest** |  | [optional] 
+
+### Return type
+
+**CreateOrderPackScanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderPickup**
+```swift
+    open class func createOrderPickup(createOrderPickupRequest: CreateOrderPickupRequest, completion: @escaping (_ data: CreateOrderPickupResponse?, _ error: Error?) -> Void)
+```
+
+Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createOrderPickupRequest = CreateOrderPickupRequest(orderIds: ["orderIds_example"], date: "date_example", minTime: "minTime_example", maxTime: "maxTime_example", address: CreateOrderPickupRequestAddress(street1: "street1_example", city: "city_example", state: "state_example", zip: "zip_example", country: "country_example"), instructions: "instructions_example") // CreateOrderPickupRequest | 
+
+// Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
+OrdersAPI.createOrderPickup(createOrderPickupRequest: createOrderPickupRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPickupRequest** | **CreateOrderPickupRequest** |  | 
 
 ### Return type
 
@@ -874,14 +1024,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderPickupLabel**
 ```swift
-    open class func createOrderPickupLabel(id: String, completion: @escaping (_ data: CreateOrderPickupLabelResponse?, _ error: Error?) -> Void)
+    open class func createOrderPickupLabel(id: String, createOrderPickupLabelRequest: CreateOrderPickupLabelRequest? = nil, completion: @escaping (_ data: CreateOrderPickupLabelResponse?, _ error: Error?) -> Void)
 ```
 
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
@@ -892,9 +1042,10 @@ Buy the carrier label for a Crossly order the buyer collects from a pickup point
 import Crossly
 
 let id = "id_example" // String | 
+let createOrderPickupLabelRequest = CreateOrderPickupLabelRequest(allowSecondLabel: false) // CreateOrderPickupLabelRequest |  (optional)
 
 // Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
-OrdersAPI.createOrderPickupLabel(id: id) { (response, error) in
+OrdersAPI.createOrderPickupLabel(id: id, createOrderPickupLabelRequest: createOrderPickupLabelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -911,6 +1062,7 @@ OrdersAPI.createOrderPickupLabel(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createOrderPickupLabelRequest** | **CreateOrderPickupLabelRequest** |  | [optional] 
 
 ### Return type
 
@@ -922,7 +1074,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1217,7 +1369,7 @@ Name | Type | Description  | Notes
 
 # **createOrderRate**
 ```swift
-    open class func createOrderRate(id: UUID, completion: @escaping (_ data: CreateOrderRateResponse?, _ error: Error?) -> Void)
+    open class func createOrderRate(id: UUID, createOrderRateRequest: CreateOrderRateRequest, completion: @escaping (_ data: CreateOrderRateResponse?, _ error: Error?) -> Void)
 ```
 
 Crossly Shipping rate quote for an order.
@@ -1228,9 +1380,10 @@ Crossly Shipping rate quote for an order.
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderRateRequest = CreateOrderRateRequest(weightOz: 123, presetId: "presetId_example", lengthIn: 123, widthIn: 123, heightIn: 123) // CreateOrderRateRequest | 
 
 // Crossly Shipping rate quote for an order.
-OrdersAPI.createOrderRate(id: id) { (response, error) in
+OrdersAPI.createOrderRate(id: id, createOrderRateRequest: createOrderRateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1247,6 +1400,7 @@ OrdersAPI.createOrderRate(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderRateRequest** | **CreateOrderRateRequest** |  | 
 
 ### Return type
 
@@ -1258,14 +1412,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRefund**
 ```swift
-    open class func createOrderRefund(id: UUID, completion: @escaping (_ data: CreateOrderRefundResponse?, _ error: Error?) -> Void)
+    open class func createOrderRefund(id: UUID, createOrderRefundRequest: CreateOrderRefundRequest? = nil, completion: @escaping (_ data: CreateOrderRefundResponse?, _ error: Error?) -> Void)
 ```
 
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
@@ -1276,9 +1430,10 @@ DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in 
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderRefundRequest = CreateOrderRefundRequest(amount: 123, reason: "reason_example") // CreateOrderRefundRequest |  (optional)
 
 // DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
-OrdersAPI.createOrderRefund(id: id) { (response, error) in
+OrdersAPI.createOrderRefund(id: id, createOrderRefundRequest: createOrderRefundRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1295,6 +1450,7 @@ OrdersAPI.createOrderRefund(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderRefundRequest** | **CreateOrderRefundRequest** |  | [optional] 
 
 ### Return type
 
@@ -1306,14 +1462,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRefundById**
 ```swift
-    open class func createOrderRefundById(id: UUID, completion: @escaping (_ data: CreateOrderRefundByIdResponse?, _ error: Error?) -> Void)
+    open class func createOrderRefundById(id: UUID, createOrderRefundByIdRequest: CreateOrderRefundByIdRequest? = nil, completion: @escaping (_ data: CreateOrderRefundByIdResponse?, _ error: Error?) -> Void)
 ```
 
 Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
@@ -1324,9 +1480,10 @@ Refund an order, in full or in part. `amount` is dollars; omit it for everything
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderRefundByIdRequest = CreateOrderRefundByIdRequest(reason: "reason_example", amount: 123, comment: "comment_example", lineItems: [CreateOrderRefundByIdRequestLineItems(quantity: 123, orderId: "orderId_example", amount: 123)]) // CreateOrderRefundByIdRequest |  (optional)
 
 // Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
-OrdersAPI.createOrderRefundById(id: id) { (response, error) in
+OrdersAPI.createOrderRefundById(id: id, createOrderRefundByIdRequest: createOrderRefundByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1343,6 +1500,7 @@ OrdersAPI.createOrderRefundById(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderRefundByIdRequest** | **CreateOrderRefundByIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -1354,14 +1512,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRefundResolve**
 ```swift
-    open class func createOrderRefundResolve(id: UUID, refundId: UUID, completion: @escaping (_ data: ListOrderRefundsItem?, _ error: Error?) -> Void)
+    open class func createOrderRefundResolve(id: UUID, refundId: UUID, createOrderRefundResolveRequest: CreateOrderRefundResolveRequest? = nil, completion: @escaping (_ data: ListOrderRefundsItem?, _ error: Error?) -> Void)
 ```
 
 Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
@@ -1373,9 +1531,10 @@ import Crossly
 
 let id = 987 // UUID | 
 let refundId = 987 // UUID | 
+let createOrderRefundResolveRequest = CreateOrderRefundResolveRequest(outcome: "outcome_example", amount: 123, platformRefundId: "platformRefundId_example") // CreateOrderRefundResolveRequest |  (optional)
 
 // Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
-OrdersAPI.createOrderRefundResolve(id: id, refundId: refundId) { (response, error) in
+OrdersAPI.createOrderRefundResolve(id: id, refundId: refundId, createOrderRefundResolveRequest: createOrderRefundResolveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1393,6 +1552,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
  **refundId** | **UUID** |  | 
+ **createOrderRefundResolveRequest** | **CreateOrderRefundResolveRequest** |  | [optional] 
 
 ### Return type
 
@@ -1404,14 +1564,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderScanForm**
 ```swift
-    open class func createOrderScanForm(completion: @escaping (_ data: CreateOrderScanFormResponse?, _ error: Error?) -> Void)
+    open class func createOrderScanForm(createOrderScanFormRequest: CreateOrderScanFormRequest? = nil, completion: @escaping (_ data: CreateOrderScanFormResponse?, _ error: Error?) -> Void)
 ```
 
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
@@ -1421,9 +1581,10 @@ Create SCAN forms (one per carrier account and ship-from address) for labels the
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderScanFormRequest = CreateOrderScanFormRequest(orderIds: ["orderIds_example"], shipDate: "shipDate_example") // CreateOrderScanFormRequest |  (optional)
 
 // Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
-OrdersAPI.createOrderScanForm() { (response, error) in
+OrdersAPI.createOrderScanForm(createOrderScanFormRequest: createOrderScanFormRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1436,7 +1597,10 @@ OrdersAPI.createOrderScanForm() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderScanFormRequest** | **CreateOrderScanFormRequest** |  | [optional] 
 
 ### Return type
 
@@ -1448,14 +1612,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderTracking**
 ```swift
-    open class func createOrderTracking(id: UUID, completion: @escaping (_ data: CreateOrderTrackingResponse?, _ error: Error?) -> Void)
+    open class func createOrderTracking(id: UUID, createOrderTrackingRequest: CreateOrderTrackingRequest, completion: @escaping (_ data: CreateOrderTrackingResponse?, _ error: Error?) -> Void)
 ```
 
 Submit tracking number + carrier and notify the platform.
@@ -1466,9 +1630,10 @@ Submit tracking number + carrier and notify the platform.
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderTrackingRequest = CreateOrderTrackingRequest(trackingNumber: "trackingNumber_example", carrier: "carrier_example", labelCost: 123) // CreateOrderTrackingRequest | 
 
 // Submit tracking number + carrier and notify the platform.
-OrdersAPI.createOrderTracking(id: id) { (response, error) in
+OrdersAPI.createOrderTracking(id: id, createOrderTrackingRequest: createOrderTrackingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1485,6 +1650,7 @@ OrdersAPI.createOrderTracking(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderTrackingRequest** | **CreateOrderTrackingRequest** |  | 
 
 ### Return type
 
@@ -1496,14 +1662,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderWhatnotLabel**
 ```swift
-    open class func createOrderWhatnotLabel(id: UUID, completion: @escaping (_ data: CreateOrderWhatnotLabelResponse?, _ error: Error?) -> Void)
+    open class func createOrderWhatnotLabel(id: UUID, createOrderWhatnotLabelRequest: CreateOrderWhatnotLabelRequest? = nil, completion: @escaping (_ data: CreateOrderWhatnotLabelResponse?, _ error: Error?) -> Void)
 ```
 
 Generate the Whatnot shipping label and record it on the order.
@@ -1514,9 +1680,10 @@ Generate the Whatnot shipping label and record it on the order.
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderWhatnotLabelRequest = CreateOrderWhatnotLabelRequest(acceptSurchargeCents: 123) // CreateOrderWhatnotLabelRequest |  (optional)
 
 // Generate the Whatnot shipping label and record it on the order.
-OrdersAPI.createOrderWhatnotLabel(id: id) { (response, error) in
+OrdersAPI.createOrderWhatnotLabel(id: id, createOrderWhatnotLabelRequest: createOrderWhatnotLabelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1533,6 +1700,7 @@ OrdersAPI.createOrderWhatnotLabel(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderWhatnotLabelRequest** | **CreateOrderWhatnotLabelRequest** |  | [optional] 
 
 ### Return type
 
@@ -1544,14 +1712,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderWhatnotPackage**
 ```swift
-    open class func createOrderWhatnotPackage(id: UUID, completion: @escaping (_ data: GetOrderWhatnotShipmentResponse?, _ error: Error?) -> Void)
+    open class func createOrderWhatnotPackage(id: UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest, completion: @escaping (_ data: GetOrderWhatnotShipmentResponse?, _ error: Error?) -> Void)
 ```
 
 Save a Whatnot shipment package (weight oz, box inches).
@@ -1562,9 +1730,10 @@ Save a Whatnot shipment package (weight oz, box inches).
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderWhatnotPackageRequest = CreateOrderWhatnotPackageRequest(weightOz: 123, lengthIn: 123, widthIn: 123, heightIn: 123, acceptCostCents: 123) // CreateOrderWhatnotPackageRequest | 
 
 // Save a Whatnot shipment package (weight oz, box inches).
-OrdersAPI.createOrderWhatnotPackage(id: id) { (response, error) in
+OrdersAPI.createOrderWhatnotPackage(id: id, createOrderWhatnotPackageRequest: createOrderWhatnotPackageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1581,6 +1750,7 @@ OrdersAPI.createOrderWhatnotPackage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest** |  | 
 
 ### Return type
 
@@ -1592,14 +1762,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderWhatnotPackageQuote**
 ```swift
-    open class func createOrderWhatnotPackageQuote(id: UUID, completion: @escaping (_ data: CreateOrderWhatnotPackageQuoteResponse?, _ error: Error?) -> Void)
+    open class func createOrderWhatnotPackageQuote(id: UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest, completion: @escaping (_ data: CreateOrderWhatnotPackageQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Quote what a Whatnot package change costs (cents).
@@ -1610,9 +1780,10 @@ Quote what a Whatnot package change costs (cents).
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderWhatnotPackageRequest = CreateOrderWhatnotPackageRequest(weightOz: 123, lengthIn: 123, widthIn: 123, heightIn: 123, acceptCostCents: 123) // CreateOrderWhatnotPackageRequest | 
 
 // Quote what a Whatnot package change costs (cents).
-OrdersAPI.createOrderWhatnotPackageQuote(id: id) { (response, error) in
+OrdersAPI.createOrderWhatnotPackageQuote(id: id, createOrderWhatnotPackageRequest: createOrderWhatnotPackageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1629,6 +1800,7 @@ OrdersAPI.createOrderWhatnotPackageQuote(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest** |  | 
 
 ### Return type
 
@@ -1640,7 +1812,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1743,7 +1915,7 @@ Name | Type | Description  | Notes
 
 # **createRentalClaim**
 ```swift
-    open class func createRentalClaim(id: String, completion: @escaping (_ data: RentalResponse?, _ error: Error?) -> Void)
+    open class func createRentalClaim(id: String, createRentalClaimRequest: CreateRentalClaimRequest, completion: @escaping (_ data: RentalResponse?, _ error: Error?) -> Void)
 ```
 
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
@@ -1754,9 +1926,10 @@ Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of t
 import Crossly
 
 let id = "id_example" // String | 
+let createRentalClaimRequest = CreateRentalClaimRequest(cents: 123, note: "note_example", photos: ["photos_example"]) // CreateRentalClaimRequest | 
 
 // Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
-OrdersAPI.createRentalClaim(id: id) { (response, error) in
+OrdersAPI.createRentalClaim(id: id, createRentalClaimRequest: createRentalClaimRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1773,6 +1946,7 @@ OrdersAPI.createRentalClaim(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createRentalClaimRequest** | **CreateRentalClaimRequest** |  | 
 
 ### Return type
 
@@ -1784,7 +1958,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1887,7 +2061,7 @@ Name | Type | Description  | Notes
 
 # **createRentalExtensionDecide**
 ```swift
-    open class func createRentalExtensionDecide(id: String, extensionId: String, completion: @escaping (_ data: CreateRentalExtensionDecideResponse?, _ error: Error?) -> Void)
+    open class func createRentalExtensionDecide(id: String, extensionId: String, createRentalExtensionDecideRequest: CreateRentalExtensionDecideRequest, completion: @escaping (_ data: CreateRentalExtensionDecideResponse?, _ error: Error?) -> Void)
 ```
 
 Approve or decline a renter’s request for more days.
@@ -1899,9 +2073,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let extensionId = "extensionId_example" // String | 
+let createRentalExtensionDecideRequest = CreateRentalExtensionDecideRequest(approve: false) // CreateRentalExtensionDecideRequest | 
 
 // Approve or decline a renter’s request for more days.
-OrdersAPI.createRentalExtensionDecide(id: id, extensionId: extensionId) { (response, error) in
+OrdersAPI.createRentalExtensionDecide(id: id, extensionId: extensionId, createRentalExtensionDecideRequest: createRentalExtensionDecideRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1919,6 +2094,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **extensionId** | **String** |  | 
+ **createRentalExtensionDecideRequest** | **CreateRentalExtensionDecideRequest** |  | 
 
 ### Return type
 
@@ -1930,14 +2106,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createRentalInspect**
 ```swift
-    open class func createRentalInspect(id: String, completion: @escaping (_ data: RentalResponse?, _ error: Error?) -> Void)
+    open class func createRentalInspect(id: String, createRentalInspectRequest: CreateRentalInspectRequest? = nil, completion: @escaping (_ data: RentalResponse?, _ error: Error?) -> Void)
 ```
 
 Record the return inspection: the checklist, photos, and optionally release the deposit.
@@ -1948,9 +2124,10 @@ Record the return inspection: the checklist, photos, and optionally release the 
 import Crossly
 
 let id = "id_example" // String | 
+let createRentalInspectRequest = CreateRentalInspectRequest(checklist: [ItemOk(item: "item_example", ok: false)], photos: ["photos_example"], release: false) // CreateRentalInspectRequest |  (optional)
 
 // Record the return inspection: the checklist, photos, and optionally release the deposit.
-OrdersAPI.createRentalInspect(id: id) { (response, error) in
+OrdersAPI.createRentalInspect(id: id, createRentalInspectRequest: createRentalInspectRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1967,6 +2144,7 @@ OrdersAPI.createRentalInspect(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createRentalInspectRequest** | **CreateRentalInspectRequest** |  | [optional] 
 
 ### Return type
 
@@ -1978,7 +2156,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2177,7 +2355,7 @@ Name | Type | Description  | Notes
 
 # **createRentalShipped**
 ```swift
-    open class func createRentalShipped(id: String, completion: @escaping (_ data: RentalResponse?, _ error: Error?) -> Void)
+    open class func createRentalShipped(id: String, createRentalShippedRequest: CreateRentalShippedRequest? = nil, completion: @escaping (_ data: RentalResponse?, _ error: Error?) -> Void)
 ```
 
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
@@ -2188,9 +2366,10 @@ Mark a booked rental shipped, with at least 2 photos of its condition as it leav
 import Crossly
 
 let id = "id_example" // String | 
+let createRentalShippedRequest = CreateRentalShippedRequest(photos: ["photos_example"]) // CreateRentalShippedRequest |  (optional)
 
 // Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
-OrdersAPI.createRentalShipped(id: id) { (response, error) in
+OrdersAPI.createRentalShipped(id: id, createRentalShippedRequest: createRentalShippedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2207,10 +2386,61 @@ OrdersAPI.createRentalShipped(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createRentalShippedRequest** | **CreateRentalShippedRequest** |  | [optional] 
 
 ### Return type
 
 **RentalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getDeviceScale**
+```swift
+    open class func getDeviceScale(agentId: UUID? = nil, timeoutMs: Int? = nil, completion: @escaping (_ data: GetDeviceScaleResponse?, _ error: Error?) -> Void)
+```
+
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let agentId = 987 // UUID |  (optional)
+let timeoutMs = 987 // Int |  (optional)
+
+// Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+OrdersAPI.getDeviceScale(agentId: agentId, timeoutMs: timeoutMs) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **UUID** |  | [optional] 
+ **timeoutMs** | **Int** |  | [optional] 
+
+### Return type
+
+**GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -2230,7 +2460,7 @@ Name | Type | Description  | Notes
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```swift
@@ -2612,6 +2842,58 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getOrderPickList**
+```swift
+    open class func getOrderPickList(orderIds: String? = nil, format: Format_getOrderPickList? = nil, storefrontId: UUID? = nil, completion: @escaping (_ data: GetOrderPickListResponse?, _ error: Error?) -> Void)
+```
+
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let orderIds = "orderIds_example" // String |  (optional)
+let format = "format_example" // String |  (optional)
+let storefrontId = 987 // UUID |  (optional)
+
+// The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+OrdersAPI.getOrderPickList(orderIds: orderIds, format: format, storefrontId: storefrontId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIds** | **String** |  | [optional] 
+ **format** | **String** |  | [optional] 
+ **storefrontId** | **UUID** |  | [optional] 
+
+### Return type
+
+**GetOrderPickListResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
@@ -3049,6 +3331,54 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getOrderSuggestedParcel**
+```swift
+    open class func getOrderSuggestedParcel(id: UUID, completion: @escaping (_ data: GetOrderSuggestedParcelResponse?, _ error: Error?) -> Void)
+```
+
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+
+// The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+OrdersAPI.getOrderSuggestedParcel(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+
+### Return type
+
+**GetOrderSuggestedParcelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getOrderWhatnotPackingSlip**
 ```swift
     open class func getOrderWhatnotPackingSlip(id: UUID, completion: @escaping (_ data: UrlExpiresInSecondsResponse?, _ error: Error?) -> Void)
@@ -3195,7 +3525,7 @@ Name | Type | Description  | Notes
 
 # **getRentalCalendar**
 ```swift
-    open class func getRentalCalendar(completion: @escaping (_ data: GetRentalCalendarResponse?, _ error: Error?) -> Void)
+    open class func getRentalCalendar(from: String, to: String, platformListingId: String? = nil, completion: @escaping (_ data: GetRentalCalendarResponse?, _ error: Error?) -> Void)
 ```
 
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
@@ -3205,9 +3535,12 @@ Every rentable item’s bookings (per unit), turnaround buffers and blackouts be
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let from = "from_example" // String | 
+let to = "to_example" // String | 
+let platformListingId = "platformListingId_example" // String |  (optional)
 
 // Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
-OrdersAPI.getRentalCalendar() { (response, error) in
+OrdersAPI.getRentalCalendar(from: from, to: to, platformListingId: platformListingId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3220,11 +3553,64 @@ OrdersAPI.getRentalCalendar() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** |  | 
+ **to** | **String** |  | 
+ **platformListingId** | **String** |  | [optional] 
 
 ### Return type
 
 **GetRentalCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getRentalInventory**
+```swift
+    open class func getRentalInventory(inventoryItemId: String, completion: @escaping (_ data: GetRentalInventoryResponse?, _ error: Error?) -> Void)
+```
+
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let inventoryItemId = "inventoryItemId_example" // String | 
+
+// An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+OrdersAPI.getRentalInventory(inventoryItemId: inventoryItemId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemId** | **String** |  | 
+
+### Return type
+
+**GetRentalInventoryResponse**
 
 ### Authorization
 
@@ -3283,7 +3669,7 @@ This endpoint does not need any parameter.
 
 # **listLiveShipments**
 ```swift
-    open class func listLiveShipments(completion: @escaping (_ data: ListLiveShipmentsResponse?, _ error: Error?) -> Void)
+    open class func listLiveShipments(streamId: String? = nil, status: Status_listLiveShipments? = nil, completion: @escaping (_ data: ListLiveShipmentsResponse?, _ error: Error?) -> Void)
 ```
 
 Your show boxes: every buyer’s orders from one live show, to ship together.
@@ -3293,9 +3679,11 @@ Your show boxes: every buyer’s orders from one live show, to ship together.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let streamId = "streamId_example" // String |  (optional)
+let status = "status_example" // String |  (optional)
 
 // Your show boxes: every buyer’s orders from one live show, to ship together.
-OrdersAPI.listLiveShipments() { (response, error) in
+OrdersAPI.listLiveShipments(streamId: streamId, status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3308,7 +3696,11 @@ OrdersAPI.listLiveShipments() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **streamId** | **String** |  | [optional] 
+ **status** | **String** |  | [optional] 
 
 ### Return type
 
@@ -3557,12 +3949,12 @@ Name | Type | Description  | Notes
 
 # **listOrders**
 ```swift
-    open class func listOrders(page: Int? = nil, limit: Int? = nil, status: String? = nil, platform: String? = nil, channel: Channel_listOrders? = nil, details: Details_listOrders? = nil, unlinked: Unlinked_listOrders? = nil, updatedSince: Date? = nil, completion: @escaping (_ data: ListOrdersResponse?, _ error: Error?) -> Void)
+    open class func listOrders(page: Int? = nil, limit: Int? = nil, status: String? = nil, platform: String? = nil, channel: Channel_listOrders? = nil, details: Details_listOrders? = nil, unlinked: Unlinked_listOrders? = nil, orderNumber: String? = nil, updatedSince: Date? = nil, assignee: String? = nil, completion: @escaping (_ data: ListOrdersResponse?, _ error: Error?) -> Void)
 ```
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```swift
@@ -3576,10 +3968,12 @@ let platform = "platform_example" // String |  (optional)
 let channel = "channel_example" // String | Only orders sold through this business channel (e.g. wholesale). (optional)
 let details = "details_example" // String | pending = only orders whose sale details (price, buyer) have not loaded yet. (optional)
 let unlinked = "unlinked_example" // String | 1 or true = only orders whose sale is not linked to any listing (an orphan sale). (optional)
+let orderNumber = "orderNumber_example" // String | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
 let updatedSince = Date() // Date | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
+let assignee = "assignee_example" // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 
 // List orders, each with its sale price, fees, SKU and line items.
-OrdersAPI.listOrders(page: page, limit: limit, status: status, platform: platform, channel: channel, details: details, unlinked: unlinked, updatedSince: updatedSince) { (response, error) in
+OrdersAPI.listOrders(page: page, limit: limit, status: status, platform: platform, channel: channel, details: details, unlinked: unlinked, orderNumber: orderNumber, updatedSince: updatedSince, assignee: assignee) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3602,7 +3996,9 @@ Name | Type | Description  | Notes
  **channel** | **String** | Only orders sold through this business channel (e.g. wholesale). | [optional] 
  **details** | **String** | pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. | [optional] 
  **unlinked** | **String** | 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). | [optional] 
+ **orderNumber** | **String** | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional] 
  **updatedSince** | **Date** | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional] 
+ **assignee** | **String** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] 
 
 ### Return type
 
@@ -3621,7 +4017,7 @@ Name | Type | Description  | Notes
 
 # **listRentalHistory**
 ```swift
-    open class func listRentalHistory(completion: @escaping (_ data: ListRentalHistoryResponse?, _ error: Error?) -> Void)
+    open class func listRentalHistory(view: View_listRentalHistory? = nil, status: [String]? = nil, q: String? = nil, from: String? = nil, to: String? = nil, platformListingId: String? = nil, limit: Double? = nil, offset: Double? = nil, completion: @escaping (_ data: ListRentalHistoryResponse?, _ error: Error?) -> Void)
 ```
 
 Active rentals and history, filtered by view, status, dates, item or a search.
@@ -3631,9 +4027,17 @@ Active rentals and history, filtered by view, status, dates, item or a search.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let view = "view_example" // String |  (optional)
+let status = ["inner_example"] // [String] |  (optional)
+let q = "q_example" // String |  (optional)
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
+let platformListingId = "platformListingId_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let offset = 987 // Double |  (optional)
 
 // Active rentals and history, filtered by view, status, dates, item or a search.
-OrdersAPI.listRentalHistory() { (response, error) in
+OrdersAPI.listRentalHistory(view: view, status: status, q: q, from: from, to: to, platformListingId: platformListingId, limit: limit, offset: offset) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3646,7 +4050,17 @@ OrdersAPI.listRentalHistory() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **String** |  | [optional] 
+ **status** | [**[String]**](String.md) |  | [optional] 
+ **q** | **String** |  | [optional] 
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
+ **platformListingId** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **offset** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -3709,7 +4123,7 @@ This endpoint does not need any parameter.
 
 # **updateOrder**
 ```swift
-    open class func updateOrder(id: UUID, completion: @escaping (_ data: UpdateOrderResponse?, _ error: Error?) -> Void)
+    open class func updateOrder(id: UUID, updateOrderRequest: UpdateOrderRequest, completion: @escaping (_ data: UpdateOrderResponse?, _ error: Error?) -> Void)
 ```
 
 Update order (status, notes, tracking).
@@ -3720,9 +4134,10 @@ Update order (status, notes, tracking).
 import Crossly
 
 let id = 987 // UUID | 
+let updateOrderRequest = UpdateOrderRequest(notes: "notes_example", trackingNumber: "trackingNumber_example", carrier: "carrier_example", status: "status_example", labelCost: 123) // UpdateOrderRequest | 
 
 // Update order (status, notes, tracking).
-OrdersAPI.updateOrder(id: id) { (response, error) in
+OrdersAPI.updateOrder(id: id, updateOrderRequest: updateOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3739,10 +4154,103 @@ OrdersAPI.updateOrder(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateOrderRequest** | **UpdateOrderRequest** |  | 
 
 ### Return type
 
 **UpdateOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateOrderAssignee**
+```swift
+    open class func updateOrderAssignee(completion: @escaping (_ data: UpdateOrderAssigneeResponse?, _ error: Error?) -> Void)
+```
+
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Assign many orders to a teammate, round robin across several, or unassign them (null).
+OrdersAPI.updateOrderAssignee() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateOrderAssigneeById**
+```swift
+    open class func updateOrderAssigneeById(id: String, completion: @escaping (_ data: UpdateOrderAssigneeByIdResponse?, _ error: Error?) -> Void)
+```
+
+Assign one order to a teammate, or unassign it (null).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Assign one order to a teammate, or unassign it (null).
+OrdersAPI.updateOrderAssigneeById(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

@@ -238,7 +238,7 @@ Name | Type | Description  | Notes
 
 # **updateNetworkPool**
 ```swift
-    open class func updateNetworkPool(completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
+    open class func updateNetworkPool(updateNetworkPoolRequest: UpdateNetworkPoolRequest, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
 Update per-action toggles + platforms on pool membership.
@@ -248,9 +248,10 @@ Update per-action toggles + platforms on pool membership.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateNetworkPoolRequest = UpdateNetworkPoolRequest(shareEnabled: false, followEnabled: false, likeEnabled: false, platforms: ["platforms_example"]) // UpdateNetworkPoolRequest | 
 
 // Update per-action toggles + platforms on pool membership.
-NetworkAPI.updateNetworkPool() { (response, error) in
+NetworkAPI.updateNetworkPool(updateNetworkPoolRequest: updateNetworkPoolRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -263,7 +264,10 @@ NetworkAPI.updateNetworkPool() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateNetworkPoolRequest** | **UpdateNetworkPoolRequest** |  | 
 
 ### Return type
 
@@ -275,7 +279,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

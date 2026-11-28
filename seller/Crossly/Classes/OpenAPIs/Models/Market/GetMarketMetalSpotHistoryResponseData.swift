@@ -19,9 +19,9 @@ public struct GetMarketMetalSpotHistoryResponseData: Codable, JSONEncodable, Has
         case palladium = "palladium"
     }
     public enum ModelRange: String, Codable, CaseIterable {
-        case _1d = "1d"
         case _7d = "7d"
         case _30d = "30d"
+        case _1d = "1d"
         case _1y = "1y"
     }
     public var metal: Metal

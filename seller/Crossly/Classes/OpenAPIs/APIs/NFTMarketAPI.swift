@@ -15,12 +15,13 @@ open class NFTMarketAPI {
     /**
      Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
      
+     - parameter createNftMarketExternalResaleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createNftMarketExternalResale(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateNftMarketExternalResaleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createNftMarketExternalResaleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createNftMarketExternalResale(createNftMarketExternalResaleRequest: CreateNftMarketExternalResaleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateNftMarketExternalResaleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createNftMarketExternalResaleWithRequestBuilder(createNftMarketExternalResaleRequest: createNftMarketExternalResaleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class NFTMarketAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createNftMarketExternalResaleRequest: (body)  
      - returns: RequestBuilder<CreateNftMarketExternalResaleResponse> 
      */
-    open class func createNftMarketExternalResaleWithRequestBuilder() -> RequestBuilder<CreateNftMarketExternalResaleResponse> {
+    open class func createNftMarketExternalResaleWithRequestBuilder(createNftMarketExternalResaleRequest: CreateNftMarketExternalResaleRequest) -> RequestBuilder<CreateNftMarketExternalResaleResponse> {
         let localVariablePath = "/v1/nft-market/external-resale"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createNftMarketExternalResaleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class NFTMarketAPI {
     /**
      List an NFT you own for resale on the Crossly marketplace.
      
+     - parameter createNftMarketListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createNftMarketListing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateNftMarketListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createNftMarketListingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createNftMarketListing(createNftMarketListingRequest: CreateNftMarketListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateNftMarketListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createNftMarketListingWithRequestBuilder(createNftMarketListingRequest: createNftMarketListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class NFTMarketAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createNftMarketListingRequest: (body)  
      - returns: RequestBuilder<CreateNftMarketListingResponse> 
      */
-    open class func createNftMarketListingWithRequestBuilder() -> RequestBuilder<CreateNftMarketListingResponse> {
+    open class func createNftMarketListingWithRequestBuilder(createNftMarketListingRequest: CreateNftMarketListingRequest) -> RequestBuilder<CreateNftMarketListingResponse> {
         let localVariablePath = "/v1/nft-market/listings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createNftMarketListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -153,12 +157,13 @@ open class NFTMarketAPI {
      Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
      
      - parameter id: (path)  
+     - parameter createNftMarketListingConfirmSaleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createNftMarketListingConfirmSale(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createNftMarketListingConfirmSaleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createNftMarketListingConfirmSale(id: String, createNftMarketListingConfirmSaleRequest: CreateNftMarketListingConfirmSaleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createNftMarketListingConfirmSaleWithRequestBuilder(id: id, createNftMarketListingConfirmSaleRequest: createNftMarketListingConfirmSaleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -175,15 +180,16 @@ open class NFTMarketAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createNftMarketListingConfirmSaleRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func createNftMarketListingConfirmSaleWithRequestBuilder(id: String) -> RequestBuilder<OkResponse> {
+    open class func createNftMarketListingConfirmSaleWithRequestBuilder(id: String, createNftMarketListingConfirmSaleRequest: CreateNftMarketListingConfirmSaleRequest) -> RequestBuilder<OkResponse> {
         var localVariablePath = "/v1/nft-market/listings/{id}/confirm-sale"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createNftMarketListingConfirmSaleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

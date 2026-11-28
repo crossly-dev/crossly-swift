@@ -15,12 +15,13 @@ open class WholesaleAPI {
     /**
      Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
      
+     - parameter createWholesaleBuyerInviteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleBuyerInvite(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleBuyerInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleBuyerInviteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleBuyerInvite(createWholesaleBuyerInviteRequest: CreateWholesaleBuyerInviteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleBuyerInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleBuyerInviteWithRequestBuilder(createWholesaleBuyerInviteRequest: createWholesaleBuyerInviteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleBuyerInviteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleBuyerInviteResponse> 
      */
-    open class func createWholesaleBuyerInviteWithRequestBuilder() -> RequestBuilder<CreateWholesaleBuyerInviteResponse> {
+    open class func createWholesaleBuyerInviteWithRequestBuilder(createWholesaleBuyerInviteRequest: CreateWholesaleBuyerInviteRequest? = nil) -> RequestBuilder<CreateWholesaleBuyerInviteResponse> {
         let localVariablePath = "/v1/wholesale/buyers/invite"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleBuyerInviteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class WholesaleAPI {
     /**
      Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
      
+     - parameter createWholesaleBuyerRemoveRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleBuyerRemove(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleBuyerRemoveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleBuyerRemoveWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleBuyerRemove(createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleBuyerRemoveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleBuyerRemoveWithRequestBuilder(createWholesaleBuyerRemoveRequest: createWholesaleBuyerRemoveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleBuyerRemoveRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleBuyerRemoveResponse> 
      */
-    open class func createWholesaleBuyerRemoveWithRequestBuilder() -> RequestBuilder<CreateWholesaleBuyerRemoveResponse> {
+    open class func createWholesaleBuyerRemoveWithRequestBuilder(createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = nil) -> RequestBuilder<CreateWholesaleBuyerRemoveResponse> {
         let localVariablePath = "/v1/wholesale/buyers/remove"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleBuyerRemoveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -103,12 +107,13 @@ open class WholesaleAPI {
     /**
      Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
      
+     - parameter createWholesaleCatalogRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleCatalog(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleCatalogWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleCatalog(createWholesaleCatalogRequest: CreateWholesaleCatalogRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleCatalogWithRequestBuilder(createWholesaleCatalogRequest: createWholesaleCatalogRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -124,12 +129,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleCatalogRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleCatalogResponse> 
      */
-    open class func createWholesaleCatalogWithRequestBuilder() -> RequestBuilder<CreateWholesaleCatalogResponse> {
+    open class func createWholesaleCatalogWithRequestBuilder(createWholesaleCatalogRequest: CreateWholesaleCatalogRequest? = nil) -> RequestBuilder<CreateWholesaleCatalogResponse> {
         let localVariablePath = "/v1/wholesale/catalogs"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleCatalogRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -145,15 +151,70 @@ open class WholesaleAPI {
     }
 
     /**
-     Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+     Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
      
      - parameter id: (path)  
+     - parameter grantId: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleCatalogItem(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleCatalogItemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleCatalogAccessResend(id: String, grantId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogAccessResendResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleCatalogAccessResendWithRequestBuilder(id: id, grantId: grantId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+     - POST /v1/wholesale/catalogs/{id}/access/{grantId}/resend
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter grantId: (path)  
+     - returns: RequestBuilder<CreateWholesaleCatalogAccessResendResponse> 
+     */
+    open class func createWholesaleCatalogAccessResendWithRequestBuilder(id: String, grantId: String) -> RequestBuilder<CreateWholesaleCatalogAccessResendResponse> {
+        var localVariablePath = "/v1/wholesale/catalogs/{id}/access/{grantId}/resend"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let grantIdPreEscape = "\(APIHelper.mapValueToPathItem(grantId))"
+        let grantIdPostEscape = grantIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{grantId}", with: grantIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateWholesaleCatalogAccessResendResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+     
+     - parameter id: (path)  
+     - parameter createWholesaleCatalogItemRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createWholesaleCatalogItem(id: String, createWholesaleCatalogItemRequest: CreateWholesaleCatalogItemRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleCatalogItemWithRequestBuilder(id: id, createWholesaleCatalogItemRequest: createWholesaleCatalogItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -170,15 +231,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleCatalogItemRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleCatalogItemResponse> 
      */
-    open class func createWholesaleCatalogItemWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleCatalogItemResponse> {
+    open class func createWholesaleCatalogItemWithRequestBuilder(id: String, createWholesaleCatalogItemRequest: CreateWholesaleCatalogItemRequest? = nil) -> RequestBuilder<CreateWholesaleCatalogItemResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleCatalogItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -196,12 +258,13 @@ open class WholesaleAPI {
     /**
      Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
      
+     - parameter createWholesaleDropRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleDrop(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleDropWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleDrop(createWholesaleDropRequest: CreateWholesaleDropRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleDropWithRequestBuilder(createWholesaleDropRequest: createWholesaleDropRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -217,12 +280,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleDropRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleDropResponse> 
      */
-    open class func createWholesaleDropWithRequestBuilder() -> RequestBuilder<CreateWholesaleDropResponse> {
+    open class func createWholesaleDropWithRequestBuilder(createWholesaleDropRequest: CreateWholesaleDropRequest? = nil) -> RequestBuilder<CreateWholesaleDropResponse> {
         let localVariablePath = "/v1/wholesale/drops"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleDropRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -290,12 +354,13 @@ open class WholesaleAPI {
      Answer an open freight request with a figure in CENTS (and an optional note).
      
      - parameter id: (path)  
+     - parameter createWholesaleFreightRequestAnswerRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleFreightRequestAnswer(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleFreightRequestAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleFreightRequestAnswerWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleFreightRequestAnswer(id: String, createWholesaleFreightRequestAnswerRequest: CreateWholesaleFreightRequestAnswerRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleFreightRequestAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleFreightRequestAnswerWithRequestBuilder(id: id, createWholesaleFreightRequestAnswerRequest: createWholesaleFreightRequestAnswerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -312,15 +377,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleFreightRequestAnswerRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleFreightRequestAnswerResponse> 
      */
-    open class func createWholesaleFreightRequestAnswerWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleFreightRequestAnswerResponse> {
+    open class func createWholesaleFreightRequestAnswerWithRequestBuilder(id: String, createWholesaleFreightRequestAnswerRequest: CreateWholesaleFreightRequestAnswerRequest? = nil) -> RequestBuilder<CreateWholesaleFreightRequestAnswerResponse> {
         var localVariablePath = "/v1/wholesale/freight-requests/{id}/answer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleFreightRequestAnswerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -338,12 +404,13 @@ open class WholesaleAPI {
     /**
      Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
      
+     - parameter createWholesaleGroupRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleGroup(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleGroupWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleGroup(createWholesaleGroupRequest: CreateWholesaleGroupRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleGroupWithRequestBuilder(createWholesaleGroupRequest: createWholesaleGroupRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -359,12 +426,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleGroupRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleGroupResponse> 
      */
-    open class func createWholesaleGroupWithRequestBuilder() -> RequestBuilder<CreateWholesaleGroupResponse> {
+    open class func createWholesaleGroupWithRequestBuilder(createWholesaleGroupRequest: CreateWholesaleGroupRequest? = nil) -> RequestBuilder<CreateWholesaleGroupResponse> {
         let localVariablePath = "/v1/wholesale/groups"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleGroupRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -383,12 +451,13 @@ open class WholesaleAPI {
      Add a buyer to a group by account id or by the email of an existing Crossly account.
      
      - parameter id: (path)  
+     - parameter createWholesaleBuyerRemoveRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleGroupMember(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleGroupMemberResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleGroupMemberWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleGroupMember(id: String, createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleGroupMemberResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleGroupMemberWithRequestBuilder(id: id, createWholesaleBuyerRemoveRequest: createWholesaleBuyerRemoveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -405,15 +474,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleBuyerRemoveRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleGroupMemberResponse> 
      */
-    open class func createWholesaleGroupMemberWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleGroupMemberResponse> {
+    open class func createWholesaleGroupMemberWithRequestBuilder(id: String, createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = nil) -> RequestBuilder<CreateWholesaleGroupMemberResponse> {
         var localVariablePath = "/v1/wholesale/groups/{id}/members"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleBuyerRemoveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -432,12 +502,13 @@ open class WholesaleAPI {
      Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered <invoice>-CN<n>; settling the rest closes the invoice paid. Not a refund.
      
      - parameter id: (path)  
+     - parameter createWholesaleInvoiceCreditNoteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleInvoiceCreditNote(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleInvoiceCreditNoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleInvoiceCreditNoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleInvoiceCreditNote(id: String, createWholesaleInvoiceCreditNoteRequest: CreateWholesaleInvoiceCreditNoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleInvoiceCreditNoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleInvoiceCreditNoteWithRequestBuilder(id: id, createWholesaleInvoiceCreditNoteRequest: createWholesaleInvoiceCreditNoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -454,15 +525,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleInvoiceCreditNoteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleInvoiceCreditNoteResponse> 
      */
-    open class func createWholesaleInvoiceCreditNoteWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleInvoiceCreditNoteResponse> {
+    open class func createWholesaleInvoiceCreditNoteWithRequestBuilder(id: String, createWholesaleInvoiceCreditNoteRequest: CreateWholesaleInvoiceCreditNoteRequest? = nil) -> RequestBuilder<CreateWholesaleInvoiceCreditNoteResponse> {
         var localVariablePath = "/v1/wholesale/invoices/{id}/credit-notes"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleInvoiceCreditNoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -530,12 +602,13 @@ open class WholesaleAPI {
      Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly's fee and the tax it remits are charged to your billing card.
      
      - parameter id: (path)  
+     - parameter createWholesaleInvoiceMarkPaidRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleInvoiceMarkPaid(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleInvoiceMarkPaidWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleInvoiceMarkPaid(id: String, createWholesaleInvoiceMarkPaidRequest: CreateWholesaleInvoiceMarkPaidRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleInvoiceMarkPaidWithRequestBuilder(id: id, createWholesaleInvoiceMarkPaidRequest: createWholesaleInvoiceMarkPaidRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -552,15 +625,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleInvoiceMarkPaidRequest: (body)  (optional)
      - returns: RequestBuilder<WholesaleInvoiceResponse> 
      */
-    open class func createWholesaleInvoiceMarkPaidWithRequestBuilder(id: String) -> RequestBuilder<WholesaleInvoiceResponse> {
+    open class func createWholesaleInvoiceMarkPaidWithRequestBuilder(id: String, createWholesaleInvoiceMarkPaidRequest: CreateWholesaleInvoiceMarkPaidRequest? = nil) -> RequestBuilder<WholesaleInvoiceResponse> {
         var localVariablePath = "/v1/wholesale/invoices/{id}/mark-paid"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleInvoiceMarkPaidRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -677,12 +751,13 @@ open class WholesaleAPI {
      Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer's credit.
      
      - parameter id: (path)  
+     - parameter noteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleInvoiceWriteOff(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleInvoiceWriteOffWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleInvoiceWriteOff(id: String, noteRequest: NoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleInvoiceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleInvoiceWriteOffWithRequestBuilder(id: id, noteRequest: noteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -699,15 +774,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter noteRequest: (body)  (optional)
      - returns: RequestBuilder<WholesaleInvoiceResponse> 
      */
-    open class func createWholesaleInvoiceWriteOffWithRequestBuilder(id: String) -> RequestBuilder<WholesaleInvoiceResponse> {
+    open class func createWholesaleInvoiceWriteOffWithRequestBuilder(id: String, noteRequest: NoteRequest? = nil) -> RequestBuilder<WholesaleInvoiceResponse> {
         var localVariablePath = "/v1/wholesale/invoices/{id}/write-off"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: noteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -725,12 +801,13 @@ open class WholesaleAPI {
     /**
      Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
      
+     - parameter createWholesaleProfileShipsFromValidateRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleProfileShipsFromValidate(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleProfileShipsFromValidateResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleProfileShipsFromValidateWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleProfileShipsFromValidate(createWholesaleProfileShipsFromValidateRequest: CreateWholesaleProfileShipsFromValidateRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleProfileShipsFromValidateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleProfileShipsFromValidateWithRequestBuilder(createWholesaleProfileShipsFromValidateRequest: createWholesaleProfileShipsFromValidateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -746,12 +823,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleProfileShipsFromValidateRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleProfileShipsFromValidateResponse> 
      */
-    open class func createWholesaleProfileShipsFromValidateWithRequestBuilder() -> RequestBuilder<CreateWholesaleProfileShipsFromValidateResponse> {
+    open class func createWholesaleProfileShipsFromValidateWithRequestBuilder(createWholesaleProfileShipsFromValidateRequest: CreateWholesaleProfileShipsFromValidateRequest? = nil) -> RequestBuilder<CreateWholesaleProfileShipsFromValidateResponse> {
         let localVariablePath = "/v1/wholesale/profile/ships-from/validate"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleProfileShipsFromValidateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -770,12 +848,13 @@ open class WholesaleAPI {
      Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
      
      - parameter id: (path)  
+     - parameter createWholesaleQuoteAnswerRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleQuoteAnswer(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleQuoteAnswerWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleQuoteAnswer(id: String, createWholesaleQuoteAnswerRequest: CreateWholesaleQuoteAnswerRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleQuoteAnswerWithRequestBuilder(id: id, createWholesaleQuoteAnswerRequest: createWholesaleQuoteAnswerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -792,15 +871,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleQuoteAnswerRequest: (body)  (optional)
      - returns: RequestBuilder<WholesaleQuoteResponse> 
      */
-    open class func createWholesaleQuoteAnswerWithRequestBuilder(id: String) -> RequestBuilder<WholesaleQuoteResponse> {
+    open class func createWholesaleQuoteAnswerWithRequestBuilder(id: String, createWholesaleQuoteAnswerRequest: CreateWholesaleQuoteAnswerRequest? = nil) -> RequestBuilder<WholesaleQuoteResponse> {
         var localVariablePath = "/v1/wholesale/quotes/{id}/answer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleQuoteAnswerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -819,12 +899,13 @@ open class WholesaleAPI {
      Decline a quote request, with an optional reason the buyer sees.
      
      - parameter id: (path)  
+     - parameter reasonRequest2: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleQuoteDecline(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleQuoteDeclineWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleQuoteDecline(id: String, reasonRequest2: ReasonRequest2? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WholesaleQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleQuoteDeclineWithRequestBuilder(id: id, reasonRequest2: reasonRequest2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -841,15 +922,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter reasonRequest2: (body)  (optional)
      - returns: RequestBuilder<WholesaleQuoteResponse> 
      */
-    open class func createWholesaleQuoteDeclineWithRequestBuilder(id: String) -> RequestBuilder<WholesaleQuoteResponse> {
+    open class func createWholesaleQuoteDeclineWithRequestBuilder(id: String, reasonRequest2: ReasonRequest2? = nil) -> RequestBuilder<WholesaleQuoteResponse> {
         var localVariablePath = "/v1/wholesale/quotes/{id}/decline"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest2)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -868,12 +950,13 @@ open class WholesaleAPI {
      Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
      
      - parameter id: (path)  
+     - parameter createWholesaleRequestDecideRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleRequestDecide(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleRequestDecideResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleRequestDecideWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWholesaleRequestDecide(id: String, createWholesaleRequestDecideRequest: CreateWholesaleRequestDecideRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleRequestDecideResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleRequestDecideWithRequestBuilder(id: id, createWholesaleRequestDecideRequest: createWholesaleRequestDecideRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -890,15 +973,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWholesaleRequestDecideRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleRequestDecideResponse> 
      */
-    open class func createWholesaleRequestDecideWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleRequestDecideResponse> {
+    open class func createWholesaleRequestDecideWithRequestBuilder(id: String, createWholesaleRequestDecideRequest: CreateWholesaleRequestDecideRequest? = nil) -> RequestBuilder<CreateWholesaleRequestDecideResponse> {
         var localVariablePath = "/v1/wholesale/requests/{id}/decide"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleRequestDecideRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -916,12 +1000,13 @@ open class WholesaleAPI {
     /**
      One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
      
+     - parameter createWholesaleTierBulkRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWholesaleTierBulk(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleTierBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWholesaleTierBulkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWholesaleTierBulk(createWholesaleTierBulkRequest: CreateWholesaleTierBulkRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleTierBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWholesaleTierBulkWithRequestBuilder(createWholesaleTierBulkRequest: createWholesaleTierBulkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -937,12 +1022,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWholesaleTierBulkRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleTierBulkResponse> 
      */
-    open class func createWholesaleTierBulkWithRequestBuilder() -> RequestBuilder<CreateWholesaleTierBulkResponse> {
+    open class func createWholesaleTierBulkWithRequestBuilder(createWholesaleTierBulkRequest: CreateWholesaleTierBulkRequest? = nil) -> RequestBuilder<CreateWholesaleTierBulkResponse> {
         let localVariablePath = "/v1/wholesale/tiers/bulk"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWholesaleTierBulkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1051,6 +1137,60 @@ open class WholesaleAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     
+     - parameter id: (path)  
+     - parameter grantId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteWholesaleCatalogAccess(id: String, grantId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteWholesaleCatalogAccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteWholesaleCatalogAccessWithRequestBuilder(id: id, grantId: grantId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     - DELETE /v1/wholesale/catalogs/{id}/access/{grantId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter grantId: (path)  
+     - returns: RequestBuilder<DeleteWholesaleCatalogAccessResponse> 
+     */
+    open class func deleteWholesaleCatalogAccessWithRequestBuilder(id: String, grantId: String) -> RequestBuilder<DeleteWholesaleCatalogAccessResponse> {
+        var localVariablePath = "/v1/wholesale/catalogs/{id}/access/{grantId}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let grantIdPreEscape = "\(APIHelper.mapValueToPathItem(grantId))"
+        let grantIdPostEscape = grantIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{grantId}", with: grantIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteWholesaleCatalogAccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1641,12 +1781,15 @@ open class WholesaleAPI {
     /**
      The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
      
+     - parameter catalogId: (query)  (optional)
+     - parameter platformListingId: (query)  (optional)
+     - parameter storefrontId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWholesaleTermPreview(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWholesaleTermPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWholesaleTermPreviewWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getWholesaleTermPreview(catalogId: String? = nil, platformListingId: String? = nil, storefrontId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWholesaleTermPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWholesaleTermPreviewWithRequestBuilder(catalogId: catalogId, platformListingId: platformListingId, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1662,14 +1805,22 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter catalogId: (query)  (optional)
+     - parameter platformListingId: (query)  (optional)
+     - parameter storefrontId: (query)  (optional)
      - returns: RequestBuilder<GetWholesaleTermPreviewResponse> 
      */
-    open class func getWholesaleTermPreviewWithRequestBuilder() -> RequestBuilder<GetWholesaleTermPreviewResponse> {
+    open class func getWholesaleTermPreviewWithRequestBuilder(catalogId: String? = nil, platformListingId: String? = nil, storefrontId: String? = nil) -> RequestBuilder<GetWholesaleTermPreviewResponse> {
         let localVariablePath = "/v1/wholesale/terms/preview"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "catalogId": catalogId?.encodeToJSON(),
+            "platformListingId": platformListingId?.encodeToJSON(),
+            "storefrontId": storefrontId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1820,14 +1971,27 @@ open class WholesaleAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listWholesaleDrops: String, CaseIterable {
+        case draft = "draft"
+        case live = "live"
+        case cancelled = "cancelled"
+        case scheduled = "scheduled"
+        case ended = "ended"
+        case soldOut = "sold_out"
+    }
+
+    /**
      Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
      
+     - parameter status: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWholesaleDrops(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleDropsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWholesaleDropsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWholesaleDrops(status: Status_listWholesaleDrops? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleDropsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWholesaleDropsWithRequestBuilder(status: status).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1843,14 +2007,18 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
      - returns: RequestBuilder<ListWholesaleDropsResponse> 
      */
-    open class func listWholesaleDropsWithRequestBuilder() -> RequestBuilder<ListWholesaleDropsResponse> {
+    open class func listWholesaleDropsWithRequestBuilder(status: Status_listWholesaleDrops? = nil) -> RequestBuilder<ListWholesaleDropsResponse> {
         let localVariablePath = "/v1/wholesale/drops"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1952,14 +2120,30 @@ open class WholesaleAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listWholesaleInvoices: String, CaseIterable {
+        case partial = "partial"
+        case _open = "open"
+        case void = "void"
+        case paid = "paid"
+        case overdue = "overdue"
+        case unpaid = "unpaid"
+        case writtenOff = "written_off"
+    }
+
+    /**
      On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
      
+     - parameter status: (query)  (optional)
+     - parameter buyerUserId: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWholesaleInvoices(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleInvoicesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWholesaleInvoicesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWholesaleInvoices(status: Status_listWholesaleInvoices? = nil, buyerUserId: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleInvoicesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWholesaleInvoicesWithRequestBuilder(status: status, buyerUserId: buyerUserId, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1975,14 +2159,22 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter buyerUserId: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWholesaleInvoicesResponse> 
      */
-    open class func listWholesaleInvoicesWithRequestBuilder() -> RequestBuilder<ListWholesaleInvoicesResponse> {
+    open class func listWholesaleInvoicesWithRequestBuilder(status: Status_listWholesaleInvoices? = nil, buyerUserId: String? = nil, limit: Double? = nil) -> RequestBuilder<ListWholesaleInvoicesResponse> {
         let localVariablePath = "/v1/wholesale/invoices"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "buyerUserId": buyerUserId?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -2040,14 +2232,29 @@ open class WholesaleAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listWholesaleQuotes: String, CaseIterable {
+        case all = "all"
+        case expired = "expired"
+        case _open = "open"
+        case accepted = "accepted"
+        case declined = "declined"
+        case requested = "requested"
+        case withdrawn = "withdrawn"
+        case answered = "answered"
+    }
+
+    /**
      Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
      
+     - parameter status: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWholesaleQuotes(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleQuotesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWholesaleQuotesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWholesaleQuotes(status: Status_listWholesaleQuotes? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleQuotesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWholesaleQuotesWithRequestBuilder(status: status).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2063,14 +2270,18 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
      - returns: RequestBuilder<ListWholesaleQuotesResponse> 
      */
-    open class func listWholesaleQuotesWithRequestBuilder() -> RequestBuilder<ListWholesaleQuotesResponse> {
+    open class func listWholesaleQuotesWithRequestBuilder(status: Status_listWholesaleQuotes? = nil) -> RequestBuilder<ListWholesaleQuotesResponse> {
         let localVariablePath = "/v1/wholesale/quotes"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -2175,12 +2386,13 @@ open class WholesaleAPI {
      Set a buyer's account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null = no limit) and discountPercentBps (their negotiated rate).
      
      - parameter buyerUserId: (path)  
+     - parameter updateWholesaleBuyerTermRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleBuyerTerm(buyerUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleBuyerTermResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleBuyerTermWithRequestBuilder(buyerUserId: buyerUserId).execute(apiResponseQueue) { result in
+    open class func updateWholesaleBuyerTerm(buyerUserId: String, updateWholesaleBuyerTermRequest: UpdateWholesaleBuyerTermRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleBuyerTermResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleBuyerTermWithRequestBuilder(buyerUserId: buyerUserId, updateWholesaleBuyerTermRequest: updateWholesaleBuyerTermRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2197,15 +2409,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter buyerUserId: (path)  
+     - parameter updateWholesaleBuyerTermRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWholesaleBuyerTermResponse> 
      */
-    open class func updateWholesaleBuyerTermWithRequestBuilder(buyerUserId: String) -> RequestBuilder<UpdateWholesaleBuyerTermResponse> {
+    open class func updateWholesaleBuyerTermWithRequestBuilder(buyerUserId: String, updateWholesaleBuyerTermRequest: UpdateWholesaleBuyerTermRequest? = nil) -> RequestBuilder<UpdateWholesaleBuyerTermResponse> {
         var localVariablePath = "/v1/wholesale/buyers/{buyerUserId}/terms"
         let buyerUserIdPreEscape = "\(APIHelper.mapValueToPathItem(buyerUserId))"
         let buyerUserIdPostEscape = buyerUserIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{buyerUserId}", with: buyerUserIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleBuyerTermRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2224,12 +2437,13 @@ open class WholesaleAPI {
      Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
      
      - parameter id: (path)  
+     - parameter updateWholesaleCatalogRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleCatalog(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleCatalogWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWholesaleCatalog(id: String, updateWholesaleCatalogRequest: UpdateWholesaleCatalogRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleCatalogResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleCatalogWithRequestBuilder(id: id, updateWholesaleCatalogRequest: updateWholesaleCatalogRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2246,15 +2460,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWholesaleCatalogRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleCatalogResponse> 
      */
-    open class func updateWholesaleCatalogWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleCatalogResponse> {
+    open class func updateWholesaleCatalogWithRequestBuilder(id: String, updateWholesaleCatalogRequest: UpdateWholesaleCatalogRequest? = nil) -> RequestBuilder<CreateWholesaleCatalogResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleCatalogRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2273,12 +2488,13 @@ open class WholesaleAPI {
      Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
      
      - parameter id: (path)  
+     - parameter updateWholesaleCatalogItemRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleCatalogItem(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleCatalogItemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWholesaleCatalogItem(id: String, updateWholesaleCatalogItemRequest: UpdateWholesaleCatalogItemRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleCatalogItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleCatalogItemWithRequestBuilder(id: id, updateWholesaleCatalogItemRequest: updateWholesaleCatalogItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2295,15 +2511,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWholesaleCatalogItemRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWholesaleCatalogItemResponse> 
      */
-    open class func updateWholesaleCatalogItemWithRequestBuilder(id: String) -> RequestBuilder<UpdateWholesaleCatalogItemResponse> {
+    open class func updateWholesaleCatalogItemWithRequestBuilder(id: String, updateWholesaleCatalogItemRequest: UpdateWholesaleCatalogItemRequest? = nil) -> RequestBuilder<UpdateWholesaleCatalogItemResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleCatalogItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2323,12 +2540,13 @@ open class WholesaleAPI {
      
      - parameter id: (path)  
      - parameter platformListingId: (path)  
+     - parameter updateWholesaleCatalogItemByPlatformListingIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: id, platformListingId: platformListingId).execute(apiResponseQueue) { result in
+    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: id, platformListingId: platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest: updateWholesaleCatalogItemByPlatformListingIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2346,9 +2564,10 @@ open class WholesaleAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter platformListingId: (path)  
+     - parameter updateWholesaleCatalogItemByPlatformListingIdRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateGroupBuyResponse> 
      */
-    open class func updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: String, platformListingId: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items/{platformListingId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2357,7 +2576,7 @@ open class WholesaleAPI {
         let platformListingIdPostEscape = platformListingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platformListingId}", with: platformListingIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleCatalogItemByPlatformListingIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2376,12 +2595,13 @@ open class WholesaleAPI {
      Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
      
      - parameter id: (path)  
+     - parameter updateLiveStreamLineupRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleCatalogItemOrder(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleCatalogItemOrderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWholesaleCatalogItemOrder(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleCatalogItemOrderWithRequestBuilder(id: id, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2398,15 +2618,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateLiveStreamLineupRequest: (body)  (optional)
      - returns: RequestBuilder<ListWholesaleCatalogItemsResponse> 
      */
-    open class func updateWholesaleCatalogItemOrderWithRequestBuilder(id: String) -> RequestBuilder<ListWholesaleCatalogItemsResponse> {
+    open class func updateWholesaleCatalogItemOrderWithRequestBuilder(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest? = nil) -> RequestBuilder<ListWholesaleCatalogItemsResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items/order"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamLineupRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2425,12 +2646,13 @@ open class WholesaleAPI {
      Edit a trade drop (any create field but kind), schedule it (status \"scheduled\", with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
      
      - parameter id: (path)  
+     - parameter updateWholesaleDropRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleDrop(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleDropWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWholesaleDrop(id: String, updateWholesaleDropRequest: UpdateWholesaleDropRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleDropResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleDropWithRequestBuilder(id: id, updateWholesaleDropRequest: updateWholesaleDropRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2447,15 +2669,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWholesaleDropRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleDropResponse> 
      */
-    open class func updateWholesaleDropWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleDropResponse> {
+    open class func updateWholesaleDropWithRequestBuilder(id: String, updateWholesaleDropRequest: UpdateWholesaleDropRequest? = nil) -> RequestBuilder<CreateWholesaleDropResponse> {
         var localVariablePath = "/v1/wholesale/drops/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleDropRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2474,12 +2697,13 @@ open class WholesaleAPI {
      Rename a group, change its discount, or pause it (active=false).
      
      - parameter id: (path)  
+     - parameter updateWholesaleGroupRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleGroup(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleGroupWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWholesaleGroup(id: String, updateWholesaleGroupRequest: UpdateWholesaleGroupRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWholesaleGroupResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleGroupWithRequestBuilder(id: id, updateWholesaleGroupRequest: updateWholesaleGroupRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2496,15 +2720,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWholesaleGroupRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWholesaleGroupResponse> 
      */
-    open class func updateWholesaleGroupWithRequestBuilder(id: String) -> RequestBuilder<CreateWholesaleGroupResponse> {
+    open class func updateWholesaleGroupWithRequestBuilder(id: String, updateWholesaleGroupRequest: UpdateWholesaleGroupRequest? = nil) -> RequestBuilder<CreateWholesaleGroupResponse> {
         var localVariablePath = "/v1/wholesale/groups/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleGroupRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2523,12 +2748,13 @@ open class WholesaleAPI {
      Replace one listing's quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
      
      - parameter platformListingId: (path)  
+     - parameter updateWholesaleListingTierRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleListingTier(platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleListingTierResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleListingTierWithRequestBuilder(platformListingId: platformListingId).execute(apiResponseQueue) { result in
+    open class func updateWholesaleListingTier(platformListingId: String, updateWholesaleListingTierRequest: UpdateWholesaleListingTierRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleListingTierResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleListingTierWithRequestBuilder(platformListingId: platformListingId, updateWholesaleListingTierRequest: updateWholesaleListingTierRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2545,15 +2771,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter platformListingId: (path)  
+     - parameter updateWholesaleListingTierRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWholesaleListingTierResponse> 
      */
-    open class func updateWholesaleListingTierWithRequestBuilder(platformListingId: String) -> RequestBuilder<UpdateWholesaleListingTierResponse> {
+    open class func updateWholesaleListingTierWithRequestBuilder(platformListingId: String, updateWholesaleListingTierRequest: UpdateWholesaleListingTierRequest? = nil) -> RequestBuilder<UpdateWholesaleListingTierResponse> {
         var localVariablePath = "/v1/wholesale/listings/{platformListingId}/tiers"
         let platformListingIdPreEscape = "\(APIHelper.mapValueToPathItem(platformListingId))"
         let platformListingIdPostEscape = platformListingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platformListingId}", with: platformListingIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleListingTierRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2571,12 +2798,13 @@ open class WholesaleAPI {
     /**
      Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
      
+     - parameter updateWholesaleProfileRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleProfile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleProfileWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWholesaleProfile(updateWholesaleProfileRequest: UpdateWholesaleProfileRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWholesaleProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleProfileWithRequestBuilder(updateWholesaleProfileRequest: updateWholesaleProfileRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2592,12 +2820,13 @@ open class WholesaleAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWholesaleProfileRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWholesaleProfileResponse> 
      */
-    open class func updateWholesaleProfileWithRequestBuilder() -> RequestBuilder<UpdateWholesaleProfileResponse> {
+    open class func updateWholesaleProfileWithRequestBuilder(updateWholesaleProfileRequest: UpdateWholesaleProfileRequest? = nil) -> RequestBuilder<UpdateWholesaleProfileResponse> {
         let localVariablePath = "/v1/wholesale/profile"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleProfileRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2616,12 +2845,13 @@ open class WholesaleAPI {
      Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
      
      - parameter inventoryItemId: (path)  
+     - parameter updateWholesaleReserveRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleReserve(inventoryItemId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWholesaleReserveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleReserveWithRequestBuilder(inventoryItemId: inventoryItemId).execute(apiResponseQueue) { result in
+    open class func updateWholesaleReserve(inventoryItemId: String, updateWholesaleReserveRequest: UpdateWholesaleReserveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWholesaleReserveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleReserveWithRequestBuilder(inventoryItemId: inventoryItemId, updateWholesaleReserveRequest: updateWholesaleReserveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2638,15 +2868,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter inventoryItemId: (path)  
+     - parameter updateWholesaleReserveRequest: (body)  (optional)
      - returns: RequestBuilder<GetWholesaleReserveResponse> 
      */
-    open class func updateWholesaleReserveWithRequestBuilder(inventoryItemId: String) -> RequestBuilder<GetWholesaleReserveResponse> {
+    open class func updateWholesaleReserveWithRequestBuilder(inventoryItemId: String, updateWholesaleReserveRequest: UpdateWholesaleReserveRequest? = nil) -> RequestBuilder<GetWholesaleReserveResponse> {
         var localVariablePath = "/v1/wholesale/reserve/{inventoryItemId}"
         let inventoryItemIdPreEscape = "\(APIHelper.mapValueToPathItem(inventoryItemId))"
         let inventoryItemIdPostEscape = inventoryItemIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{inventoryItemId}", with: inventoryItemIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWholesaleReserveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

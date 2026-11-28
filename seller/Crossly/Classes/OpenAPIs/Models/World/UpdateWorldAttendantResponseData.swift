@@ -26,14 +26,14 @@ public struct UpdateWorldAttendantResponseData: Codable, JSONEncodable, Hashable
     public var enabled: Bool
     public var appearance: GetWorldAttendantResponseDataAttendantAppearance
     public var personality: GetWorldAttendantResponseDataAttendantPersonality
-    public var knowledge: UpdateWorldAttendantResponseDataKnowledge
+    public var knowledge: UpdateWorldAttendantRequestKnowledge
     public var languages: [UpdateWorldAttendantResponseDataLanguagesItem]
     public var hours: UpdateWorldAttendantResponseDataHours?
     public var allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions
     /** The showrooms (spatial_scenes ids) it stands in. */
     public var showroomIds: [String]
 
-    public init(id: String, storefrontId: String? = nil, createdAt: String, updatedAt: String, name: String, brain: Brain, enabled: Bool, appearance: GetWorldAttendantResponseDataAttendantAppearance, personality: GetWorldAttendantResponseDataAttendantPersonality, knowledge: UpdateWorldAttendantResponseDataKnowledge, languages: [UpdateWorldAttendantResponseDataLanguagesItem], hours: UpdateWorldAttendantResponseDataHours? = nil, allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions, showroomIds: [String]) {
+    public init(id: String, storefrontId: String? = nil, createdAt: String, updatedAt: String, name: String, brain: Brain, enabled: Bool, appearance: GetWorldAttendantResponseDataAttendantAppearance, personality: GetWorldAttendantResponseDataAttendantPersonality, knowledge: UpdateWorldAttendantRequestKnowledge, languages: [UpdateWorldAttendantResponseDataLanguagesItem], hours: UpdateWorldAttendantResponseDataHours? = nil, allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions, showroomIds: [String]) {
         self.id = id
         self.storefrontId = storefrontId
         self.createdAt = createdAt

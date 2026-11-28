@@ -60,12 +60,13 @@ open class BulkBatchesAPI {
      Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
      
      - parameter id: (path)  
+     - parameter createBulkBatchIdentifyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBulkBatchIdentify(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchIdentifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBulkBatchIdentifyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBulkBatchIdentify(id: UUID, createBulkBatchIdentifyRequest: CreateBulkBatchIdentifyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchIdentifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBulkBatchIdentifyWithRequestBuilder(id: id, createBulkBatchIdentifyRequest: createBulkBatchIdentifyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,15 +83,16 @@ open class BulkBatchesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createBulkBatchIdentifyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBulkBatchIdentifyResponse> 
      */
-    open class func createBulkBatchIdentifyWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBulkBatchIdentifyResponse> {
+    open class func createBulkBatchIdentifyWithRequestBuilder(id: UUID, createBulkBatchIdentifyRequest: CreateBulkBatchIdentifyRequest? = nil) -> RequestBuilder<CreateBulkBatchIdentifyResponse> {
         var localVariablePath = "/v1/bulk-batches/{id}/identify"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBulkBatchIdentifyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -109,12 +111,13 @@ open class BulkBatchesAPI {
      Append one item (every photo of it, primary first).
      
      - parameter id: (path)  
+     - parameter createBulkBatchItemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBulkBatchItem(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBulkBatchItemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBulkBatchItem(id: UUID, createBulkBatchItemRequest: CreateBulkBatchItemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBulkBatchItemWithRequestBuilder(id: id, createBulkBatchItemRequest: createBulkBatchItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -131,15 +134,16 @@ open class BulkBatchesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createBulkBatchItemRequest: (body)  
      - returns: RequestBuilder<CreateBulkBatchItemResponse> 
      */
-    open class func createBulkBatchItemWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBulkBatchItemResponse> {
+    open class func createBulkBatchItemWithRequestBuilder(id: UUID, createBulkBatchItemRequest: CreateBulkBatchItemRequest) -> RequestBuilder<CreateBulkBatchItemResponse> {
         var localVariablePath = "/v1/bulk-batches/{id}/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBulkBatchItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +162,13 @@ open class BulkBatchesAPI {
      Set price/quantity/condition/status on many items.
      
      - parameter id: (path)  
+     - parameter createBulkBatchItemBulkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBulkBatchItemBulk(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdatedResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBulkBatchItemBulkWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBulkBatchItemBulk(id: UUID, createBulkBatchItemBulkRequest: CreateBulkBatchItemBulkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdatedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBulkBatchItemBulkWithRequestBuilder(id: id, createBulkBatchItemBulkRequest: createBulkBatchItemBulkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +185,16 @@ open class BulkBatchesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createBulkBatchItemBulkRequest: (body)  
      - returns: RequestBuilder<UpdatedResponse> 
      */
-    open class func createBulkBatchItemBulkWithRequestBuilder(id: UUID) -> RequestBuilder<UpdatedResponse> {
+    open class func createBulkBatchItemBulkWithRequestBuilder(id: UUID, createBulkBatchItemBulkRequest: CreateBulkBatchItemBulkRequest) -> RequestBuilder<UpdatedResponse> {
         var localVariablePath = "/v1/bulk-batches/{id}/items/bulk"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBulkBatchItemBulkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -207,12 +213,13 @@ open class BulkBatchesAPI {
      Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
      
      - parameter id: (path)  
+     - parameter createBulkBatchPublishRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBulkBatchPublish(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchPublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBulkBatchPublishWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createBulkBatchPublish(id: UUID, createBulkBatchPublishRequest: CreateBulkBatchPublishRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchPublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBulkBatchPublishWithRequestBuilder(id: id, createBulkBatchPublishRequest: createBulkBatchPublishRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -229,15 +236,16 @@ open class BulkBatchesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createBulkBatchPublishRequest: (body)  (optional)
      - returns: RequestBuilder<CreateBulkBatchPublishResponse> 
      */
-    open class func createBulkBatchPublishWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBulkBatchPublishResponse> {
+    open class func createBulkBatchPublishWithRequestBuilder(id: UUID, createBulkBatchPublishRequest: CreateBulkBatchPublishRequest? = nil) -> RequestBuilder<CreateBulkBatchPublishResponse> {
         var localVariablePath = "/v1/bulk-batches/{id}/publish"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBulkBatchPublishRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -452,12 +460,13 @@ open class BulkBatchesAPI {
      Change batch settings, or set stage \"identify\" when capture is done.
      
      - parameter id: (path)  
+     - parameter updateBulkBatchRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBulkBatch(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBulkBatchesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBulkBatchWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBulkBatch(id: UUID, updateBulkBatchRequest: UpdateBulkBatchRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBulkBatchesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBulkBatchWithRequestBuilder(id: id, updateBulkBatchRequest: updateBulkBatchRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -474,15 +483,16 @@ open class BulkBatchesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateBulkBatchRequest: (body)  
      - returns: RequestBuilder<ListBulkBatchesItem> 
      */
-    open class func updateBulkBatchWithRequestBuilder(id: UUID) -> RequestBuilder<ListBulkBatchesItem> {
+    open class func updateBulkBatchWithRequestBuilder(id: UUID, updateBulkBatchRequest: UpdateBulkBatchRequest) -> RequestBuilder<ListBulkBatchesItem> {
         var localVariablePath = "/v1/bulk-batches/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBulkBatchRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -501,12 +511,13 @@ open class BulkBatchesAPI {
      Correct one item (match, title, price, photos…).
      
      - parameter id: (path)  
+     - parameter updateBulkBatchItemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBulkBatchItem(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBulkBatchItemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBulkBatchItem(id: UUID, updateBulkBatchItemRequest: UpdateBulkBatchItemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBulkBatchItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBulkBatchItemWithRequestBuilder(id: id, updateBulkBatchItemRequest: updateBulkBatchItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -523,15 +534,16 @@ open class BulkBatchesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateBulkBatchItemRequest: (body)  
      - returns: RequestBuilder<CreateBulkBatchItemResponse> 
      */
-    open class func updateBulkBatchItemWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBulkBatchItemResponse> {
+    open class func updateBulkBatchItemWithRequestBuilder(id: UUID, updateBulkBatchItemRequest: UpdateBulkBatchItemRequest) -> RequestBuilder<CreateBulkBatchItemResponse> {
         var localVariablePath = "/v1/bulk-batches/items/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBulkBatchItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct UpdateWorldPropertyRentingResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: UpdateWorldPropertyRentingResponseData
+    public var data: UpdateWorldPropertyRentingRequest
 
-    public init(data: UpdateWorldPropertyRentingResponseData) {
+    public init(data: UpdateWorldPropertyRentingRequest) {
         self.data = data
     }
 

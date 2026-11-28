@@ -15,12 +15,13 @@ open class InboxAPI {
     /**
      AI reply suggestion for a conversation.
      
+     - parameter createInboxAiSuggestRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxAiSuggest(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxAiSuggestResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxAiSuggestWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createInboxAiSuggest(createInboxAiSuggestRequest: CreateInboxAiSuggestRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxAiSuggestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxAiSuggestWithRequestBuilder(createInboxAiSuggestRequest: createInboxAiSuggestRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class InboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createInboxAiSuggestRequest: (body)  
      - returns: RequestBuilder<CreateInboxAiSuggestResponse> 
      */
-    open class func createInboxAiSuggestWithRequestBuilder() -> RequestBuilder<CreateInboxAiSuggestResponse> {
+    open class func createInboxAiSuggestWithRequestBuilder(createInboxAiSuggestRequest: CreateInboxAiSuggestRequest) -> RequestBuilder<CreateInboxAiSuggestResponse> {
         let localVariablePath = "/v1/inbox/ai-suggest"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInboxAiSuggestRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class InboxAPI {
     /**
      Create a canned response (added to the end of the list).
      
+     - parameter createInboxCannedResponseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxCannedResponse(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxCannedResponseWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createInboxCannedResponse(createInboxCannedResponseRequest: CreateInboxCannedResponseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxCannedResponseWithRequestBuilder(createInboxCannedResponseRequest: createInboxCannedResponseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class InboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createInboxCannedResponseRequest: (body)  
      - returns: RequestBuilder<CreateInboxCannedResponseResponse> 
      */
-    open class func createInboxCannedResponseWithRequestBuilder() -> RequestBuilder<CreateInboxCannedResponseResponse> {
+    open class func createInboxCannedResponseWithRequestBuilder(createInboxCannedResponseRequest: CreateInboxCannedResponseRequest) -> RequestBuilder<CreateInboxCannedResponseResponse> {
         let localVariablePath = "/v1/inbox/canned-responses"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInboxCannedResponseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -103,12 +107,13 @@ open class InboxAPI {
     /**
      Bulk mark read / mark unread / soft-delete conversations.
      
+     - parameter createInboxConversationBulkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxConversationBulk(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxConversationBulkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createInboxConversationBulk(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxConversationBulkWithRequestBuilder(createInboxConversationBulkRequest: createInboxConversationBulkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -124,12 +129,13 @@ open class InboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createInboxConversationBulkRequest: (body)  
      - returns: RequestBuilder<CreateInboxConversationBulkResponse> 
      */
-    open class func createInboxConversationBulkWithRequestBuilder() -> RequestBuilder<CreateInboxConversationBulkResponse> {
+    open class func createInboxConversationBulkWithRequestBuilder(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest) -> RequestBuilder<CreateInboxConversationBulkResponse> {
         let localVariablePath = "/v1/inbox/conversations/bulk"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInboxConversationBulkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -147,12 +153,13 @@ open class InboxAPI {
     /**
      AI reply suggestion for multiple conversations — draft or send.
      
+     - parameter createInboxConversationBulkAiRespondRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxConversationBulkAiRespond(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxConversationBulkAiRespondResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxConversationBulkAiRespondWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createInboxConversationBulkAiRespond(createInboxConversationBulkAiRespondRequest: CreateInboxConversationBulkAiRespondRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxConversationBulkAiRespondResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxConversationBulkAiRespondWithRequestBuilder(createInboxConversationBulkAiRespondRequest: createInboxConversationBulkAiRespondRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -168,12 +175,13 @@ open class InboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createInboxConversationBulkAiRespondRequest: (body)  
      - returns: RequestBuilder<CreateInboxConversationBulkAiRespondResponse> 
      */
-    open class func createInboxConversationBulkAiRespondWithRequestBuilder() -> RequestBuilder<CreateInboxConversationBulkAiRespondResponse> {
+    open class func createInboxConversationBulkAiRespondWithRequestBuilder(createInboxConversationBulkAiRespondRequest: CreateInboxConversationBulkAiRespondRequest) -> RequestBuilder<CreateInboxConversationBulkAiRespondResponse> {
         let localVariablePath = "/v1/inbox/conversations/bulk-ai-respond"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInboxConversationBulkAiRespondRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -192,12 +200,13 @@ open class InboxAPI {
      Accept / counter / decline an active offer on a conversation.
      
      - parameter id: (path)  
+     - parameter createInboxConversationOfferActionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxConversationOfferAction(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxConversationOfferActionWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createInboxConversationOfferAction(id: UUID, createInboxConversationOfferActionRequest: CreateInboxConversationOfferActionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxConversationOfferActionWithRequestBuilder(id: id, createInboxConversationOfferActionRequest: createInboxConversationOfferActionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -214,15 +223,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createInboxConversationOfferActionRequest: (body)  
      - returns: RequestBuilder<UpdateInboxConversationResponse> 
      */
-    open class func createInboxConversationOfferActionWithRequestBuilder(id: UUID) -> RequestBuilder<UpdateInboxConversationResponse> {
+    open class func createInboxConversationOfferActionWithRequestBuilder(id: UUID, createInboxConversationOfferActionRequest: CreateInboxConversationOfferActionRequest) -> RequestBuilder<UpdateInboxConversationResponse> {
         var localVariablePath = "/v1/inbox/conversations/{id}/offer-action"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInboxConversationOfferActionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -290,12 +300,13 @@ open class InboxAPI {
      Accept, counter, or decline an offer on a conversation.
      
      - parameter id: (path)  
+     - parameter createInboxOfferRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxOffer(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxOfferResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxOfferWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createInboxOffer(id: UUID, createInboxOfferRequest: CreateInboxOfferRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxOfferResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxOfferWithRequestBuilder(id: id, createInboxOfferRequest: createInboxOfferRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -312,15 +323,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createInboxOfferRequest: (body)  
      - returns: RequestBuilder<CreateInboxOfferResponse> 
      */
-    open class func createInboxOfferWithRequestBuilder(id: UUID) -> RequestBuilder<CreateInboxOfferResponse> {
+    open class func createInboxOfferWithRequestBuilder(id: UUID, createInboxOfferRequest: CreateInboxOfferRequest) -> RequestBuilder<CreateInboxOfferResponse> {
         var localVariablePath = "/v1/inbox/{id}/offer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInboxOfferRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -339,12 +351,13 @@ open class InboxAPI {
      Send a reply to a conversation thread.
      
      - parameter id: (path)  
+     - parameter bodyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInboxReply(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxReplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInboxReplyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createInboxReply(id: UUID, bodyRequest: BodyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxReplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInboxReplyWithRequestBuilder(id: id, bodyRequest: bodyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -361,15 +374,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter bodyRequest: (body)  
      - returns: RequestBuilder<CreateInboxReplyResponse> 
      */
-    open class func createInboxReplyWithRequestBuilder(id: UUID) -> RequestBuilder<CreateInboxReplyResponse> {
+    open class func createInboxReplyWithRequestBuilder(id: UUID, bodyRequest: BodyRequest) -> RequestBuilder<CreateInboxReplyResponse> {
         var localVariablePath = "/v1/inbox/{id}/reply"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bodyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -439,12 +453,13 @@ open class InboxAPI {
      Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
      
      - parameter id: (path)  
+     - parameter createVideoRequestAnswerRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVideoRequestAnswer(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVideoRequestAnswerWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVideoRequestAnswer(id: String, createVideoRequestAnswerRequest: CreateVideoRequestAnswerRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVideoRequestAnswerWithRequestBuilder(id: id, createVideoRequestAnswerRequest: createVideoRequestAnswerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -461,15 +476,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVideoRequestAnswerRequest: (body)  
      - returns: RequestBuilder<CreateVideoRequestAnswerResponse> 
      */
-    open class func createVideoRequestAnswerWithRequestBuilder(id: String) -> RequestBuilder<CreateVideoRequestAnswerResponse> {
+    open class func createVideoRequestAnswerWithRequestBuilder(id: String, createVideoRequestAnswerRequest: CreateVideoRequestAnswerRequest) -> RequestBuilder<CreateVideoRequestAnswerResponse> {
         var localVariablePath = "/v1/video-requests/{id}/answer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVideoRequestAnswerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -488,12 +504,13 @@ open class InboxAPI {
      Decline a video request, with an optional note to the buyer.
      
      - parameter id: (path)  
+     - parameter createVideoRequestDeclineRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVideoRequestDecline(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVideoRequestDeclineWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createVideoRequestDecline(id: String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVideoRequestAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVideoRequestDeclineWithRequestBuilder(id: id, createVideoRequestDeclineRequest: createVideoRequestDeclineRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -510,15 +527,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVideoRequestDeclineRequest: (body)  (optional)
      - returns: RequestBuilder<CreateVideoRequestAnswerResponse> 
      */
-    open class func createVideoRequestDeclineWithRequestBuilder(id: String) -> RequestBuilder<CreateVideoRequestAnswerResponse> {
+    open class func createVideoRequestDeclineWithRequestBuilder(id: String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = nil) -> RequestBuilder<CreateVideoRequestAnswerResponse> {
         var localVariablePath = "/v1/video-requests/{id}/decline"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVideoRequestDeclineRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -536,12 +554,13 @@ open class InboxAPI {
     /**
      A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
      
+     - parameter createFundingInvoiceFileRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createVideoRequestUploadUrl(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVideoRequestUploadUrlResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createVideoRequestUploadUrlWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createVideoRequestUploadUrl(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateVideoRequestUploadUrlResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createVideoRequestUploadUrlWithRequestBuilder(createFundingInvoiceFileRequest: createFundingInvoiceFileRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -557,12 +576,13 @@ open class InboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFundingInvoiceFileRequest: (body)  
      - returns: RequestBuilder<CreateVideoRequestUploadUrlResponse> 
      */
-    open class func createVideoRequestUploadUrlWithRequestBuilder() -> RequestBuilder<CreateVideoRequestUploadUrlResponse> {
+    open class func createVideoRequestUploadUrlWithRequestBuilder(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) -> RequestBuilder<CreateVideoRequestUploadUrlResponse> {
         let localVariablePath = "/v1/video-requests/upload-url"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingInvoiceFileRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -920,14 +940,25 @@ open class InboxAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listVideoRequests: String, CaseIterable {
+        case all = "all"
+        case _open = "open"
+        case declined = "declined"
+        case answered = "answered"
+    }
+
+    /**
      Buyers asking for a video of your items. status: open (default), answered, declined or all.
      
+     - parameter status: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listVideoRequests(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVideoRequestsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listVideoRequestsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listVideoRequests(status: Status_listVideoRequests? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVideoRequestsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVideoRequestsWithRequestBuilder(status: status).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -943,14 +974,18 @@ open class InboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
      - returns: RequestBuilder<ListVideoRequestsResponse> 
      */
-    open class func listVideoRequestsWithRequestBuilder() -> RequestBuilder<ListVideoRequestsResponse> {
+    open class func listVideoRequestsWithRequestBuilder(status: Status_listVideoRequests? = nil) -> RequestBuilder<ListVideoRequestsResponse> {
         let localVariablePath = "/v1/video-requests"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -967,12 +1002,13 @@ open class InboxAPI {
      Update a canned response.
      
      - parameter id: (path)  
+     - parameter updateInboxCannedResponseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateInboxCannedResponse(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateInboxCannedResponseWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateInboxCannedResponse(id: UUID, updateInboxCannedResponseRequest: UpdateInboxCannedResponseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxCannedResponseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateInboxCannedResponseWithRequestBuilder(id: id, updateInboxCannedResponseRequest: updateInboxCannedResponseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -989,15 +1025,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateInboxCannedResponseRequest: (body)  
      - returns: RequestBuilder<CreateInboxCannedResponseResponse> 
      */
-    open class func updateInboxCannedResponseWithRequestBuilder(id: UUID) -> RequestBuilder<CreateInboxCannedResponseResponse> {
+    open class func updateInboxCannedResponseWithRequestBuilder(id: UUID, updateInboxCannedResponseRequest: UpdateInboxCannedResponseRequest) -> RequestBuilder<CreateInboxCannedResponseResponse> {
         var localVariablePath = "/v1/inbox/canned-responses/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateInboxCannedResponseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1063,12 +1100,13 @@ open class InboxAPI {
      Mark read / change status / close conversation.
      
      - parameter id: (path)  
+     - parameter updateInboxConversationRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateInboxConversation(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateInboxConversationWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateInboxConversation(id: UUID, updateInboxConversationRequest: UpdateInboxConversationRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateInboxConversationWithRequestBuilder(id: id, updateInboxConversationRequest: updateInboxConversationRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1085,15 +1123,16 @@ open class InboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateInboxConversationRequest: (body)  
      - returns: RequestBuilder<UpdateInboxConversationResponse> 
      */
-    open class func updateInboxConversationWithRequestBuilder(id: UUID) -> RequestBuilder<UpdateInboxConversationResponse> {
+    open class func updateInboxConversationWithRequestBuilder(id: UUID, updateInboxConversationRequest: UpdateInboxConversationRequest) -> RequestBuilder<UpdateInboxConversationResponse> {
         var localVariablePath = "/v1/inbox/conversations/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateInboxConversationRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

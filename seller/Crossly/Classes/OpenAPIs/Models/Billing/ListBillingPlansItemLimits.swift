@@ -20,8 +20,12 @@ public struct ListBillingPlansItemLimits: Codable, JSONEncodable, Hashable {
     public var aiEnhancements: Double?
     public var bulkActions: Bool
     public var teamMode: Bool
+    /** Magic List photo identifications a month. */
+    public var visionCallsPerMonth: Double?
+    /** Connection addresses (region slots) included before the extra-account add-on. */
+    public var includedAccounts: Double
 
-    public init(itemsPerMonth: Double? = nil, crosspostsPerMonth: Double? = nil, automationRules: Double? = nil, emailSaleDetection: Bool, aiEnhancements: Double? = nil, bulkActions: Bool, teamMode: Bool) {
+    public init(itemsPerMonth: Double? = nil, crosspostsPerMonth: Double? = nil, automationRules: Double? = nil, emailSaleDetection: Bool, aiEnhancements: Double? = nil, bulkActions: Bool, teamMode: Bool, visionCallsPerMonth: Double? = nil, includedAccounts: Double) {
         self.itemsPerMonth = itemsPerMonth
         self.crosspostsPerMonth = crosspostsPerMonth
         self.automationRules = automationRules
@@ -29,6 +33,8 @@ public struct ListBillingPlansItemLimits: Codable, JSONEncodable, Hashable {
         self.aiEnhancements = aiEnhancements
         self.bulkActions = bulkActions
         self.teamMode = teamMode
+        self.visionCallsPerMonth = visionCallsPerMonth
+        self.includedAccounts = includedAccounts
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -39,6 +45,8 @@ public struct ListBillingPlansItemLimits: Codable, JSONEncodable, Hashable {
         case aiEnhancements
         case bulkActions
         case teamMode
+        case visionCallsPerMonth
+        case includedAccounts
     }
 
     // Encodable protocol methods
@@ -52,6 +60,8 @@ public struct ListBillingPlansItemLimits: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(aiEnhancements, forKey: .aiEnhancements)
         try container.encode(bulkActions, forKey: .bulkActions)
         try container.encode(teamMode, forKey: .teamMode)
+        try container.encodeIfPresent(visionCallsPerMonth, forKey: .visionCallsPerMonth)
+        try container.encode(includedAccounts, forKey: .includedAccounts)
     }
 }
 

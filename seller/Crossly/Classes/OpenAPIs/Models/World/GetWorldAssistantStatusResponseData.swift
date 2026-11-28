@@ -14,7 +14,7 @@ public struct GetWorldAssistantStatusResponseData: Codable, JSONEncodable, Hasha
 
     /** Crossly's key is configured on this server. */
     public var configured: Bool
-    /** The creator has a usable own AI key (Settings → AI). */
+    /** The creator has a usable own AI key (Settings › Account & notifications › Your AI key). */
     public var ownKey: Bool
     public var allowance: GetWorldAssistantStatusResponseDataAllowance
     public var models: GetWorldAssistantStatusResponseDataModels?

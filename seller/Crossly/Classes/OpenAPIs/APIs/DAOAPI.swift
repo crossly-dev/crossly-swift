@@ -15,12 +15,13 @@ open class DAOAPI {
     /**
      Raise a proposal. Starts as a draft.
      
+     - parameter createDaoProposalRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDaoProposal(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createDaoProposalWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createDaoProposal(createDaoProposalRequest: CreateDaoProposalRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDaoProposalWithRequestBuilder(createDaoProposalRequest: createDaoProposalRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,12 +38,13 @@ open class DAOAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createDaoProposalRequest: (body)  
      - returns: RequestBuilder<CreateDaoProposalResponse> 
      */
-    open class func createDaoProposalWithRequestBuilder() -> RequestBuilder<CreateDaoProposalResponse> {
+    open class func createDaoProposalWithRequestBuilder(createDaoProposalRequest: CreateDaoProposalRequest) -> RequestBuilder<CreateDaoProposalResponse> {
         let localVariablePath = "/v1/dao/proposals"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDaoProposalRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -111,12 +113,13 @@ open class DAOAPI {
      Put your draft to a vote. Snapshots voting power.
      
      - parameter id: (path)  
+     - parameter createDaoProposalOpenRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDaoProposalOpen(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalOpenResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createDaoProposalOpenWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createDaoProposalOpen(id: String, createDaoProposalOpenRequest: CreateDaoProposalOpenRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalOpenResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDaoProposalOpenWithRequestBuilder(id: id, createDaoProposalOpenRequest: createDaoProposalOpenRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -134,15 +137,16 @@ open class DAOAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createDaoProposalOpenRequest: (body)  
      - returns: RequestBuilder<CreateDaoProposalOpenResponse> 
      */
-    open class func createDaoProposalOpenWithRequestBuilder(id: String) -> RequestBuilder<CreateDaoProposalOpenResponse> {
+    open class func createDaoProposalOpenWithRequestBuilder(id: String, createDaoProposalOpenRequest: CreateDaoProposalOpenRequest) -> RequestBuilder<CreateDaoProposalOpenResponse> {
         var localVariablePath = "/v1/dao/proposals/{id}/open"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDaoProposalOpenRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -161,12 +165,13 @@ open class DAOAPI {
      Operator block. There is no matching power to PASS.
      
      - parameter id: (path)  
+     - parameter createDaoProposalVetoRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDaoProposalVeto(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalVetoResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createDaoProposalVetoWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createDaoProposalVeto(id: String, createDaoProposalVetoRequest: CreateDaoProposalVetoRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalVetoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDaoProposalVetoWithRequestBuilder(id: id, createDaoProposalVetoRequest: createDaoProposalVetoRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -184,15 +189,16 @@ open class DAOAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createDaoProposalVetoRequest: (body)  
      - returns: RequestBuilder<CreateDaoProposalVetoResponse> 
      */
-    open class func createDaoProposalVetoWithRequestBuilder(id: String) -> RequestBuilder<CreateDaoProposalVetoResponse> {
+    open class func createDaoProposalVetoWithRequestBuilder(id: String, createDaoProposalVetoRequest: CreateDaoProposalVetoRequest) -> RequestBuilder<CreateDaoProposalVetoResponse> {
         var localVariablePath = "/v1/dao/proposals/{id}/veto"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDaoProposalVetoRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -211,12 +217,13 @@ open class DAOAPI {
      Cast or change a vote while the window is open.
      
      - parameter id: (path)  
+     - parameter createDaoProposalVoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDaoProposalVote(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalVoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createDaoProposalVoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createDaoProposalVote(id: String, createDaoProposalVoteRequest: CreateDaoProposalVoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDaoProposalVoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDaoProposalVoteWithRequestBuilder(id: id, createDaoProposalVoteRequest: createDaoProposalVoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -234,15 +241,16 @@ open class DAOAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createDaoProposalVoteRequest: (body)  
      - returns: RequestBuilder<CreateDaoProposalVoteResponse> 
      */
-    open class func createDaoProposalVoteWithRequestBuilder(id: String) -> RequestBuilder<CreateDaoProposalVoteResponse> {
+    open class func createDaoProposalVoteWithRequestBuilder(id: String, createDaoProposalVoteRequest: CreateDaoProposalVoteRequest) -> RequestBuilder<CreateDaoProposalVoteResponse> {
         var localVariablePath = "/v1/dao/proposals/{id}/vote"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDaoProposalVoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -261,12 +269,13 @@ open class DAOAPI {
      Withdraw your own DRAFT.
      
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteDaoProposal(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteDaoProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteDaoProposalWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func deleteDaoProposal(id: String, subjectIdRequest: SubjectIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteDaoProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteDaoProposalWithRequestBuilder(id: id, subjectIdRequest: subjectIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -284,15 +293,16 @@ open class DAOAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter subjectIdRequest: (body)  (optional)
      - returns: RequestBuilder<DeleteDaoProposalResponse> 
      */
-    open class func deleteDaoProposalWithRequestBuilder(id: String) -> RequestBuilder<DeleteDaoProposalResponse> {
+    open class func deleteDaoProposalWithRequestBuilder(id: String, subjectIdRequest: SubjectIdRequest? = nil) -> RequestBuilder<DeleteDaoProposalResponse> {
         var localVariablePath = "/v1/dao/proposals/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: subjectIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -358,14 +368,79 @@ open class DAOAPI {
     }
 
     /**
-     The proposal queue.
+     One holder's participation: votes, voting power over time, share.
      
+     - parameter subjectId: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listDaoProposals(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDaoProposalsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listDaoProposalsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getDaoSubjectParticipation(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDaoSubjectParticipationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDaoSubjectParticipationWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One holder's participation: votes, voting power over time, share.
+     - GET /v1/dao/subjects/{subjectId}/participation
+     - Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter subjectId: (path)  
+     - returns: RequestBuilder<GetDaoSubjectParticipationResponse> 
+     */
+    open class func getDaoSubjectParticipationWithRequestBuilder(subjectId: String) -> RequestBuilder<GetDaoSubjectParticipationResponse> {
+        var localVariablePath = "/v1/dao/subjects/{subjectId}/participation"
+        let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
+        let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDaoSubjectParticipationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listDaoProposals: String, CaseIterable {
+        case expired = "expired"
+        case draft = "draft"
+        case _open = "open"
+        case rejected = "rejected"
+        case passed = "passed"
+        case vetoed = "vetoed"
+        case executed = "executed"
+    }
+
+    /**
+     The proposal queue.
+     
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listDaoProposals(status: Status_listDaoProposals? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDaoProposalsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDaoProposalsWithRequestBuilder(status: status, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -382,14 +457,20 @@ open class DAOAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListDaoProposalsResponse> 
      */
-    open class func listDaoProposalsWithRequestBuilder() -> RequestBuilder<ListDaoProposalsResponse> {
+    open class func listDaoProposalsWithRequestBuilder(status: Status_listDaoProposals? = nil, limit: Double? = nil) -> RequestBuilder<ListDaoProposalsResponse> {
         let localVariablePath = "/v1/dao/proposals"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

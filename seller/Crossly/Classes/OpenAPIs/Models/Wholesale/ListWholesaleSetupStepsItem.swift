@@ -16,16 +16,16 @@ public struct ListWholesaleSetupStepsItem: Codable, JSONEncodable, Hashable {
         case live = "live"
         case catalog = "catalog"
         case returns = "returns"
+        case profile = "profile"
         case visibility = "visibility"
         case payment = "payment"
         case shipsFrom = "ships_from"
-        case profile = "profile"
     }
     public enum Tab: String, Codable, CaseIterable {
         case invoices = "invoices"
+        case profile = "profile"
         case buyers = "buyers"
         case catalogs = "catalogs"
-        case profile = "profile"
     }
     /** WHOLESALE_SETUP_STEP_IDS (@crosslister/shared/wholesale). */
     public var id: Id

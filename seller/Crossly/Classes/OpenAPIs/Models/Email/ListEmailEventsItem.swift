@@ -17,13 +17,15 @@ public struct ListEmailEventsItem: Codable, JSONEncodable, Hashable {
     public var event: String?
     /** What the email said, for the card line (\"Possible sale on Grailed: <title>, $15\"). */
     public var title: String?
-    public var price: ListEmailEventsItemPrice?
+    public var price: AmountCurrency?
     public var detail: String?
     public var createdAt: String
     /** The seller's listings it could be about. One = obvious; several = the seller picks. */
     public var candidates: [ListEmailEventsItemCandidates]
+    /** The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\". */
+    public var detectedEventId: String?
 
-    public init(id: String, platform: String? = nil, event: String? = nil, title: String? = nil, price: ListEmailEventsItemPrice? = nil, detail: String? = nil, createdAt: String, candidates: [ListEmailEventsItemCandidates]) {
+    public init(id: String, platform: String? = nil, event: String? = nil, title: String? = nil, price: AmountCurrency? = nil, detail: String? = nil, createdAt: String, candidates: [ListEmailEventsItemCandidates], detectedEventId: String? = nil) {
         self.id = id
         self.platform = platform
         self.event = event
@@ -32,6 +34,7 @@ public struct ListEmailEventsItem: Codable, JSONEncodable, Hashable {
         self.detail = detail
         self.createdAt = createdAt
         self.candidates = candidates
+        self.detectedEventId = detectedEventId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,6 +46,7 @@ public struct ListEmailEventsItem: Codable, JSONEncodable, Hashable {
         case detail
         case createdAt
         case candidates
+        case detectedEventId
     }
 
     // Encodable protocol methods
@@ -57,6 +61,7 @@ public struct ListEmailEventsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(detail, forKey: .detail)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(candidates, forKey: .candidates)
+        try container.encodeIfPresent(detectedEventId, forKey: .detectedEventId)
     }
 }
 

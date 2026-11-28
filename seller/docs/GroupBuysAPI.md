@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 # **createGroupBuy**
 ```swift
-    open class func createGroupBuy(completion: @escaping (_ data: CreateBreakResponse?, _ error: Error?) -> Void)
+    open class func createGroupBuy(createGroupBuyRequest: CreateGroupBuyRequest, completion: @escaping (_ data: CreateBreakResponse?, _ error: Error?) -> Void)
 ```
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
@@ -27,9 +27,10 @@ Run a group buy on a listing with stock: price tiers by committed quantity, a go
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createGroupBuyRequest = CreateGroupBuyRequest(listingSlug: "listingSlug_example", tiers: [CreateGroupBuyRequestTiers(minBuyers: 123, priceCents: 123)], minBuyers: 123, days: 123) // CreateGroupBuyRequest | 
 
 // Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
-GroupBuysAPI.createGroupBuy() { (response, error) in
+GroupBuysAPI.createGroupBuy(createGroupBuyRequest: createGroupBuyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -42,7 +43,10 @@ GroupBuysAPI.createGroupBuy() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGroupBuyRequest** | **CreateGroupBuyRequest** |  | 
 
 ### Return type
 
@@ -54,7 +58,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -157,7 +161,7 @@ Name | Type | Description  | Notes
 
 # **createGroupBuyExtend**
 ```swift
-    open class func createGroupBuyExtend(id: String, completion: @escaping (_ data: CreateGroupBuyExtendResponse?, _ error: Error?) -> Void)
+    open class func createGroupBuyExtend(id: String, createGroupBuyExtendRequest: CreateGroupBuyExtendRequest? = nil, completion: @escaping (_ data: CreateGroupBuyExtendResponse?, _ error: Error?) -> Void)
 ```
 
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
@@ -168,9 +172,10 @@ Move the deadline later by N days (authorize-now pools run at most 6 days, pay-n
 import Crossly
 
 let id = "id_example" // String | 
+let createGroupBuyExtendRequest = CreateGroupBuyExtendRequest(days: 123) // CreateGroupBuyExtendRequest |  (optional)
 
 // Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
-GroupBuysAPI.createGroupBuyExtend(id: id) { (response, error) in
+GroupBuysAPI.createGroupBuyExtend(id: id, createGroupBuyExtendRequest: createGroupBuyExtendRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -187,6 +192,7 @@ GroupBuysAPI.createGroupBuyExtend(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createGroupBuyExtendRequest** | **CreateGroupBuyExtendRequest** |  | [optional] 
 
 ### Return type
 
@@ -198,14 +204,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGroupBuyMessage**
 ```swift
-    open class func createGroupBuyMessage(id: String, completion: @escaping (_ data: CreateGroupBuyMessageResponse?, _ error: Error?) -> Void)
+    open class func createGroupBuyMessage(id: String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = nil, completion: @escaping (_ data: CreateGroupBuyMessageResponse?, _ error: Error?) -> Void)
 ```
 
 Send a notification to every buyer committed to the group buy.
@@ -216,9 +222,10 @@ Send a notification to every buyer committed to the group buy.
 import Crossly
 
 let id = "id_example" // String | 
+let createGroupBuyMessageRequest = CreateGroupBuyMessageRequest(title: "title_example", body: "body_example") // CreateGroupBuyMessageRequest |  (optional)
 
 // Send a notification to every buyer committed to the group buy.
-GroupBuysAPI.createGroupBuyMessage(id: id) { (response, error) in
+GroupBuysAPI.createGroupBuyMessage(id: id, createGroupBuyMessageRequest: createGroupBuyMessageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -235,6 +242,7 @@ GroupBuysAPI.createGroupBuyMessage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest** |  | [optional] 
 
 ### Return type
 
@@ -246,7 +254,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -393,7 +401,7 @@ This endpoint does not need any parameter.
 
 # **updateGroupBuy**
 ```swift
-    open class func updateGroupBuy(id: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func updateGroupBuy(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
@@ -404,9 +412,10 @@ Edit a group buy. Copy, visibility, placement and the per-buyer max change any t
 import Crossly
 
 let id = "id_example" // String | 
+let updateGroupBuyRequest = UpdateGroupBuyRequest(title: "title_example", description: "description_example", tiers: [MinQtyPriceCents(minQty: 123, priceCents: 123)], goalQty: 123, minQtyToProceed: 123, perBuyerMax: 123, paymentMode: "paymentMode_example", goalMiss: "goalMiss_example", extendDays: 123, visibility: "visibility_example", visibilityTierId: "visibilityTierId_example", placement: GetGroupBuyResponseDataPlacement(storefront: false, site: false, marketplace: false, pinned: false), shareCopy: "shareCopy_example", shareImageUrl: "shareImageUrl_example") // UpdateGroupBuyRequest |  (optional)
 
 // Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
-GroupBuysAPI.updateGroupBuy(id: id) { (response, error) in
+GroupBuysAPI.updateGroupBuy(id: id, updateGroupBuyRequest: updateGroupBuyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -423,6 +432,7 @@ GroupBuysAPI.updateGroupBuy(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateGroupBuyRequest** | **UpdateGroupBuyRequest** |  | [optional] 
 
 ### Return type
 
@@ -434,7 +444,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

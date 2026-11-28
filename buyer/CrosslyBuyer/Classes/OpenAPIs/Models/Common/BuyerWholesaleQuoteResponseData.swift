@@ -13,9 +13,9 @@ import AnyCodable
 public struct BuyerWholesaleQuoteResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case accepted = "accepted"
         case declined = "declined"
-        case expired = "expired"
         case requested = "requested"
         case withdrawn = "withdrawn"
         case answered = "answered"

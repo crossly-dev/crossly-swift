@@ -14,14 +14,14 @@ import AnyCodable
 public struct ListActionLogItemViewBy: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
+        case app = "app"
+        case unknown = "unknown"
         case person = "person"
         case rule = "rule"
         case sale = "sale"
         case bulk = "bulk"
         case schedule = "schedule"
-        case app = "app"
         case system = "system"
-        case unknown = "unknown"
     }
     public var label: String
     public var kind: Kind

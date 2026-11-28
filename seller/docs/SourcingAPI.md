@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **createSourcingReceipt**
 ```swift
-    open class func createSourcingReceipt(completion: @escaping (_ data: CreateSourcingReceiptResponse?, _ error: Error?) -> Void)
+    open class func createSourcingReceipt(createSourcingReceiptRequest: CreateSourcingReceiptRequest, completion: @escaping (_ data: CreateSourcingReceiptResponse?, _ error: Error?) -> Void)
 ```
 
 Append a parsed receipt to the sourcing ledger.
@@ -22,9 +22,10 @@ Append a parsed receipt to the sourcing ledger.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createSourcingReceiptRequest = CreateSourcingReceiptRequest(vendor: "vendor_example", dateIso: "dateIso_example", items: [CreateSourcingReceiptRequestItems(description: "description_example", priceCents: "TODO")], sourceImageUrl: "sourceImageUrl_example") // CreateSourcingReceiptRequest | 
 
 // Append a parsed receipt to the sourcing ledger.
-SourcingAPI.createSourcingReceipt() { (response, error) in
+SourcingAPI.createSourcingReceipt(createSourcingReceiptRequest: createSourcingReceiptRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -37,7 +38,10 @@ SourcingAPI.createSourcingReceipt() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSourcingReceiptRequest** | **CreateSourcingReceiptRequest** |  | 
 
 ### Return type
 
@@ -49,7 +53,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

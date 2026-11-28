@@ -26,8 +26,8 @@ public struct GetRentalSettingResponseDataDefaults: Codable, JSONEncodable, Hash
         case renter = "renter"
     }
     public enum Approval: String, Codable, CaseIterable {
-        case approval = "approval"
         case instant = "instant"
+        case approval = "approval"
     }
     public var mode: Mode?
     public var dailyCents: Double?
@@ -80,6 +80,7 @@ public struct GetRentalSettingResponseDataDefaults: Codable, JSONEncodable, Hash
     public var photosOut: GetRentalSettingResponseDataDefaultsPhotosOut?
     public var photosArrival: Bool?
     public var photosReturn: Bool?
+    public var photosBack: GetRentalSettingResponseDataDefaultsPhotosBack?
     /** A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\"). */
     public var checklist: [String]?
     public var extensions: GetRentalSettingResponseDataDefaultsExtensions?
@@ -88,7 +89,7 @@ public struct GetRentalSettingResponseDataDefaults: Codable, JSONEncodable, Hash
     public var lateEscalation: [GetRentalSettingResponseDataDefaultsLateEscalation]?
     public var returnPolicy: String?
 
-    public init(mode: Mode? = nil, dailyCents: Double? = nil, weeklyCents: Double? = nil, monthlyCents: Double? = nil, weekendCents: Double? = nil, minDays: Double? = nil, maxDays: Double? = nil, lengthDiscounts: [GetRentalSettingResponseDataDefaultsLengthDiscounts]? = nil, seasonal: [GetRentalSettingResponseDataDefaultsSeasonal]? = nil, lastMinute: GetRentalSettingResponseDataDefaultsLastMinute? = nil, earlyReturn: EarlyReturn? = nil, deposit: GetRentalSettingResponseDataDefaultsDeposit? = nil, depositWaiveLoyaltyTierId: String? = nil, depositWaiveRepeatRenters: Bool? = nil, damageWaiver: GetRentalSettingResponseDataDefaultsDamageWaiver? = nil, cleaningFeeCents: Double? = nil, lateFeePerDayCents: Double? = nil, lateGraceHours: Double? = nil, lostItemCents: Double? = nil, quantity: Double? = nil, bufferBeforeDays: Double? = nil, bufferAfterDays: Double? = nil, blackouts: [StartEnd]? = nil, leadDays: Double? = nil, advanceDays: Double? = nil, startDays: [Double]? = nil, shipping: Bool? = nil, pickup: GetRentalSettingResponseDataDefaultsPickup? = nil, shippingPaidBy: ShippingPaidBy? = nil, insurance: Bool? = nil, minRenterRating: Double? = nil, newRenterMaxConcurrent: Double? = nil, approval: Approval? = nil, loyaltyTierOnlyId: String? = nil, photosOut: GetRentalSettingResponseDataDefaultsPhotosOut? = nil, photosArrival: Bool? = nil, photosReturn: Bool? = nil, checklist: [String]? = nil, extensions: GetRentalSettingResponseDataDefaultsExtensions? = nil, buyout: GetRentalSettingResponseDataDefaultsBuyout? = nil, cancellation: GetRentalSettingResponseDataDefaultsCancellation? = nil, lateEscalation: [GetRentalSettingResponseDataDefaultsLateEscalation]? = nil, returnPolicy: String? = nil) {
+    public init(mode: Mode? = nil, dailyCents: Double? = nil, weeklyCents: Double? = nil, monthlyCents: Double? = nil, weekendCents: Double? = nil, minDays: Double? = nil, maxDays: Double? = nil, lengthDiscounts: [GetRentalSettingResponseDataDefaultsLengthDiscounts]? = nil, seasonal: [GetRentalSettingResponseDataDefaultsSeasonal]? = nil, lastMinute: GetRentalSettingResponseDataDefaultsLastMinute? = nil, earlyReturn: EarlyReturn? = nil, deposit: GetRentalSettingResponseDataDefaultsDeposit? = nil, depositWaiveLoyaltyTierId: String? = nil, depositWaiveRepeatRenters: Bool? = nil, damageWaiver: GetRentalSettingResponseDataDefaultsDamageWaiver? = nil, cleaningFeeCents: Double? = nil, lateFeePerDayCents: Double? = nil, lateGraceHours: Double? = nil, lostItemCents: Double? = nil, quantity: Double? = nil, bufferBeforeDays: Double? = nil, bufferAfterDays: Double? = nil, blackouts: [StartEnd]? = nil, leadDays: Double? = nil, advanceDays: Double? = nil, startDays: [Double]? = nil, shipping: Bool? = nil, pickup: GetRentalSettingResponseDataDefaultsPickup? = nil, shippingPaidBy: ShippingPaidBy? = nil, insurance: Bool? = nil, minRenterRating: Double? = nil, newRenterMaxConcurrent: Double? = nil, approval: Approval? = nil, loyaltyTierOnlyId: String? = nil, photosOut: GetRentalSettingResponseDataDefaultsPhotosOut? = nil, photosArrival: Bool? = nil, photosReturn: Bool? = nil, photosBack: GetRentalSettingResponseDataDefaultsPhotosBack? = nil, checklist: [String]? = nil, extensions: GetRentalSettingResponseDataDefaultsExtensions? = nil, buyout: GetRentalSettingResponseDataDefaultsBuyout? = nil, cancellation: GetRentalSettingResponseDataDefaultsCancellation? = nil, lateEscalation: [GetRentalSettingResponseDataDefaultsLateEscalation]? = nil, returnPolicy: String? = nil) {
         self.mode = mode
         self.dailyCents = dailyCents
         self.weeklyCents = weeklyCents
@@ -126,6 +127,7 @@ public struct GetRentalSettingResponseDataDefaults: Codable, JSONEncodable, Hash
         self.photosOut = photosOut
         self.photosArrival = photosArrival
         self.photosReturn = photosReturn
+        self.photosBack = photosBack
         self.checklist = checklist
         self.extensions = extensions
         self.buyout = buyout
@@ -172,6 +174,7 @@ public struct GetRentalSettingResponseDataDefaults: Codable, JSONEncodable, Hash
         case photosOut
         case photosArrival
         case photosReturn
+        case photosBack
         case checklist
         case extensions
         case buyout
@@ -221,6 +224,7 @@ public struct GetRentalSettingResponseDataDefaults: Codable, JSONEncodable, Hash
         try container.encodeIfPresent(photosOut, forKey: .photosOut)
         try container.encodeIfPresent(photosArrival, forKey: .photosArrival)
         try container.encodeIfPresent(photosReturn, forKey: .photosReturn)
+        try container.encodeIfPresent(photosBack, forKey: .photosBack)
         try container.encodeIfPresent(checklist, forKey: .checklist)
         try container.encodeIfPresent(extensions, forKey: .extensions)
         try container.encodeIfPresent(buyout, forKey: .buyout)

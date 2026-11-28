@@ -64,12 +64,13 @@ open class MagicAPI {
     /**
      Scan one item and match it automatically (drafts only, never publishes).
      
+     - parameter createMagicAutoItemRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMagicAutoItem(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicAutoItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMagicAutoItemWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createMagicAutoItem(createMagicAutoItemRequest: CreateMagicAutoItemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicAutoItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMagicAutoItemWithRequestBuilder(createMagicAutoItemRequest: createMagicAutoItemRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -85,12 +86,13 @@ open class MagicAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createMagicAutoItemRequest: (body)  
      - returns: RequestBuilder<CreateMagicAutoItemResponse> 
      */
-    open class func createMagicAutoItemWithRequestBuilder() -> RequestBuilder<CreateMagicAutoItemResponse> {
+    open class func createMagicAutoItemWithRequestBuilder(createMagicAutoItemRequest: CreateMagicAutoItemRequest) -> RequestBuilder<CreateMagicAutoItemResponse> {
         let localVariablePath = "/v1/magic/auto/items"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMagicAutoItemRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -109,12 +111,13 @@ open class MagicAPI {
      Score a Magic List run automatically; a confident match in auto mode becomes a draft.
      
      - parameter runId: (path)  
+     - parameter createMagicAutoRunRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMagicAutoRun(runId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicAutoRunResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMagicAutoRunWithRequestBuilder(runId: runId).execute(apiResponseQueue) { result in
+    open class func createMagicAutoRun(runId: UUID, createMagicAutoRunRequest: CreateMagicAutoRunRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicAutoRunResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMagicAutoRunWithRequestBuilder(runId: runId, createMagicAutoRunRequest: createMagicAutoRunRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -131,15 +134,16 @@ open class MagicAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter runId: (path)  
+     - parameter createMagicAutoRunRequest: (body)  (optional)
      - returns: RequestBuilder<CreateMagicAutoRunResponse> 
      */
-    open class func createMagicAutoRunWithRequestBuilder(runId: UUID) -> RequestBuilder<CreateMagicAutoRunResponse> {
+    open class func createMagicAutoRunWithRequestBuilder(runId: UUID, createMagicAutoRunRequest: CreateMagicAutoRunRequest? = nil) -> RequestBuilder<CreateMagicAutoRunResponse> {
         var localVariablePath = "/v1/magic/auto/runs/{runId}"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{runId}", with: runIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMagicAutoRunRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +162,13 @@ open class MagicAPI {
      Record a seller swipe session (kept and rejected match keys) for a Magic List run.
      
      - parameter runId: (path)  
+     - parameter createMagicAutoRunSwipeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMagicAutoRunSwipe(runId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicAutoRunSwipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMagicAutoRunSwipeWithRequestBuilder(runId: runId).execute(apiResponseQueue) { result in
+    open class func createMagicAutoRunSwipe(runId: UUID, createMagicAutoRunSwipeRequest: CreateMagicAutoRunSwipeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicAutoRunSwipeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMagicAutoRunSwipeWithRequestBuilder(runId: runId, createMagicAutoRunSwipeRequest: createMagicAutoRunSwipeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +185,16 @@ open class MagicAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter runId: (path)  
+     - parameter createMagicAutoRunSwipeRequest: (body)  (optional)
      - returns: RequestBuilder<CreateMagicAutoRunSwipeResponse> 
      */
-    open class func createMagicAutoRunSwipeWithRequestBuilder(runId: UUID) -> RequestBuilder<CreateMagicAutoRunSwipeResponse> {
+    open class func createMagicAutoRunSwipeWithRequestBuilder(runId: UUID, createMagicAutoRunSwipeRequest: CreateMagicAutoRunSwipeRequest? = nil) -> RequestBuilder<CreateMagicAutoRunSwipeResponse> {
         var localVariablePath = "/v1/magic/auto/runs/{runId}/swipes"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{runId}", with: runIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMagicAutoRunSwipeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -204,14 +210,15 @@ open class MagicAPI {
     }
 
     /**
-     Run a Magic List image scan.
+     Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
      
+     - parameter createMagicScanRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMagicScan(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicScanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMagicScanWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createMagicScan(createMagicScanRequest: CreateMagicScanRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicScanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMagicScanWithRequestBuilder(createMagicScanRequest: createMagicScanRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -222,17 +229,18 @@ open class MagicAPI {
     }
 
     /**
-     Run a Magic List image scan.
+     Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
      - POST /v1/magic/scan
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createMagicScanRequest: (body)  
      - returns: RequestBuilder<CreateMagicScanResponse> 
      */
-    open class func createMagicScanWithRequestBuilder() -> RequestBuilder<CreateMagicScanResponse> {
+    open class func createMagicScanWithRequestBuilder(createMagicScanRequest: CreateMagicScanRequest) -> RequestBuilder<CreateMagicScanResponse> {
         let localVariablePath = "/v1/magic/scan"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMagicScanRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -251,12 +259,13 @@ open class MagicAPI {
      Synthesize a draft from confirmed matches.
      
      - parameter runId: (path)  
+     - parameter createMagicScanSynthesizeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createMagicScanSynthesize(runId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicScanSynthesizeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createMagicScanSynthesizeWithRequestBuilder(runId: runId).execute(apiResponseQueue) { result in
+    open class func createMagicScanSynthesize(runId: UUID, createMagicScanSynthesizeRequest: CreateMagicScanSynthesizeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMagicScanSynthesizeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMagicScanSynthesizeWithRequestBuilder(runId: runId, createMagicScanSynthesizeRequest: createMagicScanSynthesizeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -273,15 +282,16 @@ open class MagicAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter runId: (path)  
+     - parameter createMagicScanSynthesizeRequest: (body)  
      - returns: RequestBuilder<CreateMagicScanSynthesizeResponse> 
      */
-    open class func createMagicScanSynthesizeWithRequestBuilder(runId: UUID) -> RequestBuilder<CreateMagicScanSynthesizeResponse> {
+    open class func createMagicScanSynthesizeWithRequestBuilder(runId: UUID, createMagicScanSynthesizeRequest: CreateMagicScanSynthesizeRequest) -> RequestBuilder<CreateMagicScanSynthesizeResponse> {
         var localVariablePath = "/v1/magic/scan/{runId}/synthesize"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{runId}", with: runIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMagicScanSynthesizeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

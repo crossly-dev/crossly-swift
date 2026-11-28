@@ -30,7 +30,7 @@ public struct ListVaultMarketShareAutoInvestItem: Codable, JSONEncodable, Hashab
     public var practice: Bool
     public var targetKind: TargetKind
     public var basketId: String?
-    public var targets: [ListVaultMarketShareAutoInvestItemTargets]
+    public var targets: [SeriesIdWeightBps]
     public var amountCents: Double
     public var every: Every
     public var carryCents: Double
@@ -42,7 +42,7 @@ public struct ListVaultMarketShareAutoInvestItem: Codable, JSONEncodable, Hashab
     public var createdAt: String
     public var note: String
 
-    public init(id: String, venue: String, practice: Bool, targetKind: TargetKind, basketId: String? = nil, targets: [ListVaultMarketShareAutoInvestItemTargets], amountCents: Double, every: Every, carryCents: Double, maxPremiumBps: Double, rebalance: Bool, status: Status, nextRunAt: String? = nil, lastRunAt: String? = nil, createdAt: String, note: String) {
+    public init(id: String, venue: String, practice: Bool, targetKind: TargetKind, basketId: String? = nil, targets: [SeriesIdWeightBps], amountCents: Double, every: Every, carryCents: Double, maxPremiumBps: Double, rebalance: Bool, status: Status, nextRunAt: String? = nil, lastRunAt: String? = nil, createdAt: String, note: String) {
         self.id = id
         self.venue = venue
         self.practice = practice

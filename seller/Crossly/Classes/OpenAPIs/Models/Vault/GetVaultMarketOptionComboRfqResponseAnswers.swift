@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetVaultMarketOptionComboRfqResponseAnswers: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case live = "live"
         case accepted = "accepted"
-        case expired = "expired"
         case withdrawn = "withdrawn"
     }
     public var id: String

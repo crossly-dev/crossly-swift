@@ -13,14 +13,157 @@ import AnyCodable
 open class CreatorStudioAPI {
 
     /**
-     Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+     Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorCardSet(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorCardSetWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorCardGame(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorCardGameWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+     - POST /v1/creator/cards/games
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreatorCardGameResponse> 
+     */
+    open class func createCreatorCardGameWithRequestBuilder() -> RequestBuilder<CreatorCardGameResponse> {
+        let localVariablePath = "/v1/creator/cards/games"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreatorCardGameResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createCreatorCardGameCheck(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorCardGameCheckWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     - POST /v1/creator/cards/games/{id}/check
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreatorCardGameResponse> 
+     */
+    open class func createCreatorCardGameCheckWithRequestBuilder(id: String) -> RequestBuilder<CreatorCardGameResponse> {
+        var localVariablePath = "/v1/creator/cards/games/{id}/check"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreatorCardGameResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createCreatorCardGamePublish(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorCardGamePublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorCardGamePublishWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     - POST /v1/creator/cards/games/{id}/publish
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateCreatorCardGamePublishResponse> 
+     */
+    open class func createCreatorCardGamePublishWithRequestBuilder(id: String) -> RequestBuilder<CreateCreatorCardGamePublishResponse> {
+        var localVariablePath = "/v1/creator/cards/games/{id}/publish"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateCreatorCardGamePublishResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+     
+     - parameter createCreatorCardSetRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createCreatorCardSet(createCreatorCardSetRequest: CreateCreatorCardSetRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorCardSetWithRequestBuilder(createCreatorCardSetRequest: createCreatorCardSetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +179,13 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorCardSetRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorCardSetResponse> 
      */
-    open class func createCreatorCardSetWithRequestBuilder() -> RequestBuilder<CreatorCardSetResponse> {
+    open class func createCreatorCardSetWithRequestBuilder(createCreatorCardSetRequest: CreateCreatorCardSetRequest? = nil) -> RequestBuilder<CreatorCardSetResponse> {
         let localVariablePath = "/v1/creator/cards/sets"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorCardSetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -61,12 +205,13 @@ open class CreatorStudioAPI {
      
      - parameter id: (path)  
      - parameter slug: (path)  
+     - parameter createCreatorCardSetArtRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorCardSetArt(id: String, slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorCardSetArtWithRequestBuilder(id: id, slug: slug).execute(apiResponseQueue) { result in
+    open class func createCreatorCardSetArt(id: String, slug: String, createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorCardSetArtWithRequestBuilder(id: id, slug: slug, createCreatorCardSetArtRequest: createCreatorCardSetArtRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -84,9 +229,10 @@ open class CreatorStudioAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter slug: (path)  
+     - parameter createCreatorCardSetArtRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorCardSetResponse> 
      */
-    open class func createCreatorCardSetArtWithRequestBuilder(id: String, slug: String) -> RequestBuilder<CreatorCardSetResponse> {
+    open class func createCreatorCardSetArtWithRequestBuilder(id: String, slug: String, createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = nil) -> RequestBuilder<CreatorCardSetResponse> {
         var localVariablePath = "/v1/creator/cards/sets/{id}/art/{slug}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -95,7 +241,7 @@ open class CreatorStudioAPI {
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorCardSetArtRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -213,12 +359,13 @@ open class CreatorStudioAPI {
      
      - parameter format: (path)  
      - parameter id: (path)  
+     - parameter createCreatorCreationSubmitRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorCreationSubmit(format: String, id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorCreationSubmitResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorCreationSubmitWithRequestBuilder(format: format, id: id).execute(apiResponseQueue) { result in
+    open class func createCreatorCreationSubmit(format: String, id: String, createCreatorCreationSubmitRequest: CreateCreatorCreationSubmitRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorCreationSubmitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorCreationSubmitWithRequestBuilder(format: format, id: id, createCreatorCreationSubmitRequest: createCreatorCreationSubmitRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -236,9 +383,10 @@ open class CreatorStudioAPI {
        - name: PersonalAccessToken
      - parameter format: (path)  
      - parameter id: (path)  
+     - parameter createCreatorCreationSubmitRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCreatorCreationSubmitResponse> 
      */
-    open class func createCreatorCreationSubmitWithRequestBuilder(format: String, id: String) -> RequestBuilder<CreateCreatorCreationSubmitResponse> {
+    open class func createCreatorCreationSubmitWithRequestBuilder(format: String, id: String, createCreatorCreationSubmitRequest: CreateCreatorCreationSubmitRequest? = nil) -> RequestBuilder<CreateCreatorCreationSubmitResponse> {
         var localVariablePath = "/v1/creator/creations/{format}/{id}/submit"
         let formatPreEscape = "\(APIHelper.mapValueToPathItem(format))"
         let formatPostEscape = formatPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -247,7 +395,7 @@ open class CreatorStudioAPI {
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorCreationSubmitRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -265,12 +413,13 @@ open class CreatorStudioAPI {
     /**
      Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
      
+     - parameter createCreatorImportRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorImport(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCreatorImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorImportWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorImport(createCreatorImportRequest: CreateCreatorImportRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetCreatorImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorImportWithRequestBuilder(createCreatorImportRequest: createCreatorImportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -286,12 +435,13 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorImportRequest: (body)  (optional)
      - returns: RequestBuilder<GetCreatorImportResponse> 
      */
-    open class func createCreatorImportWithRequestBuilder() -> RequestBuilder<GetCreatorImportResponse> {
+    open class func createCreatorImportWithRequestBuilder(createCreatorImportRequest: CreateCreatorImportRequest? = nil) -> RequestBuilder<GetCreatorImportResponse> {
         let localVariablePath = "/v1/creator/imports"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorImportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -358,12 +508,13 @@ open class CreatorStudioAPI {
     /**
      Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
      
+     - parameter createCreatorItemModelRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorItemModel(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemModelResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorItemModelWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorItemModel(createCreatorItemModelRequest: CreateCreatorItemModelRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemModelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorItemModelWithRequestBuilder(createCreatorItemModelRequest: createCreatorItemModelRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -379,12 +530,13 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorItemModelRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorItemModelResponse> 
      */
-    open class func createCreatorItemModelWithRequestBuilder() -> RequestBuilder<CreatorItemModelResponse> {
+    open class func createCreatorItemModelWithRequestBuilder(createCreatorItemModelRequest: CreateCreatorItemModelRequest? = nil) -> RequestBuilder<CreatorItemModelResponse> {
         let localVariablePath = "/v1/creator/items/models"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorItemModelRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -402,12 +554,13 @@ open class CreatorStudioAPI {
     /**
      The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
      
+     - parameter createCreatorItemModelCheckRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorItemModelCheck(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorItemModelCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorItemModelCheckWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorItemModelCheck(createCreatorItemModelCheckRequest: CreateCreatorItemModelCheckRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorItemModelCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorItemModelCheckWithRequestBuilder(createCreatorItemModelCheckRequest: createCreatorItemModelCheckRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -423,12 +576,13 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorItemModelCheckRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCreatorItemModelCheckResponse> 
      */
-    open class func createCreatorItemModelCheckWithRequestBuilder() -> RequestBuilder<CreateCreatorItemModelCheckResponse> {
+    open class func createCreatorItemModelCheckWithRequestBuilder(createCreatorItemModelCheckRequest: CreateCreatorItemModelCheckRequest? = nil) -> RequestBuilder<CreateCreatorItemModelCheckResponse> {
         let localVariablePath = "/v1/creator/items/models/check"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorItemModelCheckRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -495,12 +649,13 @@ open class CreatorStudioAPI {
     /**
      Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
      
+     - parameter createCreatorCardSetArtRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorItemPreview(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorItemPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorItemPreviewWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorItemPreview(createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorItemPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorItemPreviewWithRequestBuilder(createCreatorCardSetArtRequest: createCreatorCardSetArtRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -516,12 +671,13 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorCardSetArtRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCreatorItemPreviewResponse> 
      */
-    open class func createCreatorItemPreviewWithRequestBuilder() -> RequestBuilder<CreateCreatorItemPreviewResponse> {
+    open class func createCreatorItemPreviewWithRequestBuilder(createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = nil) -> RequestBuilder<CreateCreatorItemPreviewResponse> {
         let localVariablePath = "/v1/creator/items/previews"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorCardSetArtRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -539,12 +695,13 @@ open class CreatorStudioAPI {
     /**
      Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
      
+     - parameter createCreatorItemWearableRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorItemWearable(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorItemWearableWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorItemWearable(createCreatorItemWearableRequest: CreateCreatorItemWearableRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorItemWearableWithRequestBuilder(createCreatorItemWearableRequest: createCreatorItemWearableRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -560,12 +717,13 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorItemWearableRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorItemWearableResponse> 
      */
-    open class func createCreatorItemWearableWithRequestBuilder() -> RequestBuilder<CreatorItemWearableResponse> {
+    open class func createCreatorItemWearableWithRequestBuilder(createCreatorItemWearableRequest: CreateCreatorItemWearableRequest? = nil) -> RequestBuilder<CreatorItemWearableResponse> {
         let localVariablePath = "/v1/creator/items/wearables"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorItemWearableRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -584,12 +742,13 @@ open class CreatorStudioAPI {
      Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
      
      - parameter id: (path)  
+     - parameter createCreatorItemWearableSubmitRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorItemWearableSubmit(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorItemWearableSubmitWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCreatorItemWearableSubmit(id: String, createCreatorItemWearableSubmitRequest: CreateCreatorItemWearableSubmitRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorItemWearableSubmitWithRequestBuilder(id: id, createCreatorItemWearableSubmitRequest: createCreatorItemWearableSubmitRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -606,15 +765,16 @@ open class CreatorStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createCreatorItemWearableSubmitRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorItemWearableResponse> 
      */
-    open class func createCreatorItemWearableSubmitWithRequestBuilder(id: String) -> RequestBuilder<CreatorItemWearableResponse> {
+    open class func createCreatorItemWearableSubmitWithRequestBuilder(id: String, createCreatorItemWearableSubmitRequest: CreateCreatorItemWearableSubmitRequest? = nil) -> RequestBuilder<CreatorItemWearableResponse> {
         var localVariablePath = "/v1/creator/items/wearables/{id}/submit"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorItemWearableSubmitRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -633,12 +793,13 @@ open class CreatorStudioAPI {
      Hide a buyer review from your public page (it is kept, and its rating still counts).
      
      - parameter reviewId: (path)  
+     - parameter reasonRequest2: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorReviewHide(reviewId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorReviewHideWithRequestBuilder(reviewId: reviewId).execute(apiResponseQueue) { result in
+    open class func createCreatorReviewHide(reviewId: String, reasonRequest2: ReasonRequest2? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorReviewHideWithRequestBuilder(reviewId: reviewId, reasonRequest2: reasonRequest2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -655,15 +816,16 @@ open class CreatorStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter reviewId: (path)  
+     - parameter reasonRequest2: (body)  (optional)
      - returns: RequestBuilder<CreatorReviewResponse> 
      */
-    open class func createCreatorReviewHideWithRequestBuilder(reviewId: String) -> RequestBuilder<CreatorReviewResponse> {
+    open class func createCreatorReviewHideWithRequestBuilder(reviewId: String, reasonRequest2: ReasonRequest2? = nil) -> RequestBuilder<CreatorReviewResponse> {
         var localVariablePath = "/v1/creator/reviews/{reviewId}/hide"
         let reviewIdPreEscape = "\(APIHelper.mapValueToPathItem(reviewId))"
         let reviewIdPostEscape = reviewIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{reviewId}", with: reviewIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest2)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -682,12 +844,13 @@ open class CreatorStudioAPI {
      Reply to a buyer review of your creation (or change your reply).
      
      - parameter reviewId: (path)  
+     - parameter createCreatorReviewReplyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorReviewReply(reviewId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorReviewReplyWithRequestBuilder(reviewId: reviewId).execute(apiResponseQueue) { result in
+    open class func createCreatorReviewReply(reviewId: String, createCreatorReviewReplyRequest: CreateCreatorReviewReplyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorReviewReplyWithRequestBuilder(reviewId: reviewId, createCreatorReviewReplyRequest: createCreatorReviewReplyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -704,15 +867,16 @@ open class CreatorStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter reviewId: (path)  
+     - parameter createCreatorReviewReplyRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorReviewResponse> 
      */
-    open class func createCreatorReviewReplyWithRequestBuilder(reviewId: String) -> RequestBuilder<CreatorReviewResponse> {
+    open class func createCreatorReviewReplyWithRequestBuilder(reviewId: String, createCreatorReviewReplyRequest: CreateCreatorReviewReplyRequest? = nil) -> RequestBuilder<CreatorReviewResponse> {
         var localVariablePath = "/v1/creator/reviews/{reviewId}/reply"
         let reviewIdPreEscape = "\(APIHelper.mapValueToPathItem(reviewId))"
         let reviewIdPostEscape = reviewIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{reviewId}", with: reviewIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorReviewReplyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -731,12 +895,13 @@ open class CreatorStudioAPI {
      Report a buyer review to Crossly (abuse, spam, not a real buyer).
      
      - parameter reviewId: (path)  
+     - parameter reasonRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorReviewReport(reviewId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorReviewReportWithRequestBuilder(reviewId: reviewId).execute(apiResponseQueue) { result in
+    open class func createCreatorReviewReport(reviewId: String, reasonRequest: ReasonRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorReviewReportWithRequestBuilder(reviewId: reviewId, reasonRequest: reasonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -753,15 +918,16 @@ open class CreatorStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter reviewId: (path)  
+     - parameter reasonRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorReviewResponse> 
      */
-    open class func createCreatorReviewReportWithRequestBuilder(reviewId: String) -> RequestBuilder<CreatorReviewResponse> {
+    open class func createCreatorReviewReportWithRequestBuilder(reviewId: String, reasonRequest: ReasonRequest? = nil) -> RequestBuilder<CreatorReviewResponse> {
         var localVariablePath = "/v1/creator/reviews/{reviewId}/report"
         let reviewIdPreEscape = "\(APIHelper.mapValueToPathItem(reviewId))"
         let reviewIdPostEscape = reviewIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{reviewId}", with: reviewIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -823,6 +989,55 @@ open class CreatorStudioAPI {
         let localVariableRequestBuilder: RequestBuilder<CreatorReviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a composed card game that was never published.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteCreatorCardGame(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: Void?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteCreatorCardGameWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case .success:
+                completion((), nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a composed card game that was never published.
+     - DELETE /v1/creator/cards/games/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<Void> 
+     */
+    open class func deleteCreatorCardGameWithRequestBuilder(id: String) -> RequestBuilder<Void> {
+        var localVariablePath = "/v1/creator/cards/games/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = CrosslyAPI.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -970,6 +1185,55 @@ open class CreatorStudioAPI {
         let localVariableRequestBuilder: RequestBuilder<Void>.Type = CrosslyAPI.requestBuilderFactory.getNonDecodableBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One composed card game with its check: issues by field and conformance problems.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getCreatorCardGame(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getCreatorCardGameWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One composed card game with its check: issues by field and conformance problems.
+     - GET /v1/creator/cards/games/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreatorCardGameResponse> 
+     */
+    open class func getCreatorCardGameWithRequestBuilder(id: String) -> RequestBuilder<CreatorCardGameResponse> {
+        var localVariablePath = "/v1/creator/cards/games/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreatorCardGameResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -1831,6 +2095,50 @@ open class CreatorStudioAPI {
     }
 
     /**
+     Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listCreatorCardGames(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorCardGamesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCreatorCardGamesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     - GET /v1/creator/cards/games
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListCreatorCardGamesResponse> 
+     */
+    open class func listCreatorCardGamesWithRequestBuilder() -> RequestBuilder<ListCreatorCardGamesResponse> {
+        let localVariablePath = "/v1/creator/cards/games"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListCreatorCardGamesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1879,12 +2187,14 @@ open class CreatorStudioAPI {
      
      - parameter format: (path)  
      - parameter id: (path)  
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCreatorCreationReviews(format: String, id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorCreationReviewsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCreatorCreationReviewsWithRequestBuilder(format: format, id: id).execute(apiResponseQueue) { result in
+    open class func listCreatorCreationReviews(format: String, id: String, cursor: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorCreationReviewsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCreatorCreationReviewsWithRequestBuilder(format: format, id: id, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1902,9 +2212,11 @@ open class CreatorStudioAPI {
        - name: PersonalAccessToken
      - parameter format: (path)  
      - parameter id: (path)  
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListCreatorCreationReviewsResponse> 
      */
-    open class func listCreatorCreationReviewsWithRequestBuilder(format: String, id: String) -> RequestBuilder<ListCreatorCreationReviewsResponse> {
+    open class func listCreatorCreationReviewsWithRequestBuilder(format: String, id: String, cursor: String? = nil, limit: Double? = nil) -> RequestBuilder<ListCreatorCreationReviewsResponse> {
         var localVariablePath = "/v1/creator/creations/{format}/{id}/reviews"
         let formatPreEscape = "\(APIHelper.mapValueToPathItem(format))"
         let formatPostEscape = formatPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1915,7 +2227,11 @@ open class CreatorStudioAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "cursor": cursor?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -1929,14 +2245,56 @@ open class CreatorStudioAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_listCreatorCreations: String, CaseIterable {
+        case item = "item"
+        case decor = "decor"
+        case interactive = "interactive"
+        case card = "card"
+        case game = "game"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_listCreatorCreations: String, CaseIterable {
+        case wearable = "wearable"
+        case model = "model"
+        case decor = "decor"
+        case interactive = "interactive"
+        case card = "card"
+        case classicGame = "classic_game"
+        case cardGame = "card_game"
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listCreatorCreations: String, CaseIterable {
+        case draft = "draft"
+        case live = "live"
+        case paused = "paused"
+        case inReview = "in_review"
+        case changesRequested = "changes_requested"
+        case rejected = "rejected"
+        case retired = "retired"
+    }
+
+    /**
      Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
      
+     - parameter kind: (query)  (optional)
+     - parameter format: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter collection: (query)  (optional)
+     - parameter q: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCreatorCreations(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorCreationsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCreatorCreationsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCreatorCreations(kind: Kind_listCreatorCreations? = nil, format: Format_listCreatorCreations? = nil, status: Status_listCreatorCreations? = nil, collection: String? = nil, q: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorCreationsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCreatorCreationsWithRequestBuilder(kind: kind, format: format, status: status, collection: collection, q: q).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1952,14 +2310,26 @@ open class CreatorStudioAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter kind: (query)  (optional)
+     - parameter format: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter collection: (query)  (optional)
+     - parameter q: (query)  (optional)
      - returns: RequestBuilder<ListCreatorCreationsResponse> 
      */
-    open class func listCreatorCreationsWithRequestBuilder() -> RequestBuilder<ListCreatorCreationsResponse> {
+    open class func listCreatorCreationsWithRequestBuilder(kind: Kind_listCreatorCreations? = nil, format: Format_listCreatorCreations? = nil, status: Status_listCreatorCreations? = nil, collection: String? = nil, q: String? = nil) -> RequestBuilder<ListCreatorCreationsResponse> {
         let localVariablePath = "/v1/creator/creations"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kind": kind?.encodeToJSON(),
+            "format": format?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "collection": collection?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -2452,6 +2822,55 @@ open class CreatorStudioAPI {
     }
 
     /**
+     Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateCreatorCardGame(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateCreatorCardGameWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     - PUT /v1/creator/cards/games/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreatorCardGameResponse> 
+     */
+    open class func updateCreatorCardGameWithRequestBuilder(id: String) -> RequestBuilder<CreatorCardGameResponse> {
+        var localVariablePath = "/v1/creator/cards/games/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreatorCardGameResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without `art` (or with art as read) keeps its stored art, `art: null` clears it; only the art upload sets art. Answers the check.
      
      - parameter id: (path)  
@@ -2553,12 +2972,13 @@ open class CreatorStudioAPI {
      Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
      
      - parameter id: (path)  
+     - parameter updateCreatorItemWearableRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateCreatorItemWearable(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateCreatorItemWearableWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateCreatorItemWearable(id: String, updateCreatorItemWearableRequest: UpdateCreatorItemWearableRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateCreatorItemWearableWithRequestBuilder(id: id, updateCreatorItemWearableRequest: updateCreatorItemWearableRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2575,15 +2995,16 @@ open class CreatorStudioAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateCreatorItemWearableRequest: (body)  (optional)
      - returns: RequestBuilder<CreatorItemWearableResponse> 
      */
-    open class func updateCreatorItemWearableWithRequestBuilder(id: String) -> RequestBuilder<CreatorItemWearableResponse> {
+    open class func updateCreatorItemWearableWithRequestBuilder(id: String, updateCreatorItemWearableRequest: UpdateCreatorItemWearableRequest? = nil) -> RequestBuilder<CreatorItemWearableResponse> {
         var localVariablePath = "/v1/creator/items/wearables/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateCreatorItemWearableRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

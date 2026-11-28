@@ -22,6 +22,10 @@ public struct AnalyticExperimentResponseData: Codable, JSONEncodable, Hashable {
         case concluded = "concluded"
         case stopped = "stopped"
     }
+    public enum Kind: String, Codable, CaseIterable {
+        case split = "split"
+        case sequential = "sequential"
+    }
     public enum Field: String, Codable, CaseIterable {
         case description = "description"
         case category = "category"
@@ -31,10 +35,6 @@ public struct AnalyticExperimentResponseData: Codable, JSONEncodable, Hashable {
         case photos = "photos"
         case marketplace = "marketplace"
         case other = "other"
-    }
-    public enum Kind: String, Codable, CaseIterable {
-        case split = "split"
-        case sequential = "sequential"
     }
     public enum Verdict: String, Codable, CaseIterable {
         case insufficient = "insufficient"
@@ -67,15 +67,15 @@ public struct AnalyticExperimentResponseData: Codable, JSONEncodable, Hashable {
     public var id: String
     public var name: String
     public var status: Status
+    public var kind: Kind
     public var field: Field
     public var startedAt: String?
-    public var kind: Kind
     public var verdict: Verdict
     public var primaryMetric: PrimaryMetric
     public var daysRunning: Double
     public var winnerLabel: String?
 
-    public init(hypothesis: String? = nil, notes: String? = nil, plannedEndAt: String? = nil, stoppedAt: String? = nil, conclusion: String? = nil, winnerArmId: String? = nil, caveat: Caveat? = nil, arms: [AnalyticExperimentResponseDataArms], primary: [AnalyticExperimentResponseDataPrimary], guardrails: [AnalyticExperimentResponseDataPrimary], daily: [AnalyticExperimentResponseDataDaily], recommendation: AnalyticExperimentResponseDataRecommendation, id: String, name: String, status: Status, field: Field, startedAt: String? = nil, kind: Kind, verdict: Verdict, primaryMetric: PrimaryMetric, daysRunning: Double, winnerLabel: String? = nil) {
+    public init(hypothesis: String? = nil, notes: String? = nil, plannedEndAt: String? = nil, stoppedAt: String? = nil, conclusion: String? = nil, winnerArmId: String? = nil, caveat: Caveat? = nil, arms: [AnalyticExperimentResponseDataArms], primary: [AnalyticExperimentResponseDataPrimary], guardrails: [AnalyticExperimentResponseDataPrimary], daily: [AnalyticExperimentResponseDataDaily], recommendation: AnalyticExperimentResponseDataRecommendation, id: String, name: String, status: Status, kind: Kind, field: Field, startedAt: String? = nil, verdict: Verdict, primaryMetric: PrimaryMetric, daysRunning: Double, winnerLabel: String? = nil) {
         self.hypothesis = hypothesis
         self.notes = notes
         self.plannedEndAt = plannedEndAt
@@ -91,9 +91,9 @@ public struct AnalyticExperimentResponseData: Codable, JSONEncodable, Hashable {
         self.id = id
         self.name = name
         self.status = status
+        self.kind = kind
         self.field = field
         self.startedAt = startedAt
-        self.kind = kind
         self.verdict = verdict
         self.primaryMetric = primaryMetric
         self.daysRunning = daysRunning
@@ -116,9 +116,9 @@ public struct AnalyticExperimentResponseData: Codable, JSONEncodable, Hashable {
         case id
         case name
         case status
+        case kind
         case field
         case startedAt
-        case kind
         case verdict
         case primaryMetric
         case daysRunning
@@ -144,9 +144,9 @@ public struct AnalyticExperimentResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(name, forKey: .name)
         try container.encode(status, forKey: .status)
+        try container.encode(kind, forKey: .kind)
         try container.encode(field, forKey: .field)
         try container.encodeIfPresent(startedAt, forKey: .startedAt)
-        try container.encode(kind, forKey: .kind)
         try container.encode(verdict, forKey: .verdict)
         try container.encode(primaryMetric, forKey: .primaryMetric)
         try container.encode(daysRunning, forKey: .daysRunning)

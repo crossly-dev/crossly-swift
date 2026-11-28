@@ -34,7 +34,7 @@ public struct DeleteEventResponseDataEvent: Codable, JSONEncodable, Hashable {
     public var capacity: Double?
     public var listingIds: [String]
     public var liveStreamId: String?
-    public var dropRef: ListEventsItemDropRef?
+    public var dropRef: TypeId2?
     public var discountCodeId: String?
     public var featureOnStorefront: Bool
     public var notifyFollowers: Bool
@@ -45,7 +45,7 @@ public struct DeleteEventResponseDataEvent: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, slug: String, kind: String, title: String, description: String? = nil, coverImageUrl: String? = nil, startsAt: String, endsAt: String? = nil, locationType: String, locationText: String? = nil, locationUrl: String? = nil, status: String, phase: Phase, rsvpEnabled: Bool, capacity: Double? = nil, listingIds: [String], liveStreamId: String? = nil, dropRef: ListEventsItemDropRef? = nil, discountCodeId: String? = nil, featureOnStorefront: Bool, notifyFollowers: Bool, notifiedAt: String? = nil, viewCount: Double, goingCount: Double, interestedCount: Double, createdAt: String, updatedAt: String) {
+    public init(id: String, slug: String, kind: String, title: String, description: String? = nil, coverImageUrl: String? = nil, startsAt: String, endsAt: String? = nil, locationType: String, locationText: String? = nil, locationUrl: String? = nil, status: String, phase: Phase, rsvpEnabled: Bool, capacity: Double? = nil, listingIds: [String], liveStreamId: String? = nil, dropRef: TypeId2? = nil, discountCodeId: String? = nil, featureOnStorefront: Bool, notifyFollowers: Bool, notifiedAt: String? = nil, viewCount: Double, goingCount: Double, interestedCount: Double, createdAt: String, updatedAt: String) {
         self.id = id
         self.slug = slug
         self.kind = kind

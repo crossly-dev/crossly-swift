@@ -7,17 +7,23 @@ Method | HTTP request | Description
 [**createBrandingDrop**](BrandingAPI.md#createbrandingdrop) | **POST** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
 [**createBrandingDropControl**](BrandingAPI.md#createbrandingdropcontrol) | **POST** /v1/branding/drops/{id}/controls/{control} | Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
 [**createBrandingDropPublish**](BrandingAPI.md#createbrandingdroppublish) | **POST** /v1/branding/drops/{id}/publish | Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
+[**createBrandingDropRestockRun**](BrandingAPI.md#createbrandingdroprestockrun) | **POST** /v1/branding/drops/{id}/restock-run | Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
 [**createBrandingEventCancel**](BrandingAPI.md#createbrandingeventcancel) | **POST** /v1/branding/events/{id}/cancel | Cancel a published event with the reason attendees see.
 [**createBrandingEventCheckIn**](BrandingAPI.md#createbrandingeventcheckin) | **POST** /v1/branding/events/{id}/check-in | Check a ticket in at the door by its QR token.
 [**createBrandingEventMessage**](BrandingAPI.md#createbrandingeventmessage) | **POST** /v1/branding/events/{id}/messages | Message the event&#39;s attendees: all, going, or ticketed.
 [**deleteBrandingDrop**](BrandingAPI.md#deletebrandingdrop) | **DELETE** /v1/branding/drops/{id} | Delete a draft, or cancel a scheduled drop. A live drop is ended with the end control.
 [**getBrandingBrand**](BrandingAPI.md#getbrandingbrand) | **GET** /v1/branding/brand | Your brand profile (approved brand partners).
+[**getBrandingBrandTerm**](BrandingAPI.md#getbrandingbrandterm) | **GET** /v1/branding/brand/terms | Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
 [**getBrandingBusinessVerification**](BrandingAPI.md#getbrandingbusinessverification) | **GET** /v1/branding/business-verification | Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
 [**getBrandingDrop**](BrandingAPI.md#getbrandingdrop) | **GET** /v1/branding/drops/{id} | One of your drops.
 [**getBrandingEvent**](BrandingAPI.md#getbrandingevent) | **GET** /v1/branding/events | Your events: upcoming grouped by date (today, this_week, later), or past.
 [**getBrandingSetting**](BrandingAPI.md#getbrandingsetting) | **GET** /v1/branding/settings | The store’s Branding defaults new drops start from: timezone, notifyFollowers, botQueue, botCaptcha, cartHoldMinutes, leftovers.
+[**listBrandingBrandSellerSearch**](BrandingAPI.md#listbrandingbrandsellersearch) | **GET** /v1/branding/brand/sellers/search | Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+[**listBrandingBrandSellers**](BrandingAPI.md#listbrandingbrandsellers) | **GET** /v1/branding/brand/sellers | Your authorised sellers (approved brand partners), each with its store name and status.
+[**listBrandingDropBuyers**](BrandingAPI.md#listbrandingdropbuyers) | **GET** /v1/branding/drops/{id}/buyers | A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
 [**listBrandingDrops**](BrandingAPI.md#listbrandingdrops) | **GET** /v1/branding/drops | Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
 [**updateBrandingBrand**](BrandingAPI.md#updatebrandingbrand) | **PATCH** /v1/branding/brand | Edit your brand profile: logoUrl, bannerUrl, story, links.
+[**updateBrandingBrandSeller**](BrandingAPI.md#updatebrandingbrandseller) | **PUT** /v1/branding/brand/sellers | Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
 [**updateBrandingDrop**](BrandingAPI.md#updatebrandingdrop) | **PATCH** /v1/branding/drops/{id} | Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
 [**updateBrandingEventSetting**](BrandingAPI.md#updatebrandingeventsetting) | **PUT** /v1/branding/events/{id}/settings | Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
 [**updateBrandingSetting**](BrandingAPI.md#updatebrandingsetting) | **PATCH** /v1/branding/settings | Change the store’s Branding defaults (any subset of the fields).
@@ -25,7 +31,7 @@ Method | HTTP request | Description
 
 # **createBrandingDrop**
 ```swift
-    open class func createBrandingDrop(completion: @escaping (_ data: CreateBrandingDropResponse?, _ error: Error?) -> Void)
+    open class func createBrandingDrop(createBrandingDropRequest: CreateBrandingDropRequest, completion: @escaping (_ data: CreateBrandingDropResponse?, _ error: Error?) -> Void)
 ```
 
 Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
@@ -35,9 +41,10 @@ Create a drop as a draft. `config` is the full drop config (what, where: shop|wo
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createBrandingDropRequest = CreateBrandingDropRequest(name: "name_example", config: "TODO", description: "description_example", coverImageUrl: "coverImageUrl_example") // CreateBrandingDropRequest | 
 
 // Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
-BrandingAPI.createBrandingDrop() { (response, error) in
+BrandingAPI.createBrandingDrop(createBrandingDropRequest: createBrandingDropRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -50,7 +57,10 @@ BrandingAPI.createBrandingDrop() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBrandingDropRequest** | **CreateBrandingDropRequest** |  | 
 
 ### Return type
 
@@ -62,14 +72,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBrandingDropControl**
 ```swift
-    open class func createBrandingDropControl(id: String, control: String, completion: @escaping (_ data: GetBrandingDropResponse?, _ error: Error?) -> Void)
+    open class func createBrandingDropControl(id: String, control: String, createBrandingDropControlRequest: CreateBrandingDropControlRequest? = nil, completion: @escaping (_ data: GetBrandingDropResponse?, _ error: Error?) -> Void)
 ```
 
 Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
@@ -81,9 +91,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let control = "control_example" // String | 
+let createBrandingDropControlRequest = CreateBrandingDropControlRequest(endsAt: "endsAt_example") // CreateBrandingDropControlRequest |  (optional)
 
 // Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
-BrandingAPI.createBrandingDropControl(id: id, control: control) { (response, error) in
+BrandingAPI.createBrandingDropControl(id: id, control: control, createBrandingDropControlRequest: createBrandingDropControlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -101,6 +112,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **control** | **String** |  | 
+ **createBrandingDropControlRequest** | **CreateBrandingDropControlRequest** |  | [optional] 
 
 ### Return type
 
@@ -112,7 +124,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -165,12 +177,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createBrandingEventCancel**
+# **createBrandingDropRestockRun**
 ```swift
-    open class func createBrandingEventCancel(id: UUID, completion: @escaping (_ data: CreateBrandingEventCancelResponse?, _ error: Error?) -> Void)
+    open class func createBrandingDropRestockRun(id: UUID, createBrandingDropRestockRunRequest: CreateBrandingDropRestockRunRequest? = nil, completion: @escaping (_ data: CreateBrandingDropRestockRunResponse?, _ error: Error?) -> Void)
 ```
 
-Cancel a published event with the reason attendees see.
+Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
 
 ### Example
 ```swift
@@ -178,9 +190,10 @@ Cancel a published event with the reason attendees see.
 import Crossly
 
 let id = 987 // UUID | 
+let createBrandingDropRestockRunRequest = CreateBrandingDropRestockRunRequest(tiers: [MinQtyPriceCents(minQty: 123, priceCents: 123)], platformListingId: "platformListingId_example", title: "title_example", description: "description_example", goalQty: 123, minQtyToProceed: 123, perBuyerMax: 123, days: 123, paymentMode: "paymentMode_example", priorityHours: 123, shareCopy: "shareCopy_example") // CreateBrandingDropRestockRunRequest |  (optional)
 
-// Cancel a published event with the reason attendees see.
-BrandingAPI.createBrandingEventCancel(id: id) { (response, error) in
+// Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+BrandingAPI.createBrandingDropRestockRun(id: id, createBrandingDropRestockRunRequest: createBrandingDropRestockRunRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -197,6 +210,57 @@ BrandingAPI.createBrandingEventCancel(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBrandingDropRestockRunRequest** | **CreateBrandingDropRestockRunRequest** |  | [optional] 
+
+### Return type
+
+**CreateBrandingDropRestockRunResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createBrandingEventCancel**
+```swift
+    open class func createBrandingEventCancel(id: UUID, reasonRequest: ReasonRequest, completion: @escaping (_ data: CreateBrandingEventCancelResponse?, _ error: Error?) -> Void)
+```
+
+Cancel a published event with the reason attendees see.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let reasonRequest = ReasonRequest(reason: "reason_example") // ReasonRequest | 
+
+// Cancel a published event with the reason attendees see.
+BrandingAPI.createBrandingEventCancel(id: id, reasonRequest: reasonRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -208,14 +272,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBrandingEventCheckIn**
 ```swift
-    open class func createBrandingEventCheckIn(id: UUID, completion: @escaping (_ data: CreateBrandingEventCheckInResponse?, _ error: Error?) -> Void)
+    open class func createBrandingEventCheckIn(id: UUID, createBrandingEventCheckInRequest: CreateBrandingEventCheckInRequest, completion: @escaping (_ data: CreateBrandingEventCheckInResponse?, _ error: Error?) -> Void)
 ```
 
 Check a ticket in at the door by its QR token.
@@ -226,9 +290,10 @@ Check a ticket in at the door by its QR token.
 import Crossly
 
 let id = 987 // UUID | 
+let createBrandingEventCheckInRequest = CreateBrandingEventCheckInRequest(qrToken: "qrToken_example") // CreateBrandingEventCheckInRequest | 
 
 // Check a ticket in at the door by its QR token.
-BrandingAPI.createBrandingEventCheckIn(id: id) { (response, error) in
+BrandingAPI.createBrandingEventCheckIn(id: id, createBrandingEventCheckInRequest: createBrandingEventCheckInRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -245,6 +310,7 @@ BrandingAPI.createBrandingEventCheckIn(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBrandingEventCheckInRequest** | **CreateBrandingEventCheckInRequest** |  | 
 
 ### Return type
 
@@ -256,14 +322,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBrandingEventMessage**
 ```swift
-    open class func createBrandingEventMessage(id: UUID, completion: @escaping (_ data: CreateBrandingEventMessageResponse?, _ error: Error?) -> Void)
+    open class func createBrandingEventMessage(id: UUID, createBrandingEventMessageRequest: CreateBrandingEventMessageRequest, completion: @escaping (_ data: CreateBrandingEventMessageResponse?, _ error: Error?) -> Void)
 ```
 
 Message the event's attendees: all, going, or ticketed.
@@ -274,9 +340,10 @@ Message the event's attendees: all, going, or ticketed.
 import Crossly
 
 let id = 987 // UUID | 
+let createBrandingEventMessageRequest = CreateBrandingEventMessageRequest(body: "body_example", audience: "audience_example") // CreateBrandingEventMessageRequest | 
 
 // Message the event's attendees: all, going, or ticketed.
-BrandingAPI.createBrandingEventMessage(id: id) { (response, error) in
+BrandingAPI.createBrandingEventMessage(id: id, createBrandingEventMessageRequest: createBrandingEventMessageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -293,6 +360,7 @@ BrandingAPI.createBrandingEventMessage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createBrandingEventMessageRequest** | **CreateBrandingEventMessageRequest** |  | 
 
 ### Return type
 
@@ -304,7 +372,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -389,6 +457,50 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetBrandingBrandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getBrandingBrandTerm**
+```swift
+    open class func getBrandingBrandTerm(completion: @escaping (_ data: GetBrandingBrandTermResponse?, _ error: Error?) -> Void)
+```
+
+Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.
+BrandingAPI.getBrandingBrandTerm() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBrandingBrandTermResponse**
 
 ### Authorization
 
@@ -495,7 +607,7 @@ Name | Type | Description  | Notes
 
 # **getBrandingEvent**
 ```swift
-    open class func getBrandingEvent(completion: @escaping (_ data: GetBrandingEventResponse?, _ error: Error?) -> Void)
+    open class func getBrandingEvent(scope: Scope_getBrandingEvent? = nil, completion: @escaping (_ data: GetBrandingEventResponse?, _ error: Error?) -> Void)
 ```
 
 Your events: upcoming grouped by date (today, this_week, later), or past.
@@ -505,9 +617,10 @@ Your events: upcoming grouped by date (today, this_week, later), or past.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let scope = "scope_example" // String |  (optional)
 
 // Your events: upcoming grouped by date (today, this_week, later), or past.
-BrandingAPI.getBrandingEvent() { (response, error) in
+BrandingAPI.getBrandingEvent(scope: scope) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -520,7 +633,10 @@ BrandingAPI.getBrandingEvent() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **String** |  | [optional] 
 
 ### Return type
 
@@ -581,12 +697,60 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **listBrandingDrops**
+# **listBrandingBrandSellerSearch**
 ```swift
-    open class func listBrandingDrops(completion: @escaping (_ data: ListBrandingDropsResponse?, _ error: Error?) -> Void)
+    open class func listBrandingBrandSellerSearch(q: String? = nil, completion: @escaping (_ data: ListBrandingBrandSellerSearchResponse?, _ error: Error?) -> Void)
 ```
 
-Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+Find a store to authorise by its name or slug (?q=, at least 2 characters).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let q = "q_example" // String |  (optional)
+
+// Find a store to authorise by its name or slug (?q=, at least 2 characters).
+BrandingAPI.listBrandingBrandSellerSearch(q: q) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
+
+### Return type
+
+**ListBrandingBrandSellerSearchResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listBrandingBrandSellers**
+```swift
+    open class func listBrandingBrandSellers(completion: @escaping (_ data: ListBrandingBrandSellersResponse?, _ error: Error?) -> Void)
+```
+
+Your authorised sellers (approved brand partners), each with its store name and status.
 
 ### Example
 ```swift
@@ -594,8 +758,8 @@ Your drops, newest first, with config, waves, counts (entries, holding, sold, bu
 import Crossly
 
 
-// Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
-BrandingAPI.listBrandingDrops() { (response, error) in
+// Your authorised sellers (approved brand partners), each with its store name and status.
+BrandingAPI.listBrandingBrandSellers() { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -609,6 +773,106 @@ BrandingAPI.listBrandingDrops() { (response, error) in
 
 ### Parameters
 This endpoint does not need any parameter.
+
+### Return type
+
+**ListBrandingBrandSellersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listBrandingDropBuyers**
+```swift
+    open class func listBrandingDropBuyers(id: UUID, completion: @escaping (_ data: ListBrandingDropBuyersResponse?, _ error: Error?) -> Void)
+```
+
+A drop's buyers: public username, units claimed, order id and when, oldest first.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+
+// A drop's buyers: public username, units claimed, order id and when, oldest first.
+BrandingAPI.listBrandingDropBuyers(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+
+### Return type
+
+**ListBrandingDropBuyersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listBrandingDrops**
+```swift
+    open class func listBrandingDrops(scope: Scope_listBrandingDrops? = nil, limit: Double? = nil, cursor: String? = nil, completion: @escaping (_ data: ListBrandingDropsResponse?, _ error: Error?) -> Void)
+```
+
+Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let scope = "scope_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
+
+// Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+BrandingAPI.listBrandingDrops(scope: scope, limit: limit, cursor: cursor) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
 
 ### Return type
 
@@ -669,9 +933,57 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateBrandingBrandSeller**
+```swift
+    open class func updateBrandingBrandSeller(updateBrandingBrandSellerRequest: UpdateBrandingBrandSellerRequest, completion: @escaping (_ data: UpdateBrandingBrandSellerResponse?, _ error: Error?) -> Void)
+```
+
+Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateBrandingBrandSellerRequest = UpdateBrandingBrandSellerRequest(sellerUserId: "sellerUserId_example", status: "status_example", note: "note_example") // UpdateBrandingBrandSellerRequest | 
+
+// Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+BrandingAPI.updateBrandingBrandSeller(updateBrandingBrandSellerRequest: updateBrandingBrandSellerRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBrandingBrandSellerRequest** | **UpdateBrandingBrandSellerRequest** |  | 
+
+### Return type
+
+**UpdateBrandingBrandSellerResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateBrandingDrop**
 ```swift
-    open class func updateBrandingDrop(id: UUID, completion: @escaping (_ data: CreateBrandingDropResponse?, _ error: Error?) -> Void)
+    open class func updateBrandingDrop(id: UUID, updateBrandingDropRequest: UpdateBrandingDropRequest, completion: @escaping (_ data: CreateBrandingDropResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
@@ -682,9 +994,10 @@ Edit a drop that is not live yet. A published drop refuses rule problems (400 dr
 import Crossly
 
 let id = 987 // UUID | 
+let updateBrandingDropRequest = UpdateBrandingDropRequest(name: "name_example", description: "description_example", coverImageUrl: "coverImageUrl_example", config: "TODO") // UpdateBrandingDropRequest | 
 
 // Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
-BrandingAPI.updateBrandingDrop(id: id) { (response, error) in
+BrandingAPI.updateBrandingDrop(id: id, updateBrandingDropRequest: updateBrandingDropRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -701,6 +1014,7 @@ BrandingAPI.updateBrandingDrop(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateBrandingDropRequest** | **UpdateBrandingDropRequest** |  | 
 
 ### Return type
 
@@ -712,14 +1026,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBrandingEventSetting**
 ```swift
-    open class func updateBrandingEventSetting(id: UUID, completion: @escaping (_ data: UpdateBrandingEventSettingResponse?, _ error: Error?) -> Void)
+    open class func updateBrandingEventSetting(id: UUID, updateBrandingEventSettingRequest: UpdateBrandingEventSettingRequest, completion: @escaping (_ data: UpdateBrandingEventSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Save an event's full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
@@ -730,9 +1044,10 @@ Save an event's full settings (where, access, reminders, check-in, recording, li
 import Crossly
 
 let id = 987 // UUID | 
+let updateBrandingEventSettingRequest = UpdateBrandingEventSettingRequest(config: "TODO", tiers: ["TODO"]) // UpdateBrandingEventSettingRequest | 
 
 // Save an event's full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
-BrandingAPI.updateBrandingEventSetting(id: id) { (response, error) in
+BrandingAPI.updateBrandingEventSetting(id: id, updateBrandingEventSettingRequest: updateBrandingEventSettingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -749,6 +1064,7 @@ BrandingAPI.updateBrandingEventSetting(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateBrandingEventSettingRequest** | **UpdateBrandingEventSettingRequest** |  | 
 
 ### Return type
 
@@ -760,14 +1076,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBrandingSetting**
 ```swift
-    open class func updateBrandingSetting(completion: @escaping (_ data: GetBrandingSettingResponse?, _ error: Error?) -> Void)
+    open class func updateBrandingSetting(updateBrandingSettingRequest: UpdateBrandingSettingRequest? = nil, completion: @escaping (_ data: GetBrandingSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Change the store’s Branding defaults (any subset of the fields).
@@ -777,9 +1093,10 @@ Change the store’s Branding defaults (any subset of the fields).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateBrandingSettingRequest = UpdateBrandingSettingRequest(timezone: "timezone_example", notifyFollowers: false, botQueue: false, botCaptcha: false, cartHoldMinutes: 123, leftovers: "leftovers_example") // UpdateBrandingSettingRequest |  (optional)
 
 // Change the store’s Branding defaults (any subset of the fields).
-BrandingAPI.updateBrandingSetting() { (response, error) in
+BrandingAPI.updateBrandingSetting(updateBrandingSettingRequest: updateBrandingSettingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -792,7 +1109,10 @@ BrandingAPI.updateBrandingSetting() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBrandingSettingRequest** | **UpdateBrandingSettingRequest** |  | [optional] 
 
 ### Return type
 
@@ -804,7 +1124,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

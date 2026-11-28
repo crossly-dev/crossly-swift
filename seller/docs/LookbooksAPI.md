@@ -18,12 +18,13 @@ Method | HTTP request | Description
 [**listLookbookCampaigns**](LookbooksAPI.md#listlookbookcampaigns) | **GET** /v1/lookbook-campaigns | Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 [**listLookbooks**](LookbooksAPI.md#listlookbooks) | **GET** /v1/lookbooks | Your lookbooks: id, slug, title, published, current design version and item count.
 [**listPrintMailJobs**](LookbooksAPI.md#listprintmailjobs) | **GET** /v1/print-mail/jobs | Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+[**updateEmailProviderUs**](LookbooksAPI.md#updateemailproviderus) | **PUT** /v1/email-providers/{id}/uses | Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
 [**updateLookbookDesign**](LookbooksAPI.md#updatelookbookdesign) | **PUT** /v1/lookbooks/{id}/design | Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
 
 # **createLookbook**
 ```swift
-    open class func createLookbook(completion: @escaping (_ data: CreateLookbookResponse?, _ error: Error?) -> Void)
+    open class func createLookbook(createLookbookRequest: CreateLookbookRequest? = nil, completion: @escaping (_ data: CreateLookbookResponse?, _ error: Error?) -> Void)
 ```
 
 Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
@@ -33,9 +34,10 @@ Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sa
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createLookbookRequest = CreateLookbookRequest(title: "title_example", description: "description_example", templateId: "templateId_example", isPublished: false) // CreateLookbookRequest |  (optional)
 
 // Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
-LookbooksAPI.createLookbook() { (response, error) in
+LookbooksAPI.createLookbook(createLookbookRequest: createLookbookRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -48,7 +50,10 @@ LookbooksAPI.createLookbook() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookRequest** | **CreateLookbookRequest** |  | [optional] 
 
 ### Return type
 
@@ -60,14 +65,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createLookbookCampaign**
 ```swift
-    open class func createLookbookCampaign(completion: @escaping (_ data: LookbookCampaignResponse?, _ error: Error?) -> Void)
+    open class func createLookbookCampaign(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = nil, completion: @escaping (_ data: LookbookCampaignResponse?, _ error: Error?) -> Void)
 ```
 
 Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
@@ -77,9 +82,10 @@ Email a lookbook to customers now or at scheduledAt. Audience kind subscribers |
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createLookbookCampaignRequest = CreateLookbookCampaignRequest(collectionId: "collectionId_example", subject: "subject_example", footerAddress: "footerAddress_example", audience: CreateLookbookCampaignRequestAudience(kind: "kind_example"), credentialId: "credentialId_example", preheader: "preheader_example", intro: "intro_example", scheduledAt: "scheduledAt_example", idempotencyKey: "idempotencyKey_example") // CreateLookbookCampaignRequest |  (optional)
 
 // Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
-LookbooksAPI.createLookbookCampaign() { (response, error) in
+LookbooksAPI.createLookbookCampaign(createLookbookCampaignRequest: createLookbookCampaignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -92,7 +98,10 @@ LookbooksAPI.createLookbookCampaign() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest** |  | [optional] 
 
 ### Return type
 
@@ -104,7 +113,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -159,7 +168,7 @@ Name | Type | Description  | Notes
 
 # **createLookbookCampaignPreview**
 ```swift
-    open class func createLookbookCampaignPreview(completion: @escaping (_ data: CreateLookbookCampaignPreviewResponse?, _ error: Error?) -> Void)
+    open class func createLookbookCampaignPreview(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = nil, completion: @escaping (_ data: CreateLookbookCampaignPreviewResponse?, _ error: Error?) -> Void)
 ```
 
 Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
@@ -169,9 +178,10 @@ Preview a lookbook email campaign without sending: how many of the audience can 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createLookbookCampaignRequest = CreateLookbookCampaignRequest(collectionId: "collectionId_example", subject: "subject_example", footerAddress: "footerAddress_example", audience: CreateLookbookCampaignRequestAudience(kind: "kind_example"), credentialId: "credentialId_example", preheader: "preheader_example", intro: "intro_example", scheduledAt: "scheduledAt_example", idempotencyKey: "idempotencyKey_example") // CreateLookbookCampaignRequest |  (optional)
 
 // Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
-LookbooksAPI.createLookbookCampaignPreview() { (response, error) in
+LookbooksAPI.createLookbookCampaignPreview(createLookbookCampaignRequest: createLookbookCampaignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -184,7 +194,10 @@ LookbooksAPI.createLookbookCampaignPreview() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest** |  | [optional] 
 
 ### Return type
 
@@ -196,14 +209,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createLookbookShareLink**
 ```swift
-    open class func createLookbookShareLink(id: String, completion: @escaping (_ data: CreateLookbookShareLinkResponse?, _ error: Error?) -> Void)
+    open class func createLookbookShareLink(id: String, createLookbookShareLinkRequest: CreateLookbookShareLinkRequest? = nil, completion: @escaping (_ data: CreateLookbookShareLinkResponse?, _ error: Error?) -> Void)
 ```
 
 Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
@@ -214,9 +227,10 @@ Make a share link for someone without a Crossly login: role view, comment or edi
 import Crossly
 
 let id = "id_example" // String | 
+let createLookbookShareLinkRequest = CreateLookbookShareLinkRequest(role: "role_example", label: "label_example", ttlHours: 123) // CreateLookbookShareLinkRequest |  (optional)
 
 // Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
-LookbooksAPI.createLookbookShareLink(id: id) { (response, error) in
+LookbooksAPI.createLookbookShareLink(id: id, createLookbookShareLinkRequest: createLookbookShareLinkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -233,6 +247,7 @@ LookbooksAPI.createLookbookShareLink(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createLookbookShareLinkRequest** | **CreateLookbookShareLinkRequest** |  | [optional] 
 
 ### Return type
 
@@ -244,14 +259,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createPrintMailJob**
 ```swift
-    open class func createPrintMailJob(completion: @escaping (_ data: CreatePrintMailJobResponse?, _ error: Error?) -> Void)
+    open class func createPrintMailJob(createPrintMailJobRequest: CreatePrintMailJobRequest? = nil, completion: @escaping (_ data: CreatePrintMailJobResponse?, _ error: Error?) -> Void)
 ```
 
 Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
@@ -261,9 +276,10 @@ Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createPrintMailJobRequest = CreatePrintMailJobRequest(collectionId: "collectionId_example", credentialId: "credentialId_example", format: "format_example", handles: ["handles_example"], addresses: ["TODO"], attestAddresses: false) // CreatePrintMailJobRequest |  (optional)
 
 // Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
-LookbooksAPI.createPrintMailJob() { (response, error) in
+LookbooksAPI.createPrintMailJob(createPrintMailJobRequest: createPrintMailJobRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -276,7 +292,10 @@ LookbooksAPI.createPrintMailJob() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPrintMailJobRequest** | **CreatePrintMailJobRequest** |  | [optional] 
 
 ### Return type
 
@@ -288,14 +307,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createPrintMailJobConfirm**
 ```swift
-    open class func createPrintMailJobConfirm(id: String, completion: @escaping (_ data: CreatePrintMailJobConfirmResponse?, _ error: Error?) -> Void)
+    open class func createPrintMailJobConfirm(id: String, createPrintMailJobConfirmRequest: CreatePrintMailJobConfirmRequest? = nil, completion: @escaping (_ data: CreatePrintMailJobConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
@@ -306,9 +325,10 @@ Confirm a drafted print job: acknowledgeCharges must be true and pieces must equ
 import Crossly
 
 let id = "id_example" // String | 
+let createPrintMailJobConfirmRequest = CreatePrintMailJobConfirmRequest(acknowledgeCharges: false, pieces: 123) // CreatePrintMailJobConfirmRequest |  (optional)
 
 // Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
-LookbooksAPI.createPrintMailJobConfirm(id: id) { (response, error) in
+LookbooksAPI.createPrintMailJobConfirm(id: id, createPrintMailJobConfirmRequest: createPrintMailJobConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -325,6 +345,7 @@ LookbooksAPI.createPrintMailJobConfirm(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createPrintMailJobConfirmRequest** | **CreatePrintMailJobConfirmRequest** |  | [optional] 
 
 ### Return type
 
@@ -336,7 +357,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -483,7 +504,7 @@ This endpoint does not need any parameter.
 
 # **listLookbookCampaignRecipients**
 ```swift
-    open class func listLookbookCampaignRecipients(id: String, completion: @escaping (_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)
+    open class func listLookbookCampaignRecipients(id: String, status: Status_listLookbookCampaignRecipients? = nil, page: Double? = nil, limit: Double? = nil, completion: @escaping (_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)
 ```
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
@@ -494,9 +515,12 @@ Per-recipient results for a campaign: status (queued, sent, failed, skipped + re
 import Crossly
 
 let id = "id_example" // String | 
+let status = "status_example" // String |  (optional)
+let page = 987 // Double |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
-LookbooksAPI.listLookbookCampaignRecipients(id: id) { (response, error) in
+LookbooksAPI.listLookbookCampaignRecipients(id: id, status: status, page: page, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -513,6 +537,9 @@ LookbooksAPI.listLookbookCampaignRecipients(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **status** | **String** |  | [optional] 
+ **page** | **Double** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -531,7 +558,7 @@ Name | Type | Description  | Notes
 
 # **listLookbookCampaigns**
 ```swift
-    open class func listLookbookCampaigns(completion: @escaping (_ data: ListLookbookCampaignsResponse?, _ error: Error?) -> Void)
+    open class func listLookbookCampaigns(collectionId: String? = nil, completion: @escaping (_ data: ListLookbookCampaignsResponse?, _ error: Error?) -> Void)
 ```
 
 Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
@@ -541,9 +568,10 @@ Your lookbook campaigns, newest first, with sent / failed / skipped / opened / c
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let collectionId = "collectionId_example" // String |  (optional)
 
 // Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
-LookbooksAPI.listLookbookCampaigns() { (response, error) in
+LookbooksAPI.listLookbookCampaigns(collectionId: collectionId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -556,7 +584,10 @@ LookbooksAPI.listLookbookCampaigns() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collectionId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -661,9 +692,59 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateEmailProviderUs**
+```swift
+    open class func updateEmailProviderUs(id: UUID, updateEmailProviderUsRequest: UpdateEmailProviderUsRequest? = nil, completion: @escaping (_ data: UpdateEmailProviderUsResponse?, _ error: Error?) -> Void)
+```
+
+Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let updateEmailProviderUsRequest = UpdateEmailProviderUsRequest(uses: [UpdateEmailProviderUsRequestUsesItem()]) // UpdateEmailProviderUsRequest |  (optional)
+
+// Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+LookbooksAPI.updateEmailProviderUs(id: id, updateEmailProviderUsRequest: updateEmailProviderUsRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **updateEmailProviderUsRequest** | **UpdateEmailProviderUsRequest** |  | [optional] 
+
+### Return type
+
+**UpdateEmailProviderUsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateLookbookDesign**
 ```swift
-    open class func updateLookbookDesign(id: String, completion: @escaping (_ data: UpdateLookbookDesignResponse?, _ error: Error?) -> Void)
+    open class func updateLookbookDesign(id: String, updateLookbookDesignRequest: UpdateLookbookDesignRequest? = nil, completion: @escaping (_ data: UpdateLookbookDesignResponse?, _ error: Error?) -> Void)
 ```
 
 Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
@@ -674,9 +755,10 @@ Save a new design version. Images must already be on the Crossly CDN; listings m
 import Crossly
 
 let id = "id_example" // String | 
+let updateLookbookDesignRequest = UpdateLookbookDesignRequest(document: "TODO", baseVersion: 123) // UpdateLookbookDesignRequest |  (optional)
 
 // Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
-LookbooksAPI.updateLookbookDesign(id: id) { (response, error) in
+LookbooksAPI.updateLookbookDesign(id: id, updateLookbookDesignRequest: updateLookbookDesignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -693,6 +775,7 @@ LookbooksAPI.updateLookbookDesign(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateLookbookDesignRequest** | **UpdateLookbookDesignRequest** |  | [optional] 
 
 ### Return type
 
@@ -704,7 +787,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

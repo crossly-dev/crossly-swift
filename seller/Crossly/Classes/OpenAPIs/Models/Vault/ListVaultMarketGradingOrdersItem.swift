@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListVaultMarketGradingOrdersItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
-        case grading = "grading"
         case draft = "draft"
+        case grading = "grading"
         case cancelled = "cancelled"
         case paid = "paid"
         case received = "received"

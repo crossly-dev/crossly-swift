@@ -26,8 +26,8 @@ public struct GetEventPolicyResponseDataMatrix: Codable, JSONEncodable, Hashable
         case listingEnded = "listing_ended"
     }
     public enum Ownership: String, Codable, CaseIterable {
-        case imported = "imported"
         case crossly = "crossly"
+        case imported = "imported"
         case otherTool = "other_tool"
         case appManaged = "app_managed"
         case untracked = "untracked"

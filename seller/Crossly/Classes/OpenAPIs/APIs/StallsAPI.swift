@@ -230,12 +230,14 @@ open class StallsAPI {
      A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
      
      - parameter slug: (path)  
+     - parameter from: (query)  (optional)
+     - parameter days: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getStallStreetAerial(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStallStreetAerialResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getStallStreetAerialWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func getStallStreetAerial(slug: String, from: String? = nil, days: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStallStreetAerialResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStallStreetAerialWithRequestBuilder(slug: slug, from: from, days: days).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -252,9 +254,11 @@ open class StallsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter from: (query)  (optional)
+     - parameter days: (query)  (optional)
      - returns: RequestBuilder<GetStallStreetAerialResponse> 
      */
-    open class func getStallStreetAerialWithRequestBuilder(slug: String) -> RequestBuilder<GetStallStreetAerialResponse> {
+    open class func getStallStreetAerialWithRequestBuilder(slug: String, from: String? = nil, days: Double? = nil) -> RequestBuilder<GetStallStreetAerialResponse> {
         var localVariablePath = "/v1/stalls/streets/{slug}/aerial"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -262,7 +266,11 @@ open class StallsAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "from": from?.encodeToJSON(),
+            "days": days?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -465,12 +473,13 @@ open class StallsAPI {
      Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
      
      - parameter id: (path)  
+     - parameter updateStallBookingRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateStallBooking(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStallBookResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateStallBookingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateStallBooking(id: String, updateStallBookingRequest: UpdateStallBookingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStallBookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStallBookingWithRequestBuilder(id: id, updateStallBookingRequest: updateStallBookingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -487,15 +496,16 @@ open class StallsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateStallBookingRequest: (body)  (optional)
      - returns: RequestBuilder<CreateStallBookResponse> 
      */
-    open class func updateStallBookingWithRequestBuilder(id: String) -> RequestBuilder<CreateStallBookResponse> {
+    open class func updateStallBookingWithRequestBuilder(id: String, updateStallBookingRequest: UpdateStallBookingRequest? = nil) -> RequestBuilder<CreateStallBookResponse> {
         var localVariablePath = "/v1/stalls/bookings/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateStallBookingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

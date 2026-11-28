@@ -15,12 +15,13 @@ open class FieldRulesAPI {
     /**
      Create a per-channel field rule.
      
+     - parameter createFieldRuleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFieldRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListFieldRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFieldRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFieldRule(createFieldRuleRequest: CreateFieldRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListFieldRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFieldRuleWithRequestBuilder(createFieldRuleRequest: createFieldRuleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class FieldRulesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFieldRuleRequest: (body)  
      - returns: RequestBuilder<ListFieldRulesItem> 
      */
-    open class func createFieldRuleWithRequestBuilder() -> RequestBuilder<ListFieldRulesItem> {
+    open class func createFieldRuleWithRequestBuilder(createFieldRuleRequest: CreateFieldRuleRequest) -> RequestBuilder<ListFieldRulesItem> {
         let localVariablePath = "/v1/field-rules"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFieldRuleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class FieldRulesAPI {
     /**
      Preview field-rule output for a listing on one channel.
      
+     - parameter createFieldRulePreviewRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFieldRulePreview(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFieldRulePreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFieldRulePreviewWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFieldRulePreview(createFieldRulePreviewRequest: CreateFieldRulePreviewRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFieldRulePreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFieldRulePreviewWithRequestBuilder(createFieldRulePreviewRequest: createFieldRulePreviewRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class FieldRulesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFieldRulePreviewRequest: (body)  
      - returns: RequestBuilder<CreateFieldRulePreviewResponse> 
      */
-    open class func createFieldRulePreviewWithRequestBuilder() -> RequestBuilder<CreateFieldRulePreviewResponse> {
+    open class func createFieldRulePreviewWithRequestBuilder(createFieldRulePreviewRequest: CreateFieldRulePreviewRequest) -> RequestBuilder<CreateFieldRulePreviewResponse> {
         let localVariablePath = "/v1/field-rules/preview"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFieldRulePreviewRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -103,12 +107,13 @@ open class FieldRulesAPI {
     /**
      Set the run order of several field rules.
      
+     - parameter createFieldRuleReorderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createFieldRuleReorder(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createFieldRuleReorderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createFieldRuleReorder(createFieldRuleReorderRequest: CreateFieldRuleReorderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFieldRuleReorderWithRequestBuilder(createFieldRuleReorderRequest: createFieldRuleReorderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -124,12 +129,13 @@ open class FieldRulesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createFieldRuleReorderRequest: (body)  
      - returns: RequestBuilder<OkResponse> 
      */
-    open class func createFieldRuleReorderWithRequestBuilder() -> RequestBuilder<OkResponse> {
+    open class func createFieldRuleReorderWithRequestBuilder(createFieldRuleReorderRequest: CreateFieldRuleReorderRequest) -> RequestBuilder<OkResponse> {
         let localVariablePath = "/v1/field-rules/reorder"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFieldRuleReorderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -295,12 +301,13 @@ open class FieldRulesAPI {
      Update a field rule.
      
      - parameter id: (path)  
+     - parameter updateFieldRuleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateFieldRule(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListFieldRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateFieldRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateFieldRule(id: UUID, updateFieldRuleRequest: UpdateFieldRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListFieldRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateFieldRuleWithRequestBuilder(id: id, updateFieldRuleRequest: updateFieldRuleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -317,15 +324,16 @@ open class FieldRulesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateFieldRuleRequest: (body)  
      - returns: RequestBuilder<ListFieldRulesItem> 
      */
-    open class func updateFieldRuleWithRequestBuilder(id: UUID) -> RequestBuilder<ListFieldRulesItem> {
+    open class func updateFieldRuleWithRequestBuilder(id: UUID, updateFieldRuleRequest: UpdateFieldRuleRequest) -> RequestBuilder<ListFieldRulesItem> {
         var localVariablePath = "/v1/field-rules/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateFieldRuleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

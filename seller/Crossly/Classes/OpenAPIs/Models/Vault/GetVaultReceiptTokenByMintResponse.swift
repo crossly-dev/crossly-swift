@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetVaultReceiptTokenByMintResponse: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
-        case pending = "pending"
-        case live = "live"
         case expired = "expired"
+        case live = "live"
+        case pending = "pending"
         case conflict = "conflict"
         case frozen = "frozen"
         case burned = "burned"

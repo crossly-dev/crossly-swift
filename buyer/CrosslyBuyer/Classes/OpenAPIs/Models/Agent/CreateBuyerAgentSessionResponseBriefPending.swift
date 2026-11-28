@@ -14,8 +14,8 @@ import AnyCodable
 public struct CreateBuyerAgentSessionResponseBriefPending: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case _return = "return"
         case cancel = "cancel"
+        case _return = "return"
         case dispute = "dispute"
     }
     public var kind: Kind

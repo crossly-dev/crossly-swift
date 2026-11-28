@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**createInventoryCatalogMatchRefresh**](InventoryAPI.md#createinventorycatalogmatchrefresh) | **POST** /v1/inventory/{id}/catalog-matches/refresh | Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
 [**createInventoryCsvExport**](InventoryAPI.md#createinventorycsvexport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**createInventoryCsvImport**](InventoryAPI.md#createinventorycsvimport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+[**createInventoryHoldRelease**](InventoryAPI.md#createinventoryholdrelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
 [**createInventoryLabelRename**](InventoryAPI.md#createinventorylabelrename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**createInventoryMerge**](InventoryAPI.md#createinventorymerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
 [**createInventoryUnitIdentifier**](InventoryAPI.md#createinventoryunitidentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
@@ -35,7 +36,6 @@ Method | HTTP request | Description
 [**createSpatialStreetRequestFound**](InventoryAPI.md#createspatialstreetrequestfound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**deleteInventory**](InventoryAPI.md#deleteinventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
 [**deleteSpatialStreetPlot**](InventoryAPI.md#deletespatialstreetplot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
-[**getAnalyticInventory**](InventoryAPI.md#getanalyticinventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**getGameEventSummary**](InventoryAPI.md#getgameeventsummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**getGameHuntBuild**](InventoryAPI.md#getgamehuntbuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
 [**getGameLeaderboard**](InventoryAPI.md#getgameleaderboard) | **GET** /v1/games/leaderboards | Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \&quot;A player\&quot; in their place.
@@ -82,6 +82,8 @@ Method | HTTP request | Description
 [**listHomeOfTheWeek**](InventoryAPI.md#listhomeoftheweek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**listInventory**](InventoryAPI.md#listinventory) | **GET** /v1/inventory | List inventory items.
 [**listInventoryActivity**](InventoryAPI.md#listinventoryactivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**listInventoryHoldIssues**](InventoryAPI.md#listinventoryholdissues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
+[**listInventoryHolds**](InventoryAPI.md#listinventoryholds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**listInventoryIds**](InventoryAPI.md#listinventoryids) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
 [**listInventoryUnits**](InventoryAPI.md#listinventoryunits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**listJobAppraisals**](InventoryAPI.md#listjobappraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
@@ -100,12 +102,14 @@ Method | HTTP request | Description
 [**listSpatialScenes**](InventoryAPI.md#listspatialscenes) | **GET** /v1/spatial/scenes | The rooms this account has.
 [**listSpatialShopAddresses**](InventoryAPI.md#listspatialshopaddresses) | **GET** /v1/spatial/shop/addresses | Your shop&#39;s addresses.
 [**listSpatialStaffing**](InventoryAPI.md#listspatialstaffing) | **GET** /v1/spatial/staffing | Shops you work in.
-[**listSpatialStreetMine**](InventoryAPI.md#listspatialstreetmine) | **GET** /v1/spatial/streets/mine | Your streets.
+[**listSpatialStreetMine**](InventoryAPI.md#listspatialstreetmine) | **GET** /v1/spatial/streets/mine | Streets your store holds.
 [**listSpatialStreets**](InventoryAPI.md#listspatialstreets) | **GET** /v1/spatial/streets | Every street in the world.
 [**listWorldBlocks**](InventoryAPI.md#listworldblocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**listWorldItemSearch**](InventoryAPI.md#listworlditemsearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**listWorldRoomWants**](InventoryAPI.md#listworldroomwants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
 [**updateInventory**](InventoryAPI.md#updateinventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
+[**updateInventoryAssignee**](InventoryAPI.md#updateinventoryassignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+[**updateInventoryAssigneeById**](InventoryAPI.md#updateinventoryassigneebyid) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
 [**updateSpatialEmployeeConfig**](InventoryAPI.md#updatespatialemployeeconfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**updateSpatialShopStaffWage**](InventoryAPI.md#updatespatialshopstaffwage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -208,7 +212,7 @@ Name | Type | Description  | Notes
 
 # **createInventory**
 ```swift
-    open class func createInventory(completion: @escaping (_ data: CreateInventoryResponse?, _ error: Error?) -> Void)
+    open class func createInventory(createInventoryRequest: CreateInventoryRequest, completion: @escaping (_ data: CreateInventoryResponse?, _ error: Error?) -> Void)
 ```
 
 Create a new inventory item.
@@ -218,9 +222,10 @@ Create a new inventory item.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryRequest = CreateInventoryRequest(defaultTitle: "defaultTitle_example", originalPrice: "TODO", brand: "brand_example", size: "size_example", material: "material_example", style: "style_example", pattern: "pattern_example", department: "department_example", gender: "gender_example", itemType: "itemType_example", sizeSystem: "sizeSystem_example", condition: "condition_example", color: ["color_example"], category: CreateInventoryRequestCategory(main: "main_example", sub: "sub_example", sub2: "sub2_example"), tags: ["tags_example"], labels: ["labels_example"], sku: "sku_example", quantity: 123, images: ["images_example"], videoUrl: "videoUrl_example", notes: "notes_example", warehouseLocation: "warehouseLocation_example", storageBin: "storageBin_example", storageNote: "storageNote_example", weightLb: 123, weightOz: 123, dimensionLIn: 123, dimensionWIn: 123, dimensionHIn: 123, costBasisCents: 123, supplier: CreateInventoryRequestSupplier(name: "name_example", kind: "kind_example", productUrl: "productUrl_example", productId: "productId_example", sku: "sku_example", handlingTimeDays: 123, shipFromRegion: "shipFromRegion_example")) // CreateInventoryRequest | 
 
 // Create a new inventory item.
-InventoryAPI.createInventory() { (response, error) in
+InventoryAPI.createInventory(createInventoryRequest: createInventoryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -233,7 +238,10 @@ InventoryAPI.createInventory() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryRequest** | **CreateInventoryRequest** |  | 
 
 ### Return type
 
@@ -245,14 +253,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkArchive**
 ```swift
-    open class func createInventoryBulkArchive(completion: @escaping (_ data: CreateInventoryBulkArchiveResponse?, _ error: Error?) -> Void)
+    open class func createInventoryBulkArchive(createListingByIdRequest: CreateListingByIdRequest, completion: @escaping (_ data: CreateInventoryBulkArchiveResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk archive inventory items (soft).
@@ -262,9 +270,10 @@ Bulk archive inventory items (soft).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest | 
 
 // Bulk archive inventory items (soft).
-InventoryAPI.createInventoryBulkArchive() { (response, error) in
+InventoryAPI.createInventoryBulkArchive(createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -277,7 +286,10 @@ InventoryAPI.createInventoryBulkArchive() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -289,14 +301,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkDelete**
 ```swift
-    open class func createInventoryBulkDelete(completion: @escaping (_ data: CreateInventoryBulkDeleteResponse?, _ error: Error?) -> Void)
+    open class func createInventoryBulkDelete(createInventoryBulkDeleteRequest: CreateInventoryBulkDeleteRequest, completion: @escaping (_ data: CreateInventoryBulkDeleteResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk delete inventory items (delinks listings).
@@ -306,9 +318,10 @@ Bulk delete inventory items (delinks listings).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryBulkDeleteRequest = CreateInventoryBulkDeleteRequest(ids: ["ids_example"], force: false, deleteListings: false) // CreateInventoryBulkDeleteRequest | 
 
 // Bulk delete inventory items (delinks listings).
-InventoryAPI.createInventoryBulkDelete() { (response, error) in
+InventoryAPI.createInventoryBulkDelete(createInventoryBulkDeleteRequest: createInventoryBulkDeleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -321,7 +334,10 @@ InventoryAPI.createInventoryBulkDelete() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryBulkDeleteRequest** | **CreateInventoryBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -333,14 +349,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkLabel**
 ```swift
-    open class func createInventoryBulkLabel(completion: @escaping (_ data: CreateListingBulkUpdateResponse?, _ error: Error?) -> Void)
+    open class func createInventoryBulkLabel(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest, completion: @escaping (_ data: CreateListingBulkUpdateResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk add/remove labels on inventory items.
@@ -350,9 +366,10 @@ Bulk add/remove labels on inventory items.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryBulkLabelRequest = CreateInventoryBulkLabelRequest(ids: ["ids_example"], addLabels: ["addLabels_example"], removeLabels: ["removeLabels_example"]) // CreateInventoryBulkLabelRequest | 
 
 // Bulk add/remove labels on inventory items.
-InventoryAPI.createInventoryBulkLabel() { (response, error) in
+InventoryAPI.createInventoryBulkLabel(createInventoryBulkLabelRequest: createInventoryBulkLabelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -365,7 +382,10 @@ InventoryAPI.createInventoryBulkLabel() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryBulkLabelRequest** | **CreateInventoryBulkLabelRequest** |  | 
 
 ### Return type
 
@@ -377,7 +397,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -430,7 +450,7 @@ This endpoint does not need any parameter.
 
 # **createInventoryBulkRestore**
 ```swift
-    open class func createInventoryBulkRestore(completion: @escaping (_ data: CreateInventoryBulkRestoreResponse?, _ error: Error?) -> Void)
+    open class func createInventoryBulkRestore(createListingByIdRequest: CreateListingByIdRequest, completion: @escaping (_ data: CreateInventoryBulkRestoreResponse?, _ error: Error?) -> Void)
 ```
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
@@ -440,9 +460,10 @@ Restore archived inventory items (status returns to active, or sold_out when no 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest | 
 
 // Restore archived inventory items (status returns to active, or sold_out when no stock).
-InventoryAPI.createInventoryBulkRestore() { (response, error) in
+InventoryAPI.createInventoryBulkRestore(createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -455,7 +476,10 @@ InventoryAPI.createInventoryBulkRestore() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -467,7 +491,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -522,7 +546,7 @@ Name | Type | Description  | Notes
 
 # **createInventoryCsvExport**
 ```swift
-    open class func createInventoryCsvExport(completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+    open class func createInventoryCsvExport(createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = nil, completion: @escaping (_ data: String?, _ error: Error?) -> Void)
 ```
 
 Export inventory as CSV. Round-trips back through csv/import.
@@ -532,9 +556,10 @@ Export inventory as CSV. Round-trips back through csv/import.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryCsvExportRequest = CreateInventoryCsvExportRequest(itemIds: ["itemIds_example"]) // CreateInventoryCsvExportRequest |  (optional)
 
 // Export inventory as CSV. Round-trips back through csv/import.
-InventoryAPI.createInventoryCsvExport() { (response, error) in
+InventoryAPI.createInventoryCsvExport(createInventoryCsvExportRequest: createInventoryCsvExportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -547,7 +572,10 @@ InventoryAPI.createInventoryCsvExport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryCsvExportRequest** | **CreateInventoryCsvExportRequest** |  | [optional] 
 
 ### Return type
 
@@ -559,14 +587,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryCsvImport**
 ```swift
-    open class func createInventoryCsvImport(completion: @escaping (_ data: CreateInventoryCsvImportResponse?, _ error: Error?) -> Void)
+    open class func createInventoryCsvImport(createInventoryCsvImportRequest: CreateInventoryCsvImportRequest, completion: @escaping (_ data: CreateInventoryCsvImportResponse?, _ error: Error?) -> Void)
 ```
 
 Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
@@ -576,9 +604,10 @@ Import a CSV. Rows whose sku matches an existing item update it; others are adde
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryCsvImportRequest = CreateInventoryCsvImportRequest(csv: "csv_example", dryRun: false) // CreateInventoryCsvImportRequest | 
 
 // Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
-InventoryAPI.createInventoryCsvImport() { (response, error) in
+InventoryAPI.createInventoryCsvImport(createInventoryCsvImportRequest: createInventoryCsvImportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -591,7 +620,10 @@ InventoryAPI.createInventoryCsvImport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest** |  | 
 
 ### Return type
 
@@ -603,26 +635,30 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createInventoryLabelRename**
+# **createInventoryHoldRelease**
 ```swift
-    open class func createInventoryLabelRename(completion: @escaping (_ data: UpdatedResponse?, _ error: Error?) -> Void)
+    open class func createInventoryHoldRelease(holdId: String, createInventoryHoldReleaseRequest: CreateInventoryHoldReleaseRequest? = nil, completion: @escaping (_ data: CreateInventoryHoldReleaseResponse?, _ error: Error?) -> Void)
 ```
 
-Rename a label across every inventory item.
+Release an inventory hold.
+
+Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let holdId = "holdId_example" // String | 
+let createInventoryHoldReleaseRequest = CreateInventoryHoldReleaseRequest(reason: "reason_example") // CreateInventoryHoldReleaseRequest |  (optional)
 
-// Rename a label across every inventory item.
-InventoryAPI.createInventoryLabelRename() { (response, error) in
+// Release an inventory hold.
+InventoryAPI.createInventoryHoldRelease(holdId: holdId, createInventoryHoldReleaseRequest: createInventoryHoldReleaseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -635,7 +671,59 @@ InventoryAPI.createInventoryLabelRename() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **holdId** | **String** |  | 
+ **createInventoryHoldReleaseRequest** | **CreateInventoryHoldReleaseRequest** |  | [optional] 
+
+### Return type
+
+**CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createInventoryLabelRename**
+```swift
+    open class func createInventoryLabelRename(createListingTagRenameRequest: CreateListingTagRenameRequest, completion: @escaping (_ data: UpdatedResponse?, _ error: Error?) -> Void)
+```
+
+Rename a label across every inventory item.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingTagRenameRequest = CreateListingTagRenameRequest(from: "from_example", to: "to_example") // CreateListingTagRenameRequest | 
+
+// Rename a label across every inventory item.
+InventoryAPI.createInventoryLabelRename(createListingTagRenameRequest: createListingTagRenameRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingTagRenameRequest** | **CreateListingTagRenameRequest** |  | 
 
 ### Return type
 
@@ -647,14 +735,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryMerge**
 ```swift
-    open class func createInventoryMerge(completion: @escaping (_ data: CreateInventoryMergeResponse?, _ error: Error?) -> Void)
+    open class func createInventoryMerge(createInventoryMergeRequest: CreateInventoryMergeRequest, completion: @escaping (_ data: CreateInventoryMergeResponse?, _ error: Error?) -> Void)
 ```
 
 Merge inventory items that are the same physical item into one (stock is not summed).
@@ -664,9 +752,10 @@ Merge inventory items that are the same physical item into one (stock is not sum
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryMergeRequest = CreateInventoryMergeRequest(keepItemId: "keepItemId_example", mergeItemIds: ["mergeItemIds_example"]) // CreateInventoryMergeRequest | 
 
 // Merge inventory items that are the same physical item into one (stock is not summed).
-InventoryAPI.createInventoryMerge() { (response, error) in
+InventoryAPI.createInventoryMerge(createInventoryMergeRequest: createInventoryMergeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -679,7 +768,10 @@ InventoryAPI.createInventoryMerge() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMergeRequest** | **CreateInventoryMergeRequest** |  | 
 
 ### Return type
 
@@ -691,14 +783,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryUnitIdentifier**
 ```swift
-    open class func createInventoryUnitIdentifier(id: String, completion: @escaping (_ data: CreateInventoryUnitIdentifierResponse?, _ error: Error?) -> Void)
+    open class func createInventoryUnitIdentifier(id: String, createInventoryUnitIdentifierRequest: CreateInventoryUnitIdentifierRequest, completion: @escaping (_ data: CreateInventoryUnitIdentifierResponse?, _ error: Error?) -> Void)
 ```
 
 Record a serial, IMEI, or licence key against an inventory item.
@@ -711,9 +803,10 @@ Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells
 import Crossly
 
 let id = "id_example" // String | 
+let createInventoryUnitIdentifierRequest = CreateInventoryUnitIdentifierRequest(value: "value_example", namespace: "namespace_example", source: "source_example", unitId: "unitId_example", notes: "notes_example") // CreateInventoryUnitIdentifierRequest | 
 
 // Record a serial, IMEI, or licence key against an inventory item.
-InventoryAPI.createInventoryUnitIdentifier(id: id) { (response, error) in
+InventoryAPI.createInventoryUnitIdentifier(id: id, createInventoryUnitIdentifierRequest: createInventoryUnitIdentifierRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -730,6 +823,7 @@ InventoryAPI.createInventoryUnitIdentifier(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createInventoryUnitIdentifierRequest** | **CreateInventoryUnitIdentifierRequest** |  | 
 
 ### Return type
 
@@ -741,14 +835,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryUnitLookup**
 ```swift
-    open class func createInventoryUnitLookup(completion: @escaping (_ data: CreateInventoryUnitLookupResponse?, _ error: Error?) -> Void)
+    open class func createInventoryUnitLookup(createInventoryUnitLookupRequest: CreateInventoryUnitLookupRequest, completion: @escaping (_ data: CreateInventoryUnitLookupResponse?, _ error: Error?) -> Void)
 ```
 
 Find a unit by identifier.
@@ -760,9 +854,10 @@ Find a unit by identifier.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createInventoryUnitLookupRequest = CreateInventoryUnitLookupRequest(value: "value_example", namespace: "namespace_example") // CreateInventoryUnitLookupRequest | 
 
 // Find a unit by identifier.
-InventoryAPI.createInventoryUnitLookup() { (response, error) in
+InventoryAPI.createInventoryUnitLookup(createInventoryUnitLookupRequest: createInventoryUnitLookupRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -775,7 +870,10 @@ InventoryAPI.createInventoryUnitLookup() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryUnitLookupRequest** | **CreateInventoryUnitLookupRequest** |  | 
 
 ### Return type
 
@@ -787,7 +885,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1588,76 +1686,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **getAnalyticInventory**
-```swift
-    open class func getAnalyticInventory(range: ModelRange_getAnalyticInventory? = nil, from: String? = nil, to: String? = nil, compare: Compare_getAnalyticInventory? = nil, cmpFrom: String? = nil, cmpTo: String? = nil, labels: String? = nil, platforms: String? = nil, category: String? = nil, brand: String? = nil, tz: String? = nil, maturity: Maturity_getAnalyticInventory? = nil, completion: @escaping (_ data: GetAnalyticInventoryResponse?, _ error: Error?) -> Void)
-```
-
-Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import Crossly
-
-let range = "range_example" // String | Reporting window. Default 30d. custom needs from and to. (optional)
-let from = "from_example" // String | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional)
-let to = "to_example" // String | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional)
-let compare = "compare_example" // String | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-let cmpFrom = "cmpFrom_example" // String | YYYY-MM-DD. Only with compare=custom. (optional)
-let cmpTo = "cmpTo_example" // String | YYYY-MM-DD. Only with compare=custom. (optional)
-let labels = "labels_example" // String | Comma-separated inventory labels (any of them). (optional)
-let platforms = "platforms_example" // String | Comma-separated platform ids. (optional)
-let category = "category_example" // String | Canonical main-category key. (optional)
-let brand = "brand_example" // String | Brand name. (optional)
-let tz = "tz_example" // String | IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-let maturity = 987 // Int | Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-
-// Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-InventoryAPI.getAnalyticInventory(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, maturity: maturity) { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **range** | **String** | Reporting window. Default 30d. custom needs from and to. | [optional] 
- **from** | **String** | YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional] 
- **to** | **String** | YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional] 
- **compare** | **String** | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional] 
- **cmpFrom** | **String** | YYYY-MM-DD. Only with compare&#x3D;custom. | [optional] 
- **cmpTo** | **String** | YYYY-MM-DD. Only with compare&#x3D;custom. | [optional] 
- **labels** | **String** | Comma-separated inventory labels (any of them). | [optional] 
- **platforms** | **String** | Comma-separated platform ids. | [optional] 
- **category** | **String** | Canonical main-category key. | [optional] 
- **brand** | **String** | Brand name. | [optional] 
- **tz** | **String** | IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional] 
- **maturity** | **Int** | Days an item has to sell within to count as sold in the cohort. Default 30. | [optional] 
-
-### Return type
-
-**GetAnalyticInventoryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 # **getGameEventSummary**
 ```swift
     open class func getGameEventSummary(eventId: UUID, completion: @escaping (_ data: GetGameEventSummaryResponse?, _ error: Error?) -> Void)
@@ -2164,7 +2192,7 @@ This endpoint does not need any parameter.
 
 # **getInventorySellThrough**
 ```swift
-    open class func getInventorySellThrough(completion: @escaping (_ data: GetInventorySellThroughResponse?, _ error: Error?) -> Void)
+    open class func getInventorySellThrough(start: String? = nil, end: String? = nil, completion: @escaping (_ data: GetInventorySellThroughResponse?, _ error: Error?) -> Void)
 ```
 
 Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
@@ -2174,9 +2202,11 @@ Cohort sell-through: of the items first listed in the window (default 30-60 days
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let start = "start_example" // String |  (optional)
+let end = "end_example" // String |  (optional)
 
 // Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
-InventoryAPI.getInventorySellThrough() { (response, error) in
+InventoryAPI.getInventorySellThrough(start: start, end: end) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2189,7 +2219,11 @@ InventoryAPI.getInventorySellThrough() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **start** | **String** |  | [optional] 
+ **end** | **String** |  | [optional] 
 
 ### Return type
 
@@ -2256,7 +2290,7 @@ Name | Type | Description  | Notes
 
 # **getInventoryValueHistory**
 ```swift
-    open class func getInventoryValueHistory(completion: @escaping (_ data: GetInventoryValueHistoryResponse?, _ error: Error?) -> Void)
+    open class func getInventoryValueHistory(days: Double? = nil, completion: @escaping (_ data: GetInventoryValueHistoryResponse?, _ error: Error?) -> Void)
 ```
 
 Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
@@ -2266,9 +2300,10 @@ Cost and listed value of unsold stock over time, oldest first (one point per nig
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let days = 987 // Double |  (optional)
 
 // Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
-InventoryAPI.getInventoryValueHistory() { (response, error) in
+InventoryAPI.getInventoryValueHistory(days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2281,7 +2316,10 @@ InventoryAPI.getInventoryValueHistory() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -3712,7 +3750,7 @@ This endpoint does not need any parameter.
 
 # **listInventory**
 ```swift
-    open class func listInventory(page: Int? = nil, limit: Int? = nil, search: String? = nil, status: String? = nil, kind: Kind_listInventory? = nil, platforms: String? = nil, platformMode: PlatformMode_listInventory? = nil, sku: String? = nil, updatedSince: Date? = nil, completion: @escaping (_ data: ListInventoryResponse?, _ error: Error?) -> Void)
+    open class func listInventory(page: Int? = nil, limit: Int? = nil, search: String? = nil, status: String? = nil, kind: Kind_listInventory? = nil, platforms: String? = nil, platformMode: PlatformMode_listInventory? = nil, assignee: String? = nil, sku: String? = nil, updatedSince: Date? = nil, completion: @escaping (_ data: ListInventoryResponse?, _ error: Error?) -> Void)
 ```
 
 List inventory items.
@@ -3729,11 +3767,12 @@ let status = "status_example" // String |  (optional)
 let kind = "kind_example" // String | Physical goods or Web3 assets (NFTs). Omit for both. (optional)
 let platforms = "platforms_example" // String | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them. (optional)
 let platformMode = "platformMode_example" // String | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\". (optional)
+let assignee = "assignee_example" // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 let sku = "sku_example" // String | Exact SKU match: look up the row a supplier product maps to. (optional)
 let updatedSince = Date() // Date | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
 
 // List inventory items.
-InventoryAPI.listInventory(page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, sku: sku, updatedSince: updatedSince) { (response, error) in
+InventoryAPI.listInventory(page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, assignee: assignee, sku: sku, updatedSince: updatedSince) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3756,6 +3795,7 @@ Name | Type | Description  | Notes
  **kind** | **String** | Physical goods or Web3 assets (NFTs). Omit for both. | [optional] 
  **platforms** | **String** | Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | [optional] 
  **platformMode** | **String** | \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | [optional] 
+ **assignee** | **String** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] 
  **sku** | **String** | Exact SKU match: look up the row a supplier product maps to. | [optional] 
  **updatedSince** | **Date** | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional] 
 
@@ -3812,6 +3852,104 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListInventoryActivityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryHoldIssues**
+```swift
+    open class func listInventoryHoldIssues(completion: @escaping (_ data: ListInventoryHoldIssuesResponse?, _ error: Error?) -> Void)
+```
+
+List the stock problems the holds ledger finds.
+
+`held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// List the stock problems the holds ledger finds.
+InventoryAPI.listInventoryHoldIssues() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListInventoryHoldIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryHolds**
+```swift
+    open class func listInventoryHolds(id: String, history: History_listInventoryHolds? = nil, completion: @escaping (_ data: ListInventoryHoldsResponse?, _ error: Error?) -> Void)
+```
+
+List the holds on an inventory item.
+
+Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let history = "history_example" // String |  (optional)
+
+// List the holds on an inventory item.
+InventoryAPI.listInventoryHolds(id: id, history: history) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **history** | **String** |  | [optional] 
+
+### Return type
+
+**ListInventoryHoldsResponse**
 
 ### Authorization
 
@@ -4699,9 +4837,9 @@ This endpoint does not need any parameter.
     open class func listSpatialStreetMine(completion: @escaping (_ data: ListSpatialStreetMineResponse?, _ error: Error?) -> Void)
 ```
 
-Your streets.
+Streets your store holds.
 
-Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
 
 ### Example
 ```swift
@@ -4709,7 +4847,7 @@ Streets you hold or asked to found, newest first: `status` (pending review, appr
 import Crossly
 
 
-// Your streets.
+// Streets your store holds.
 InventoryAPI.listSpatialStreetMine() { (response, error) in
     guard error == nil else {
         print(error)
@@ -4928,7 +5066,7 @@ Name | Type | Description  | Notes
 
 # **updateInventory**
 ```swift
-    open class func updateInventory(id: UUID, completion: @escaping (_ data: CreateInventoryResponse?, _ error: Error?) -> Void)
+    open class func updateInventory(id: UUID, updateInventoryRequest: UpdateInventoryRequest, completion: @escaping (_ data: CreateInventoryResponse?, _ error: Error?) -> Void)
 ```
 
 Update an inventory item (partial).
@@ -4939,9 +5077,10 @@ Update an inventory item (partial).
 import Crossly
 
 let id = 987 // UUID | 
+let updateInventoryRequest = UpdateInventoryRequest(defaultTitle: "defaultTitle_example", originalPrice: "TODO", brand: "brand_example", size: "size_example", material: "material_example", style: "style_example", pattern: "pattern_example", department: "department_example", gender: "gender_example", itemType: "itemType_example", sizeSystem: "sizeSystem_example", condition: "condition_example", color: ["color_example"], category: CreateInventoryRequestCategory(main: "main_example", sub: "sub_example", sub2: "sub2_example"), tags: ["tags_example"], labels: ["labels_example"], sku: "sku_example", quantity: 123, images: ["images_example"], videoUrl: "videoUrl_example", notes: "notes_example", warehouseLocation: "warehouseLocation_example", storageBin: "storageBin_example", storageNote: "storageNote_example", weightLb: 123, weightOz: 123, dimensionLIn: 123, dimensionWIn: 123, dimensionHIn: 123, costBasisCents: 123, supplier: CreateInventoryRequestSupplier(name: "name_example", kind: "kind_example", productUrl: "productUrl_example", productId: "productId_example", sku: "sku_example", handlingTimeDays: 123, shipFromRegion: "shipFromRegion_example")) // UpdateInventoryRequest | 
 
 // Update an inventory item (partial).
-InventoryAPI.updateInventory(id: id) { (response, error) in
+InventoryAPI.updateInventory(id: id, updateInventoryRequest: updateInventoryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4958,6 +5097,7 @@ InventoryAPI.updateInventory(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateInventoryRequest** | **UpdateInventoryRequest** |  | 
 
 ### Return type
 
@@ -4969,19 +5109,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **updateSpatialEmployeeConfig**
+# **updateInventoryAssignee**
 ```swift
-    open class func updateSpatialEmployeeConfig(completion: @escaping (_ data: UpdateSpatialEmployeeConfigResponse?, _ error: Error?) -> Void)
+    open class func updateInventoryAssignee(completion: @escaping (_ data: UpdateOrderAssigneeResponse?, _ error: Error?) -> Void)
 ```
 
-Create or replace the shop employee in one of your rooms.
-
-A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+Assign many inventory items to a teammate, round robin across several, or unassign them (null).
 
 ### Example
 ```swift
@@ -4989,8 +5127,8 @@ A full replace, not a patch: every field is written from this body, so read GET 
 import Crossly
 
 
-// Create or replace the shop employee in one of your rooms.
-InventoryAPI.updateSpatialEmployeeConfig() { (response, error) in
+// Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+InventoryAPI.updateInventoryAssignee() { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5007,7 +5145,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**UpdateSpatialEmployeeConfigResponse**
+**UpdateOrderAssigneeResponse**
 
 ### Authorization
 
@@ -5016,6 +5154,104 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateInventoryAssigneeById**
+```swift
+    open class func updateInventoryAssigneeById(id: String, completion: @escaping (_ data: UpdateOrderAssigneeByIdResponse?, _ error: Error?) -> Void)
+```
+
+Assign one inventory item to a teammate, or unassign it (null).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Assign one inventory item to a teammate, or unassign it (null).
+InventoryAPI.updateInventoryAssigneeById(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateSpatialEmployeeConfig**
+```swift
+    open class func updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest: UpdateSpatialEmployeeConfigRequest? = nil, completion: @escaping (_ data: UpdateSpatialEmployeeConfigResponse?, _ error: Error?) -> Void)
+```
+
+Create or replace the shop employee in one of your rooms.
+
+A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateSpatialEmployeeConfigRequest = UpdateSpatialEmployeeConfigRequest(sceneId: "sceneId_example", enabled: false, displayName: "displayName_example", brainKind: "brainKind_example", avatarKey: "avatarKey_example", rules: "TODO", agentEndpointUrl: "agentEndpointUrl_example", rotateSecret: false) // UpdateSpatialEmployeeConfigRequest |  (optional)
+
+// Create or replace the shop employee in one of your rooms.
+InventoryAPI.updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest: updateSpatialEmployeeConfigRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSpatialEmployeeConfigRequest** | **UpdateSpatialEmployeeConfigRequest** |  | [optional] 
+
+### Return type
+
+**UpdateSpatialEmployeeConfigResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

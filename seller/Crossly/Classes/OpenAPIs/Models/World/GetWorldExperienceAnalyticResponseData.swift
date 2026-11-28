@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct GetWorldExperienceAnalyticResponseData: Codable, JSONEncodable, Hashable {
 
-    public var range: FromTo2
+    public var range: CreateListingTagRenameRequest
     public var live: GetWorldExperienceAnalyticResponseDataOneOfLive?
     public var totals: AnyCodable?
     public var retention: GetWorldExperienceAnalyticResponseDataOneOfRetention?
@@ -21,7 +21,7 @@ public struct GetWorldExperienceAnalyticResponseData: Codable, JSONEncodable, Ha
     public var sampled: Bool?
     public var sampledOutEvents: Double?
     public var alerts: [GetWorldExperienceAnalyticResponseDataOneOfAlerts]?
-    public var rawRange: FromTo2?
+    public var rawRange: CreateListingTagRenameRequest?
     public var sessionLength: [GetWorldExperienceAnalyticResponseDataOneOf1SessionLength]?
     public var byPlatform: [GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem]?
     public var bySource: [GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem]?
@@ -44,7 +44,7 @@ public struct GetWorldExperienceAnalyticResponseData: Codable, JSONEncodable, Ha
     public var prices: GetWorldExperienceAnalyticResponseDataOneOf8Prices?
     public var regions: [GetWorldExperienceAnalyticResponseDataOneOf8Regions]?
 
-    public init(range: FromTo2, live: GetWorldExperienceAnalyticResponseDataOneOfLive? = nil, totals: AnyCodable? = nil, retention: GetWorldExperienceAnalyticResponseDataOneOfRetention? = nil, series: AnyCodable? = nil, payout: GetWorldExperienceAnalyticResponseDataOneOfPayout? = nil, sampled: Bool? = nil, sampledOutEvents: Double? = nil, alerts: [GetWorldExperienceAnalyticResponseDataOneOfAlerts]? = nil, rawRange: FromTo2? = nil, sessionLength: [GetWorldExperienceAnalyticResponseDataOneOf1SessionLength]? = nil, byPlatform: [GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem]? = nil, bySource: [GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem]? = nil, byRegion: [GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem]? = nil, segment: String? = nil, segments: [String]? = nil, curve: [GetWorldExperienceAnalyticResponseDataOneOf2Curve]? = nil, grid: [GetWorldExperienceAnalyticResponseDataOneOf2Grid]? = nil, subscriptions: [String: AnyCodable]? = nil, products: [GetWorldExperienceAnalyticResponseDataOneOf3Products]? = nil, lifetime: GetWorldExperienceAnalyticResponseDataOneOf3Lifetime? = nil, ledger: GetWorldExperienceAnalyticResponseDataOneOf3Ledger? = nil, currency: String? = nil, funnels: [GetWorldExperienceAnalyticResponseDataOneOf4Funnels]? = nil, currencies: [GetWorldExperienceAnalyticResponseDataOneOf5Currencies]? = nil, topErrors: [GetWorldExperienceAnalyticResponseDataOneOf6TopErrors]? = nil, clientFps: [GetWorldExperienceAnalyticResponseDataOneOf6ClientFps]? = nil, limit: Double? = nil, events: [GetWorldExperienceAnalyticResponseDataOneOf7Events]? = nil, prices: GetWorldExperienceAnalyticResponseDataOneOf8Prices? = nil, regions: [GetWorldExperienceAnalyticResponseDataOneOf8Regions]? = nil) {
+    public init(range: CreateListingTagRenameRequest, live: GetWorldExperienceAnalyticResponseDataOneOfLive? = nil, totals: AnyCodable? = nil, retention: GetWorldExperienceAnalyticResponseDataOneOfRetention? = nil, series: AnyCodable? = nil, payout: GetWorldExperienceAnalyticResponseDataOneOfPayout? = nil, sampled: Bool? = nil, sampledOutEvents: Double? = nil, alerts: [GetWorldExperienceAnalyticResponseDataOneOfAlerts]? = nil, rawRange: CreateListingTagRenameRequest? = nil, sessionLength: [GetWorldExperienceAnalyticResponseDataOneOf1SessionLength]? = nil, byPlatform: [GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem]? = nil, bySource: [GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem]? = nil, byRegion: [GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem]? = nil, segment: String? = nil, segments: [String]? = nil, curve: [GetWorldExperienceAnalyticResponseDataOneOf2Curve]? = nil, grid: [GetWorldExperienceAnalyticResponseDataOneOf2Grid]? = nil, subscriptions: [String: AnyCodable]? = nil, products: [GetWorldExperienceAnalyticResponseDataOneOf3Products]? = nil, lifetime: GetWorldExperienceAnalyticResponseDataOneOf3Lifetime? = nil, ledger: GetWorldExperienceAnalyticResponseDataOneOf3Ledger? = nil, currency: String? = nil, funnels: [GetWorldExperienceAnalyticResponseDataOneOf4Funnels]? = nil, currencies: [GetWorldExperienceAnalyticResponseDataOneOf5Currencies]? = nil, topErrors: [GetWorldExperienceAnalyticResponseDataOneOf6TopErrors]? = nil, clientFps: [GetWorldExperienceAnalyticResponseDataOneOf6ClientFps]? = nil, limit: Double? = nil, events: [GetWorldExperienceAnalyticResponseDataOneOf7Events]? = nil, prices: GetWorldExperienceAnalyticResponseDataOneOf8Prices? = nil, regions: [GetWorldExperienceAnalyticResponseDataOneOf8Regions]? = nil) {
         self.range = range
         self.live = live
         self.totals = totals

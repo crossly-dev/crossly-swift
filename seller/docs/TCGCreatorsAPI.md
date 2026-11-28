@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 # **createTcgCreatorGame**
 ```swift
-    open class func createTcgCreatorGame(completion: @escaping (_ data: CreateTcgCreatorGameResponse?, _ error: Error?) -> Void)
+    open class func createTcgCreatorGame(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest, completion: @escaping (_ data: CreateTcgCreatorGameResponse?, _ error: Error?) -> Void)
 ```
 
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
@@ -30,9 +30,10 @@ Submit a card-game package version for review: game.json, cards.json, rules/game
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createTcgCreatorGameRequest = CreateTcgCreatorGameRequest(files: [PathBase64(path: "path_example", base64: "base64_example")]) // CreateTcgCreatorGameRequest | 
 
 // Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
-TCGCreatorsAPI.createTcgCreatorGame() { (response, error) in
+TCGCreatorsAPI.createTcgCreatorGame(createTcgCreatorGameRequest: createTcgCreatorGameRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -45,7 +46,10 @@ TCGCreatorsAPI.createTcgCreatorGame() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest** |  | 
 
 ### Return type
 
@@ -57,14 +61,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgCreatorGameCheck**
 ```swift
-    open class func createTcgCreatorGameCheck(completion: @escaping (_ data: CreateTcgCreatorGameCheckResponse?, _ error: Error?) -> Void)
+    open class func createTcgCreatorGameCheck(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest, completion: @escaping (_ data: CreateTcgCreatorGameCheckResponse?, _ error: Error?) -> Void)
 ```
 
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
@@ -74,9 +78,10 @@ Check a card-game package exactly as a submission is checked -- the static repor
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createTcgCreatorGameRequest = CreateTcgCreatorGameRequest(files: [PathBase64(path: "path_example", base64: "base64_example")]) // CreateTcgCreatorGameRequest | 
 
 // Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
-TCGCreatorsAPI.createTcgCreatorGameCheck() { (response, error) in
+TCGCreatorsAPI.createTcgCreatorGameCheck(createTcgCreatorGameRequest: createTcgCreatorGameRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -89,7 +94,10 @@ TCGCreatorsAPI.createTcgCreatorGameCheck() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest** |  | 
 
 ### Return type
 
@@ -101,7 +109,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -158,7 +166,7 @@ Name | Type | Description  | Notes
 
 # **createTcgCreatorGameStarter**
 ```swift
-    open class func createTcgCreatorGameStarter(id: String, completion: @escaping (_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)
+    open class func createTcgCreatorGameStarter(id: String, createTcgCreatorGameStarterRequest: CreateTcgCreatorGameStarterRequest? = nil, completion: @escaping (_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)
 ```
 
 Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
@@ -169,9 +177,10 @@ Claim a creator game's free starter deck by its key (once per account; account-b
 import Crossly
 
 let id = "id_example" // String | 
+let createTcgCreatorGameStarterRequest = CreateTcgCreatorGameStarterRequest(key: "key_example") // CreateTcgCreatorGameStarterRequest |  (optional)
 
 // Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
-TCGCreatorsAPI.createTcgCreatorGameStarter(id: id) { (response, error) in
+TCGCreatorsAPI.createTcgCreatorGameStarter(id: id, createTcgCreatorGameStarterRequest: createTcgCreatorGameStarterRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -188,6 +197,7 @@ TCGCreatorsAPI.createTcgCreatorGameStarter(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createTcgCreatorGameStarterRequest** | **CreateTcgCreatorGameStarterRequest** |  | [optional] 
 
 ### Return type
 
@@ -199,7 +209,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

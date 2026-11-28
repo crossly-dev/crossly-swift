@@ -11,7 +11,9 @@ import AnyCodable
 #endif
 
 public enum ListProductFeedsItemFormatsItem: String, Codable, CaseIterable {
+    case json = "json"
+    case csv = "csv"
     case xml = "xml"
     case tsv = "tsv"
-    case csv = "csv"
+    case atom = "atom"
 }

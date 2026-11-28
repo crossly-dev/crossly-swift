@@ -13,12 +13,12 @@ import AnyCodable
 public struct ListActionLogItemDetailInitiatedBy: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
+        case app = "app"
         case person = "person"
         case rule = "rule"
         case sale = "sale"
         case bulk = "bulk"
         case schedule = "schedule"
-        case app = "app"
         case system = "system"
     }
     public var kind: Kind

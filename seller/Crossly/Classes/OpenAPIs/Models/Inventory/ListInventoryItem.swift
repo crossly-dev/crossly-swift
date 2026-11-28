@@ -24,7 +24,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
     public var userId: String
     public var status: String
     public var notes: String?
+    public var storefrontId: String?
     public var source: String
+    public var images: [String]
     public var sku: String?
     public var quantity: Double
     public var quantityAvailable: Double
@@ -43,7 +45,6 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
     public var sizeSystem: String?
     public var color: [String]
     public var defaultTitle: String
-    public var images: [String]
     public var videoUrl: String?
     public var provenanceReceiptId: String?
     public var tags: [String]
@@ -70,10 +71,12 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
     public var dimensionLIn: String?
     public var dimensionWIn: String?
     public var dimensionHIn: String?
+    public var parcelSource: String?
     public var allowanceAppId: String?
+    public var assigneeMemberId: String?
     public var category: MainSub?
 
-    public init(id: String, brand: String? = nil, createdAt: Date, updatedAt: Date, userId: String, status: String, notes: String? = nil, source: String, sku: String? = nil, quantity: Double, quantityAvailable: Double, quantityReserved: Double, wholesaleReserve: Double, quantitySold: Double, originalPrice: String? = nil, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], defaultTitle: String, images: [String], videoUrl: String? = nil, provenanceReceiptId: String? = nil, tags: [String], labels: [String], customLabel: String? = nil, warehouseLocation: String? = nil, storageBin: String? = nil, storageNote: String? = nil, marketSkuId: String? = nil, marketVariantId: String? = nil, gradeKey: String? = nil, vaultSellFrom: VaultSellFrom? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, firstListedAt: Date? = nil, includeTaxInLanded: Bool, costBasisCents: Double? = nil, supplier: ListInventoryItemSupplier? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, acquiredAt: Date? = nil, acquiredSource: String? = nil, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, allowanceAppId: String? = nil, category: MainSub? = nil) {
+    public init(id: String, brand: String? = nil, createdAt: Date, updatedAt: Date, userId: String, status: String, notes: String? = nil, storefrontId: String? = nil, source: String, images: [String], sku: String? = nil, quantity: Double, quantityAvailable: Double, quantityReserved: Double, wholesaleReserve: Double, quantitySold: Double, originalPrice: String? = nil, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], defaultTitle: String, videoUrl: String? = nil, provenanceReceiptId: String? = nil, tags: [String], labels: [String], customLabel: String? = nil, warehouseLocation: String? = nil, storageBin: String? = nil, storageNote: String? = nil, marketSkuId: String? = nil, marketVariantId: String? = nil, gradeKey: String? = nil, vaultSellFrom: VaultSellFrom? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, firstListedAt: Date? = nil, includeTaxInLanded: Bool, costBasisCents: Double? = nil, supplier: ListInventoryItemSupplier? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, acquiredAt: Date? = nil, acquiredSource: String? = nil, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, parcelSource: String? = nil, allowanceAppId: String? = nil, assigneeMemberId: String? = nil, category: MainSub? = nil) {
         self.id = id
         self.brand = brand
         self.createdAt = createdAt
@@ -81,7 +84,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         self.userId = userId
         self.status = status
         self.notes = notes
+        self.storefrontId = storefrontId
         self.source = source
+        self.images = images
         self.sku = sku
         self.quantity = quantity
         self.quantityAvailable = quantityAvailable
@@ -100,7 +105,6 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         self.sizeSystem = sizeSystem
         self.color = color
         self.defaultTitle = defaultTitle
-        self.images = images
         self.videoUrl = videoUrl
         self.provenanceReceiptId = provenanceReceiptId
         self.tags = tags
@@ -127,7 +131,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         self.dimensionLIn = dimensionLIn
         self.dimensionWIn = dimensionWIn
         self.dimensionHIn = dimensionHIn
+        self.parcelSource = parcelSource
         self.allowanceAppId = allowanceAppId
+        self.assigneeMemberId = assigneeMemberId
         self.category = category
     }
 
@@ -139,7 +145,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         case userId
         case status
         case notes
+        case storefrontId
         case source
+        case images
         case sku
         case quantity
         case quantityAvailable
@@ -158,7 +166,6 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         case sizeSystem
         case color
         case defaultTitle
-        case images
         case videoUrl
         case provenanceReceiptId
         case tags
@@ -185,7 +192,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         case dimensionLIn
         case dimensionWIn
         case dimensionHIn
+        case parcelSource
         case allowanceAppId
+        case assigneeMemberId
         case category
     }
 
@@ -200,7 +209,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         try container.encode(userId, forKey: .userId)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(source, forKey: .source)
+        try container.encode(images, forKey: .images)
         try container.encodeIfPresent(sku, forKey: .sku)
         try container.encode(quantity, forKey: .quantity)
         try container.encode(quantityAvailable, forKey: .quantityAvailable)
@@ -219,7 +230,6 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(sizeSystem, forKey: .sizeSystem)
         try container.encode(color, forKey: .color)
         try container.encode(defaultTitle, forKey: .defaultTitle)
-        try container.encode(images, forKey: .images)
         try container.encodeIfPresent(videoUrl, forKey: .videoUrl)
         try container.encodeIfPresent(provenanceReceiptId, forKey: .provenanceReceiptId)
         try container.encode(tags, forKey: .tags)
@@ -246,7 +256,9 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(dimensionLIn, forKey: .dimensionLIn)
         try container.encodeIfPresent(dimensionWIn, forKey: .dimensionWIn)
         try container.encodeIfPresent(dimensionHIn, forKey: .dimensionHIn)
+        try container.encodeIfPresent(parcelSource, forKey: .parcelSource)
         try container.encodeIfPresent(allowanceAppId, forKey: .allowanceAppId)
+        try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
         try container.encodeIfPresent(category, forKey: .category)
     }
 }

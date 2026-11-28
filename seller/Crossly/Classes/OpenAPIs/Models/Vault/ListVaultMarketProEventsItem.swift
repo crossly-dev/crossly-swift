@@ -14,20 +14,20 @@ public struct ListVaultMarketProEventsItem: Codable, JSONEncodable, Hashable {
 
     public var createdAt: Date
     public var userId: String
+    public var kind: String
     public var quantity: Double?
     public var orderId: String
-    public var kind: String
     public var priceCents: Double?
     public var tradeId: String?
     public var detail: [String: AnyCodable]?
     public var seq: Double
 
-    public init(createdAt: Date, userId: String, quantity: Double? = nil, orderId: String, kind: String, priceCents: Double? = nil, tradeId: String? = nil, detail: [String: AnyCodable]? = nil, seq: Double) {
+    public init(createdAt: Date, userId: String, kind: String, quantity: Double? = nil, orderId: String, priceCents: Double? = nil, tradeId: String? = nil, detail: [String: AnyCodable]? = nil, seq: Double) {
         self.createdAt = createdAt
         self.userId = userId
+        self.kind = kind
         self.quantity = quantity
         self.orderId = orderId
-        self.kind = kind
         self.priceCents = priceCents
         self.tradeId = tradeId
         self.detail = detail
@@ -37,9 +37,9 @@ public struct ListVaultMarketProEventsItem: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case createdAt
         case userId
+        case kind
         case quantity
         case orderId
-        case kind
         case priceCents
         case tradeId
         case detail
@@ -52,9 +52,9 @@ public struct ListVaultMarketProEventsItem: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(userId, forKey: .userId)
+        try container.encode(kind, forKey: .kind)
         try container.encodeIfPresent(quantity, forKey: .quantity)
         try container.encode(orderId, forKey: .orderId)
-        try container.encode(kind, forKey: .kind)
         try container.encodeIfPresent(priceCents, forKey: .priceCents)
         try container.encodeIfPresent(tradeId, forKey: .tradeId)
         try container.encodeIfPresent(detail, forKey: .detail)

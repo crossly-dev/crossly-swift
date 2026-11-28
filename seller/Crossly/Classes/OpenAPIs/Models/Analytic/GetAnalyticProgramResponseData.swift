@@ -30,7 +30,7 @@ public struct GetAnalyticProgramResponseData: Codable, JSONEncodable, Hashable {
     }
     public var program: Program
     public var label: String
-    public var range: FromTo2
+    public var range: CreateListingTagRenameRequest
     public var kpis: [GetAnalyticProgramResponseDataKpis]
     public var trend: GetAnalyticProgramResponseDataTrend
     public var breakdown: GetAnalyticProgramResponseDataBreakdown
@@ -40,7 +40,7 @@ public struct GetAnalyticProgramResponseData: Codable, JSONEncodable, Hashable {
     public var notes: [String]
     public var dimension: GetAnalyticProgramResponseDataDimension?
 
-    public init(program: Program, label: String, range: FromTo2, kpis: [GetAnalyticProgramResponseDataKpis], trend: GetAnalyticProgramResponseDataTrend, breakdown: GetAnalyticProgramResponseDataBreakdown, moreBreakdowns: [GetAnalyticProgramResponseDataMoreBreakdowns]? = nil, notes: [String], dimension: GetAnalyticProgramResponseDataDimension? = nil) {
+    public init(program: Program, label: String, range: CreateListingTagRenameRequest, kpis: [GetAnalyticProgramResponseDataKpis], trend: GetAnalyticProgramResponseDataTrend, breakdown: GetAnalyticProgramResponseDataBreakdown, moreBreakdowns: [GetAnalyticProgramResponseDataMoreBreakdowns]? = nil, notes: [String], dimension: GetAnalyticProgramResponseDataDimension? = nil) {
         self.program = program
         self.label = label
         self.range = range

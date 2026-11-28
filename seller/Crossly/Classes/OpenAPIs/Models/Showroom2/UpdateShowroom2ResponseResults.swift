@@ -13,10 +13,10 @@ import AnyCodable
 public struct UpdateShowroom2ResponseResults: Codable, JSONEncodable, Hashable {
 
     public enum Op: String, Codable, CaseIterable {
-        case move = "move"
-        case remove = "remove"
         case sort = "sort"
         case fill = "fill"
+        case move = "move"
+        case remove = "remove"
         case place = "place"
         case clear = "clear"
         case addFixture = "add_fixture"

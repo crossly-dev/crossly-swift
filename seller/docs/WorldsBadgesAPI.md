@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **createWorldExperienceBadge**
 ```swift
-    open class func createWorldExperienceBadge(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceBadge(experienceId: String, createWorldExperienceBadgeRequest: CreateWorldExperienceBadgeRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)
 ```
 
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
@@ -26,9 +26,10 @@ Add a badge (at most 100 per game). name 1-50 characters, description up to 1000
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceBadgeRequest = CreateWorldExperienceBadgeRequest(name: "name_example", description: "description_example", iconSha256: "iconSha256_example", enabled: false) // CreateWorldExperienceBadgeRequest |  (optional)
 
 // Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
-WorldsBadgesAPI.createWorldExperienceBadge(experienceId: experienceId) { (response, error) in
+WorldsBadgesAPI.createWorldExperienceBadge(experienceId: experienceId, createWorldExperienceBadgeRequest: createWorldExperienceBadgeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -45,6 +46,7 @@ WorldsBadgesAPI.createWorldExperienceBadge(experienceId: experienceId) { (respon
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceBadgeRequest** | **CreateWorldExperienceBadgeRequest** |  | [optional] 
 
 ### Return type
 
@@ -56,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -251,7 +253,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldBadgeProfile**
 ```swift
-    open class func updateWorldBadgeProfile(completion: @escaping (_ data: UpdateWorldBadgeProfileResponse?, _ error: Error?) -> Void)
+    open class func updateWorldBadgeProfile(updateWorldBadgeProfileRequest: UpdateWorldBadgeProfileRequest? = nil, completion: @escaping (_ data: UpdateWorldBadgeProfileResponse?, _ error: Error?) -> Void)
 ```
 
 Show (or hide) the game badges you hold on your person page. Off by default.
@@ -261,9 +263,10 @@ Show (or hide) the game badges you hold on your person page. Off by default.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateWorldBadgeProfileRequest = UpdateWorldBadgeProfileRequest(show: false) // UpdateWorldBadgeProfileRequest |  (optional)
 
 // Show (or hide) the game badges you hold on your person page. Off by default.
-WorldsBadgesAPI.updateWorldBadgeProfile() { (response, error) in
+WorldsBadgesAPI.updateWorldBadgeProfile(updateWorldBadgeProfileRequest: updateWorldBadgeProfileRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -276,7 +279,10 @@ WorldsBadgesAPI.updateWorldBadgeProfile() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldBadgeProfileRequest** | **UpdateWorldBadgeProfileRequest** |  | [optional] 
 
 ### Return type
 
@@ -288,14 +294,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceBadge**
 ```swift
-    open class func updateWorldExperienceBadge(experienceId: String, badgeId: String, completion: @escaping (_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceBadge(experienceId: String, badgeId: String, updateWorldExperienceBadgeRequest: UpdateWorldExperienceBadgeRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
@@ -307,9 +313,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let badgeId = "badgeId_example" // String | 
+let updateWorldExperienceBadgeRequest = UpdateWorldExperienceBadgeRequest(name: "name_example", description: "description_example", iconSha256: "iconSha256_example", enabled: false) // UpdateWorldExperienceBadgeRequest |  (optional)
 
 // Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
-WorldsBadgesAPI.updateWorldExperienceBadge(experienceId: experienceId, badgeId: badgeId) { (response, error) in
+WorldsBadgesAPI.updateWorldExperienceBadge(experienceId: experienceId, badgeId: badgeId, updateWorldExperienceBadgeRequest: updateWorldExperienceBadgeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -327,6 +334,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **badgeId** | **String** |  | 
+ **updateWorldExperienceBadgeRequest** | **UpdateWorldExperienceBadgeRequest** |  | [optional] 
 
 ### Return type
 
@@ -338,7 +346,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

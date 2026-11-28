@@ -16,9 +16,9 @@ public struct ListConnectionPolicyManagementItem: Codable, JSONEncodable, Hashab
         case ebay = "ebay"
         case etsy = "etsy"
         case shopify = "shopify"
+        case googleShopping = "google_shopping"
         case allegro = "allegro"
         case trademe = "trademe"
-        case googleShopping = "google_shopping"
     }
     public enum IneligibleReason: String, Codable, CaseIterable {
         case ebayNonUs = "ebay_non_us"

@@ -15,12 +15,13 @@ open class CompWatchlistsAPI {
     /**
      Create a sold-comp watchlist.
      
+     - parameter createCompWatchlistRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCompWatchlist(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCompWatchlistsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCompWatchlistWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCompWatchlist(createCompWatchlistRequest: CreateCompWatchlistRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCompWatchlistsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCompWatchlistWithRequestBuilder(createCompWatchlistRequest: createCompWatchlistRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class CompWatchlistsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCompWatchlistRequest: (body)  
      - returns: RequestBuilder<ListCompWatchlistsItem> 
      */
-    open class func createCompWatchlistWithRequestBuilder() -> RequestBuilder<ListCompWatchlistsItem> {
+    open class func createCompWatchlistWithRequestBuilder(createCompWatchlistRequest: CreateCompWatchlistRequest) -> RequestBuilder<ListCompWatchlistsItem> {
         let localVariablePath = "/v1/comp-watchlists"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCompWatchlistRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

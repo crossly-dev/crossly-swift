@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListWorkflowApprovalsItem: Codable, JSONEncodable, Hashable {
 
     public enum Status: String, Codable, CaseIterable {
-        case pending = "pending"
         case expired = "expired"
+        case pending = "pending"
         case rejected = "rejected"
         case approved = "approved"
     }

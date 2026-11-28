@@ -16,12 +16,13 @@ open class ProductionAPI {
      Accept a graduated design's production terms (edition size, cost, holder access).
      
      - parameter id: (path)  
+     - parameter createProductionCandidateAcceptRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionCandidateAccept(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionCandidateAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionCandidateAcceptWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createProductionCandidateAccept(id: String, createProductionCandidateAcceptRequest: CreateProductionCandidateAcceptRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionCandidateAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionCandidateAcceptWithRequestBuilder(id: id, createProductionCandidateAcceptRequest: createProductionCandidateAcceptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createProductionCandidateAcceptRequest: (body)  
      - returns: RequestBuilder<CreateProductionCandidateAcceptResponse> 
      */
-    open class func createProductionCandidateAcceptWithRequestBuilder(id: String) -> RequestBuilder<CreateProductionCandidateAcceptResponse> {
+    open class func createProductionCandidateAcceptWithRequestBuilder(id: String, createProductionCandidateAcceptRequest: CreateProductionCandidateAcceptRequest) -> RequestBuilder<CreateProductionCandidateAcceptResponse> {
         var localVariablePath = "/v1/production/candidates/{id}/accept"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionCandidateAcceptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -114,12 +116,13 @@ open class ProductionAPI {
      Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
      
      - parameter id: (path)  
+     - parameter createProductionCandidateVoteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionCandidateVote(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionCandidateVoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionCandidateVoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createProductionCandidateVote(id: String, createProductionCandidateVoteRequest: CreateProductionCandidateVoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionCandidateVoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionCandidateVoteWithRequestBuilder(id: id, createProductionCandidateVoteRequest: createProductionCandidateVoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -136,15 +139,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createProductionCandidateVoteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateProductionCandidateVoteResponse> 
      */
-    open class func createProductionCandidateVoteWithRequestBuilder(id: String) -> RequestBuilder<CreateProductionCandidateVoteResponse> {
+    open class func createProductionCandidateVoteWithRequestBuilder(id: String, createProductionCandidateVoteRequest: CreateProductionCandidateVoteRequest? = nil) -> RequestBuilder<CreateProductionCandidateVoteResponse> {
         var localVariablePath = "/v1/production/candidates/{id}/vote"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionCandidateVoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -163,12 +167,13 @@ open class ProductionAPI {
      Set a design's production brief (materials, finish, box, reference images).
      
      - parameter cosmeticId: (path)  
+     - parameter createProductionDesignBriefRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionDesignBrief(cosmeticId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionDesignBriefWithRequestBuilder(cosmeticId: cosmeticId).execute(apiResponseQueue) { result in
+    open class func createProductionDesignBrief(cosmeticId: String, createProductionDesignBriefRequest: CreateProductionDesignBriefRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionDesignBriefWithRequestBuilder(cosmeticId: cosmeticId, createProductionDesignBriefRequest: createProductionDesignBriefRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -185,15 +190,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter cosmeticId: (path)  
+     - parameter createProductionDesignBriefRequest: (body)  
      - returns: RequestBuilder<CreateProductionDesignSpecResponse> 
      */
-    open class func createProductionDesignBriefWithRequestBuilder(cosmeticId: String) -> RequestBuilder<CreateProductionDesignSpecResponse> {
+    open class func createProductionDesignBriefWithRequestBuilder(cosmeticId: String, createProductionDesignBriefRequest: CreateProductionDesignBriefRequest) -> RequestBuilder<CreateProductionDesignSpecResponse> {
         var localVariablePath = "/v1/production/designs/{cosmeticId}/brief"
         let cosmeticIdPreEscape = "\(APIHelper.mapValueToPathItem(cosmeticId))"
         let cosmeticIdPostEscape = cosmeticIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{cosmeticId}", with: cosmeticIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionDesignBriefRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -212,12 +218,13 @@ open class ProductionAPI {
      Opt a design in or out of physical production.
      
      - parameter cosmeticId: (path)  
+     - parameter createProductionDesignConsentRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionDesignConsent(cosmeticId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionDesignConsentWithRequestBuilder(cosmeticId: cosmeticId).execute(apiResponseQueue) { result in
+    open class func createProductionDesignConsent(cosmeticId: String, createProductionDesignConsentRequest: CreateProductionDesignConsentRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionDesignConsentWithRequestBuilder(cosmeticId: cosmeticId, createProductionDesignConsentRequest: createProductionDesignConsentRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -234,15 +241,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter cosmeticId: (path)  
+     - parameter createProductionDesignConsentRequest: (body)  
      - returns: RequestBuilder<CreateProductionDesignSpecResponse> 
      */
-    open class func createProductionDesignConsentWithRequestBuilder(cosmeticId: String) -> RequestBuilder<CreateProductionDesignSpecResponse> {
+    open class func createProductionDesignConsentWithRequestBuilder(cosmeticId: String, createProductionDesignConsentRequest: CreateProductionDesignConsentRequest) -> RequestBuilder<CreateProductionDesignSpecResponse> {
         var localVariablePath = "/v1/production/designs/{cosmeticId}/consent"
         let cosmeticIdPreEscape = "\(APIHelper.mapValueToPathItem(cosmeticId))"
         let cosmeticIdPostEscape = cosmeticIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{cosmeticId}", with: cosmeticIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionDesignConsentRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -261,12 +269,13 @@ open class ProductionAPI {
      Set a design's production spec (category, materials, complexity, packaging).
      
      - parameter cosmeticId: (path)  
+     - parameter createProductionDesignSpecRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionDesignSpec(cosmeticId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionDesignSpecWithRequestBuilder(cosmeticId: cosmeticId).execute(apiResponseQueue) { result in
+    open class func createProductionDesignSpec(cosmeticId: String, createProductionDesignSpecRequest: CreateProductionDesignSpecRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionDesignSpecResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionDesignSpecWithRequestBuilder(cosmeticId: cosmeticId, createProductionDesignSpecRequest: createProductionDesignSpecRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -283,15 +292,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter cosmeticId: (path)  
+     - parameter createProductionDesignSpecRequest: (body)  
      - returns: RequestBuilder<CreateProductionDesignSpecResponse> 
      */
-    open class func createProductionDesignSpecWithRequestBuilder(cosmeticId: String) -> RequestBuilder<CreateProductionDesignSpecResponse> {
+    open class func createProductionDesignSpecWithRequestBuilder(cosmeticId: String, createProductionDesignSpecRequest: CreateProductionDesignSpecRequest) -> RequestBuilder<CreateProductionDesignSpecResponse> {
         var localVariablePath = "/v1/production/designs/{cosmeticId}/spec"
         let cosmeticIdPreEscape = "\(APIHelper.mapValueToPathItem(cosmeticId))"
         let cosmeticIdPostEscape = cosmeticIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{cosmeticId}", with: cosmeticIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionDesignSpecRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -309,12 +319,13 @@ open class ProductionAPI {
     /**
      Estimate a run's landed cost from a spec + edition size (overshoots for safety).
      
+     - parameter createProductionEstimateRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionEstimate(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionEstimateResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionEstimateWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createProductionEstimate(createProductionEstimateRequest: CreateProductionEstimateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionEstimateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionEstimateWithRequestBuilder(createProductionEstimateRequest: createProductionEstimateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -330,12 +341,13 @@ open class ProductionAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createProductionEstimateRequest: (body)  
      - returns: RequestBuilder<CreateProductionEstimateResponse> 
      */
-    open class func createProductionEstimateWithRequestBuilder() -> RequestBuilder<CreateProductionEstimateResponse> {
+    open class func createProductionEstimateWithRequestBuilder(createProductionEstimateRequest: CreateProductionEstimateRequest) -> RequestBuilder<CreateProductionEstimateResponse> {
         let localVariablePath = "/v1/production/estimate"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionEstimateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -354,12 +366,13 @@ open class ProductionAPI {
      Buy a limited-edition unit of a physical run (holder pricing applies).
      
      - parameter id: (path)  
+     - parameter createProductionRunPurchaseRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductionRunPurchase(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionRunPurchaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductionRunPurchaseWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createProductionRunPurchase(id: String, createProductionRunPurchaseRequest: CreateProductionRunPurchaseRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductionRunPurchaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductionRunPurchaseWithRequestBuilder(id: id, createProductionRunPurchaseRequest: createProductionRunPurchaseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -376,15 +389,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createProductionRunPurchaseRequest: (body)  (optional)
      - returns: RequestBuilder<CreateProductionRunPurchaseResponse> 
      */
-    open class func createProductionRunPurchaseWithRequestBuilder(id: String) -> RequestBuilder<CreateProductionRunPurchaseResponse> {
+    open class func createProductionRunPurchaseWithRequestBuilder(id: String, createProductionRunPurchaseRequest: CreateProductionRunPurchaseRequest? = nil) -> RequestBuilder<CreateProductionRunPurchaseResponse> {
         var localVariablePath = "/v1/production/runs/{id}/purchase"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductionRunPurchaseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -912,12 +926,13 @@ open class ProductionAPI {
      Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
      
      - parameter poId: (path)  
+     - parameter updateProductionPoRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateProductionPo(poId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateProductionPoResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateProductionPoWithRequestBuilder(poId: poId).execute(apiResponseQueue) { result in
+    open class func updateProductionPo(poId: String, updateProductionPoRequest: UpdateProductionPoRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateProductionPoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateProductionPoWithRequestBuilder(poId: poId, updateProductionPoRequest: updateProductionPoRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -934,15 +949,16 @@ open class ProductionAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter poId: (path)  
+     - parameter updateProductionPoRequest: (body)  
      - returns: RequestBuilder<UpdateProductionPoResponse> 
      */
-    open class func updateProductionPoWithRequestBuilder(poId: String) -> RequestBuilder<UpdateProductionPoResponse> {
+    open class func updateProductionPoWithRequestBuilder(poId: String, updateProductionPoRequest: UpdateProductionPoRequest) -> RequestBuilder<UpdateProductionPoResponse> {
         var localVariablePath = "/v1/production/pos/{poId}"
         let poIdPreEscape = "\(APIHelper.mapValueToPathItem(poId))"
         let poIdPostEscape = poIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{poId}", with: poIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateProductionPoRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

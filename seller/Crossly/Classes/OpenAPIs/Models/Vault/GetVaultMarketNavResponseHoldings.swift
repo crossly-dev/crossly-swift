@@ -22,13 +22,13 @@ public struct GetVaultMarketNavResponseHoldings: Codable, JSONEncodable, Hashabl
     public var lentUnits: Double
     public var insuredValueCents: Double?
     public var mark: GetVaultMarketNavResponseHoldingsMark
-    public var asc820: GetVaultMarketNavResponseHoldingsAsc820
+    public var asc820: ReasonRequest
     public var markValueCents: Double
     public var bid: GetVaultMarketNavResponseHoldingsBid
     public var liquidation: GetVaultMarketNavResponseHoldingsLiquidation
     public var administratorMark: GetVaultMarketNavResponseHoldingsAdministratorMark?
 
-    public init(bookKey: String, title: String, category: String? = nil, grader: String? = nil, units: Double, sellableUnits: Double, pledgedUnits: Double, lentUnits: Double, insuredValueCents: Double? = nil, mark: GetVaultMarketNavResponseHoldingsMark, asc820: GetVaultMarketNavResponseHoldingsAsc820, markValueCents: Double, bid: GetVaultMarketNavResponseHoldingsBid, liquidation: GetVaultMarketNavResponseHoldingsLiquidation, administratorMark: GetVaultMarketNavResponseHoldingsAdministratorMark? = nil) {
+    public init(bookKey: String, title: String, category: String? = nil, grader: String? = nil, units: Double, sellableUnits: Double, pledgedUnits: Double, lentUnits: Double, insuredValueCents: Double? = nil, mark: GetVaultMarketNavResponseHoldingsMark, asc820: ReasonRequest, markValueCents: Double, bid: GetVaultMarketNavResponseHoldingsBid, liquidation: GetVaultMarketNavResponseHoldingsLiquidation, administratorMark: GetVaultMarketNavResponseHoldingsAdministratorMark? = nil) {
         self.bookKey = bookKey
         self.title = title
         self.category = category

@@ -216,7 +216,7 @@ Name | Type | Description  | Notes
 
 # **getStallStreetAerial**
 ```swift
-    open class func getStallStreetAerial(slug: String, completion: @escaping (_ data: GetStallStreetAerialResponse?, _ error: Error?) -> Void)
+    open class func getStallStreetAerial(slug: String, from: String? = nil, days: Double? = nil, completion: @escaping (_ data: GetStallStreetAerialResponse?, _ error: Error?) -> Void)
 ```
 
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
@@ -227,9 +227,11 @@ A street from above for booking: every spot with its owner, booth size, counter 
 import Crossly
 
 let slug = "slug_example" // String | 
+let from = "from_example" // String |  (optional)
+let days = 987 // Double |  (optional)
 
 // A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
-StallsAPI.getStallStreetAerial(slug: slug) { (response, error) in
+StallsAPI.getStallStreetAerial(slug: slug, from: from, days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -246,6 +248,8 @@ StallsAPI.getStallStreetAerial(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **from** | **String** |  | [optional] 
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -448,7 +452,7 @@ Name | Type | Description  | Notes
 
 # **updateStallBooking**
 ```swift
-    open class func updateStallBooking(id: String, completion: @escaping (_ data: CreateStallBookResponse?, _ error: Error?) -> Void)
+    open class func updateStallBooking(id: String, updateStallBookingRequest: UpdateStallBookingRequest? = nil, completion: @escaping (_ data: CreateStallBookResponse?, _ error: Error?) -> Void)
 ```
 
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
@@ -459,9 +463,10 @@ Change a booked stall before or while it is up: listingIds (up to 6 of your live
 import Crossly
 
 let id = "id_example" // String | 
+let updateStallBookingRequest = UpdateStallBookingRequest(listingIds: ["listingIds_example"], awning: UpdateStallBookingRequestAwning(colour: "colour_example", pattern: "pattern_example"), booth: UpdateStallBookingRequestBooth(canopy: "canopy_example", pattern: "pattern_example", lights: "lights_example", counter: "counter_example", piece: "piece_example"), sign: "sign_example", attendant: false) // UpdateStallBookingRequest |  (optional)
 
 // Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
-StallsAPI.updateStallBooking(id: id) { (response, error) in
+StallsAPI.updateStallBooking(id: id, updateStallBookingRequest: updateStallBookingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -478,6 +483,7 @@ StallsAPI.updateStallBooking(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateStallBookingRequest** | **UpdateStallBookingRequest** |  | [optional] 
 
 ### Return type
 
@@ -489,7 +495,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

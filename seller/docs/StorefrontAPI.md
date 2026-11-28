@@ -24,7 +24,7 @@ Method | HTTP request | Description
 [**getStorefront**](StorefrontAPI.md#getstorefront) | **GET** /v1/storefront | Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
 [**getStorefrontMerch**](StorefrontAPI.md#getstorefrontmerch) | **GET** /v1/storefront/merch | Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
 [**getStorefrontProfile**](StorefrontAPI.md#getstorefrontprofile) | **GET** /v1/storefront/profile | Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
-[**getStorefrontShipping**](StorefrontAPI.md#getstorefrontshipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+[**getStorefrontShipping**](StorefrontAPI.md#getstorefrontshipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 [**getStorefrontSite**](StorefrontAPI.md#getstorefrontsite) | **GET** /v1/storefront/site | Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
 [**getStorefrontTradeSite**](StorefrontAPI.md#getstorefronttradesite) | **GET** /v1/storefront/trade-site | Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
 [**listStorefrontHighlights**](StorefrontAPI.md#liststorefronthighlights) | **GET** /v1/storefront/highlights | Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
@@ -38,7 +38,7 @@ Method | HTTP request | Description
 [**updateStorefrontProfile**](StorefrontAPI.md#updatestorefrontprofile) | **PUT** /v1/storefront/profile | Replace your shop profile (a complete ShopProfile). Saved straight away.
 [**updateStorefrontSection**](StorefrontAPI.md#updatestorefrontsection) | **PATCH** /v1/storefront/sections/{id} | Rename, show/hide, refill (listings shelves) or reconfigure a section.
 [**updateStorefrontSectionReorder**](StorefrontAPI.md#updatestorefrontsectionreorder) | **PUT** /v1/storefront/sections/reorder | Set the section order in one atomic call: every section id, top to bottom.
-[**updateStorefrontShipping**](StorefrontAPI.md#updatestorefrontshipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+[**updateStorefrontShipping**](StorefrontAPI.md#updatestorefrontshipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 [**updateStorefrontSiteDraft**](StorefrontAPI.md#updatestorefrontsitedraft) | **PUT** /v1/storefront/site/draft | Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
 [**updateStorefrontSiteEnabled**](StorefrontAPI.md#updatestorefrontsiteenabled) | **PUT** /v1/storefront/site/enabled | Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
 [**updateStorefrontTradeSiteDraft**](StorefrontAPI.md#updatestorefronttradesitedraft) | **PUT** /v1/storefront/trade-site/draft | Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
@@ -48,7 +48,7 @@ Method | HTTP request | Description
 
 # **createStorefrontHighlight**
 ```swift
-    open class func createStorefrontHighlight(completion: @escaping (_ data: CreateStorefrontHighlightResponse?, _ error: Error?) -> Void)
+    open class func createStorefrontHighlight(createStorefrontHighlightRequest: CreateStorefrontHighlightRequest? = nil, completion: @escaping (_ data: CreateStorefrontHighlightResponse?, _ error: Error?) -> Void)
 ```
 
 Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
@@ -58,9 +58,10 @@ Create a highlight: title (up to 24 characters), optional coverUrl, and optional
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createStorefrontHighlightRequest = CreateStorefrontHighlightRequest(title: "title_example", coverUrl: "coverUrl_example", storyIds: ["storyIds_example"]) // CreateStorefrontHighlightRequest |  (optional)
 
 // Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
-StorefrontAPI.createStorefrontHighlight() { (response, error) in
+StorefrontAPI.createStorefrontHighlight(createStorefrontHighlightRequest: createStorefrontHighlightRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -73,7 +74,10 @@ StorefrontAPI.createStorefrontHighlight() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontHighlightRequest** | **CreateStorefrontHighlightRequest** |  | [optional] 
 
 ### Return type
 
@@ -85,14 +89,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createStorefrontHighlightItem**
 ```swift
-    open class func createStorefrontHighlightItem(id: String, completion: @escaping (_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)
+    open class func createStorefrontHighlightItem(id: String, createStorefrontHighlightItemRequest: CreateStorefrontHighlightItemRequest? = nil, completion: @escaping (_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)
 ```
 
 Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
@@ -103,9 +107,10 @@ Save stories into a highlight (appended in the order given). Each is copied, so 
 import Crossly
 
 let id = "id_example" // String | 
+let createStorefrontHighlightItemRequest = CreateStorefrontHighlightItemRequest(storyIds: ["storyIds_example"]) // CreateStorefrontHighlightItemRequest |  (optional)
 
 // Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
-StorefrontAPI.createStorefrontHighlightItem(id: id) { (response, error) in
+StorefrontAPI.createStorefrontHighlightItem(id: id, createStorefrontHighlightItemRequest: createStorefrontHighlightItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -122,6 +127,7 @@ StorefrontAPI.createStorefrontHighlightItem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createStorefrontHighlightItemRequest** | **CreateStorefrontHighlightItemRequest** |  | [optional] 
 
 ### Return type
 
@@ -133,7 +139,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -184,7 +190,7 @@ This endpoint does not need any parameter.
 
 # **createStorefrontSection**
 ```swift
-    open class func createStorefrontSection(completion: @escaping (_ data: StorefrontSectionResponse?, _ error: Error?) -> Void)
+    open class func createStorefrontSection(createStorefrontSectionRequest: CreateStorefrontSectionRequest? = nil, completion: @escaping (_ data: StorefrontSectionResponse?, _ error: Error?) -> Void)
 ```
 
 Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
@@ -194,9 +200,10 @@ Add a section at the bottom: kind hero | listings | collections | about | polici
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createStorefrontSectionRequest = CreateStorefrontSectionRequest(kind: "kind_example", title: "title_example", listingIds: ["listingIds_example"], config: "TODO", visible: false) // CreateStorefrontSectionRequest |  (optional)
 
 // Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
-StorefrontAPI.createStorefrontSection() { (response, error) in
+StorefrontAPI.createStorefrontSection(createStorefrontSectionRequest: createStorefrontSectionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -209,7 +216,10 @@ StorefrontAPI.createStorefrontSection() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontSectionRequest** | **CreateStorefrontSectionRequest** |  | [optional] 
 
 ### Return type
 
@@ -221,7 +231,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -496,7 +506,7 @@ Name | Type | Description  | Notes
 
 # **createStorefrontTradeSitePublish**
 ```swift
-    open class func createStorefrontTradeSitePublish(completion: @escaping (_ data: StorefrontResponse2?, _ error: Error?) -> Void)
+    open class func createStorefrontTradeSitePublish(createStorefrontTradeSitePublishRequest: CreateStorefrontTradeSitePublishRequest? = nil, completion: @escaping (_ data: StorefrontResponse2?, _ error: Error?) -> Void)
 ```
 
 Publish the trade site draft (a version is kept).
@@ -506,9 +516,10 @@ Publish the trade site draft (a version is kept).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createStorefrontTradeSitePublishRequest = CreateStorefrontTradeSitePublishRequest(label: "label_example") // CreateStorefrontTradeSitePublishRequest |  (optional)
 
 // Publish the trade site draft (a version is kept).
-StorefrontAPI.createStorefrontTradeSitePublish() { (response, error) in
+StorefrontAPI.createStorefrontTradeSitePublish(createStorefrontTradeSitePublishRequest: createStorefrontTradeSitePublishRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -521,7 +532,10 @@ StorefrontAPI.createStorefrontTradeSitePublish() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontTradeSitePublishRequest** | **CreateStorefrontTradeSitePublishRequest** |  | [optional] 
 
 ### Return type
 
@@ -533,14 +547,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createStorefrontTradeSiteResolve**
 ```swift
-    open class func createStorefrontTradeSiteResolve(completion: @escaping (_ data: CreateStorefrontSiteResolveResponse?, _ error: Error?) -> Void)
+    open class func createStorefrontTradeSiteResolve(createStorefrontTradeSiteResolveRequest: CreateStorefrontTradeSiteResolveRequest? = nil, completion: @escaping (_ data: CreateStorefrontSiteResolveResponse?, _ error: Error?) -> Void)
 ```
 
 The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
@@ -550,9 +564,10 @@ The listings a ListingSource selects on your trade site: only items in your acti
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createStorefrontTradeSiteResolveRequest = CreateStorefrontTradeSiteResolveRequest(source: "TODO") // CreateStorefrontTradeSiteResolveRequest |  (optional)
 
 // The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
-StorefrontAPI.createStorefrontTradeSiteResolve() { (response, error) in
+StorefrontAPI.createStorefrontTradeSiteResolve(createStorefrontTradeSiteResolveRequest: createStorefrontTradeSiteResolveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -565,7 +580,10 @@ StorefrontAPI.createStorefrontTradeSiteResolve() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontTradeSiteResolveRequest** | **CreateStorefrontTradeSiteResolveRequest** |  | [optional] 
 
 ### Return type
 
@@ -577,14 +595,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createStorefrontTradeSiteStarter**
 ```swift
-    open class func createStorefrontTradeSiteStarter(completion: @escaping (_ data: StorefrontResponse2?, _ error: Error?) -> Void)
+    open class func createStorefrontTradeSiteStarter(createStorefrontTradeSiteStarterRequest: CreateStorefrontTradeSiteStarterRequest? = nil, completion: @escaping (_ data: StorefrontResponse2?, _ error: Error?) -> Void)
 ```
 
 Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
@@ -594,9 +612,10 @@ Replace the trade site draft with a trade starter (trade_classic, trade_line_she
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createStorefrontTradeSiteStarterRequest = CreateStorefrontTradeSiteStarterRequest(starterId: "starterId_example") // CreateStorefrontTradeSiteStarterRequest |  (optional)
 
 // Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
-StorefrontAPI.createStorefrontTradeSiteStarter() { (response, error) in
+StorefrontAPI.createStorefrontTradeSiteStarter(createStorefrontTradeSiteStarterRequest: createStorefrontTradeSiteStarterRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -609,7 +628,10 @@ StorefrontAPI.createStorefrontTradeSiteStarter() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontTradeSiteStarterRequest** | **CreateStorefrontTradeSiteStarterRequest** |  | [optional] 
 
 ### Return type
 
@@ -621,7 +643,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -953,7 +975,7 @@ This endpoint does not need any parameter.
     open class func getStorefrontShipping(completion: @escaping (_ data: GetStorefrontShippingResponse?, _ error: Error?) -> Void)
 ```
 
-Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 
 ### Example
 ```swift
@@ -961,7 +983,7 @@ Your Crossly shipping policy (domestic and international services, which countri
 import Crossly
 
 
-// Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+// Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 StorefrontAPI.getStorefrontShipping() { (response, error) in
     guard error == nil else {
         print(error)
@@ -1214,7 +1236,7 @@ This endpoint does not need any parameter.
 
 # **listStorefrontStoryArchive**
 ```swift
-    open class func listStorefrontStoryArchive(completion: @escaping (_ data: ListStorefrontStoryArchiveResponse?, _ error: Error?) -> Void)
+    open class func listStorefrontStoryArchive(before: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListStorefrontStoryArchiveResponse?, _ error: Error?) -> Void)
 ```
 
 Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before = meta.nextCursor of the previous page.
@@ -1224,9 +1246,11 @@ Your stories, live and expired, newest first: what can be saved to a highlight. 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let before = "before_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before = meta.nextCursor of the previous page.
-StorefrontAPI.listStorefrontStoryArchive() { (response, error) in
+StorefrontAPI.listStorefrontStoryArchive(before: before, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1239,7 +1263,11 @@ StorefrontAPI.listStorefrontStoryArchive() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **before** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1258,7 +1286,7 @@ This endpoint does not need any parameter.
 
 # **updateStorefront**
 ```swift
-    open class func updateStorefront(completion: @escaping (_ data: GetStorefrontResponse?, _ error: Error?) -> Void)
+    open class func updateStorefront(updateStorefrontRequest: UpdateStorefrontRequest? = nil, completion: @escaping (_ data: GetStorefrontResponse?, _ error: Error?) -> Void)
 ```
 
 Update your storefront design. Omitted fields are unchanged, null clears. published=false keeps the design as a draft and buyers see the standard storefront.
@@ -1268,9 +1296,10 @@ Update your storefront design. Omitted fields are unchanged, null clears. publis
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateStorefrontRequest = UpdateStorefrontRequest(bannerImageUrl: "bannerImageUrl_example", logoImageUrl: "logoImageUrl_example", tagline: "tagline_example", bio: "bio_example", theme: UpdateStorefrontRequestTheme(primaryColor: "primaryColor_example", accentColor: "accentColor_example", backgroundColor: "backgroundColor_example", textColor: "textColor_example", font: "font_example", density: "density_example", buttonStyle: "buttonStyle_example"), seoTitle: "seoTitle_example", seoDescription: "seoDescription_example", socialLinks: GetStorefrontResponseDataSocialLinks(facebook: "facebook_example", website: "website_example", x: "x_example", instagram: "instagram_example", tiktok: "tiktok_example", youtube: "youtube_example", pinterest: "pinterest_example"), published: false) // UpdateStorefrontRequest |  (optional)
 
 // Update your storefront design. Omitted fields are unchanged, null clears. published=false keeps the design as a draft and buyers see the standard storefront.
-StorefrontAPI.updateStorefront() { (response, error) in
+StorefrontAPI.updateStorefront(updateStorefrontRequest: updateStorefrontRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1283,7 +1312,10 @@ StorefrontAPI.updateStorefront() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontRequest** | **UpdateStorefrontRequest** |  | [optional] 
 
 ### Return type
 
@@ -1295,14 +1327,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontHighlight**
 ```swift
-    open class func updateStorefrontHighlight(id: String, completion: @escaping (_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)
+    open class func updateStorefrontHighlight(id: String, updateStorefrontHighlightRequest: UpdateStorefrontHighlightRequest? = nil, completion: @escaping (_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)
 ```
 
 Rename a highlight or change its cover (coverUrl null = use the first story).
@@ -1313,9 +1345,10 @@ Rename a highlight or change its cover (coverUrl null = use the first story).
 import Crossly
 
 let id = "id_example" // String | 
+let updateStorefrontHighlightRequest = UpdateStorefrontHighlightRequest(title: "title_example", coverUrl: "coverUrl_example") // UpdateStorefrontHighlightRequest |  (optional)
 
 // Rename a highlight or change its cover (coverUrl null = use the first story).
-StorefrontAPI.updateStorefrontHighlight(id: id) { (response, error) in
+StorefrontAPI.updateStorefrontHighlight(id: id, updateStorefrontHighlightRequest: updateStorefrontHighlightRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1332,6 +1365,7 @@ StorefrontAPI.updateStorefrontHighlight(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateStorefrontHighlightRequest** | **UpdateStorefrontHighlightRequest** |  | [optional] 
 
 ### Return type
 
@@ -1343,14 +1377,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontHighlightItemOrder**
 ```swift
-    open class func updateStorefrontHighlightItemOrder(id: String, completion: @escaping (_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)
+    open class func updateStorefrontHighlightItemOrder(id: String, createListingByIdRequest: CreateListingByIdRequest? = nil, completion: @escaping (_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)
 ```
 
 Set the order of a highlight’s saved stories: every item id, first to last.
@@ -1361,9 +1395,10 @@ Set the order of a highlight’s saved stories: every item id, first to last.
 import Crossly
 
 let id = "id_example" // String | 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest |  (optional)
 
 // Set the order of a highlight’s saved stories: every item id, first to last.
-StorefrontAPI.updateStorefrontHighlightItemOrder(id: id) { (response, error) in
+StorefrontAPI.updateStorefrontHighlightItemOrder(id: id, createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1380,6 +1415,7 @@ StorefrontAPI.updateStorefrontHighlightItemOrder(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -1391,14 +1427,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontHighlightOrder**
 ```swift
-    open class func updateStorefrontHighlightOrder(completion: @escaping (_ data: ListStorefrontHighlightsResponse?, _ error: Error?) -> Void)
+    open class func updateStorefrontHighlightOrder(createListingByIdRequest: CreateListingByIdRequest? = nil, completion: @escaping (_ data: ListStorefrontHighlightsResponse?, _ error: Error?) -> Void)
 ```
 
 Set the highlight order in one call: every highlight id, first to last.
@@ -1408,9 +1444,10 @@ Set the highlight order in one call: every highlight id, first to last.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest |  (optional)
 
 // Set the highlight order in one call: every highlight id, first to last.
-StorefrontAPI.updateStorefrontHighlightOrder() { (response, error) in
+StorefrontAPI.updateStorefrontHighlightOrder(createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1423,7 +1460,10 @@ StorefrontAPI.updateStorefrontHighlightOrder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -1435,7 +1475,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1486,7 +1526,7 @@ This endpoint does not need any parameter.
 
 # **updateStorefrontSection**
 ```swift
-    open class func updateStorefrontSection(id: String, completion: @escaping (_ data: StorefrontSectionResponse?, _ error: Error?) -> Void)
+    open class func updateStorefrontSection(id: String, updateStorefrontSectionRequest: UpdateStorefrontSectionRequest? = nil, completion: @escaping (_ data: StorefrontSectionResponse?, _ error: Error?) -> Void)
 ```
 
 Rename, show/hide, refill (listings shelves) or reconfigure a section.
@@ -1497,9 +1537,10 @@ Rename, show/hide, refill (listings shelves) or reconfigure a section.
 import Crossly
 
 let id = "id_example" // String | 
+let updateStorefrontSectionRequest = UpdateStorefrontSectionRequest(title: "title_example", listingIds: ["listingIds_example"], visible: false, position: 123, config: "TODO") // UpdateStorefrontSectionRequest |  (optional)
 
 // Rename, show/hide, refill (listings shelves) or reconfigure a section.
-StorefrontAPI.updateStorefrontSection(id: id) { (response, error) in
+StorefrontAPI.updateStorefrontSection(id: id, updateStorefrontSectionRequest: updateStorefrontSectionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1516,6 +1557,7 @@ StorefrontAPI.updateStorefrontSection(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateStorefrontSectionRequest** | **UpdateStorefrontSectionRequest** |  | [optional] 
 
 ### Return type
 
@@ -1527,14 +1569,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontSectionReorder**
 ```swift
-    open class func updateStorefrontSectionReorder(completion: @escaping (_ data: StorefrontResponse4?, _ error: Error?) -> Void)
+    open class func updateStorefrontSectionReorder(createListingByIdRequest: CreateListingByIdRequest, completion: @escaping (_ data: StorefrontResponse4?, _ error: Error?) -> Void)
 ```
 
 Set the section order in one atomic call: every section id, top to bottom.
@@ -1544,9 +1586,10 @@ Set the section order in one atomic call: every section id, top to bottom.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest | 
 
 // Set the section order in one atomic call: every section id, top to bottom.
-StorefrontAPI.updateStorefrontSectionReorder() { (response, error) in
+StorefrontAPI.updateStorefrontSectionReorder(createListingByIdRequest: createListingByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1559,7 +1602,10 @@ StorefrontAPI.updateStorefrontSectionReorder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -1571,26 +1617,27 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontShipping**
 ```swift
-    open class func updateStorefrontShipping(completion: @escaping (_ data: GetStorefrontShippingResponse?, _ error: Error?) -> Void)
+    open class func updateStorefrontShipping(updateStorefrontShippingRequest: UpdateStorefrontShippingRequest, completion: @escaping (_ data: GetStorefrontShippingResponse?, _ error: Error?) -> Void)
 ```
 
-Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateStorefrontShippingRequest = UpdateStorefrontShippingRequest(shippingPolicy: UpdateStorefrontShippingRequestShippingPolicy(handlingTimeDays: 123, domestic: UpdateStorefrontShippingRequestShippingPolicyDomestic(costType: "costType_example", carriers: [UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem()], flatRateCents: 123, additionalItemCents: 123, services: ["TODO"], calculated: UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated(enabled: false, services: ["services_example"], handlingFeeCents: 123, autoPurchaseLabel: false), freeOverCents: 123), international: UpdateStorefrontShippingRequestShippingPolicyInternational(costType: "costType_example", flatRateCents: 123, additionalItemCents: 123, carriers: [UpdateStorefrontShippingRequestShippingPolicyInternationalCarriersItem()], excludedRegions: ["excludedRegions_example"], enabled: false, shipsTo: "TODO", excludes: ["excludes_example"], services: ["TODO"], importChargesNote: false), localPickup: false, pickupInstructions: "pickupInstructions_example", courier: UpdateStorefrontShippingRequestShippingPolicyCourier(enabled: false, radiusMiles: 123, feeCents: 123, cutoffLocal: "cutoffLocal_example"), freight: UpdateStorefrontShippingRequestShippingPolicyFreight(enabled: false, palletThresholdLbs: 123, quoteOnly: false), origin: UpdateStorefrontShippingRequestShippingPolicyOrigin(postalCode: "postalCode_example", country: "country_example"), packageInfo: UpdateStorefrontShippingRequestShippingPolicyPackageInfo(weightOz: 123, lengthIn: 123, widthIn: 123, heightIn: 123), locationRules: UpdateStorefrontShippingRequestShippingPolicyLocationRules(version: 123, include: ["TODO"], exclude: ["TODO"], onUnsupported: "onUnsupported_example", source: "source_example")), shipFrom: UpdateStorefrontShippingRequestShipFrom(fullName: "fullName_example", street1: "street1_example", city: "city_example", company: "company_example", street2: "street2_example", state: "state_example", zip: "zip_example", country: "country_example", phone: "phone_example")) // UpdateStorefrontShippingRequest | 
 
-// Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
-StorefrontAPI.updateStorefrontShipping() { (response, error) in
+// Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
+StorefrontAPI.updateStorefrontShipping(updateStorefrontShippingRequest: updateStorefrontShippingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1603,7 +1650,10 @@ StorefrontAPI.updateStorefrontShipping() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontShippingRequest** | **UpdateStorefrontShippingRequest** |  | 
 
 ### Return type
 
@@ -1615,7 +1665,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1710,7 +1760,7 @@ This endpoint does not need any parameter.
 
 # **updateStorefrontTradeSiteDraft**
 ```swift
-    open class func updateStorefrontTradeSiteDraft(completion: @escaping (_ data: StorefrontResponse2?, _ error: Error?) -> Void)
+    open class func updateStorefrontTradeSiteDraft(updateStorefrontTradeSiteDraftRequest: UpdateStorefrontTradeSiteDraftRequest? = nil, completion: @escaping (_ data: StorefrontResponse2?, _ error: Error?) -> Void)
 ```
 
 Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
@@ -1720,9 +1770,10 @@ Save the trade site draft (a complete SiteDesign; trade sections included). Vali
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateStorefrontTradeSiteDraftRequest = UpdateStorefrontTradeSiteDraftRequest(design: "TODO") // UpdateStorefrontTradeSiteDraftRequest |  (optional)
 
 // Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
-StorefrontAPI.updateStorefrontTradeSiteDraft() { (response, error) in
+StorefrontAPI.updateStorefrontTradeSiteDraft(updateStorefrontTradeSiteDraftRequest: updateStorefrontTradeSiteDraftRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1735,7 +1786,10 @@ StorefrontAPI.updateStorefrontTradeSiteDraft() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontTradeSiteDraftRequest** | **UpdateStorefrontTradeSiteDraftRequest** |  | [optional] 
 
 ### Return type
 
@@ -1747,14 +1801,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontTradeSiteEnabled**
 ```swift
-    open class func updateStorefrontTradeSiteEnabled(completion: @escaping (_ data: StorefrontResponse3?, _ error: Error?) -> Void)
+    open class func updateStorefrontTradeSiteEnabled(enabledRequest: EnabledRequest? = nil, completion: @escaping (_ data: StorefrontResponse3?, _ error: Error?) -> Void)
 ```
 
 Switch the trade site on (needs a publish first) or off.
@@ -1764,9 +1818,10 @@ Switch the trade site on (needs a publish first) or off.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let enabledRequest = EnabledRequest(enabled: false) // EnabledRequest |  (optional)
 
 // Switch the trade site on (needs a publish first) or off.
-StorefrontAPI.updateStorefrontTradeSiteEnabled() { (response, error) in
+StorefrontAPI.updateStorefrontTradeSiteEnabled(enabledRequest: enabledRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1779,7 +1834,10 @@ StorefrontAPI.updateStorefrontTradeSiteEnabled() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabledRequest** | **EnabledRequest** |  | [optional] 
 
 ### Return type
 
@@ -1791,14 +1849,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStorefrontTradeSiteGating**
 ```swift
-    open class func updateStorefrontTradeSiteGating(completion: @escaping (_ data: StorefrontResponse3?, _ error: Error?) -> Void)
+    open class func updateStorefrontTradeSiteGating(updateStorefrontTradeSiteGatingRequest: UpdateStorefrontTradeSiteGatingRequest? = nil, completion: @escaping (_ data: StorefrontResponse3?, _ error: Error?) -> Void)
 ```
 
 Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
@@ -1808,9 +1866,10 @@ Who sees the trade site: public (everyone, with prices), prices_private (everyon
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateStorefrontTradeSiteGatingRequest = UpdateStorefrontTradeSiteGatingRequest(gating: "gating_example") // UpdateStorefrontTradeSiteGatingRequest |  (optional)
 
 // Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
-StorefrontAPI.updateStorefrontTradeSiteGating() { (response, error) in
+StorefrontAPI.updateStorefrontTradeSiteGating(updateStorefrontTradeSiteGatingRequest: updateStorefrontTradeSiteGatingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1823,7 +1882,10 @@ StorefrontAPI.updateStorefrontTradeSiteGating() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontTradeSiteGatingRequest** | **UpdateStorefrontTradeSiteGatingRequest** |  | [optional] 
 
 ### Return type
 
@@ -1835,7 +1897,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

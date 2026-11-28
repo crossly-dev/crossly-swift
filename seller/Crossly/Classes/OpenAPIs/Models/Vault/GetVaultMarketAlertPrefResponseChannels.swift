@@ -15,8 +15,8 @@ public struct GetVaultMarketAlertPrefResponseChannels: Codable, JSONEncodable, H
     public enum Key: String, Codable, CaseIterable {
         case email = "email"
         case push = "push"
-        case webhook = "webhook"
         case telegram = "telegram"
+        case webhook = "webhook"
         case terminal = "terminal"
     }
     public var key: Key

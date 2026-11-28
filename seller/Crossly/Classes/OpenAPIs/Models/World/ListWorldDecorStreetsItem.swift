@@ -19,13 +19,18 @@ public struct ListWorldDecorStreetsItem: Codable, JSONEncodable, Hashable {
     /** Whether the caller may change it. */
     public var canEdit: Bool
     public var decor: ListWorldDecorStreetsItemDecor
+    /** The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store). */
+    public var storeId: String?
+    public var store: IdName2?
 
-    public init(street: String, name: String, platform: Bool, canEdit: Bool, decor: ListWorldDecorStreetsItemDecor) {
+    public init(street: String, name: String, platform: Bool, canEdit: Bool, decor: ListWorldDecorStreetsItemDecor, storeId: String? = nil, store: IdName2? = nil) {
         self.street = street
         self.name = name
         self.platform = platform
         self.canEdit = canEdit
         self.decor = decor
+        self.storeId = storeId
+        self.store = store
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -34,6 +39,8 @@ public struct ListWorldDecorStreetsItem: Codable, JSONEncodable, Hashable {
         case platform
         case canEdit
         case decor
+        case storeId
+        case store
     }
 
     // Encodable protocol methods
@@ -45,6 +52,8 @@ public struct ListWorldDecorStreetsItem: Codable, JSONEncodable, Hashable {
         try container.encode(platform, forKey: .platform)
         try container.encode(canEdit, forKey: .canEdit)
         try container.encode(decor, forKey: .decor)
+        try container.encodeIfPresent(storeId, forKey: .storeId)
+        try container.encodeIfPresent(store, forKey: .store)
     }
 }
 

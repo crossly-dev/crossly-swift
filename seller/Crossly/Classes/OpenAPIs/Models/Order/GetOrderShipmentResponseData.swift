@@ -16,32 +16,46 @@ public struct GetOrderShipmentResponseData: Codable, JSONEncodable, Hashable {
     public var createdAt: Date
     public var userId: String
     public var source: String
+    public var weightOz: String?
     public var carrier: String?
     public var service: String?
     public var trackingNumber: String?
     public var orderId: String
-    public var labelCostCents: Double?
+    public var lengthIn: String?
+    public var widthIn: String?
+    public var heightIn: String?
     public var labelUrl: String?
     public var labelQrUrl: String?
+    public var labelCostCents: Double?
     public var shippoShipmentId: String?
     public var trackingRegisteredAt: Date?
     public var voidedAt: Date?
+    public var presetId: String?
+    public var labelPrintedAt: Date?
+    public var labelPrintJobId: String?
 
-    public init(id: String, createdAt: Date, userId: String, source: String, carrier: String? = nil, service: String? = nil, trackingNumber: String? = nil, orderId: String, labelCostCents: Double? = nil, labelUrl: String? = nil, labelQrUrl: String? = nil, shippoShipmentId: String? = nil, trackingRegisteredAt: Date? = nil, voidedAt: Date? = nil) {
+    public init(id: String, createdAt: Date, userId: String, source: String, weightOz: String? = nil, carrier: String? = nil, service: String? = nil, trackingNumber: String? = nil, orderId: String, lengthIn: String? = nil, widthIn: String? = nil, heightIn: String? = nil, labelUrl: String? = nil, labelQrUrl: String? = nil, labelCostCents: Double? = nil, shippoShipmentId: String? = nil, trackingRegisteredAt: Date? = nil, voidedAt: Date? = nil, presetId: String? = nil, labelPrintedAt: Date? = nil, labelPrintJobId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
         self.source = source
+        self.weightOz = weightOz
         self.carrier = carrier
         self.service = service
         self.trackingNumber = trackingNumber
         self.orderId = orderId
-        self.labelCostCents = labelCostCents
+        self.lengthIn = lengthIn
+        self.widthIn = widthIn
+        self.heightIn = heightIn
         self.labelUrl = labelUrl
         self.labelQrUrl = labelQrUrl
+        self.labelCostCents = labelCostCents
         self.shippoShipmentId = shippoShipmentId
         self.trackingRegisteredAt = trackingRegisteredAt
         self.voidedAt = voidedAt
+        self.presetId = presetId
+        self.labelPrintedAt = labelPrintedAt
+        self.labelPrintJobId = labelPrintJobId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -49,16 +63,23 @@ public struct GetOrderShipmentResponseData: Codable, JSONEncodable, Hashable {
         case createdAt
         case userId
         case source
+        case weightOz
         case carrier
         case service
         case trackingNumber
         case orderId
-        case labelCostCents
+        case lengthIn
+        case widthIn
+        case heightIn
         case labelUrl
         case labelQrUrl
+        case labelCostCents
         case shippoShipmentId
         case trackingRegisteredAt
         case voidedAt
+        case presetId
+        case labelPrintedAt
+        case labelPrintJobId
     }
 
     // Encodable protocol methods
@@ -69,16 +90,23 @@ public struct GetOrderShipmentResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(userId, forKey: .userId)
         try container.encode(source, forKey: .source)
+        try container.encodeIfPresent(weightOz, forKey: .weightOz)
         try container.encodeIfPresent(carrier, forKey: .carrier)
         try container.encodeIfPresent(service, forKey: .service)
         try container.encodeIfPresent(trackingNumber, forKey: .trackingNumber)
         try container.encode(orderId, forKey: .orderId)
-        try container.encodeIfPresent(labelCostCents, forKey: .labelCostCents)
+        try container.encodeIfPresent(lengthIn, forKey: .lengthIn)
+        try container.encodeIfPresent(widthIn, forKey: .widthIn)
+        try container.encodeIfPresent(heightIn, forKey: .heightIn)
         try container.encodeIfPresent(labelUrl, forKey: .labelUrl)
         try container.encodeIfPresent(labelQrUrl, forKey: .labelQrUrl)
+        try container.encodeIfPresent(labelCostCents, forKey: .labelCostCents)
         try container.encodeIfPresent(shippoShipmentId, forKey: .shippoShipmentId)
         try container.encodeIfPresent(trackingRegisteredAt, forKey: .trackingRegisteredAt)
         try container.encodeIfPresent(voidedAt, forKey: .voidedAt)
+        try container.encodeIfPresent(presetId, forKey: .presetId)
+        try container.encodeIfPresent(labelPrintedAt, forKey: .labelPrintedAt)
+        try container.encodeIfPresent(labelPrintJobId, forKey: .labelPrintJobId)
     }
 }
 

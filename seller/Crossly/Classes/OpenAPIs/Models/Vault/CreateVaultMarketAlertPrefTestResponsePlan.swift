@@ -24,13 +24,13 @@ public struct CreateVaultMarketAlertPrefTestResponsePlan: Codable, JSONEncodable
         case send = "send"
         case quiet = "quiet"
     }
-    public enum Webhook: String, Codable, CaseIterable {
+    public enum Telegram: String, Codable, CaseIterable {
         case unavailable = "unavailable"
         case off = "off"
         case send = "send"
         case quiet = "quiet"
     }
-    public enum Telegram: String, Codable, CaseIterable {
+    public enum Webhook: String, Codable, CaseIterable {
         case unavailable = "unavailable"
         case off = "off"
         case send = "send"
@@ -44,23 +44,23 @@ public struct CreateVaultMarketAlertPrefTestResponsePlan: Codable, JSONEncodable
     }
     public var email: Email
     public var push: Push
-    public var webhook: Webhook
     public var telegram: Telegram
+    public var webhook: Webhook
     public var terminal: Terminal
 
-    public init(email: Email, push: Push, webhook: Webhook, telegram: Telegram, terminal: Terminal) {
+    public init(email: Email, push: Push, telegram: Telegram, webhook: Webhook, terminal: Terminal) {
         self.email = email
         self.push = push
-        self.webhook = webhook
         self.telegram = telegram
+        self.webhook = webhook
         self.terminal = terminal
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case email
         case push
-        case webhook
         case telegram
+        case webhook
         case terminal
     }
 
@@ -70,8 +70,8 @@ public struct CreateVaultMarketAlertPrefTestResponsePlan: Codable, JSONEncodable
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(email, forKey: .email)
         try container.encode(push, forKey: .push)
-        try container.encode(webhook, forKey: .webhook)
         try container.encode(telegram, forKey: .telegram)
+        try container.encode(webhook, forKey: .webhook)
         try container.encode(terminal, forKey: .terminal)
     }
 }

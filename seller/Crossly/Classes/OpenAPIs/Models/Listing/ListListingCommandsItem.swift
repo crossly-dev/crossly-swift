@@ -23,11 +23,11 @@ public struct ListListingCommandsItem: Codable, JSONEncodable, Hashable {
         case messageBuyer = "message_buyer"
     }
     public enum State: String, Codable, CaseIterable {
+        case expired = "expired"
         case pending = "pending"
         case completed = "completed"
         case cancelled = "cancelled"
         case failed = "failed"
-        case expired = "expired"
         case acked = "acked"
     }
     public var id: String

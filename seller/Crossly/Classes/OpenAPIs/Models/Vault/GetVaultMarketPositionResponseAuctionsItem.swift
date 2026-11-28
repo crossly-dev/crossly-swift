@@ -18,10 +18,10 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
     }
     public var id: String
     public var status: String
+    public var kind: Kind
     public var endsAt: Date
     public var reason: String
     public var startedAt: Date
-    public var kind: Kind
     public var priceCents: AnyCodable?
     public var tradeId: String?
     public var bidId: String?
@@ -32,13 +32,13 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
     public var settledAt: Date?
     public var checkedAt: Date?
 
-    public init(id: String, status: String, endsAt: Date, reason: String, startedAt: Date, kind: Kind, priceCents: AnyCodable?, tradeId: String? = nil, bidId: String? = nil, askId: String? = nil, vaultItemId: String? = nil, positionId: String, markCents: AnyCodable?, settledAt: Date? = nil, checkedAt: Date? = nil) {
+    public init(id: String, status: String, kind: Kind, endsAt: Date, reason: String, startedAt: Date, priceCents: AnyCodable?, tradeId: String? = nil, bidId: String? = nil, askId: String? = nil, vaultItemId: String? = nil, positionId: String, markCents: AnyCodable?, settledAt: Date? = nil, checkedAt: Date? = nil) {
         self.id = id
         self.status = status
+        self.kind = kind
         self.endsAt = endsAt
         self.reason = reason
         self.startedAt = startedAt
-        self.kind = kind
         self.priceCents = priceCents
         self.tradeId = tradeId
         self.bidId = bidId
@@ -53,10 +53,10 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case status
+        case kind
         case endsAt
         case reason
         case startedAt
-        case kind
         case priceCents
         case tradeId
         case bidId
@@ -74,10 +74,10 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(status, forKey: .status)
+        try container.encode(kind, forKey: .kind)
         try container.encode(endsAt, forKey: .endsAt)
         try container.encode(reason, forKey: .reason)
         try container.encode(startedAt, forKey: .startedAt)
-        try container.encode(kind, forKey: .kind)
         try container.encode(priceCents, forKey: .priceCents)
         try container.encodeIfPresent(tradeId, forKey: .tradeId)
         try container.encodeIfPresent(bidId, forKey: .bidId)

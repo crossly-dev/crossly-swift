@@ -15,17 +15,20 @@ public struct GetLoyaltyProgramMemberResponseDataStanding: Codable, JSONEncodabl
     public var spendCents: Double
     public var orders: Double
     public var points: Double
+    public var balance: Double
 
-    public init(spendCents: Double, orders: Double, points: Double) {
+    public init(spendCents: Double, orders: Double, points: Double, balance: Double) {
         self.spendCents = spendCents
         self.orders = orders
         self.points = points
+        self.balance = balance
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case spendCents
         case orders
         case points
+        case balance
     }
 
     // Encodable protocol methods
@@ -35,6 +38,7 @@ public struct GetLoyaltyProgramMemberResponseDataStanding: Codable, JSONEncodabl
         try container.encode(spendCents, forKey: .spendCents)
         try container.encode(orders, forKey: .orders)
         try container.encode(points, forKey: .points)
+        try container.encode(balance, forKey: .balance)
     }
 }
 

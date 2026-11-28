@@ -15,12 +15,13 @@ open class BreaksAPI {
     /**
      Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
      
+     - parameter createBreakRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBreak(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBreakResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBreakWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBreak(createBreakRequest: CreateBreakRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBreakResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBreakWithRequestBuilder(createBreakRequest: createBreakRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class BreaksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createBreakRequest: (body)  
      - returns: RequestBuilder<CreateBreakResponse> 
      */
-    open class func createBreakWithRequestBuilder() -> RequestBuilder<CreateBreakResponse> {
+    open class func createBreakWithRequestBuilder(createBreakRequest: CreateBreakRequest) -> RequestBuilder<CreateBreakResponse> {
         let localVariablePath = "/v1/breaks"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBreakRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -208,12 +210,13 @@ open class BreaksAPI {
      
      - parameter id: (path)  
      - parameter spotId: (path)  
+     - parameter createBreakSpotHitRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBreakSpotHit(id: String, spotId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBreakSpotHitWithRequestBuilder(id: id, spotId: spotId).execute(apiResponseQueue) { result in
+    open class func createBreakSpotHit(id: String, spotId: String, createBreakSpotHitRequest: CreateBreakSpotHitRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBreakSpotHitWithRequestBuilder(id: id, spotId: spotId, createBreakSpotHitRequest: createBreakSpotHitRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -231,9 +234,10 @@ open class BreaksAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter spotId: (path)  
+     - parameter createBreakSpotHitRequest: (body)  
      - returns: RequestBuilder<UpdateGroupBuyResponse> 
      */
-    open class func createBreakSpotHitWithRequestBuilder(id: String, spotId: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func createBreakSpotHitWithRequestBuilder(id: String, spotId: String, createBreakSpotHitRequest: CreateBreakSpotHitRequest) -> RequestBuilder<UpdateGroupBuyResponse> {
         var localVariablePath = "/v1/breaks/{id}/spots/{spotId}/hits"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -242,7 +246,7 @@ open class BreaksAPI {
         let spotIdPostEscape = spotIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{spotId}", with: spotIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBreakSpotHitRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

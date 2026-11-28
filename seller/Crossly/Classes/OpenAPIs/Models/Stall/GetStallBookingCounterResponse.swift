@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetStallBookingCounterResponse: Codable, JSONEncodable, Hashable {
 
     public enum BoothKind: String, Codable, CaseIterable {
-        case booth = "booth"
         case cart = "cart"
+        case booth = "booth"
         case pavilion = "pavilion"
     }
     public var bookingId: String

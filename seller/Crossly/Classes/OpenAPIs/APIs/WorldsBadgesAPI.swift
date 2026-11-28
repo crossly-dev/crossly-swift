@@ -16,12 +16,13 @@ open class WorldsBadgesAPI {
      Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
      
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceBadgeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldExperienceBadge(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldExperienceBadgeWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func createWorldExperienceBadge(experienceId: String, createWorldExperienceBadgeRequest: CreateWorldExperienceBadgeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldExperienceBadgeWithRequestBuilder(experienceId: experienceId, createWorldExperienceBadgeRequest: createWorldExperienceBadgeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,15 +39,16 @@ open class WorldsBadgesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter createWorldExperienceBadgeRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperienceBadgeResponse> 
      */
-    open class func createWorldExperienceBadgeWithRequestBuilder(experienceId: String) -> RequestBuilder<CreateWorldExperienceBadgeResponse> {
+    open class func createWorldExperienceBadgeWithRequestBuilder(experienceId: String, createWorldExperienceBadgeRequest: CreateWorldExperienceBadgeRequest? = nil) -> RequestBuilder<CreateWorldExperienceBadgeResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/badges"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldExperienceBadgeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -255,12 +257,13 @@ open class WorldsBadgesAPI {
     /**
      Show (or hide) the game badges you hold on your person page. Off by default.
      
+     - parameter updateWorldBadgeProfileRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldBadgeProfile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldBadgeProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldBadgeProfileWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldBadgeProfile(updateWorldBadgeProfileRequest: UpdateWorldBadgeProfileRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldBadgeProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldBadgeProfileWithRequestBuilder(updateWorldBadgeProfileRequest: updateWorldBadgeProfileRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -276,12 +279,13 @@ open class WorldsBadgesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldBadgeProfileRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldBadgeProfileResponse> 
      */
-    open class func updateWorldBadgeProfileWithRequestBuilder() -> RequestBuilder<UpdateWorldBadgeProfileResponse> {
+    open class func updateWorldBadgeProfileWithRequestBuilder(updateWorldBadgeProfileRequest: UpdateWorldBadgeProfileRequest? = nil) -> RequestBuilder<UpdateWorldBadgeProfileResponse> {
         let localVariablePath = "/v1/worlds/badges/profile"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldBadgeProfileRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -301,12 +305,13 @@ open class WorldsBadgesAPI {
      
      - parameter experienceId: (path)  
      - parameter badgeId: (path)  
+     - parameter updateWorldExperienceBadgeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceBadge(experienceId: String, badgeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceBadgeWithRequestBuilder(experienceId: experienceId, badgeId: badgeId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceBadge(experienceId: String, badgeId: String, updateWorldExperienceBadgeRequest: UpdateWorldExperienceBadgeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldExperienceBadgeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceBadgeWithRequestBuilder(experienceId: experienceId, badgeId: badgeId, updateWorldExperienceBadgeRequest: updateWorldExperienceBadgeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -324,9 +329,10 @@ open class WorldsBadgesAPI {
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
      - parameter badgeId: (path)  
+     - parameter updateWorldExperienceBadgeRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldExperienceBadgeResponse> 
      */
-    open class func updateWorldExperienceBadgeWithRequestBuilder(experienceId: String, badgeId: String) -> RequestBuilder<CreateWorldExperienceBadgeResponse> {
+    open class func updateWorldExperienceBadgeWithRequestBuilder(experienceId: String, badgeId: String, updateWorldExperienceBadgeRequest: UpdateWorldExperienceBadgeRequest? = nil) -> RequestBuilder<CreateWorldExperienceBadgeResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/badges/{badgeId}"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -335,7 +341,7 @@ open class WorldsBadgesAPI {
         let badgeIdPostEscape = badgeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{badgeId}", with: badgeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldExperienceBadgeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

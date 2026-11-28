@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **createProductSet**
 ```swift
-    open class func createProductSet(completion: @escaping (_ data: ListProductSetsItem?, _ error: Error?) -> Void)
+    open class func createProductSet(createProductSetRequest: CreateProductSetRequest, completion: @escaping (_ data: ListProductSetsItem?, _ error: Error?) -> Void)
 ```
 
 Create a product set (filters, explicit picks, or both).
@@ -26,9 +26,10 @@ Create a product set (filters, explicit picks, or both).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createProductSetRequest = CreateProductSetRequest(name: "name_example", description: "description_example", filters: CreateProductSetRequestFilters(search: "search_example", statuses: [CreateProductSetRequestFiltersStatusesItem()], categories: ["categories_example"], brands: ["brands_example"], tags: ["tags_example"], tagsMatch: "tagsMatch_example", minPrice: 123, maxPrice: 123, listedOn: ["listedOn_example"], notListedOn: ["notListedOn_example"], stock: "stock_example", minQuantity: 123, maxQuantity: 123, minAgeDays: 123, maxAgeDays: 123), listingIds: ["listingIds_example"]) // CreateProductSetRequest | 
 
 // Create a product set (filters, explicit picks, or both).
-ProductSetsAPI.createProductSet() { (response, error) in
+ProductSetsAPI.createProductSet(createProductSetRequest: createProductSetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -41,7 +42,10 @@ ProductSetsAPI.createProductSet() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductSetRequest** | **CreateProductSetRequest** |  | 
 
 ### Return type
 
@@ -53,14 +57,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductSetBulk**
 ```swift
-    open class func createProductSetBulk(id: UUID, completion: @escaping (_ data: CreateProductSetBulkResponse?, _ error: Error?) -> Void)
+    open class func createProductSetBulk(id: UUID, createProductSetBulkRequest: CreateProductSetBulkRequest, completion: @escaping (_ data: CreateProductSetBulkResponse?, _ error: Error?) -> Void)
 ```
 
 Run a bulk action (delist / relist / check-status) against the set's current members.
@@ -71,9 +75,10 @@ Run a bulk action (delist / relist / check-status) against the set's current mem
 import Crossly
 
 let id = 987 // UUID | 
+let createProductSetBulkRequest = CreateProductSetBulkRequest(action: "action_example", platforms: ["platforms_example"], confirmOverFreeQuota: false) // CreateProductSetBulkRequest | 
 
 // Run a bulk action (delist / relist / check-status) against the set's current members.
-ProductSetsAPI.createProductSetBulk(id: id) { (response, error) in
+ProductSetsAPI.createProductSetBulk(id: id, createProductSetBulkRequest: createProductSetBulkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -90,6 +95,7 @@ ProductSetsAPI.createProductSetBulk(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createProductSetBulkRequest** | **CreateProductSetBulkRequest** |  | 
 
 ### Return type
 
@@ -101,14 +107,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductSetMember**
 ```swift
-    open class func createProductSetMember(id: UUID, completion: @escaping (_ data: ListProductSetsItem?, _ error: Error?) -> Void)
+    open class func createProductSetMember(id: UUID, createProductSetMemberRequest: CreateProductSetMemberRequest, completion: @escaping (_ data: ListProductSetsItem?, _ error: Error?) -> Void)
 ```
 
 Add / exclude / remove explicit picks for a set.
@@ -119,9 +125,10 @@ Add / exclude / remove explicit picks for a set.
 import Crossly
 
 let id = 987 // UUID | 
+let createProductSetMemberRequest = CreateProductSetMemberRequest(add: ["add_example"], exclude: ["exclude_example"], remove: ["remove_example"]) // CreateProductSetMemberRequest | 
 
 // Add / exclude / remove explicit picks for a set.
-ProductSetsAPI.createProductSetMember(id: id) { (response, error) in
+ProductSetsAPI.createProductSetMember(id: id, createProductSetMemberRequest: createProductSetMemberRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -138,6 +145,7 @@ ProductSetsAPI.createProductSetMember(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createProductSetMemberRequest** | **CreateProductSetMemberRequest** |  | 
 
 ### Return type
 
@@ -149,7 +157,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -348,7 +356,7 @@ This endpoint does not need any parameter.
 
 # **updateProductSet**
 ```swift
-    open class func updateProductSet(id: UUID, completion: @escaping (_ data: ListProductSetsItem?, _ error: Error?) -> Void)
+    open class func updateProductSet(id: UUID, updateProductSetRequest: UpdateProductSetRequest, completion: @escaping (_ data: ListProductSetsItem?, _ error: Error?) -> Void)
 ```
 
 Update a set: rename, description, or replace its filters.
@@ -359,9 +367,10 @@ Update a set: rename, description, or replace its filters.
 import Crossly
 
 let id = 987 // UUID | 
+let updateProductSetRequest = UpdateProductSetRequest(name: "name_example", description: "description_example", filters: CreateProductSetRequestFilters(search: "search_example", statuses: [CreateProductSetRequestFiltersStatusesItem()], categories: ["categories_example"], brands: ["brands_example"], tags: ["tags_example"], tagsMatch: "tagsMatch_example", minPrice: 123, maxPrice: 123, listedOn: ["listedOn_example"], notListedOn: ["notListedOn_example"], stock: "stock_example", minQuantity: 123, maxQuantity: 123, minAgeDays: 123, maxAgeDays: 123)) // UpdateProductSetRequest | 
 
 // Update a set: rename, description, or replace its filters.
-ProductSetsAPI.updateProductSet(id: id) { (response, error) in
+ProductSetsAPI.updateProductSet(id: id, updateProductSetRequest: updateProductSetRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -378,6 +387,7 @@ ProductSetsAPI.updateProductSet(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateProductSetRequest** | **UpdateProductSetRequest** |  | 
 
 ### Return type
 
@@ -389,7 +399,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

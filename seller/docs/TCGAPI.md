@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 # **createTcgChallenge**
 ```swift
-    open class func createTcgChallenge(game: String, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
+    open class func createTcgChallenge(game: String, deckIdRequest: DeckIdRequest? = nil, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
 ```
 
 Open a 1v1 challenge with one of your decks; another player joins it.
@@ -46,9 +46,10 @@ Open a 1v1 challenge with one of your decks; another player joins it.
 import Crossly
 
 let game = "game_example" // String | 
+let deckIdRequest = DeckIdRequest(deckId: "deckId_example") // DeckIdRequest |  (optional)
 
 // Open a 1v1 challenge with one of your decks; another player joins it.
-TCGAPI.createTcgChallenge(game: game) { (response, error) in
+TCGAPI.createTcgChallenge(game: game, deckIdRequest: deckIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -65,6 +66,7 @@ TCGAPI.createTcgChallenge(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **deckIdRequest** | **DeckIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -76,14 +78,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgDeck**
 ```swift
-    open class func createTcgDeck(game: String, completion: @escaping (_ data: CreateTcgDeckResponse?, _ error: Error?) -> Void)
+    open class func createTcgDeck(game: String, createTcgDeckRequest: CreateTcgDeckRequest? = nil, completion: @escaping (_ data: CreateTcgDeckResponse?, _ error: Error?) -> Void)
 ```
 
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
@@ -94,9 +96,10 @@ Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 
 import Crossly
 
 let game = "game_example" // String | 
+let createTcgDeckRequest = CreateTcgDeckRequest(name: "name_example", boss: "boss_example", cards: ["cards_example"], id: "id_example") // CreateTcgDeckRequest |  (optional)
 
 // Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
-TCGAPI.createTcgDeck(game: game) { (response, error) in
+TCGAPI.createTcgDeck(game: game, createTcgDeckRequest: createTcgDeckRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -113,6 +116,7 @@ TCGAPI.createTcgDeck(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **createTcgDeckRequest** | **CreateTcgDeckRequest** |  | [optional] 
 
 ### Return type
 
@@ -124,14 +128,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgMatchAct**
 ```swift
-    open class func createTcgMatchAct(id: String, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
+    open class func createTcgMatchAct(id: String, createTcgMatchActRequest: CreateTcgMatchActRequest? = nil, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
 ```
 
 Make one move: { action } as listed in the match's legal moves. The engine checks it.
@@ -142,9 +146,10 @@ Make one move: { action } as listed in the match's legal moves. The engine check
 import Crossly
 
 let id = "id_example" // String | 
+let createTcgMatchActRequest = CreateTcgMatchActRequest(action: CreateTcgMatchActRequestAction(t: "t_example")) // CreateTcgMatchActRequest |  (optional)
 
 // Make one move: { action } as listed in the match's legal moves. The engine checks it.
-TCGAPI.createTcgMatchAct(id: id) { (response, error) in
+TCGAPI.createTcgMatchAct(id: id, createTcgMatchActRequest: createTcgMatchActRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -161,6 +166,7 @@ TCGAPI.createTcgMatchAct(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createTcgMatchActRequest** | **CreateTcgMatchActRequest** |  | [optional] 
 
 ### Return type
 
@@ -172,14 +178,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgMatchJoin**
 ```swift
-    open class func createTcgMatchJoin(id: String, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
+    open class func createTcgMatchJoin(id: String, deckIdRequest: DeckIdRequest? = nil, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
 ```
 
 Join an open 1v1 challenge with one of your decks.
@@ -190,9 +196,10 @@ Join an open 1v1 challenge with one of your decks.
 import Crossly
 
 let id = "id_example" // String | 
+let deckIdRequest = DeckIdRequest(deckId: "deckId_example") // DeckIdRequest |  (optional)
 
 // Join an open 1v1 challenge with one of your decks.
-TCGAPI.createTcgMatchJoin(id: id) { (response, error) in
+TCGAPI.createTcgMatchJoin(id: id, deckIdRequest: deckIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -209,6 +216,7 @@ TCGAPI.createTcgMatchJoin(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **deckIdRequest** | **DeckIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -220,7 +228,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -275,7 +283,7 @@ Name | Type | Description  | Notes
 
 # **createTcgPractice**
 ```swift
-    open class func createTcgPractice(game: String, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
+    open class func createTcgPractice(game: String, deckIdRequest: DeckIdRequest? = nil, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
 ```
 
 Start a practice match against the house bot with one of your decks.
@@ -286,9 +294,10 @@ Start a practice match against the house bot with one of your decks.
 import Crossly
 
 let game = "game_example" // String | 
+let deckIdRequest = DeckIdRequest(deckId: "deckId_example") // DeckIdRequest |  (optional)
 
 // Start a practice match against the house bot with one of your decks.
-TCGAPI.createTcgPractice(game: game) { (response, error) in
+TCGAPI.createTcgPractice(game: game, deckIdRequest: deckIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -305,6 +314,7 @@ TCGAPI.createTcgPractice(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **deckIdRequest** | **DeckIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -316,14 +326,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgQueue**
 ```swift
-    open class func createTcgQueue(game: String, completion: @escaping (_ data: CreateTcgQueueResponse?, _ error: Error?) -> Void)
+    open class func createTcgQueue(game: String, deckIdRequest: DeckIdRequest? = nil, completion: @escaping (_ data: CreateTcgQueueResponse?, _ error: Error?) -> Void)
 ```
 
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
@@ -334,9 +344,10 @@ Join the ranked queue with an owned, legal deck (free). Returns the match at onc
 import Crossly
 
 let game = "game_example" // String | 
+let deckIdRequest = DeckIdRequest(deckId: "deckId_example") // DeckIdRequest |  (optional)
 
 // Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
-TCGAPI.createTcgQueue(game: game) { (response, error) in
+TCGAPI.createTcgQueue(game: game, deckIdRequest: deckIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -353,6 +364,7 @@ TCGAPI.createTcgQueue(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **deckIdRequest** | **DeckIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -364,14 +376,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgStarter**
 ```swift
-    open class func createTcgStarter(game: String, completion: @escaping (_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)
+    open class func createTcgStarter(game: String, createTcgStarterRequest: CreateTcgStarterRequest? = nil, completion: @escaping (_ data: CreateTcgStarterResponse?, _ error: Error?) -> Void)
 ```
 
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
@@ -382,9 +394,10 @@ Claim the free starter deck for a game, choosing its faction (once per account; 
 import Crossly
 
 let game = "game_example" // String | 
+let createTcgStarterRequest = CreateTcgStarterRequest(faction: "faction_example") // CreateTcgStarterRequest |  (optional)
 
 // Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
-TCGAPI.createTcgStarter(game: game) { (response, error) in
+TCGAPI.createTcgStarter(game: game, createTcgStarterRequest: createTcgStarterRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -401,6 +414,7 @@ TCGAPI.createTcgStarter(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **createTcgStarterRequest** | **CreateTcgStarterRequest** |  | [optional] 
 
 ### Return type
 
@@ -412,14 +426,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgTable**
 ```swift
-    open class func createTcgTable(game: String, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
+    open class func createTcgTable(game: String, createTcgTableRequest: CreateTcgTableRequest? = nil, completion: @escaping (_ data: TcgResponse?, _ error: Error?) -> Void)
 ```
 
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
@@ -430,9 +444,10 @@ Sit at a table with your free starter deck (claimed now if you never did: starte
 import Crossly
 
 let game = "game_example" // String | 
+let createTcgTableRequest = CreateTcgTableRequest(starter: "starter_example") // CreateTcgTableRequest |  (optional)
 
 // Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
-TCGAPI.createTcgTable(game: game) { (response, error) in
+TCGAPI.createTcgTable(game: game, createTcgTableRequest: createTcgTableRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -449,6 +464,7 @@ TCGAPI.createTcgTable(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **createTcgTableRequest** | **CreateTcgTableRequest** |  | [optional] 
 
 ### Return type
 
@@ -460,14 +476,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgTournament**
 ```swift
-    open class func createTcgTournament(game: String, completion: @escaping (_ data: CreateTcgTournamentResponse?, _ error: Error?) -> Void)
+    open class func createTcgTournament(game: String, createTcgTournamentRequest: CreateTcgTournamentRequest? = nil, completion: @escaping (_ data: CreateTcgTournamentResponse?, _ error: Error?) -> Void)
 ```
 
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
@@ -478,9 +494,10 @@ Host a Swiss tournament: name, optional top cut (4 or 8), round length, player c
 import Crossly
 
 let game = "game_example" // String | 
+let createTcgTournamentRequest = CreateTcgTournamentRequest(name: "name_example", topCut: "TODO", roundMinutes: 123, maxPlayers: 123, startsAt: "startsAt_example") // CreateTcgTournamentRequest |  (optional)
 
 // Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
-TCGAPI.createTcgTournament(game: game) { (response, error) in
+TCGAPI.createTcgTournament(game: game, createTcgTournamentRequest: createTcgTournamentRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -497,6 +514,7 @@ TCGAPI.createTcgTournament(game: game) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String** |  | 
+ **createTcgTournamentRequest** | **CreateTcgTournamentRequest** |  | [optional] 
 
 ### Return type
 
@@ -508,7 +526,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -563,7 +581,7 @@ Name | Type | Description  | Notes
 
 # **createTcgTournamentRegister**
 ```swift
-    open class func createTcgTournamentRegister(id: String, completion: @escaping (_ data: TcgTournamentResponse?, _ error: Error?) -> Void)
+    open class func createTcgTournamentRegister(id: String, deckIdRequest: DeckIdRequest? = nil, completion: @escaping (_ data: TcgTournamentResponse?, _ error: Error?) -> Void)
 ```
 
 Enter a tournament with an owned, legal deck before it starts.
@@ -574,9 +592,10 @@ Enter a tournament with an owned, legal deck before it starts.
 import Crossly
 
 let id = "id_example" // String | 
+let deckIdRequest = DeckIdRequest(deckId: "deckId_example") // DeckIdRequest |  (optional)
 
 // Enter a tournament with an owned, legal deck before it starts.
-TCGAPI.createTcgTournamentRegister(id: id) { (response, error) in
+TCGAPI.createTcgTournamentRegister(id: id, deckIdRequest: deckIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -593,6 +612,7 @@ TCGAPI.createTcgTournamentRegister(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **deckIdRequest** | **DeckIdRequest** |  | [optional] 
 
 ### Return type
 
@@ -604,7 +624,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct UpdateLookbookDesignResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: UpdateLookbookDesignResponseData
+    public var data: CreateWorldExperienceConfigRollbackRequest
 
-    public init(data: UpdateLookbookDesignResponseData) {
+    public init(data: CreateWorldExperienceConfigRollbackRequest) {
         self.data = data
     }
 

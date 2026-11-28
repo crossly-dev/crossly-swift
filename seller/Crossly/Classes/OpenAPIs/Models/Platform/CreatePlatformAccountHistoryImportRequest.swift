@@ -14,13 +14,17 @@ public struct CreatePlatformAccountHistoryImportRequest: Codable, JSONEncodable,
 
     /** null = All time (no limit); 0 = None; a positive integer = days. */
     public var days: Int?
+    /** The platform account to save it on (GET /api/v1/connections). Omitted = every pending account. */
+    public var accountId: UUID?
 
-    public init(days: Int?) {
+    public init(days: Int?, accountId: UUID? = nil) {
         self.days = days
+        self.accountId = accountId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case days
+        case accountId
     }
 
     // Encodable protocol methods
@@ -28,6 +32,7 @@ public struct CreatePlatformAccountHistoryImportRequest: Codable, JSONEncodable,
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(days, forKey: .days)
+        try container.encodeIfPresent(accountId, forKey: .accountId)
     }
 }
 

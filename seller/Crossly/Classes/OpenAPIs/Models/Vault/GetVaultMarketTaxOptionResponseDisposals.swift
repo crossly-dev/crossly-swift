@@ -31,13 +31,13 @@ public struct GetVaultMarketTaxOptionResponseDisposals: Codable, JSONEncodable, 
     public var contractId: String
     public var proceedsCents: Double
     public var how: How
-    public var gainCents: Double
     public var term: Term
+    public var gainCents: Double
     public var section1256: Bool
     public var openedAt: String
     public var closedAt: String
 
-    public init(symbol: String, costCents: Double, position: Position, qtyMilli: Double, contractId: String, proceedsCents: Double, how: How, gainCents: Double, term: Term, section1256: Bool, openedAt: String, closedAt: String) {
+    public init(symbol: String, costCents: Double, position: Position, qtyMilli: Double, contractId: String, proceedsCents: Double, how: How, term: Term, gainCents: Double, section1256: Bool, openedAt: String, closedAt: String) {
         self.symbol = symbol
         self.costCents = costCents
         self.position = position
@@ -45,8 +45,8 @@ public struct GetVaultMarketTaxOptionResponseDisposals: Codable, JSONEncodable, 
         self.contractId = contractId
         self.proceedsCents = proceedsCents
         self.how = how
-        self.gainCents = gainCents
         self.term = term
+        self.gainCents = gainCents
         self.section1256 = section1256
         self.openedAt = openedAt
         self.closedAt = closedAt
@@ -60,8 +60,8 @@ public struct GetVaultMarketTaxOptionResponseDisposals: Codable, JSONEncodable, 
         case contractId
         case proceedsCents
         case how
-        case gainCents
         case term
+        case gainCents
         case section1256
         case openedAt
         case closedAt
@@ -78,8 +78,8 @@ public struct GetVaultMarketTaxOptionResponseDisposals: Codable, JSONEncodable, 
         try container.encode(contractId, forKey: .contractId)
         try container.encode(proceedsCents, forKey: .proceedsCents)
         try container.encode(how, forKey: .how)
-        try container.encode(gainCents, forKey: .gainCents)
         try container.encode(term, forKey: .term)
+        try container.encode(gainCents, forKey: .gainCents)
         try container.encode(section1256, forKey: .section1256)
         try container.encode(openedAt, forKey: .openedAt)
         try container.encode(closedAt, forKey: .closedAt)

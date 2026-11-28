@@ -38,7 +38,7 @@ Method | HTTP request | Description
 
 # **createCosmAttestationAnchor**
 ```swift
-    open class func createCosmAttestationAnchor(id: String, completion: @escaping (_ data: CreateCosmAttestationAnchorResponse?, _ error: Error?) -> Void)
+    open class func createCosmAttestationAnchor(id: String, createCosmAttestationAnchorRequest: CreateCosmAttestationAnchorRequest, completion: @escaping (_ data: CreateCosmAttestationAnchorResponse?, _ error: Error?) -> Void)
 ```
 
 Record a signature for a commitment anchored BY HAND.
@@ -51,9 +51,10 @@ An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedica
 import Crossly
 
 let id = "id_example" // String | 
+let createCosmAttestationAnchorRequest = CreateCosmAttestationAnchorRequest(chainSignature: "chainSignature_example") // CreateCosmAttestationAnchorRequest | 
 
 // Record a signature for a commitment anchored BY HAND.
-COSMAPI.createCosmAttestationAnchor(id: id) { (response, error) in
+COSMAPI.createCosmAttestationAnchor(id: id, createCosmAttestationAnchorRequest: createCosmAttestationAnchorRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -70,6 +71,7 @@ COSMAPI.createCosmAttestationAnchor(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createCosmAttestationAnchorRequest** | **CreateCosmAttestationAnchorRequest** |  | 
 
 ### Return type
 
@@ -81,14 +83,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmAuction**
 ```swift
-    open class func createCosmAuction(completion: @escaping (_ data: CreateCosmAuctionResponse?, _ error: Error?) -> Void)
+    open class func createCosmAuction(createCosmAuctionRequest: CreateCosmAuctionRequest, completion: @escaping (_ data: CreateCosmAuctionResponse?, _ error: Error?) -> Void)
 ```
 
 List an owned cosmetic for COSM.
@@ -100,9 +102,10 @@ Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCosmAuctionRequest = CreateCosmAuctionRequest(subjectId: "subjectId_example", ownershipId: "ownershipId_example", askBaseUnits: "askBaseUnits_example", expiresAt: "expiresAt_example") // CreateCosmAuctionRequest | 
 
 // List an owned cosmetic for COSM.
-COSMAPI.createCosmAuction() { (response, error) in
+COSMAPI.createCosmAuction(createCosmAuctionRequest: createCosmAuctionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -115,7 +118,10 @@ COSMAPI.createCosmAuction() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmAuctionRequest** | **CreateCosmAuctionRequest** |  | 
 
 ### Return type
 
@@ -127,14 +133,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmAuctionBuy**
 ```swift
-    open class func createCosmAuctionBuy(id: String, completion: @escaping (_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)
+    open class func createCosmAuctionBuy(id: String, subjectIdRequest: SubjectIdRequest, completion: @escaping (_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)
 ```
 
 Buy an open listing.
@@ -147,9 +153,10 @@ Three ledger rows: the buyer is debited the ask, the seller is credited it, and 
 import Crossly
 
 let id = "id_example" // String | 
+let subjectIdRequest = SubjectIdRequest(subjectId: "subjectId_example") // SubjectIdRequest | 
 
 // Buy an open listing.
-COSMAPI.createCosmAuctionBuy(id: id) { (response, error) in
+COSMAPI.createCosmAuctionBuy(id: id, subjectIdRequest: subjectIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -166,6 +173,7 @@ COSMAPI.createCosmAuctionBuy(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -177,14 +185,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmCosmeticBuy**
 ```swift
-    open class func createCosmCosmeticBuy(id: String, completion: @escaping (_ data: CreateCosmCosmeticBuyResponse?, _ error: Error?) -> Void)
+    open class func createCosmCosmeticBuy(id: String, subjectIdRequest: SubjectIdRequest, completion: @escaping (_ data: CreateCosmCosmeticBuyResponse?, _ error: Error?) -> Void)
 ```
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
@@ -197,9 +205,10 @@ Not credited to a treasury. Keeping it would make cosmetics a round trip rather 
 import Crossly
 
 let id = "id_example" // String | 
+let subjectIdRequest = SubjectIdRequest(subjectId: "subjectId_example") // SubjectIdRequest | 
 
 // Buy an earned-tier cosmetic. The COSM is DESTROYED.
-COSMAPI.createCosmCosmeticBuy(id: id) { (response, error) in
+COSMAPI.createCosmCosmeticBuy(id: id, subjectIdRequest: subjectIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -216,6 +225,7 @@ COSMAPI.createCosmCosmeticBuy(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -227,14 +237,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmCosmeticBuyCbx**
 ```swift
-    open class func createCosmCosmeticBuyCbx(id: String, completion: @escaping (_ data: CreateCosmCosmeticBuyCbxResponse?, _ error: Error?) -> Void)
+    open class func createCosmCosmeticBuyCbx(id: String, createCosmCosmeticBuyCbxRequest: CreateCosmCosmeticBuyCbxRequest, completion: @escaping (_ data: CreateCosmCosmeticBuyCbxResponse?, _ error: Error?) -> Void)
 ```
 
 Buy a dollar-priced cosmetic, paying in CBX.
@@ -247,9 +257,10 @@ The SKU's `priceCents` is paid from the subject's EARNED CBX at spot. `requestKe
 import Crossly
 
 let id = "id_example" // String | 
+let createCosmCosmeticBuyCbxRequest = CreateCosmCosmeticBuyCbxRequest(subjectId: "subjectId_example", requestKey: "requestKey_example") // CreateCosmCosmeticBuyCbxRequest | 
 
 // Buy a dollar-priced cosmetic, paying in CBX.
-COSMAPI.createCosmCosmeticBuyCbx(id: id) { (response, error) in
+COSMAPI.createCosmCosmeticBuyCbx(id: id, createCosmCosmeticBuyCbxRequest: createCosmCosmeticBuyCbxRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -266,6 +277,7 @@ COSMAPI.createCosmCosmeticBuyCbx(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createCosmCosmeticBuyCbxRequest** | **CreateCosmCosmeticBuyCbxRequest** |  | 
 
 ### Return type
 
@@ -277,14 +289,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmCosmeticClaim**
 ```swift
-    open class func createCosmCosmeticClaim(id: String, completion: @escaping (_ data: CreateCosmCosmeticClaimResponse?, _ error: Error?) -> Void)
+    open class func createCosmCosmeticClaim(id: String, subjectIdRequest: SubjectIdRequest, completion: @escaping (_ data: CreateCosmCosmeticClaimResponse?, _ error: Error?) -> Void)
 ```
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
@@ -297,9 +309,10 @@ Bound forever, and purchasable by nobody at any price in any currency. What peop
 import Crossly
 
 let id = "id_example" // String | 
+let subjectIdRequest = SubjectIdRequest(subjectId: "subjectId_example") // SubjectIdRequest | 
 
 // Claim a stake-exclusive cosmetic once tenure qualifies.
-COSMAPI.createCosmCosmeticClaim(id: id) { (response, error) in
+COSMAPI.createCosmCosmeticClaim(id: id, subjectIdRequest: subjectIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -316,6 +329,7 @@ COSMAPI.createCosmCosmeticClaim(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -327,14 +341,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmFusion**
 ```swift
-    open class func createCosmFusion(recipeId: String, completion: @escaping (_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)
+    open class func createCosmFusion(recipeId: String, subjectIdRequest: SubjectIdRequest, completion: @escaping (_ data: CreateCosmFusionResponse?, _ error: Error?) -> Void)
 ```
 
 Fuse two cosmetics plus COSM into a rarer one.
@@ -347,9 +361,10 @@ The deepest sink available: it destroys on three axes at once — both input ite
 import Crossly
 
 let recipeId = "recipeId_example" // String | 
+let subjectIdRequest = SubjectIdRequest(subjectId: "subjectId_example") // SubjectIdRequest | 
 
 // Fuse two cosmetics plus COSM into a rarer one.
-COSMAPI.createCosmFusion(recipeId: recipeId) { (response, error) in
+COSMAPI.createCosmFusion(recipeId: recipeId, subjectIdRequest: subjectIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -366,6 +381,7 @@ COSMAPI.createCosmFusion(recipeId: recipeId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **recipeId** | **String** |  | 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -377,14 +393,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmHandle**
 ```swift
-    open class func createCosmHandle(completion: @escaping (_ data: CreateCosmHandleResponse?, _ error: Error?) -> Void)
+    open class func createCosmHandle(createCosmHandleRequest: CreateCosmHandleRequest, completion: @escaping (_ data: CreateCosmHandleResponse?, _ error: Error?) -> Void)
 ```
 
 Claim a vanity handle, burning COSM.
@@ -396,9 +412,10 @@ One live handle per subject, enforced by a unique index. Collecting handles is a
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCosmHandleRequest = CreateCosmHandleRequest(subjectId: "subjectId_example", handle: "handle_example") // CreateCosmHandleRequest | 
 
 // Claim a vanity handle, burning COSM.
-COSMAPI.createCosmHandle() { (response, error) in
+COSMAPI.createCosmHandle(createCosmHandleRequest: createCosmHandleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -411,7 +428,10 @@ COSMAPI.createCosmHandle() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmHandleRequest** | **CreateCosmHandleRequest** |  | 
 
 ### Return type
 
@@ -423,14 +443,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmWithdrawal**
 ```swift
-    open class func createCosmWithdrawal(completion: @escaping (_ data: CreateCosmWithdrawalResponse?, _ error: Error?) -> Void)
+    open class func createCosmWithdrawal(createCosmWithdrawalRequest: CreateCosmWithdrawalRequest, completion: @escaping (_ data: CreateCosmWithdrawalResponse?, _ error: Error?) -> Void)
 ```
 
 Request a withdrawal to your own proven wallet. REFUSES today.
@@ -442,9 +462,10 @@ Returns 409 with the outstanding preconditions until COSM is transferable. Built
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCosmWithdrawalRequest = CreateCosmWithdrawalRequest(subjectId: "subjectId_example", baseUnits: "baseUnits_example", externalId: "externalId_example") // CreateCosmWithdrawalRequest | 
 
 // Request a withdrawal to your own proven wallet. REFUSES today.
-COSMAPI.createCosmWithdrawal() { (response, error) in
+COSMAPI.createCosmWithdrawal(createCosmWithdrawalRequest: createCosmWithdrawalRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -457,7 +478,10 @@ COSMAPI.createCosmWithdrawal() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmWithdrawalRequest** | **CreateCosmWithdrawalRequest** |  | 
 
 ### Return type
 
@@ -469,14 +493,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteCosmHandle**
 ```swift
-    open class func deleteCosmHandle(completion: @escaping (_ data: DeleteCosmHandleResponse?, _ error: Error?) -> Void)
+    open class func deleteCosmHandle(deleteCosmHandleRequest: DeleteCosmHandleRequest? = nil, completion: @escaping (_ data: DeleteCosmHandleResponse?, _ error: Error?) -> Void)
 ```
 
 Release a handle. NOTHING IS REFUNDED.
@@ -488,9 +512,10 @@ The COSM paid for a handle was BURNED, so there is nothing to give back — refu
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let deleteCosmHandleRequest = DeleteCosmHandleRequest(subjectId: "subjectId_example", reason: "reason_example") // DeleteCosmHandleRequest |  (optional)
 
 // Release a handle. NOTHING IS REFUNDED.
-COSMAPI.deleteCosmHandle() { (response, error) in
+COSMAPI.deleteCosmHandle(deleteCosmHandleRequest: deleteCosmHandleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -503,7 +528,10 @@ COSMAPI.deleteCosmHandle() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteCosmHandleRequest** | **DeleteCosmHandleRequest** |  | [optional] 
 
 ### Return type
 
@@ -515,14 +543,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteCosmPeg**
 ```swift
-    open class func deleteCosmPeg(listingId: String, completion: @escaping (_ data: DeleteCosmPegResponse?, _ error: Error?) -> Void)
+    open class func deleteCosmPeg(listingId: String, deleteCosmPegRequest: DeleteCosmPegRequest? = nil, completion: @escaping (_ data: DeleteCosmPegResponse?, _ error: Error?) -> Void)
 ```
 
 Stop repricing. The current ask stays where it is.
@@ -535,9 +563,10 @@ Disabling means “stop moving it”, not “revert to something the buyer never
 import Crossly
 
 let listingId = "listingId_example" // String | 
+let deleteCosmPegRequest = DeleteCosmPegRequest(sellerUserId: "sellerUserId_example") // DeleteCosmPegRequest |  (optional)
 
 // Stop repricing. The current ask stays where it is.
-COSMAPI.deleteCosmPeg(listingId: listingId) { (response, error) in
+COSMAPI.deleteCosmPeg(listingId: listingId, deleteCosmPegRequest: deleteCosmPegRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -554,6 +583,7 @@ COSMAPI.deleteCosmPeg(listingId: listingId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listingId** | **String** |  | 
+ **deleteCosmPegRequest** | **DeleteCosmPegRequest** |  | [optional] 
 
 ### Return type
 
@@ -565,14 +595,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getCosmAttestationProof**
 ```swift
-    open class func getCosmAttestationProof(id: String, completion: @escaping (_ data: GetCosmAttestationProofResponse?, _ error: Error?) -> Void)
+    open class func getCosmAttestationProof(id: String, subjectId: String, completion: @escaping (_ data: GetCosmAttestationProofResponse?, _ error: Error?) -> Void)
 ```
 
 A Merkle inclusion proof for one subject, against a published root.
@@ -585,9 +615,10 @@ Returns `canonicalLeaf`, a `proof` of sibling hashes, and the `root`. VERIFY IT 
 import Crossly
 
 let id = "id_example" // String | 
+let subjectId = "subjectId_example" // String | 
 
 // A Merkle inclusion proof for one subject, against a published root.
-COSMAPI.getCosmAttestationProof(id: id) { (response, error) in
+COSMAPI.getCosmAttestationProof(id: id, subjectId: subjectId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -604,6 +635,7 @@ COSMAPI.getCosmAttestationProof(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **subjectId** | **String** |  | 
 
 ### Return type
 
@@ -668,7 +700,7 @@ This endpoint does not need any parameter.
 
 # **getCosmBalance**
 ```swift
-    open class func getCosmBalance(completion: @escaping (_ data: GetCosmBalanceResponse?, _ error: Error?) -> Void)
+    open class func getCosmBalance(subjectId: String, completion: @escaping (_ data: GetCosmBalanceResponse?, _ error: Error?) -> Void)
 ```
 
 A subject's COSM balance and the earn rate in force.
@@ -680,9 +712,10 @@ Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let subjectId = "subjectId_example" // String | 
 
 // A subject's COSM balance and the earn rate in force.
-COSMAPI.getCosmBalance() { (response, error) in
+COSMAPI.getCosmBalance(subjectId: subjectId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -695,7 +728,10 @@ COSMAPI.getCosmBalance() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String** |  | 
 
 ### Return type
 
@@ -714,7 +750,7 @@ This endpoint does not need any parameter.
 
 # **getCosmEmployeeFeeQuote**
 ```swift
-    open class func getCosmEmployeeFeeQuote(completion: @escaping (_ data: GetCosmEmployeeFeeQuoteResponse?, _ error: Error?) -> Void)
+    open class func getCosmEmployeeFeeQuote(totalCents: Double, completion: @escaping (_ data: GetCosmEmployeeFeeQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 What one shop-employee conversation will cost, in COSM.
@@ -726,9 +762,10 @@ A quote, priced with the SAME functions the charge uses, so the figure shown is 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let totalCents = 987 // Double | 
 
 // What one shop-employee conversation will cost, in COSM.
-COSMAPI.getCosmEmployeeFeeQuote() { (response, error) in
+COSMAPI.getCosmEmployeeFeeQuote(totalCents: totalCents) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -741,7 +778,10 @@ COSMAPI.getCosmEmployeeFeeQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **totalCents** | **Double** |  | 
 
 ### Return type
 
@@ -810,7 +850,7 @@ Name | Type | Description  | Notes
 
 # **getCosmStakeTenure**
 ```swift
-    open class func getCosmStakeTenure(completion: @escaping (_ data: GetCosmStakeTenureResponse?, _ error: Error?) -> Void)
+    open class func getCosmStakeTenure(subjectId: String, completion: @escaping (_ data: GetCosmStakeTenureResponse?, _ error: Error?) -> Void)
 ```
 
 How long a subject has held a stake continuously, in days.
@@ -822,9 +862,10 @@ The figure every stake-exclusive grant is decided on, readable on its own so a U
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let subjectId = "subjectId_example" // String | 
 
 // How long a subject has held a stake continuously, in days.
-COSMAPI.getCosmStakeTenure() { (response, error) in
+COSMAPI.getCosmStakeTenure(subjectId: subjectId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -837,7 +878,10 @@ COSMAPI.getCosmStakeTenure() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String** |  | 
 
 ### Return type
 
@@ -902,7 +946,7 @@ This endpoint does not need any parameter.
 
 # **listCosmAttestations**
 ```swift
-    open class func listCosmAttestations(completion: @escaping (_ data: ListCosmAttestationsResponse?, _ error: Error?) -> Void)
+    open class func listCosmAttestations(kind: Kind_listCosmAttestations? = nil, limit: Double? = nil, completion: @escaping (_ data: ListCosmAttestationsResponse?, _ error: Error?) -> Void)
 ```
 
 Published Merkle commitments. What you can check instead of trusting us.
@@ -914,9 +958,11 @@ Two claims become verifiable here. `cosm_emission` commits an epoch’s activity
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let kind = "kind_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Published Merkle commitments. What you can check instead of trusting us.
-COSMAPI.listCosmAttestations() { (response, error) in
+COSMAPI.listCosmAttestations(kind: kind, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -929,7 +975,11 @@ COSMAPI.listCosmAttestations() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -948,7 +998,7 @@ This endpoint does not need any parameter.
 
 # **listCosmAuction**
 ```swift
-    open class func listCosmAuction(completion: @escaping (_ data: ListCosmAuctionResponse?, _ error: Error?) -> Void)
+    open class func listCosmAuction(cosmeticId: String? = nil, completion: @escaping (_ data: ListCosmAuctionResponse?, _ error: Error?) -> Void)
 ```
 
 Open auction listings, priced in COSM.
@@ -960,9 +1010,10 @@ A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let cosmeticId = "cosmeticId_example" // String |  (optional)
 
 // Open auction listings, priced in COSM.
-COSMAPI.listCosmAuction() { (response, error) in
+COSMAPI.listCosmAuction(cosmeticId: cosmeticId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -975,7 +1026,10 @@ COSMAPI.listCosmAuction() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmeticId** | **String** |  | [optional] 
 
 ### Return type
 
@@ -994,7 +1048,7 @@ This endpoint does not need any parameter.
 
 # **listCosmCosmetics**
 ```swift
-    open class func listCosmCosmetics(completion: @escaping (_ data: ListCosmCosmeticsResponse?, _ error: Error?) -> Void)
+    open class func listCosmCosmetics(tier: Tier_listCosmCosmetics? = nil, slot: String? = nil, completion: @escaping (_ data: ListCosmCosmeticsResponse?, _ error: Error?) -> Void)
 ```
 
 The cosmetics catalogue.
@@ -1006,9 +1060,11 @@ Tiers are DISJOINT and no SKU carries two prices: `premium` is cash only, `earne
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let tier = "tier_example" // String |  (optional)
+let slot = "slot_example" // String |  (optional)
 
 // The cosmetics catalogue.
-COSMAPI.listCosmCosmetics() { (response, error) in
+COSMAPI.listCosmCosmetics(tier: tier, slot: slot) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1021,7 +1077,11 @@ COSMAPI.listCosmCosmetics() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **String** |  | [optional] 
+ **slot** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1086,7 +1146,7 @@ This endpoint does not need any parameter.
 
 # **listCosmInventory**
 ```swift
-    open class func listCosmInventory(completion: @escaping (_ data: ListCosmInventoryResponse?, _ error: Error?) -> Void)
+    open class func listCosmInventory(subjectId: String, completion: @escaping (_ data: ListCosmInventoryResponse?, _ error: Error?) -> Void)
 ```
 
 Cosmetics a subject holds.
@@ -1098,9 +1158,10 @@ Cosmetics a subject holds.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let subjectId = "subjectId_example" // String | 
 
 // Cosmetics a subject holds.
-COSMAPI.listCosmInventory() { (response, error) in
+COSMAPI.listCosmInventory(subjectId: subjectId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1113,7 +1174,10 @@ COSMAPI.listCosmInventory() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String** |  | 
 
 ### Return type
 
@@ -1132,7 +1196,7 @@ This endpoint does not need any parameter.
 
 # **listCosmPegs**
 ```swift
-    open class func listCosmPegs(completion: @escaping (_ data: ListCosmPegsResponse?, _ error: Error?) -> Void)
+    open class func listCosmPegs(sellerUserId: String, completion: @escaping (_ data: ListCosmPegsResponse?, _ error: Error?) -> Void)
 ```
 
 CBX-pegged listings and why each last moved.
@@ -1144,9 +1208,10 @@ A peg holds a CBX ask at a dollar target. `lastReason` says what the last cycle 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let sellerUserId = "sellerUserId_example" // String | 
 
 // CBX-pegged listings and why each last moved.
-COSMAPI.listCosmPegs() { (response, error) in
+COSMAPI.listCosmPegs(sellerUserId: sellerUserId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1159,7 +1224,10 @@ COSMAPI.listCosmPegs() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sellerUserId** | **String** |  | 
 
 ### Return type
 
@@ -1270,7 +1338,7 @@ This endpoint does not need any parameter.
 
 # **listCosmUnlocks**
 ```swift
-    open class func listCosmUnlocks(completion: @escaping (_ data: ListCosmUnlocksResponse?, _ error: Error?) -> Void)
+    open class func listCosmUnlocks(subjectId: String, completion: @escaping (_ data: ListCosmUnlocksResponse?, _ error: Error?) -> Void)
 ```
 
 Which spatial cosmetic values this subject may apply.
@@ -1282,9 +1350,10 @@ Owning a cosmetic is what permits setting the room value it claims. Values no SK
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let subjectId = "subjectId_example" // String | 
 
 // Which spatial cosmetic values this subject may apply.
-COSMAPI.listCosmUnlocks() { (response, error) in
+COSMAPI.listCosmUnlocks(subjectId: subjectId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1297,7 +1366,10 @@ COSMAPI.listCosmUnlocks() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String** |  | 
 
 ### Return type
 
@@ -1316,7 +1388,7 @@ This endpoint does not need any parameter.
 
 # **listCosmWithdrawals**
 ```swift
-    open class func listCosmWithdrawals(completion: @escaping (_ data: ListCosmWithdrawalsResponse?, _ error: Error?) -> Void)
+    open class func listCosmWithdrawals(subjectId: String, completion: @escaping (_ data: ListCosmWithdrawalsResponse?, _ error: Error?) -> Void)
 ```
 
 Withdrawal history, and whether withdrawals are open at all.
@@ -1328,9 +1400,10 @@ COSM does not leave the platform yet. `open` is false and `outstanding` lists th
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let subjectId = "subjectId_example" // String | 
 
 // Withdrawal history, and whether withdrawals are open at all.
-COSMAPI.listCosmWithdrawals() { (response, error) in
+COSMAPI.listCosmWithdrawals(subjectId: subjectId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1343,7 +1416,10 @@ COSMAPI.listCosmWithdrawals() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String** |  | 
 
 ### Return type
 
@@ -1362,7 +1438,7 @@ This endpoint does not need any parameter.
 
 # **updateCosmCosmeticUnlock**
 ```swift
-    open class func updateCosmCosmeticUnlock(id: String, completion: @escaping (_ data: UpdateCosmCosmeticUnlockResponse?, _ error: Error?) -> Void)
+    open class func updateCosmCosmeticUnlock(id: String, updateCosmCosmeticUnlockRequest: UpdateCosmCosmeticUnlockRequest, completion: @escaping (_ data: UpdateCosmCosmeticUnlockResponse?, _ error: Error?) -> Void)
 ```
 
 Set (or clear) what a cosmetic unlocks spatially.
@@ -1375,9 +1451,10 @@ A cosmetic can gate a spatial control — a theme, a prop, a room feature — by
 import Crossly
 
 let id = "id_example" // String | 
+let updateCosmCosmeticUnlockRequest = UpdateCosmCosmeticUnlockRequest(unlocksKey: "unlocksKey_example", unlocksValue: "unlocksValue_example") // UpdateCosmCosmeticUnlockRequest | 
 
 // Set (or clear) what a cosmetic unlocks spatially.
-COSMAPI.updateCosmCosmeticUnlock(id: id) { (response, error) in
+COSMAPI.updateCosmCosmeticUnlock(id: id, updateCosmCosmeticUnlockRequest: updateCosmCosmeticUnlockRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1394,6 +1471,7 @@ COSMAPI.updateCosmCosmeticUnlock(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateCosmCosmeticUnlockRequest** | **UpdateCosmCosmeticUnlockRequest** |  | 
 
 ### Return type
 
@@ -1405,14 +1483,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateCosmPeg**
 ```swift
-    open class func updateCosmPeg(completion: @escaping (_ data: UpdateCosmPegResponse?, _ error: Error?) -> Void)
+    open class func updateCosmPeg(updateCosmPegRequest: UpdateCosmPegRequest, completion: @escaping (_ data: UpdateCosmPegResponse?, _ error: Error?) -> Void)
 ```
 
 Set or update a CBX price peg. OFF unless you turn it on.
@@ -1424,9 +1502,10 @@ Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateCosmPegRequest = UpdateCosmPegRequest(platformListingId: "platformListingId_example", sellerUserId: "sellerUserId_example", enabled: false, targetCents: 123, floorBaseUnits: "floorBaseUnits_example", ceilingBaseUnits: "ceilingBaseUnits_example", maxChangeBps: 123, minChangeBps: 123) // UpdateCosmPegRequest | 
 
 // Set or update a CBX price peg. OFF unless you turn it on.
-COSMAPI.updateCosmPeg() { (response, error) in
+COSMAPI.updateCosmPeg(updateCosmPegRequest: updateCosmPegRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1439,7 +1518,10 @@ COSMAPI.updateCosmPeg() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateCosmPegRequest** | **UpdateCosmPegRequest** |  | 
 
 ### Return type
 
@@ -1451,7 +1533,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

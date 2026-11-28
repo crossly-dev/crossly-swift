@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**createVaultMarketGradingOrderPay**](GradingAPI.md#createvaultmarketgradingorderpay) | **POST** /v1/vault-markets/grading/orders/{id}/pay | Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
 [**createVaultMarketGradingOrderPayConfirm**](GradingAPI.md#createvaultmarketgradingorderpayconfirm) | **POST** /v1/vault-markets/grading/orders/{id}/pay/confirm | After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
 [**getGradingPriceBook**](GradingAPI.md#getgradingpricebook) | **GET** /v1/grading/price-book | The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
+[**getGradingSetting**](GradingAPI.md#getgradingsetting) | **GET** /v1/grading/settings | Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
 [**getGradingWorth**](GradingAPI.md#getgradingworth) | **GET** /v1/grading/worth/{inventoryItemId} | Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
 [**getVaultMarketGradingOrder**](GradingAPI.md#getvaultmarketgradingorder) | **GET** /v1/vault-markets/grading/orders/{id} | One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
 [**listGradingRateCard**](GradingAPI.md#listgradingratecard) | **GET** /v1/grading/rate-card | Every grader and tier Crossly can send to, with the per-card price in cents (null &#x3D; paused at the grader).
@@ -20,11 +21,12 @@ Method | HTTP request | Description
 [**listGradingSubmissions**](GradingAPI.md#listgradingsubmissions) | **GET** /v1/grading/submissions | Your cards out for grading (runs and Direct), newest first. active&#x3D;1 keeps only the ones still in flight.
 [**listVaultMarketGradingCandidates**](GradingAPI.md#listvaultmarketgradingcandidates) | **GET** /v1/vault-markets/grading/candidates | What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
 [**listVaultMarketGradingOrders**](GradingAPI.md#listvaultmarketgradingorders) | **GET** /v1/vault-markets/grading/orders | Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
+[**updateGradingSetting**](GradingAPI.md#updategradingsetting) | **PUT** /v1/grading/settings | Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
 
 
 # **createGradingRunReserve**
 ```swift
-    open class func createGradingRunReserve(id: String, completion: @escaping (_ data: IdResponse?, _ error: Error?) -> Void)
+    open class func createGradingRunReserve(id: String, createGradingRunReserveRequest: CreateGradingRunReserveRequest? = nil, completion: @escaping (_ data: IdResponse?, _ error: Error?) -> Void)
 ```
 
 Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
@@ -35,9 +37,10 @@ Hold a slot in a Grading Run. Free now; charged on your saved card only if the r
 import Crossly
 
 let id = "id_example" // String | 
+let createGradingRunReserveRequest = CreateGradingRunReserveRequest(declaredValueCents: 123, inventoryItemId: "inventoryItemId_example", title: "title_example", prescreen: false, missMode: "missMode_example", returnMode: "returnMode_example") // CreateGradingRunReserveRequest |  (optional)
 
 // Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
-GradingAPI.createGradingRunReserve(id: id) { (response, error) in
+GradingAPI.createGradingRunReserve(id: id, createGradingRunReserveRequest: createGradingRunReserveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -54,6 +57,7 @@ GradingAPI.createGradingRunReserve(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createGradingRunReserveRequest** | **CreateGradingRunReserveRequest** |  | [optional] 
 
 ### Return type
 
@@ -65,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -120,7 +124,7 @@ Name | Type | Description  | Notes
 
 # **createGradingSubmissionShipped**
 ```swift
-    open class func createGradingSubmissionShipped(id: String, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
+    open class func createGradingSubmissionShipped(id: String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = nil, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
 Say you mailed a charged card to the hub, with optional tracking.
@@ -131,9 +135,10 @@ Say you mailed a charged card to the hub, with optional tracking.
 import Crossly
 
 let id = "id_example" // String | 
+let createGradingSubmissionShippedRequest = CreateGradingSubmissionShippedRequest(tracking: "tracking_example") // CreateGradingSubmissionShippedRequest |  (optional)
 
 // Say you mailed a charged card to the hub, with optional tracking.
-GradingAPI.createGradingSubmissionShipped(id: id) { (response, error) in
+GradingAPI.createGradingSubmissionShipped(id: id, createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -150,6 +155,7 @@ GradingAPI.createGradingSubmissionShipped(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest** |  | [optional] 
 
 ### Return type
 
@@ -161,14 +167,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGradingVerifyCert**
 ```swift
-    open class func createGradingVerifyCert(completion: @escaping (_ data: CreateGradingVerifyCertResponse?, _ error: Error?) -> Void)
+    open class func createGradingVerifyCert(createGradingVerifyCertRequest: CreateGradingVerifyCertRequest? = nil, completion: @escaping (_ data: CreateGradingVerifyCertResponse?, _ error: Error?) -> Void)
 ```
 
 Look a cert number up with its grader. found=false when the grader has no record.
@@ -178,9 +184,10 @@ Look a cert number up with its grader. found=false when the grader has no record
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createGradingVerifyCertRequest = CreateGradingVerifyCertRequest(graderSlug: "graderSlug_example", certNumber: "certNumber_example") // CreateGradingVerifyCertRequest |  (optional)
 
 // Look a cert number up with its grader. found=false when the grader has no record.
-GradingAPI.createGradingVerifyCert() { (response, error) in
+GradingAPI.createGradingVerifyCert(createGradingVerifyCertRequest: createGradingVerifyCertRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -193,7 +200,10 @@ GradingAPI.createGradingVerifyCert() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGradingVerifyCertRequest** | **CreateGradingVerifyCertRequest** |  | [optional] 
 
 ### Return type
 
@@ -205,14 +215,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradingOrder**
 ```swift
-    open class func createVaultMarketGradingOrder(completion: @escaping (_ data: CreateVaultMarketGradingOrderResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradingOrder(createVaultMarketGradingOrderRequest: CreateVaultMarketGradingOrderRequest? = nil, completion: @escaping (_ data: CreateVaultMarketGradingOrderResponse?, _ error: Error?) -> Void)
 ```
 
 Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
@@ -222,9 +232,10 @@ Start a grading submission: cards (vault units or inventory items) to one grader
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createVaultMarketGradingOrderRequest = CreateVaultMarketGradingOrderRequest(graderSlug: "graderSlug_example", tierSlug: "tierSlug_example", cards: [CreateVaultMarketGradingOrderRequestCards(source: "source_example", declaredValueCents: 123, vaultItemId: "vaultItemId_example", inventoryItemId: "inventoryItemId_example", notes: "notes_example", addOns: ["addOns_example"])], addOns: ["addOns_example"], note: "note_example") // CreateVaultMarketGradingOrderRequest |  (optional)
 
 // Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
-GradingAPI.createVaultMarketGradingOrder() { (response, error) in
+GradingAPI.createVaultMarketGradingOrder(createVaultMarketGradingOrderRequest: createVaultMarketGradingOrderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -237,7 +248,10 @@ GradingAPI.createVaultMarketGradingOrder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradingOrderRequest** | **CreateVaultMarketGradingOrderRequest** |  | [optional] 
 
 ### Return type
 
@@ -249,7 +263,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -304,7 +318,7 @@ Name | Type | Description  | Notes
 
 # **createVaultMarketGradingOrderPay**
 ```swift
-    open class func createVaultMarketGradingOrderPay(id: String, completion: @escaping (_ data: CreateVaultMarketGradingOrderPayResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradingOrderPay(id: String, createVaultMarketGradingOrderPayRequest: CreateVaultMarketGradingOrderPayRequest? = nil, completion: @escaping (_ data: CreateVaultMarketGradingOrderPayResponse?, _ error: Error?) -> Void)
 ```
 
 Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
@@ -315,9 +329,10 @@ Pay for a draft submission. savedCard: true charges your saved card (paid, or re
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketGradingOrderPayRequest = CreateVaultMarketGradingOrderPayRequest(savedCard: false) // CreateVaultMarketGradingOrderPayRequest |  (optional)
 
 // Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
-GradingAPI.createVaultMarketGradingOrderPay(id: id) { (response, error) in
+GradingAPI.createVaultMarketGradingOrderPay(id: id, createVaultMarketGradingOrderPayRequest: createVaultMarketGradingOrderPayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -334,6 +349,7 @@ GradingAPI.createVaultMarketGradingOrderPay(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketGradingOrderPayRequest** | **CreateVaultMarketGradingOrderPayRequest** |  | [optional] 
 
 ### Return type
 
@@ -345,14 +361,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradingOrderPayConfirm**
 ```swift
-    open class func createVaultMarketGradingOrderPayConfirm(id: String, completion: @escaping (_ data: StatusResponse?, _ error: Error?) -> Void)
+    open class func createVaultMarketGradingOrderPayConfirm(id: String, createVaultMarketGradingOrderPayConfirmRequest: CreateVaultMarketGradingOrderPayConfirmRequest? = nil, completion: @escaping (_ data: StatusResponse?, _ error: Error?) -> Void)
 ```
 
 After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
@@ -363,9 +379,10 @@ After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe an
 import Crossly
 
 let id = "id_example" // String | 
+let createVaultMarketGradingOrderPayConfirmRequest = CreateVaultMarketGradingOrderPayConfirmRequest(paymentIntentId: "paymentIntentId_example") // CreateVaultMarketGradingOrderPayConfirmRequest |  (optional)
 
 // After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
-GradingAPI.createVaultMarketGradingOrderPayConfirm(id: id) { (response, error) in
+GradingAPI.createVaultMarketGradingOrderPayConfirm(id: id, createVaultMarketGradingOrderPayConfirmRequest: createVaultMarketGradingOrderPayConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -382,6 +399,7 @@ GradingAPI.createVaultMarketGradingOrderPayConfirm(id: id) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createVaultMarketGradingOrderPayConfirmRequest** | **CreateVaultMarketGradingOrderPayConfirmRequest** |  | [optional] 
 
 ### Return type
 
@@ -393,7 +411,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -430,6 +448,50 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetGradingPriceBookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getGradingSetting**
+```swift
+    open class func getGradingSetting(completion: @escaping (_ data: GetGradingSettingResponse?, _ error: Error?) -> Void)
+```
+
+Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+GradingAPI.getGradingSetting() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetGradingSettingResponse**
 
 ### Authorization
 
@@ -676,7 +738,7 @@ Name | Type | Description  | Notes
 
 # **listVaultMarketGradingCandidates**
 ```swift
-    open class func listVaultMarketGradingCandidates(completion: @escaping (_ data: ListVaultMarketGradingCandidatesResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketGradingCandidates(q: String? = nil, completion: @escaping (_ data: ListVaultMarketGradingCandidatesResponse?, _ error: Error?) -> Void)
 ```
 
 What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
@@ -686,9 +748,10 @@ What you can send to grading: raw units already in your vault and inventory item
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let q = "q_example" // String |  (optional)
 
 // What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
-GradingAPI.listVaultMarketGradingCandidates() { (response, error) in
+GradingAPI.listVaultMarketGradingCandidates(q: q) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -701,7 +764,10 @@ GradingAPI.listVaultMarketGradingCandidates() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
 
 ### Return type
 
@@ -720,7 +786,7 @@ This endpoint does not need any parameter.
 
 # **listVaultMarketGradingOrders**
 ```swift
-    open class func listVaultMarketGradingOrders(completion: @escaping (_ data: ListVaultMarketGradingOrdersResponse?, _ error: Error?) -> Void)
+    open class func listVaultMarketGradingOrders(status: Status_listVaultMarketGradingOrders? = nil, active: Active_listVaultMarketGradingOrders? = nil, grader: String? = nil, tier: String? = nil, q: String? = nil, from: String? = nil, to: String? = nil, limit: Double? = nil, offset: Double? = nil, completion: @escaping (_ data: ListVaultMarketGradingOrdersResponse?, _ error: Error?) -> Void)
 ```
 
 Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
@@ -730,9 +796,18 @@ Your grading submissions, newest first. Filter by status, active, grader, tier a
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let status = "status_example" // String |  (optional)
+let active = "active_example" // String |  (optional)
+let grader = "grader_example" // String |  (optional)
+let tier = "tier_example" // String |  (optional)
+let q = "q_example" // String |  (optional)
+let from = "from_example" // String |  (optional)
+let to = "to_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let offset = 987 // Double |  (optional)
 
 // Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
-GradingAPI.listVaultMarketGradingOrders() { (response, error) in
+GradingAPI.listVaultMarketGradingOrders(status: status, active: active, grader: grader, tier: tier, q: q, from: from, to: to, limit: limit, offset: offset) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -745,7 +820,18 @@ GradingAPI.listVaultMarketGradingOrders() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
+ **active** | **String** |  | [optional] 
+ **grader** | **String** |  | [optional] 
+ **tier** | **String** |  | [optional] 
+ **q** | **String** |  | [optional] 
+ **from** | **String** |  | [optional] 
+ **to** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **offset** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -758,6 +844,54 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateGradingSetting**
+```swift
+    open class func updateGradingSetting(updateGradingSettingRequest: UpdateGradingSettingRequest? = nil, completion: @escaping (_ data: GetGradingSettingResponse?, _ error: Error?) -> Void)
+```
+
+Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateGradingSettingRequest = UpdateGradingSettingRequest(defaultGrader: "defaultGrader_example", defaultReturnMode: "defaultReturnMode_example", defaultMissMode: "defaultMissMode_example", defaultPrescreen: false) // UpdateGradingSettingRequest |  (optional)
+
+// Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+GradingAPI.updateGradingSetting(updateGradingSettingRequest: updateGradingSettingRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateGradingSettingRequest** | **UpdateGradingSettingRequest** |  | [optional] 
+
+### Return type
+
+**GetGradingSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

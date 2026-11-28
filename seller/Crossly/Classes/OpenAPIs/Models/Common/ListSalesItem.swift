@@ -16,14 +16,15 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
     public var id: String
     public var userId: String
     public var platform: String
+    public var currency: String?
+    public var storefrontId: String?
+    public var variantId: String?
     public var netProfit: String?
     public var shippingCost: String?
     public var shippingCharged: String?
     public var inventoryItemId: String?
-    public var currency: String?
     public var listingId: String?
     public var platformListingId: String?
-    public var storefrontId: String?
     public var platformOrderId: String?
     public var costOfGoods: String?
     public var cancelledAt: Date?
@@ -39,21 +40,21 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
     public var refundedAmount: String?
     public var detailsPending: Bool
     public var variantSku: String?
-    public var variantId: String?
 
-    public init(appShare: GetOrderResponseAppShare? = nil, id: String, userId: String, platform: String, netProfit: String? = nil, shippingCost: String? = nil, shippingCharged: String? = nil, inventoryItemId: String? = nil, currency: String? = nil, listingId: String? = nil, platformListingId: String? = nil, storefrontId: String? = nil, platformOrderId: String? = nil, costOfGoods: String? = nil, cancelledAt: Date? = nil, deletedAt: Date? = nil, orderId: String? = nil, salePrice: String? = nil, platformFee: String? = nil, taxCollected: String? = nil, feeSource: String? = nil, detectedBy: String, detectedAt: Date, documents: [ListSalesItemDocuments]? = nil, refundedAmount: String? = nil, detailsPending: Bool, variantSku: String? = nil, variantId: String? = nil) {
+    public init(appShare: GetOrderResponseAppShare? = nil, id: String, userId: String, platform: String, currency: String? = nil, storefrontId: String? = nil, variantId: String? = nil, netProfit: String? = nil, shippingCost: String? = nil, shippingCharged: String? = nil, inventoryItemId: String? = nil, listingId: String? = nil, platformListingId: String? = nil, platformOrderId: String? = nil, costOfGoods: String? = nil, cancelledAt: Date? = nil, deletedAt: Date? = nil, orderId: String? = nil, salePrice: String? = nil, platformFee: String? = nil, taxCollected: String? = nil, feeSource: String? = nil, detectedBy: String, detectedAt: Date, documents: [ListSalesItemDocuments]? = nil, refundedAmount: String? = nil, detailsPending: Bool, variantSku: String? = nil) {
         self.appShare = appShare
         self.id = id
         self.userId = userId
         self.platform = platform
+        self.currency = currency
+        self.storefrontId = storefrontId
+        self.variantId = variantId
         self.netProfit = netProfit
         self.shippingCost = shippingCost
         self.shippingCharged = shippingCharged
         self.inventoryItemId = inventoryItemId
-        self.currency = currency
         self.listingId = listingId
         self.platformListingId = platformListingId
-        self.storefrontId = storefrontId
         self.platformOrderId = platformOrderId
         self.costOfGoods = costOfGoods
         self.cancelledAt = cancelledAt
@@ -69,7 +70,6 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
         self.refundedAmount = refundedAmount
         self.detailsPending = detailsPending
         self.variantSku = variantSku
-        self.variantId = variantId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -77,14 +77,15 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
         case id
         case userId
         case platform
+        case currency
+        case storefrontId
+        case variantId
         case netProfit
         case shippingCost
         case shippingCharged
         case inventoryItemId
-        case currency
         case listingId
         case platformListingId
-        case storefrontId
         case platformOrderId
         case costOfGoods
         case cancelledAt
@@ -100,7 +101,6 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
         case refundedAmount
         case detailsPending
         case variantSku
-        case variantId
     }
 
     // Encodable protocol methods
@@ -111,14 +111,15 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(userId, forKey: .userId)
         try container.encode(platform, forKey: .platform)
+        try container.encodeIfPresent(currency, forKey: .currency)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encodeIfPresent(variantId, forKey: .variantId)
         try container.encodeIfPresent(netProfit, forKey: .netProfit)
         try container.encodeIfPresent(shippingCost, forKey: .shippingCost)
         try container.encodeIfPresent(shippingCharged, forKey: .shippingCharged)
         try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
-        try container.encodeIfPresent(currency, forKey: .currency)
         try container.encodeIfPresent(listingId, forKey: .listingId)
         try container.encodeIfPresent(platformListingId, forKey: .platformListingId)
-        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encodeIfPresent(platformOrderId, forKey: .platformOrderId)
         try container.encodeIfPresent(costOfGoods, forKey: .costOfGoods)
         try container.encodeIfPresent(cancelledAt, forKey: .cancelledAt)
@@ -134,7 +135,6 @@ public struct ListSalesItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(refundedAmount, forKey: .refundedAmount)
         try container.encode(detailsPending, forKey: .detailsPending)
         try container.encodeIfPresent(variantSku, forKey: .variantSku)
-        try container.encodeIfPresent(variantId, forKey: .variantId)
     }
 }
 

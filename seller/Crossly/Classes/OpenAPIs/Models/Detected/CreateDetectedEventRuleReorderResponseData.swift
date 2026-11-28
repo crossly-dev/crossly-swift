@@ -14,8 +14,8 @@ public struct CreateDetectedEventRuleReorderResponseData: Codable, JSONEncodable
 
     public enum Source: String, Codable, CaseIterable {
         case _default = "default"
-        case seller = "seller"
         case legacy = "legacy"
+        case seller = "seller"
     }
     public var id: String
     public var name: String

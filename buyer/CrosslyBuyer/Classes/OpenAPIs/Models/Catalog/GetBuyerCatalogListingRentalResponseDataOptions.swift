@@ -26,8 +26,8 @@ public struct GetBuyerCatalogListingRentalResponseDataOptions: Codable, JSONEnco
         case renter = "renter"
     }
     public enum Approval: String, Codable, CaseIterable {
-        case approval = "approval"
         case instant = "instant"
+        case approval = "approval"
     }
     public var tierOnly: Bool
     public var ratingRequired: Double?
@@ -77,6 +77,7 @@ public struct GetBuyerCatalogListingRentalResponseDataOptions: Codable, JSONEnco
     public var photosOut: GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut
     public var photosArrival: Bool
     public var photosReturn: Bool
+    public var photosBack: GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack
     /** A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\"). */
     public var checklist: [String]
     public var extensions: GetBuyerCatalogListingRentalResponseDataOptionsExtensions
@@ -85,7 +86,7 @@ public struct GetBuyerCatalogListingRentalResponseDataOptions: Codable, JSONEnco
     public var lateEscalation: [GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation]
     public var returnPolicy: String?
 
-    public init(tierOnly: Bool, ratingRequired: Double? = nil, mode: Mode, dailyCents: Double, weeklyCents: Double? = nil, monthlyCents: Double? = nil, weekendCents: Double? = nil, minDays: Double, maxDays: Double, lengthDiscounts: [GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts], seasonal: [GetBuyerCatalogListingRentalResponseDataOptionsSeasonal], lastMinute: GetBuyerCatalogListingRentalResponseDataOptionsLastMinute? = nil, earlyReturn: EarlyReturn, deposit: GetBuyerCatalogListingRentalResponseDataOptionsDeposit, depositWaiveRepeatRenters: Bool, damageWaiver: GetBuyerCatalogListingRentalResponseDataOptionsDamageWaiver, cleaningFeeCents: Double, lateFeePerDayCents: Double, lateGraceHours: Double, lostItemCents: Double? = nil, quantity: Double, bufferBeforeDays: Double, bufferAfterDays: Double, blackouts: [GetBuyerCatalogListingRentalResponseDataBooked], leadDays: Double, advanceDays: Double, startDays: [Double], shipping: Bool, pickup: GetBuyerCatalogListingRentalResponseDataOptionsPickup, shippingPaidBy: ShippingPaidBy, insurance: Bool, newRenterMaxConcurrent: Double, approval: Approval, photosOut: GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut, photosArrival: Bool, photosReturn: Bool, checklist: [String], extensions: GetBuyerCatalogListingRentalResponseDataOptionsExtensions, buyout: CreateBuyerCatalogListingRentalQuoteResponseDataBuyout, cancellation: GetBuyerCatalogListingRentalResponseDataOptionsCancellation, lateEscalation: [GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation], returnPolicy: String? = nil) {
+    public init(tierOnly: Bool, ratingRequired: Double? = nil, mode: Mode, dailyCents: Double, weeklyCents: Double? = nil, monthlyCents: Double? = nil, weekendCents: Double? = nil, minDays: Double, maxDays: Double, lengthDiscounts: [GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts], seasonal: [GetBuyerCatalogListingRentalResponseDataOptionsSeasonal], lastMinute: GetBuyerCatalogListingRentalResponseDataOptionsLastMinute? = nil, earlyReturn: EarlyReturn, deposit: GetBuyerCatalogListingRentalResponseDataOptionsDeposit, depositWaiveRepeatRenters: Bool, damageWaiver: GetBuyerCatalogListingRentalResponseDataOptionsDamageWaiver, cleaningFeeCents: Double, lateFeePerDayCents: Double, lateGraceHours: Double, lostItemCents: Double? = nil, quantity: Double, bufferBeforeDays: Double, bufferAfterDays: Double, blackouts: [GetBuyerCatalogListingRentalResponseDataBooked], leadDays: Double, advanceDays: Double, startDays: [Double], shipping: Bool, pickup: GetBuyerCatalogListingRentalResponseDataOptionsPickup, shippingPaidBy: ShippingPaidBy, insurance: Bool, newRenterMaxConcurrent: Double, approval: Approval, photosOut: GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut, photosArrival: Bool, photosReturn: Bool, photosBack: GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack, checklist: [String], extensions: GetBuyerCatalogListingRentalResponseDataOptionsExtensions, buyout: CreateBuyerCatalogListingRentalQuoteResponseDataBuyout, cancellation: GetBuyerCatalogListingRentalResponseDataOptionsCancellation, lateEscalation: [GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation], returnPolicy: String? = nil) {
         self.tierOnly = tierOnly
         self.ratingRequired = ratingRequired
         self.mode = mode
@@ -122,6 +123,7 @@ public struct GetBuyerCatalogListingRentalResponseDataOptions: Codable, JSONEnco
         self.photosOut = photosOut
         self.photosArrival = photosArrival
         self.photosReturn = photosReturn
+        self.photosBack = photosBack
         self.checklist = checklist
         self.extensions = extensions
         self.buyout = buyout
@@ -167,6 +169,7 @@ public struct GetBuyerCatalogListingRentalResponseDataOptions: Codable, JSONEnco
         case photosOut
         case photosArrival
         case photosReturn
+        case photosBack
         case checklist
         case extensions
         case buyout
@@ -215,6 +218,7 @@ public struct GetBuyerCatalogListingRentalResponseDataOptions: Codable, JSONEnco
         try container.encode(photosOut, forKey: .photosOut)
         try container.encode(photosArrival, forKey: .photosArrival)
         try container.encode(photosReturn, forKey: .photosReturn)
+        try container.encode(photosBack, forKey: .photosBack)
         try container.encode(checklist, forKey: .checklist)
         try container.encode(extensions, forKey: .extensions)
         try container.encode(buyout, forKey: .buyout)

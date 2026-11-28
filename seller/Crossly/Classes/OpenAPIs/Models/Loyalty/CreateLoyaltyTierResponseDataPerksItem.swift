@@ -40,8 +40,9 @@ public struct CreateLoyaltyTierResponseDataPerksItem: Codable, JSONEncodable, Ha
     public var itemId: String?
     public var eventId: String?
     public var bonusBps: Double?
+    public var days: Double?
 
-    public init(type: String, percentBps: Double? = nil, id: String, scope: [String: AnyCodable]? = nil, amountCents: Double? = nil, minSubtotalCents: Double? = nil, hours: Double? = nil, listingIds: [String]? = nil, tag: String? = nil, catalogId: String? = nil, groupId: String? = nil, collectionId: String? = nil, quantity: Double? = nil, multiplierBps: Double? = nil, cents: Double? = nil, cadence: Cadence? = nil, validDays: Double? = nil, windowDays: Double? = nil, depositBps: Double? = nil, weeks: Double? = nil, minutes: Double? = nil, itemId: String? = nil, eventId: String? = nil, bonusBps: Double? = nil) {
+    public init(type: String, percentBps: Double? = nil, id: String, scope: [String: AnyCodable]? = nil, amountCents: Double? = nil, minSubtotalCents: Double? = nil, hours: Double? = nil, listingIds: [String]? = nil, tag: String? = nil, catalogId: String? = nil, groupId: String? = nil, collectionId: String? = nil, quantity: Double? = nil, multiplierBps: Double? = nil, cents: Double? = nil, cadence: Cadence? = nil, validDays: Double? = nil, windowDays: Double? = nil, depositBps: Double? = nil, weeks: Double? = nil, minutes: Double? = nil, itemId: String? = nil, eventId: String? = nil, bonusBps: Double? = nil, days: Double? = nil) {
         self.type = type
         self.percentBps = percentBps
         self.id = id
@@ -66,6 +67,7 @@ public struct CreateLoyaltyTierResponseDataPerksItem: Codable, JSONEncodable, Ha
         self.itemId = itemId
         self.eventId = eventId
         self.bonusBps = bonusBps
+        self.days = days
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -93,6 +95,7 @@ public struct CreateLoyaltyTierResponseDataPerksItem: Codable, JSONEncodable, Ha
         case itemId
         case eventId
         case bonusBps
+        case days
     }
 
     // Encodable protocol methods
@@ -123,6 +126,7 @@ public struct CreateLoyaltyTierResponseDataPerksItem: Codable, JSONEncodable, Ha
         try container.encodeIfPresent(itemId, forKey: .itemId)
         try container.encodeIfPresent(eventId, forKey: .eventId)
         try container.encodeIfPresent(bonusBps, forKey: .bonusBps)
+        try container.encodeIfPresent(days, forKey: .days)
     }
 }
 

@@ -15,13 +15,13 @@ public struct GetCreatorImportResponseDataResultIssues: Codable, JSONEncodable, 
     public enum Code: String, Codable, CaseIterable {
         case format = "format"
         case _enum = "enum"
+        case plan = "plan"
         case budget = "budget"
         case _required = "required"
         case duplicate = "duplicate"
         case tooLarge = "too_large"
         case missingFile = "missing_file"
         case moderation = "moderation"
-        case plan = "plan"
     }
     public enum Severity: String, Codable, CaseIterable {
         case warning = "warning"

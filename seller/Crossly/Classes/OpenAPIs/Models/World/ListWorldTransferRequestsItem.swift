@@ -17,11 +17,11 @@ public struct ListWorldTransferRequestsItem: Codable, JSONEncodable, Hashable {
         case outgoing = "outgoing"
     }
     public enum Status: String, Codable, CaseIterable {
+        case expired = "expired"
         case pending = "pending"
         case cancelled = "cancelled"
         case accepted = "accepted"
         case declined = "declined"
-        case expired = "expired"
     }
     public var id: String
     public var experienceId: String

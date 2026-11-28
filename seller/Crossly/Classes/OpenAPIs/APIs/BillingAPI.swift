@@ -13,7 +13,7 @@ import AnyCodable
 open class BillingAPI {
 
     /**
-     Start an upgrade to a higher plan.
+     Start an upgrade of a store's plan.
      
      - parameter createBillingUpgradeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -32,9 +32,9 @@ open class BillingAPI {
     }
 
     /**
-     Start an upgrade to a higher plan.
+     Start an upgrade of a store's plan.
      - POST /v1/billing/upgrade
-     - Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
+     - Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner. Every store has its own plan: the store is `X-Storefront-Id` (omitted: the default store). A store already on a plan answers 409 (change it in Billing); a store sharing a grandfathered plan can pass `separate: true` to take its own.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
@@ -57,6 +57,51 @@ open class BillingAPI {
         let localVariableRequestBuilder: RequestBuilder<CreateBillingUpgradeResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A store's plan and its usage against the plan's limits (used of limit, per metered limit).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBillingUsage(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBillingUsageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBillingUsageWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A store's plan and its usage against the plan's limits (used of limit, per metered limit).
+     - GET /v1/billing/usage
+     - The store is `X-Storefront-Id` (omitted: the default store). `pooled` is true when one plan covers several stores and its limits are shared by them; `used` is then the sum across those stores. A null `limit` means no cap. `upgradeTier` is the cheapest plan that raises a limit; `resetsAt` is when a monthly count starts again (null for a standing count). A teammate's token needs a billing grant on that store.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetBillingUsageResponse> 
+     */
+    open class func getBillingUsageWithRequestBuilder() -> RequestBuilder<GetBillingUsageResponse> {
+        let localVariablePath = "/v1/billing/usage"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBillingUsageResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -100,6 +145,88 @@ open class BillingAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListBillingAppAllowancesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listBillingInvoices: String, CaseIterable {
+        case draft = "draft"
+        case _open = "open"
+        case paid = "paid"
+        case uncollectible = "uncollectible"
+        case void = "void"
+    }
+
+    /**
+     List a store's plan invoices, newest first, with search and filters.
+     
+     - parameter cursor: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter min: (query)  (optional)
+     - parameter max: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 25)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listBillingInvoices(cursor: String? = nil, status: Status_listBillingInvoices? = nil, from: String? = nil, to: String? = nil, min: Int? = nil, max: Int? = nil, q: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListBillingInvoicesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBillingInvoicesWithRequestBuilder(cursor: cursor, status: status, from: from, to: to, min: min, max: max, q: q, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List a store's plan invoices, newest first, with search and filters.
+     - GET /v1/billing/invoices
+     - The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter cursor: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter min: (query)  (optional)
+     - parameter max: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: RequestBuilder<ListBillingInvoicesResponse> 
+     */
+    open class func listBillingInvoicesWithRequestBuilder(cursor: String? = nil, status: Status_listBillingInvoices? = nil, from: String? = nil, to: String? = nil, min: Int? = nil, max: Int? = nil, q: String? = nil, limit: Int? = nil) -> RequestBuilder<ListBillingInvoicesResponse> {
+        let localVariablePath = "/v1/billing/invoices"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "cursor": cursor?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "min": min?.encodeToJSON(),
+            "max": max?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListBillingInvoicesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 # **createMeTemplate**
 ```swift
-    open class func createMeTemplate(completion: @escaping (_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)
+    open class func createMeTemplate(createMeTemplateRequest: CreateMeTemplateRequest, completion: @escaping (_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)
 ```
 
 Create a template.
@@ -29,9 +29,10 @@ Create a template.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createMeTemplateRequest = CreateMeTemplateRequest(scope: "scope_example", name: "name_example", notes: "notes_example", description: "description_example", descriptionVariants: ["descriptionVariants_example"], title: "title_example", titleVariants: ["titleVariants_example"], brand: "brand_example", condition: "condition_example", color: "color_example", material: "material_example", size: "size_example", sizeSystem: "sizeSystem_example", weightOz: 123, dimensions: CreateMeTemplateRequestDimensions(lengthIn: 123, widthIn: 123, heightIn: 123), categoryPath: CreateMeTemplateRequestCategoryPath(main: "main_example", sub: "sub_example", sub2: "sub2_example"), department: "department_example", gender: "gender_example", style: "style_example", pattern: "pattern_example", itemType: "itemType_example", tags: ["tags_example"], platformOverrides: "TODO", defaultForCategory: "defaultForCategory_example", isDefault: false, extras: "TODO", sortOrder: 123) // CreateMeTemplateRequest | 
 
 // Create a template.
-TemplatesAPI.createMeTemplate() { (response, error) in
+TemplatesAPI.createMeTemplate(createMeTemplateRequest: createMeTemplateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -44,7 +45,10 @@ TemplatesAPI.createMeTemplate() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMeTemplateRequest** | **CreateMeTemplateRequest** |  | 
 
 ### Return type
 
@@ -56,7 +60,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -109,7 +113,7 @@ This endpoint does not need any parameter.
 
 # **createMeTemplateRender**
 ```swift
-    open class func createMeTemplateRender(id: UUID, completion: @escaping (_ data: CreateMeTemplateRenderResponse?, _ error: Error?) -> Void)
+    open class func createMeTemplateRender(id: UUID, createMeTemplateRenderRequest: CreateMeTemplateRenderRequest? = nil, completion: @escaping (_ data: CreateMeTemplateRenderResponse?, _ error: Error?) -> Void)
 ```
 
 Render a template's title + description against a context.
@@ -120,9 +124,10 @@ Render a template's title + description against a context.
 import Crossly
 
 let id = 987 // UUID | 
+let createMeTemplateRenderRequest = CreateMeTemplateRenderRequest(context: "TODO", variantIndex: 123) // CreateMeTemplateRenderRequest |  (optional)
 
 // Render a template's title + description against a context.
-TemplatesAPI.createMeTemplateRender(id: id) { (response, error) in
+TemplatesAPI.createMeTemplateRender(id: id, createMeTemplateRenderRequest: createMeTemplateRenderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -139,6 +144,7 @@ TemplatesAPI.createMeTemplateRender(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createMeTemplateRenderRequest** | **CreateMeTemplateRenderRequest** |  | [optional] 
 
 ### Return type
 
@@ -150,14 +156,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMeTemplateShare**
 ```swift
-    open class func createMeTemplateShare(id: UUID, completion: @escaping (_ data: CreateMeTemplateShareResponse?, _ error: Error?) -> Void)
+    open class func createMeTemplateShare(id: UUID, completion: @escaping (_ data: TokenObject?, _ error: Error?) -> Void)
 ```
 
 Mint or return an existing share token for a template.
@@ -190,7 +196,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateMeTemplateShareResponse**
+**TokenObject**
 
 ### Authorization
 
@@ -445,7 +451,7 @@ No authorization required
 
 # **listMeTemplates**
 ```swift
-    open class func listMeTemplates(completion: @escaping (_ data: ListMeTemplatesResponse?, _ error: Error?) -> Void)
+    open class func listMeTemplates(scope: Scope_listMeTemplates? = nil, category: String? = nil, completion: @escaping (_ data: ListMeTemplatesResponse?, _ error: Error?) -> Void)
 ```
 
 List the seller's templates.
@@ -455,9 +461,11 @@ List the seller's templates.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let scope = "scope_example" // String |  (optional)
+let category = "category_example" // String |  (optional)
 
 // List the seller's templates.
-TemplatesAPI.listMeTemplates() { (response, error) in
+TemplatesAPI.listMeTemplates(scope: scope, category: category) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -470,7 +478,11 @@ TemplatesAPI.listMeTemplates() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **String** |  | [optional] 
+ **category** | **String** |  | [optional] 
 
 ### Return type
 
@@ -489,7 +501,7 @@ This endpoint does not need any parameter.
 
 # **updateMeTemplate**
 ```swift
-    open class func updateMeTemplate(id: UUID, completion: @escaping (_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)
+    open class func updateMeTemplate(id: UUID, createMeTemplateRequest: CreateMeTemplateRequest, completion: @escaping (_ data: ListMeTemplatesItem?, _ error: Error?) -> Void)
 ```
 
 Patch a template.
@@ -500,9 +512,10 @@ Patch a template.
 import Crossly
 
 let id = 987 // UUID | 
+let createMeTemplateRequest = CreateMeTemplateRequest(scope: "scope_example", name: "name_example", notes: "notes_example", description: "description_example", descriptionVariants: ["descriptionVariants_example"], title: "title_example", titleVariants: ["titleVariants_example"], brand: "brand_example", condition: "condition_example", color: "color_example", material: "material_example", size: "size_example", sizeSystem: "sizeSystem_example", weightOz: 123, dimensions: CreateMeTemplateRequestDimensions(lengthIn: 123, widthIn: 123, heightIn: 123), categoryPath: CreateMeTemplateRequestCategoryPath(main: "main_example", sub: "sub_example", sub2: "sub2_example"), department: "department_example", gender: "gender_example", style: "style_example", pattern: "pattern_example", itemType: "itemType_example", tags: ["tags_example"], platformOverrides: "TODO", defaultForCategory: "defaultForCategory_example", isDefault: false, extras: "TODO", sortOrder: 123) // CreateMeTemplateRequest | 
 
 // Patch a template.
-TemplatesAPI.updateMeTemplate(id: id) { (response, error) in
+TemplatesAPI.updateMeTemplate(id: id, createMeTemplateRequest: createMeTemplateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -519,6 +532,7 @@ TemplatesAPI.updateMeTemplate(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createMeTemplateRequest** | **CreateMeTemplateRequest** |  | 
 
 ### Return type
 
@@ -530,7 +544,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

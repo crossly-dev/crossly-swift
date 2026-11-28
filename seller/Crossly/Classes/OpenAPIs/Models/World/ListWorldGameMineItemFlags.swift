@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListWorldGameMineItemFlags: Codable, JSONEncodable, Hashable {
 
     public enum Moderation: String, Codable, CaseIterable {
-        case unlisted = "unlisted"
         case ok = "ok"
+        case unlisted = "unlisted"
         case takenDown = "taken_down"
     }
     public var openReports: Double

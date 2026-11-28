@@ -14,8 +14,8 @@ public struct ListWeb3ActivityItem: Codable, JSONEncodable, Hashable {
 
     public enum Event: String, Codable, CaseIterable {
         case sale = "sale"
-        case offer = "offer"
         case listing = "listing"
+        case offer = "offer"
         case cancel = "cancel"
     }
     public var chain: String

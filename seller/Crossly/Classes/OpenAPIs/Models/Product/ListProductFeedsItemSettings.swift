@@ -16,15 +16,56 @@ public struct ListProductFeedsItemSettings: Codable, JSONEncodable, Hashable {
     public var fallbackBrand: String?
     /** Prefix added to every item id, so two feeds into one catalogue cannot collide. */
     public var idPrefix: String?
+    /** Per output column: where its value comes from (absent column = Crossly's own mapping). */
+    public var fieldMap: [String: AnyCodable]?
+    /** Google product category id sent when none can be derived from the listing's category. */
+    public var defaultGoogleCategory: String?
+    /** Generic CSV / JSON / RSS feeds: which columns, in order (absent = all). */
+    public var columns: [String]?
+    /** ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion. */
+    public var currency: String?
+    /** ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it). */
+    public var targetCountry: String?
+    /** BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it. */
+    public var language: String?
+    /** Flat shipping rates to state per item. */
+    public var shipping: [ListProductFeedsItemSettingsShipping]?
+    public var images: ListProductFeedsItemSettingsImages?
+    public var utm: ListProductFeedsItemSettingsUtm?
+    public var refresh: ListProductFeedsItemSettingsRefresh?
+    /** Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once). */
+    public var rotationGraceHours: Double?
 
-    public init(fallbackBrand: String? = nil, idPrefix: String? = nil) {
+    public init(fallbackBrand: String? = nil, idPrefix: String? = nil, fieldMap: [String: AnyCodable]? = nil, defaultGoogleCategory: String? = nil, columns: [String]? = nil, currency: String? = nil, targetCountry: String? = nil, language: String? = nil, shipping: [ListProductFeedsItemSettingsShipping]? = nil, images: ListProductFeedsItemSettingsImages? = nil, utm: ListProductFeedsItemSettingsUtm? = nil, refresh: ListProductFeedsItemSettingsRefresh? = nil, rotationGraceHours: Double? = nil) {
         self.fallbackBrand = fallbackBrand
         self.idPrefix = idPrefix
+        self.fieldMap = fieldMap
+        self.defaultGoogleCategory = defaultGoogleCategory
+        self.columns = columns
+        self.currency = currency
+        self.targetCountry = targetCountry
+        self.language = language
+        self.shipping = shipping
+        self.images = images
+        self.utm = utm
+        self.refresh = refresh
+        self.rotationGraceHours = rotationGraceHours
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case fallbackBrand
         case idPrefix
+        case fieldMap
+        case defaultGoogleCategory
+        case columns
+        case currency
+        case targetCountry
+        case language
+        case shipping
+        case images
+        case utm
+        case refresh
+        case rotationGraceHours
     }
 
     // Encodable protocol methods
@@ -33,6 +74,17 @@ public struct ListProductFeedsItemSettings: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fallbackBrand, forKey: .fallbackBrand)
         try container.encodeIfPresent(idPrefix, forKey: .idPrefix)
+        try container.encodeIfPresent(fieldMap, forKey: .fieldMap)
+        try container.encodeIfPresent(defaultGoogleCategory, forKey: .defaultGoogleCategory)
+        try container.encodeIfPresent(columns, forKey: .columns)
+        try container.encodeIfPresent(currency, forKey: .currency)
+        try container.encodeIfPresent(targetCountry, forKey: .targetCountry)
+        try container.encodeIfPresent(language, forKey: .language)
+        try container.encodeIfPresent(shipping, forKey: .shipping)
+        try container.encodeIfPresent(images, forKey: .images)
+        try container.encodeIfPresent(utm, forKey: .utm)
+        try container.encodeIfPresent(refresh, forKey: .refresh)
+        try container.encodeIfPresent(rotationGraceHours, forKey: .rotationGraceHours)
     }
 }
 

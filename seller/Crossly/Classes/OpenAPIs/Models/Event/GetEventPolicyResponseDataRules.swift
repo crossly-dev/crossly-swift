@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetEventPolicyResponseDataRules: Codable, JSONEncodable, Hashable {
 
     public enum Scope: String, Codable, CaseIterable {
-        case platform = "platform"
         case app = "app"
+        case platform = "platform"
         case global = "global"
     }
     public enum Event: String, Codable, CaseIterable {
@@ -31,8 +31,8 @@ public struct GetEventPolicyResponseDataRules: Codable, JSONEncodable, Hashable 
         case listingEnded = "listing_ended"
     }
     public enum Ownership: String, Codable, CaseIterable {
-        case imported = "imported"
         case crossly = "crossly"
+        case imported = "imported"
         case otherTool = "other_tool"
         case appManaged = "app_managed"
         case untracked = "untracked"

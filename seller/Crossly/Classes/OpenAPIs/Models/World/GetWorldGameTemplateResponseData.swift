@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetWorldGameTemplateResponseData: Codable, JSONEncodable, Hashable {
 
     public var kind: String
-    public var files: [GetWorldGameTemplateResponseDataFiles]
+    public var files: [PathBase64]
 
-    public init(kind: String, files: [GetWorldGameTemplateResponseDataFiles]) {
+    public init(kind: String, files: [PathBase64]) {
         self.kind = kind
         self.files = files
     }

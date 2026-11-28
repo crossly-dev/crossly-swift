@@ -6,21 +6,18 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createMileage**](TaxAPI.md#createmileage) | **POST** /v1/mileage | Create a mileage entry.
 [**deleteMileage**](TaxAPI.md#deletemileage) | **DELETE** /v1/mileage/{id} | Delete a mileage entry.
-[**getBookTaxProfile**](TaxAPI.md#getbooktaxprofile) | **GET** /v1/books/tax-profile | Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
 [**getMileageSummary**](TaxAPI.md#getmileagesummary) | **GET** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
-[**getOrderSalesTax**](TaxAPI.md#getordersalestax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getTaxSalesTax**](TaxAPI.md#gettaxsalestax) | **GET** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 [**getTaxScheduleC**](TaxAPI.md#gettaxschedulec) | **GET** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 [**listMileage**](TaxAPI.md#listmileage) | **GET** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
 [**listTaxCrosslyCollects**](TaxAPI.md#listtaxcrosslycollects) | **GET** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 [**listTaxSalesTaxNotCollected**](TaxAPI.md#listtaxsalestaxnotcollected) | **GET** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-[**updateBookTaxProfile**](TaxAPI.md#updatebooktaxprofile) | **PUT** /v1/books/tax-profile | Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
 [**updateMileage**](TaxAPI.md#updatemileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry.
 
 
 # **createMileage**
 ```swift
-    open class func createMileage(completion: @escaping (_ data: CreateMileageResponse?, _ error: Error?) -> Void)
+    open class func createMileage(createMileageRequest: CreateMileageRequest, completion: @escaping (_ data: CreateMileageResponse?, _ error: Error?) -> Void)
 ```
 
 Create a mileage entry.
@@ -30,9 +27,10 @@ Create a mileage entry.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createMileageRequest = CreateMileageRequest(date: "date_example", miles: "TODO", purpose: "purpose_example", startLocation: "startLocation_example", endLocation: "endLocation_example", notes: "notes_example") // CreateMileageRequest | 
 
 // Create a mileage entry.
-TaxAPI.createMileage() { (response, error) in
+TaxAPI.createMileage(createMileageRequest: createMileageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -45,7 +43,10 @@ TaxAPI.createMileage() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileageRequest** | **CreateMileageRequest** |  | 
 
 ### Return type
 
@@ -57,7 +58,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -110,50 +111,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **getBookTaxProfile**
-```swift
-    open class func getBookTaxProfile(completion: @escaping (_ data: GetBookTaxProfileResponse?, _ error: Error?) -> Void)
-```
-
-Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import Crossly
-
-
-// Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-TaxAPI.getBookTaxProfile() { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-**GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 # **getMileageSummary**
 ```swift
     open class func getMileageSummary(year: Int? = nil, completion: @escaping (_ data: GetMileageSummaryResponse?, _ error: Error?) -> Void)
@@ -190,54 +147,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetMileageSummaryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-# **getOrderSalesTax**
-```swift
-    open class func getOrderSalesTax(id: UUID, completion: @escaping (_ data: GetOrderSalesTaxResponse?, _ error: Error?) -> Void)
-```
-
-Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import Crossly
-
-let id = 987 // UUID | 
-
-// Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-TaxAPI.getOrderSalesTax(id: id) { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **UUID** |  | 
-
-### Return type
-
-**GetOrderSalesTaxResponse**
 
 ### Authorization
 
@@ -302,7 +211,7 @@ Name | Type | Description  | Notes
 
 # **getTaxScheduleC**
 ```swift
-    open class func getTaxScheduleC(completion: @escaping (_ data: GetTaxScheduleCResponse?, _ error: Error?) -> Void)
+    open class func getTaxScheduleC(year: Double? = nil, completion: @escaping (_ data: GetTaxScheduleCResponse?, _ error: Error?) -> Void)
 ```
 
 Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
@@ -312,9 +221,10 @@ Schedule C JSON for a tax year (default the current year), from the same P&L as 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let year = 987 // Double |  (optional)
 
 // Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
-TaxAPI.getTaxScheduleC() { (response, error) in
+TaxAPI.getTaxScheduleC(year: year) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -327,7 +237,10 @@ TaxAPI.getTaxScheduleC() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -498,53 +411,9 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **updateBookTaxProfile**
-```swift
-    open class func updateBookTaxProfile(completion: @escaping (_ data: GetBookTaxProfileResponse?, _ error: Error?) -> Void)
-```
-
-Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-
-### Example
-```swift
-// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
-import Crossly
-
-
-// Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-TaxAPI.updateBookTaxProfile() { (response, error) in
-    guard error == nil else {
-        print(error)
-        return
-    }
-
-    if (response) {
-        dump(response)
-    }
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-**GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 # **updateMileage**
 ```swift
-    open class func updateMileage(id: UUID, completion: @escaping (_ data: CreateMileageResponse?, _ error: Error?) -> Void)
+    open class func updateMileage(id: UUID, updateMileageRequest: UpdateMileageRequest, completion: @escaping (_ data: CreateMileageResponse?, _ error: Error?) -> Void)
 ```
 
 Update a mileage entry.
@@ -555,9 +424,10 @@ Update a mileage entry.
 import Crossly
 
 let id = 987 // UUID | 
+let updateMileageRequest = UpdateMileageRequest(date: "date_example", miles: "TODO", purpose: "purpose_example", startLocation: "startLocation_example", endLocation: "endLocation_example", notes: "notes_example") // UpdateMileageRequest | 
 
 // Update a mileage entry.
-TaxAPI.updateMileage(id: id) { (response, error) in
+TaxAPI.updateMileage(id: id, updateMileageRequest: updateMileageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -574,6 +444,7 @@ TaxAPI.updateMileage(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateMileageRequest** | **UpdateMileageRequest** |  | 
 
 ### Return type
 
@@ -585,7 +456,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

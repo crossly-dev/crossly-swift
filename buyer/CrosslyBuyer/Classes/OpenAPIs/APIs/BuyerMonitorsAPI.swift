@@ -15,12 +15,13 @@ open class BuyerMonitorsAPI {
     /**
      Watch a search, and be told when it matches.
      
+     - parameter createBuyerMonitorRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBuyerMonitor(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBuyerMonitorWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBuyerMonitor(createBuyerMonitorRequest: CreateBuyerMonitorRequest, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBuyerMonitorWithRequestBuilder(createBuyerMonitorRequest: createBuyerMonitorRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,12 +38,13 @@ open class BuyerMonitorsAPI {
      - BASIC:
        - type: http
        - name: BuyerOAuth
+     - parameter createBuyerMonitorRequest: (body)  
      - returns: RequestBuilder<ListBuyerMonitorsItem> 
      */
-    open class func createBuyerMonitorWithRequestBuilder() -> RequestBuilder<ListBuyerMonitorsItem> {
+    open class func createBuyerMonitorWithRequestBuilder(createBuyerMonitorRequest: CreateBuyerMonitorRequest) -> RequestBuilder<ListBuyerMonitorsItem> {
         let localVariablePath = "/v1/buyer/monitors"
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBuyerMonitorRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -204,12 +206,13 @@ open class BuyerMonitorsAPI {
      Pause, resume or rename a monitor.
      
      - parameter id: (path)  
+     - parameter updateBuyerMonitorRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBuyerMonitor(id: UUID, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBuyerMonitorWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBuyerMonitor(id: UUID, updateBuyerMonitorRequest: UpdateBuyerMonitorRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerMonitorsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBuyerMonitorWithRequestBuilder(id: id, updateBuyerMonitorRequest: updateBuyerMonitorRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -226,15 +229,16 @@ open class BuyerMonitorsAPI {
        - type: http
        - name: BuyerOAuth
      - parameter id: (path)  
+     - parameter updateBuyerMonitorRequest: (body)  (optional)
      - returns: RequestBuilder<ListBuyerMonitorsItem> 
      */
-    open class func updateBuyerMonitorWithRequestBuilder(id: UUID) -> RequestBuilder<ListBuyerMonitorsItem> {
+    open class func updateBuyerMonitorWithRequestBuilder(id: UUID, updateBuyerMonitorRequest: UpdateBuyerMonitorRequest? = nil) -> RequestBuilder<ListBuyerMonitorsItem> {
         var localVariablePath = "/v1/buyer/monitors/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBuyerMonitorRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

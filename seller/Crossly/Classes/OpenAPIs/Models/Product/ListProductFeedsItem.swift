@@ -13,28 +13,46 @@ import AnyCodable
 public struct ListProductFeedsItem: Codable, JSONEncodable, Hashable {
 
     public enum Channel: String, Codable, CaseIterable {
+        case json = "json"
         case google = "google"
-        case meta = "meta"
         case tiktok = "tiktok"
-    }
-    public enum Format: String, Codable, CaseIterable {
-        case xml = "xml"
-        case tsv = "tsv"
+        case meta = "meta"
+        case pinterest = "pinterest"
+        case bing = "bing"
+        case snapchat = "snapchat"
+        case rss = "rss"
         case csv = "csv"
     }
+    public enum Kind: String, Codable, CaseIterable {
+        case marketplace = "marketplace"
+        case generic = "generic"
+    }
+    public enum Format: String, Codable, CaseIterable {
+        case json = "json"
+        case csv = "csv"
+        case xml = "xml"
+        case tsv = "tsv"
+        case atom = "atom"
+    }
     public var id: String
+    public var storefrontId: String?
     public var channel: Channel
     public var channelLabel: String
+    public var kind: Kind
     public var name: String
     public var format: Format
     public var formats: [ListProductFeedsItemFormatsItem]
+    public var formatLabels: ListProductFeedsItemFormatLabels
     public var enabled: Bool
     public var url: String
-    public var urls: ListProductFeedsItemUrls
+    public var urls: ListProductFeedsItemFormatLabels
     public var destination: String
+    public var recommendedSchedule: String
     public var filters: ListProductFeedsItemFilters
     public var settings: ListProductFeedsItemSettings
     public var tokenRotatedAt: String?
+    /** While the previous URL still answers (a rotation's grace window), its end. */
+    public var previousUrlExpiresAt: String?
     public var lastFetchedAt: String?
     public var lastFetchedBy: String?
     public var fetchCount: Double
@@ -43,20 +61,25 @@ public struct ListProductFeedsItem: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, channel: Channel, channelLabel: String, name: String, format: Format, formats: [ListProductFeedsItemFormatsItem], enabled: Bool, url: String, urls: ListProductFeedsItemUrls, destination: String, filters: ListProductFeedsItemFilters, settings: ListProductFeedsItemSettings, tokenRotatedAt: String? = nil, lastFetchedAt: String? = nil, lastFetchedBy: String? = nil, fetchCount: Double, lastItemCount: Double? = nil, lastStats: ListProductFeedsItemLastStats? = nil, createdAt: String, updatedAt: String) {
+    public init(id: String, storefrontId: String? = nil, channel: Channel, channelLabel: String, kind: Kind, name: String, format: Format, formats: [ListProductFeedsItemFormatsItem], formatLabels: ListProductFeedsItemFormatLabels, enabled: Bool, url: String, urls: ListProductFeedsItemFormatLabels, destination: String, recommendedSchedule: String, filters: ListProductFeedsItemFilters, settings: ListProductFeedsItemSettings, tokenRotatedAt: String? = nil, previousUrlExpiresAt: String? = nil, lastFetchedAt: String? = nil, lastFetchedBy: String? = nil, fetchCount: Double, lastItemCount: Double? = nil, lastStats: ListProductFeedsItemLastStats? = nil, createdAt: String, updatedAt: String) {
         self.id = id
+        self.storefrontId = storefrontId
         self.channel = channel
         self.channelLabel = channelLabel
+        self.kind = kind
         self.name = name
         self.format = format
         self.formats = formats
+        self.formatLabels = formatLabels
         self.enabled = enabled
         self.url = url
         self.urls = urls
         self.destination = destination
+        self.recommendedSchedule = recommendedSchedule
         self.filters = filters
         self.settings = settings
         self.tokenRotatedAt = tokenRotatedAt
+        self.previousUrlExpiresAt = previousUrlExpiresAt
         self.lastFetchedAt = lastFetchedAt
         self.lastFetchedBy = lastFetchedBy
         self.fetchCount = fetchCount
@@ -68,18 +91,23 @@ public struct ListProductFeedsItem: Codable, JSONEncodable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
+        case storefrontId
         case channel
         case channelLabel
+        case kind
         case name
         case format
         case formats
+        case formatLabels
         case enabled
         case url
         case urls
         case destination
+        case recommendedSchedule
         case filters
         case settings
         case tokenRotatedAt
+        case previousUrlExpiresAt
         case lastFetchedAt
         case lastFetchedBy
         case fetchCount
@@ -94,18 +122,23 @@ public struct ListProductFeedsItem: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(channel, forKey: .channel)
         try container.encode(channelLabel, forKey: .channelLabel)
+        try container.encode(kind, forKey: .kind)
         try container.encode(name, forKey: .name)
         try container.encode(format, forKey: .format)
         try container.encode(formats, forKey: .formats)
+        try container.encode(formatLabels, forKey: .formatLabels)
         try container.encode(enabled, forKey: .enabled)
         try container.encode(url, forKey: .url)
         try container.encode(urls, forKey: .urls)
         try container.encode(destination, forKey: .destination)
+        try container.encode(recommendedSchedule, forKey: .recommendedSchedule)
         try container.encode(filters, forKey: .filters)
         try container.encode(settings, forKey: .settings)
         try container.encodeIfPresent(tokenRotatedAt, forKey: .tokenRotatedAt)
+        try container.encodeIfPresent(previousUrlExpiresAt, forKey: .previousUrlExpiresAt)
         try container.encodeIfPresent(lastFetchedAt, forKey: .lastFetchedAt)
         try container.encodeIfPresent(lastFetchedBy, forKey: .lastFetchedBy)
         try container.encode(fetchCount, forKey: .fetchCount)

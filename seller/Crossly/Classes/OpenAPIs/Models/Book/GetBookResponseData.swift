@@ -37,7 +37,7 @@ public struct GetBookResponseData: Codable, JSONEncodable, Hashable {
     public var firstSaleYear: Double?
     public var period: Period
     public var range: GetBookExpenseResponseDataRange
-    public var prevRange: FromTo2
+    public var prevRange: CreateListingTagRenameRequest
     public var kpis: GetBookResponseDataKpis
     public var pnl: GetBookResponseDataPnl
     public var monthly: [GetBookResponseDataMonthly]
@@ -49,7 +49,7 @@ public struct GetBookResponseData: Codable, JSONEncodable, Hashable {
     public var salesTax: GetBookResponseDataSalesTax
     public var health: GetBookResponseDataHealth
 
-    public init(year: Double, firstSaleYear: Double? = nil, period: Period, range: GetBookExpenseResponseDataRange, prevRange: FromTo2, kpis: GetBookResponseDataKpis, pnl: GetBookResponseDataPnl, monthly: [GetBookResponseDataMonthly], byMarketplace: [GetBookResponseDataByMarketplace], cogsDetail: GetBookResponseDataCogsDetail, mileage: GetBookResponseDataMileage, expensesTotals: [GetBookResponseDataExpensesTotals], estimatedTax: GetBookResponseDataEstimatedTax, salesTax: GetBookResponseDataSalesTax, health: GetBookResponseDataHealth) {
+    public init(year: Double, firstSaleYear: Double? = nil, period: Period, range: GetBookExpenseResponseDataRange, prevRange: CreateListingTagRenameRequest, kpis: GetBookResponseDataKpis, pnl: GetBookResponseDataPnl, monthly: [GetBookResponseDataMonthly], byMarketplace: [GetBookResponseDataByMarketplace], cogsDetail: GetBookResponseDataCogsDetail, mileage: GetBookResponseDataMileage, expensesTotals: [GetBookResponseDataExpensesTotals], estimatedTax: GetBookResponseDataEstimatedTax, salesTax: GetBookResponseDataSalesTax, health: GetBookResponseDataHealth) {
         self.year = year
         self.firstSaleYear = firstSaleYear
         self.period = period

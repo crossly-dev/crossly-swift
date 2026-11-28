@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **createWorldExperienceHttpDomain**
 ```swift
-    open class func createWorldExperienceHttpDomain(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceHttpDomainResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceHttpDomain(experienceId: String, createWorldExperienceHttpDomainRequest: CreateWorldExperienceHttpDomainRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceHttpDomainResponse?, _ error: Error?) -> Void)
 ```
 
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
@@ -24,9 +24,10 @@ Declare a domain server scripts may call (example.com or *.example.com). It is r
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceHttpDomainRequest = CreateWorldExperienceHttpDomainRequest(domain: "domain_example", reason: "reason_example") // CreateWorldExperienceHttpDomainRequest |  (optional)
 
 // Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
-WorldsHttpAPI.createWorldExperienceHttpDomain(experienceId: experienceId) { (response, error) in
+WorldsHttpAPI.createWorldExperienceHttpDomain(experienceId: experienceId, createWorldExperienceHttpDomainRequest: createWorldExperienceHttpDomainRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -43,6 +44,7 @@ WorldsHttpAPI.createWorldExperienceHttpDomain(experienceId: experienceId) { (res
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceHttpDomainRequest** | **CreateWorldExperienceHttpDomainRequest** |  | [optional] 
 
 ### Return type
 
@@ -54,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -209,7 +211,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperienceHttpSecret**
 ```swift
-    open class func updateWorldExperienceHttpSecret(experienceId: String, name: String, completion: @escaping (_ data: UpdateWorldExperienceHttpSecretResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceHttpSecret(experienceId: String, name: String, updateWorldExperienceHttpSecretRequest: UpdateWorldExperienceHttpSecretRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceHttpSecretResponse?, _ error: Error?) -> Void)
 ```
 
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
@@ -221,9 +223,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let name = "name_example" // String | 
+let updateWorldExperienceHttpSecretRequest = UpdateWorldExperienceHttpSecretRequest(value: "value_example", hosts: ["hosts_example"]) // UpdateWorldExperienceHttpSecretRequest |  (optional)
 
 // Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
-WorldsHttpAPI.updateWorldExperienceHttpSecret(experienceId: experienceId, name: name) { (response, error) in
+WorldsHttpAPI.updateWorldExperienceHttpSecret(experienceId: experienceId, name: name, updateWorldExperienceHttpSecretRequest: updateWorldExperienceHttpSecretRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -241,6 +244,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **name** | **String** |  | 
+ **updateWorldExperienceHttpSecretRequest** | **UpdateWorldExperienceHttpSecretRequest** |  | [optional] 
 
 ### Return type
 
@@ -252,7 +256,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

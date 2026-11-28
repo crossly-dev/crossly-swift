@@ -18,8 +18,8 @@ public struct GetCustomerResponseProfiles: Codable, JSONEncodable, Hashable {
         case profileFetch = "profile_fetch"
     }
     public enum FetchStatus: String, Codable, CaseIterable {
-        case error = "error"
         case ok = "ok"
+        case error = "error"
         case unsupported = "unsupported"
         case notFound = "not_found"
     }

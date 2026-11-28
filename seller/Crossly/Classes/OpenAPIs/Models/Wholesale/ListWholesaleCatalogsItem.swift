@@ -21,17 +21,17 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
     public var createdAt: Date
     public var updatedAt: Date
     public var description: String?
-    public var listedAt: Date?
     public var slug: String
     public var storefrontId: String?
+    public var listedAt: Date?
     public var minOrderQuantity: Double?
     public var sellerUserId: String
     public var coverImageUrl: String?
     public var minOrderCents: Double?
     public var listed: Bool
     public var visibility: String
-    public var returnPresetId: String?
     public var shippingPresetId: String?
+    public var returnPresetId: String?
     public var paymentPresetId: String?
     public var autoApprove: String
     public var requiresBusinessVerification: Bool
@@ -47,7 +47,7 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
     public var backorder: String?
     public var restockEta: String?
 
-    public init(itemCount: Double, grantCount: Double, pendingRequests: Double, id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, description: String? = nil, listedAt: Date? = nil, slug: String, storefrontId: String? = nil, minOrderQuantity: Double? = nil, sellerUserId: String, coverImageUrl: String? = nil, minOrderCents: Double? = nil, listed: Bool, visibility: String, returnPresetId: String? = nil, shippingPresetId: String? = nil, paymentPresetId: String? = nil, autoApprove: String, requiresBusinessVerification: Bool, directoryCategories: [String], shipsFromRegion: String? = nil, directoryBlurb: String? = nil, boostedUntil: Date? = nil, casePack: Double? = nil, leadTimeDays: Double? = nil, verifiedOnly: Bool? = nil, priceVisibility: String? = nil, maxPerOrder: Double? = nil, backorder: String? = nil, restockEta: String? = nil) {
+    public init(itemCount: Double, grantCount: Double, pendingRequests: Double, id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, description: String? = nil, slug: String, storefrontId: String? = nil, listedAt: Date? = nil, minOrderQuantity: Double? = nil, sellerUserId: String, coverImageUrl: String? = nil, minOrderCents: Double? = nil, listed: Bool, visibility: String, shippingPresetId: String? = nil, returnPresetId: String? = nil, paymentPresetId: String? = nil, autoApprove: String, requiresBusinessVerification: Bool, directoryCategories: [String], shipsFromRegion: String? = nil, directoryBlurb: String? = nil, boostedUntil: Date? = nil, casePack: Double? = nil, leadTimeDays: Double? = nil, verifiedOnly: Bool? = nil, priceVisibility: String? = nil, maxPerOrder: Double? = nil, backorder: String? = nil, restockEta: String? = nil) {
         self.itemCount = itemCount
         self.grantCount = grantCount
         self.pendingRequests = pendingRequests
@@ -57,17 +57,17 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
-        self.listedAt = listedAt
         self.slug = slug
         self.storefrontId = storefrontId
+        self.listedAt = listedAt
         self.minOrderQuantity = minOrderQuantity
         self.sellerUserId = sellerUserId
         self.coverImageUrl = coverImageUrl
         self.minOrderCents = minOrderCents
         self.listed = listed
         self.visibility = visibility
-        self.returnPresetId = returnPresetId
         self.shippingPresetId = shippingPresetId
+        self.returnPresetId = returnPresetId
         self.paymentPresetId = paymentPresetId
         self.autoApprove = autoApprove
         self.requiresBusinessVerification = requiresBusinessVerification
@@ -94,17 +94,17 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
         case createdAt
         case updatedAt
         case description
-        case listedAt
         case slug
         case storefrontId
+        case listedAt
         case minOrderQuantity
         case sellerUserId
         case coverImageUrl
         case minOrderCents
         case listed
         case visibility
-        case returnPresetId
         case shippingPresetId
+        case returnPresetId
         case paymentPresetId
         case autoApprove
         case requiresBusinessVerification
@@ -134,17 +134,17 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(description, forKey: .description)
-        try container.encodeIfPresent(listedAt, forKey: .listedAt)
         try container.encode(slug, forKey: .slug)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encodeIfPresent(listedAt, forKey: .listedAt)
         try container.encodeIfPresent(minOrderQuantity, forKey: .minOrderQuantity)
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encodeIfPresent(coverImageUrl, forKey: .coverImageUrl)
         try container.encodeIfPresent(minOrderCents, forKey: .minOrderCents)
         try container.encode(listed, forKey: .listed)
         try container.encode(visibility, forKey: .visibility)
-        try container.encodeIfPresent(returnPresetId, forKey: .returnPresetId)
         try container.encodeIfPresent(shippingPresetId, forKey: .shippingPresetId)
+        try container.encodeIfPresent(returnPresetId, forKey: .returnPresetId)
         try container.encodeIfPresent(paymentPresetId, forKey: .paymentPresetId)
         try container.encode(autoApprove, forKey: .autoApprove)
         try container.encode(requiresBusinessVerification, forKey: .requiresBusinessVerification)

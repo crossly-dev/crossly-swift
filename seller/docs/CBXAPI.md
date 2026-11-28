@@ -73,7 +73,7 @@ Method | HTTP request | Description
 
 # **createCbxAccrual**
 ```swift
-    open class func createCbxAccrual(completion: @escaping (_ data: CreateCbxAccrualResponse?, _ error: Error?) -> Void)
+    open class func createCbxAccrual(createCbxAccrualRequest: CreateCbxAccrualRequest, completion: @escaping (_ data: CreateCbxAccrualResponse?, _ error: Error?) -> Void)
 ```
 
 Record cashback a user earned, in cents.
@@ -85,9 +85,10 @@ The accrual is PENDING until its maturation window closes, then converts to CBX 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxAccrualRequest = CreateCbxAccrualRequest(subjectId: "subjectId_example", cents: 123, sourceExternalId: "sourceExternalId_example", sourceKind: "sourceKind_example", maturationDays: 123) // CreateCbxAccrualRequest | 
 
 // Record cashback a user earned, in cents.
-CBXAPI.createCbxAccrual() { (response, error) in
+CBXAPI.createCbxAccrual(createCbxAccrualRequest: createCbxAccrualRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -100,7 +101,10 @@ CBXAPI.createCbxAccrual() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualRequest** | **CreateCbxAccrualRequest** |  | 
 
 ### Return type
 
@@ -112,14 +116,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAccrualPurchase**
 ```swift
-    open class func createCbxAccrualPurchase(completion: @escaping (_ data: CreateCbxAccrualPurchaseResponse?, _ error: Error?) -> Void)
+    open class func createCbxAccrualPurchase(createCbxAccrualPurchaseRequest: CreateCbxAccrualPurchaseRequest, completion: @escaping (_ data: CreateCbxAccrualPurchaseResponse?, _ error: Error?) -> Void)
 ```
 
 Accrue cashback for an order at the resolved rate.
@@ -131,9 +135,10 @@ Prefer this over POST /accruals when you want us to do the rate maths — it res
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxAccrualPurchaseRequest = CreateCbxAccrualPurchaseRequest(subjectId: "subjectId_example", paidCents: 123, externalId: "externalId_example", tierSlug: "tierSlug_example", target: CreateCbxAccrualPurchaseRequestTarget(category: "category_example", sku: "sku_example", collection: "collection_example")) // CreateCbxAccrualPurchaseRequest | 
 
 // Accrue cashback for an order at the resolved rate.
-CBXAPI.createCbxAccrualPurchase() { (response, error) in
+CBXAPI.createCbxAccrualPurchase(createCbxAccrualPurchaseRequest: createCbxAccrualPurchaseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -146,7 +151,10 @@ CBXAPI.createCbxAccrualPurchase() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualPurchaseRequest** | **CreateCbxAccrualPurchaseRequest** |  | 
 
 ### Return type
 
@@ -158,14 +166,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAccrualReverse**
 ```swift
-    open class func createCbxAccrualReverse(accrualId: String, completion: @escaping (_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)
+    open class func createCbxAccrualReverse(accrualId: String, reasonRequest: ReasonRequest, completion: @escaping (_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)
 ```
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
@@ -178,9 +186,10 @@ Only works while the accrual is still pending. Once it has converted, the value 
 import Crossly
 
 let accrualId = "accrualId_example" // String | 
+let reasonRequest = ReasonRequest(reason: "reason_example") // ReasonRequest | 
 
 // Claw back a pending accrual — a refund, a cancellation, fraud.
-CBXAPI.createCbxAccrualReverse(accrualId: accrualId) { (response, error) in
+CBXAPI.createCbxAccrualReverse(accrualId: accrualId, reasonRequest: reasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -197,6 +206,7 @@ CBXAPI.createCbxAccrualReverse(accrualId: accrualId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrualId** | **String** |  | 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -208,14 +218,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAdCreditPurchase**
 ```swift
-    open class func createCbxAdCreditPurchase(completion: @escaping (_ data: CreateCbxAdCreditPurchaseResponse?, _ error: Error?) -> Void)
+    open class func createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest: CreateCbxAdCreditPurchaseRequest, completion: @escaping (_ data: CreateCbxAdCreditPurchaseResponse?, _ error: Error?) -> Void)
 ```
 
 Claim ad credit against a CBX transfer you sent.
@@ -227,9 +237,10 @@ Send CBX to our revenue wallet yourself, then present the signature. We read the
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxAdCreditPurchaseRequest = CreateCbxAdCreditPurchaseRequest(txSig: "txSig_example") // CreateCbxAdCreditPurchaseRequest | 
 
 // Claim ad credit against a CBX transfer you sent.
-CBXAPI.createCbxAdCreditPurchase() { (response, error) in
+CBXAPI.createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest: createCbxAdCreditPurchaseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -242,7 +253,10 @@ CBXAPI.createCbxAdCreditPurchase() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditPurchaseRequest** | **CreateCbxAdCreditPurchaseRequest** |  | 
 
 ### Return type
 
@@ -254,14 +268,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAdCreditQuote**
 ```swift
-    open class func createCbxAdCreditQuote(completion: @escaping (_ data: CreateCbxAdCreditQuoteResponse?, _ error: Error?) -> Void)
+    open class func createCbxAdCreditQuote(createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest, completion: @escaping (_ data: CreateCbxAdCreditQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 What a given number of tokens buys in ad credit.
@@ -273,9 +287,10 @@ Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxSubjectStakeRequest = CreateCbxSubjectStakeRequest(baseUnits: "TODO") // CreateCbxSubjectStakeRequest | 
 
 // What a given number of tokens buys in ad credit.
-CBXAPI.createCbxAdCreditQuote() { (response, error) in
+CBXAPI.createCbxAdCreditQuote(createCbxSubjectStakeRequest: createCbxSubjectStakeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -288,7 +303,10 @@ CBXAPI.createCbxAdCreditQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest** |  | 
 
 ### Return type
 
@@ -300,14 +318,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAdCreditSpend**
 ```swift
-    open class func createCbxAdCreditSpend(completion: @escaping (_ data: CreateCbxAdCreditSpendResponse?, _ error: Error?) -> Void)
+    open class func createCbxAdCreditSpend(createCbxAdCreditSpendRequest: CreateCbxAdCreditSpendRequest, completion: @escaping (_ data: CreateCbxAdCreditSpendResponse?, _ error: Error?) -> Void)
 ```
 
 Consume credit for a billing period.
@@ -319,9 +337,10 @@ Spends what the balance covers and reports the rest as `shortfallCents` — the 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxAdCreditSpendRequest = CreateCbxAdCreditSpendRequest(cents: 123, externalId: "externalId_example", memo: "memo_example") // CreateCbxAdCreditSpendRequest | 
 
 // Consume credit for a billing period.
-CBXAPI.createCbxAdCreditSpend() { (response, error) in
+CBXAPI.createCbxAdCreditSpend(createCbxAdCreditSpendRequest: createCbxAdCreditSpendRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -334,7 +353,10 @@ CBXAPI.createCbxAdCreditSpend() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditSpendRequest** | **CreateCbxAdCreditSpendRequest** |  | 
 
 ### Return type
 
@@ -346,14 +368,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxBoost**
 ```swift
-    open class func createCbxBoost(completion: @escaping (_ data: CreateCbxBoostResponse?, _ error: Error?) -> Void)
+    open class func createCbxBoost(createCbxBoostRequest: CreateCbxBoostRequest, completion: @escaping (_ data: CreateCbxBoostResponse?, _ error: Error?) -> Void)
 ```
 
 Fund elevated cashback on matching items.
@@ -365,9 +387,10 @@ Performance marketing priced in CBX: the spend lands as a durable balance the bu
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxBoostRequest = CreateCbxBoostRequest(name: "name_example", boostedRateBps: 123, budgetCents: 123, startsAt: "startsAt_example", endsAt: "endsAt_example", targetKind: "targetKind_example", targetValue: "targetValue_example") // CreateCbxBoostRequest | 
 
 // Fund elevated cashback on matching items.
-CBXAPI.createCbxBoost() { (response, error) in
+CBXAPI.createCbxBoost(createCbxBoostRequest: createCbxBoostRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -380,7 +403,10 @@ CBXAPI.createCbxBoost() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxBoostRequest** | **CreateCbxBoostRequest** |  | 
 
 ### Return type
 
@@ -392,7 +418,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -449,7 +475,7 @@ Name | Type | Description  | Notes
 
 # **createCbxCampaign**
 ```swift
-    open class func createCbxCampaign(completion: @escaping (_ data: CreateCbxCampaignResponse?, _ error: Error?) -> Void)
+    open class func createCbxCampaign(createCbxCampaignRequest: CreateCbxCampaignRequest, completion: @escaping (_ data: CreateCbxCampaignResponse?, _ error: Error?) -> Void)
 ```
 
 Create a campaign in draft.
@@ -461,9 +487,10 @@ Nothing is paid until it is previewed, approved and executed. Available metrics:
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxCampaignRequest = CreateCbxCampaignRequest(name: "name_example", budgetBaseUnits: "TODO", windowStart: "windowStart_example", windowEnd: "windowEnd_example", weighting: CreateCbxCampaignRequestWeighting(metric: "metric_example", mode: "mode_example", capPerSubject: 123), sponsorAccountId: "sponsorAccountId_example", eligibility: CreateCbxCampaignRequestEligibility(minMetric: CreateCbxCampaignRequestEligibilityMinMetric(metric: "metric_example", value: 123))) // CreateCbxCampaignRequest | 
 
 // Create a campaign in draft.
-CBXAPI.createCbxCampaign() { (response, error) in
+CBXAPI.createCbxCampaign(createCbxCampaignRequest: createCbxCampaignRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -476,7 +503,10 @@ CBXAPI.createCbxCampaign() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCampaignRequest** | **CreateCbxCampaignRequest** |  | 
 
 ### Return type
 
@@ -488,7 +518,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -543,7 +573,7 @@ Name | Type | Description  | Notes
 
 # **createCbxCampaignExecuteByCampaignId**
 ```swift
-    open class func createCbxCampaignExecuteByCampaignId(campaignId: String, completion: @escaping (_ data: CreateCbxCampaignExecuteByCampaignIdResponse?, _ error: Error?) -> Void)
+    open class func createCbxCampaignExecuteByCampaignId(campaignId: String, createCbxCampaignExecuteByCampaignIdRequest: CreateCbxCampaignExecuteByCampaignIdRequest, completion: @escaping (_ data: CreateCbxCampaignExecuteByCampaignIdResponse?, _ error: Error?) -> Void)
 ```
 
 Pay an approved campaign.
@@ -556,9 +586,10 @@ Recomputes the list and refuses if the hash no longer matches the approved one. 
 import Crossly
 
 let campaignId = "campaignId_example" // String | 
+let createCbxCampaignExecuteByCampaignIdRequest = CreateCbxCampaignExecuteByCampaignIdRequest(executionKey: "executionKey_example") // CreateCbxCampaignExecuteByCampaignIdRequest | 
 
 // Pay an approved campaign.
-CBXAPI.createCbxCampaignExecuteByCampaignId(campaignId: campaignId) { (response, error) in
+CBXAPI.createCbxCampaignExecuteByCampaignId(campaignId: campaignId, createCbxCampaignExecuteByCampaignIdRequest: createCbxCampaignExecuteByCampaignIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -575,6 +606,7 @@ CBXAPI.createCbxCampaignExecuteByCampaignId(campaignId: campaignId) { (response,
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **campaignId** | **String** |  | 
+ **createCbxCampaignExecuteByCampaignIdRequest** | **CreateCbxCampaignExecuteByCampaignIdRequest** |  | 
 
 ### Return type
 
@@ -586,7 +618,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -643,7 +675,7 @@ Name | Type | Description  | Notes
 
 # **createCbxClaim**
 ```swift
-    open class func createCbxClaim(completion: @escaping (_ data: CreateCbxClaimResponse?, _ error: Error?) -> Void)
+    open class func createCbxClaim(createCbxClaimRequest: CreateCbxClaimRequest, completion: @escaping (_ data: CreateCbxClaimResponse?, _ error: Error?) -> Void)
 ```
 
 Reserve a claim. Debits the balance and queues the transfer.
@@ -655,9 +687,10 @@ The balance is debited here, before anything is sent, which is the only safe ord
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxClaimRequest = CreateCbxClaimRequest(subjectId: "subjectId_example", baseUnits: "TODO", centsPerToken: 123, idempotencyKey: "idempotencyKey_example", networkCostCents: 123) // CreateCbxClaimRequest | 
 
 // Reserve a claim. Debits the balance and queues the transfer.
-CBXAPI.createCbxClaim() { (response, error) in
+CBXAPI.createCbxClaim(createCbxClaimRequest: createCbxClaimRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -670,7 +703,10 @@ CBXAPI.createCbxClaim() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimRequest** | **CreateCbxClaimRequest** |  | 
 
 ### Return type
 
@@ -682,14 +718,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxClaimQuote**
 ```swift
-    open class func createCbxClaimQuote(completion: @escaping (_ data: CreateCbxClaimQuoteResponse?, _ error: Error?) -> Void)
+    open class func createCbxClaimQuote(createCbxClaimQuoteRequest: CreateCbxClaimQuoteRequest, completion: @escaping (_ data: CreateCbxClaimQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 What a claim would cost, without committing to it.
@@ -701,9 +737,10 @@ Every fee at cost, so a confirm screen can show the breakdown before the user ag
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxClaimQuoteRequest = CreateCbxClaimQuoteRequest(subjectId: "subjectId_example", baseUnits: "TODO", centsPerToken: 123, networkCostCents: 123) // CreateCbxClaimQuoteRequest | 
 
 // What a claim would cost, without committing to it.
-CBXAPI.createCbxClaimQuote() { (response, error) in
+CBXAPI.createCbxClaimQuote(createCbxClaimQuoteRequest: createCbxClaimQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -716,7 +753,10 @@ CBXAPI.createCbxClaimQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimQuoteRequest** | **CreateCbxClaimQuoteRequest** |  | 
 
 ### Return type
 
@@ -728,7 +768,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -785,7 +825,7 @@ Name | Type | Description  | Notes
 
 # **createCbxCreditDraw**
 ```swift
-    open class func createCbxCreditDraw(completion: @escaping (_ data: CreateCbxCreditDrawResponse?, _ error: Error?) -> Void)
+    open class func createCbxCreditDraw(createCbxCreditDrawRequest: CreateCbxCreditDrawRequest, completion: @escaping (_ data: CreateCbxCreditDrawResponse?, _ error: Error?) -> Void)
 ```
 
 Draw against a line, receiving grant credit.
@@ -797,9 +837,10 @@ The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn,
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxCreditDrawRequest = CreateCbxCreditDrawRequest(sellerUserId: "sellerUserId_example", cents: 123, channel: "channel_example", externalId: "externalId_example") // CreateCbxCreditDrawRequest | 
 
 // Draw against a line, receiving grant credit.
-CBXAPI.createCbxCreditDraw() { (response, error) in
+CBXAPI.createCbxCreditDraw(createCbxCreditDrawRequest: createCbxCreditDrawRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -812,7 +853,10 @@ CBXAPI.createCbxCreditDraw() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditDrawRequest** | **CreateCbxCreditDrawRequest** |  | 
 
 ### Return type
 
@@ -824,14 +868,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxCreditFreeze**
 ```swift
-    open class func createCbxCreditFreeze(completion: @escaping (_ data: CreateCbxCreditFreezeResponse?, _ error: Error?) -> Void)
+    open class func createCbxCreditFreeze(createCbxCreditFreezeRequest: CreateCbxCreditFreezeRequest, completion: @escaping (_ data: CreateCbxCreditFreezeResponse?, _ error: Error?) -> Void)
 ```
 
 Stop new draws. Leaves the drawn balance on its terms.
@@ -843,9 +887,10 @@ The only lever over a line, and deliberately the only one. A seller who took inv
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxCreditFreezeRequest = CreateCbxCreditFreezeRequest(sellerUserId: "sellerUserId_example", reason: "reason_example") // CreateCbxCreditFreezeRequest | 
 
 // Stop new draws. Leaves the drawn balance on its terms.
-CBXAPI.createCbxCreditFreeze() { (response, error) in
+CBXAPI.createCbxCreditFreeze(createCbxCreditFreezeRequest: createCbxCreditFreezeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -858,7 +903,10 @@ CBXAPI.createCbxCreditFreeze() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditFreezeRequest** | **CreateCbxCreditFreezeRequest** |  | 
 
 ### Return type
 
@@ -870,7 +918,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -923,7 +971,7 @@ This endpoint does not need any parameter.
 
 # **createCbxCreditRepay**
 ```swift
-    open class func createCbxCreditRepay(completion: @escaping (_ data: CreateCbxCreditRepayResponse?, _ error: Error?) -> Void)
+    open class func createCbxCreditRepay(createCbxCreditRepayRequest: CreateCbxCreditRepayRequest, completion: @escaping (_ data: CreateCbxCreditRepayResponse?, _ error: Error?) -> Void)
 ```
 
 Apply a repayment to a line.
@@ -935,9 +983,10 @@ Apply a repayment to a line.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxCreditRepayRequest = CreateCbxCreditRepayRequest(sellerUserId: "sellerUserId_example", cents: 123, kind: "kind_example", externalId: "externalId_example", purchaseId: "purchaseId_example") // CreateCbxCreditRepayRequest | 
 
 // Apply a repayment to a line.
-CBXAPI.createCbxCreditRepay() { (response, error) in
+CBXAPI.createCbxCreditRepay(createCbxCreditRepayRequest: createCbxCreditRepayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -950,7 +999,10 @@ CBXAPI.createCbxCreditRepay() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditRepayRequest** | **CreateCbxCreditRepayRequest** |  | 
 
 ### Return type
 
@@ -962,14 +1014,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxDisbursementRule**
 ```swift
-    open class func createCbxDisbursementRule(completion: @escaping (_ data: CreateCbxDisbursementRuleResponse?, _ error: Error?) -> Void)
+    open class func createCbxDisbursementRule(createCbxDisbursementRuleRequest: CreateCbxDisbursementRuleRequest, completion: @escaping (_ data: CreateCbxDisbursementRuleResponse?, _ error: Error?) -> Void)
 ```
 
 Fire a distribution when the events pool crosses a threshold.
@@ -981,9 +1033,10 @@ Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxDisbursementRuleRequest = CreateCbxDisbursementRuleRequest(name: "name_example", thresholdBaseUnits: "TODO", distributeBps: 123, checkCadenceHours: 123, requireCoverageBps: 123, metric: "metric_example", lookbackDays: 123, maxRecipients: 123) // CreateCbxDisbursementRuleRequest | 
 
 // Fire a distribution when the events pool crosses a threshold.
-CBXAPI.createCbxDisbursementRule() { (response, error) in
+CBXAPI.createCbxDisbursementRule(createCbxDisbursementRuleRequest: createCbxDisbursementRuleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -996,7 +1049,10 @@ CBXAPI.createCbxDisbursementRule() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxDisbursementRuleRequest** | **CreateCbxDisbursementRuleRequest** |  | 
 
 ### Return type
 
@@ -1008,7 +1064,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1113,7 +1169,7 @@ Name | Type | Description  | Notes
 
 # **createCbxEarnTier**
 ```swift
-    open class func createCbxEarnTier(completion: @escaping (_ data: CreateCbxEarnTierResponse?, _ error: Error?) -> Void)
+    open class func createCbxEarnTier(createCbxEarnTierRequest: CreateCbxEarnTierRequest, completion: @escaping (_ data: CreateCbxEarnTierResponse?, _ error: Error?) -> Void)
 ```
 
 Define an earn term.
@@ -1125,9 +1181,10 @@ Setting `isDefault` moves the default off whatever held it — exactly one activ
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxEarnTierRequest = CreateCbxEarnTierRequest(slug: "slug_example", label: "label_example", maturationDays: 123, earnRateBps: 123, isDefault: false) // CreateCbxEarnTierRequest | 
 
 // Define an earn term.
-CBXAPI.createCbxEarnTier() { (response, error) in
+CBXAPI.createCbxEarnTier(createCbxEarnTierRequest: createCbxEarnTierRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1140,7 +1197,10 @@ CBXAPI.createCbxEarnTier() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxEarnTierRequest** | **CreateCbxEarnTierRequest** |  | 
 
 ### Return type
 
@@ -1152,14 +1212,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRateQuote**
 ```swift
-    open class func createCbxRateQuote(completion: @escaping (_ data: CreateCbxRateQuoteResponse?, _ error: Error?) -> Void)
+    open class func createCbxRateQuote(createCbxRateQuoteRequest: CreateCbxRateQuoteRequest, completion: @escaping (_ data: CreateCbxRateQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 What would this order earn, and why.
@@ -1171,9 +1231,10 @@ Resolve the rate without accruing anything, so a checkout can show the real numb
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxRateQuoteRequest = CreateCbxRateQuoteRequest(subjectId: "subjectId_example", paidCents: 123, tierSlug: "tierSlug_example", target: CreateCbxAccrualPurchaseRequestTarget(category: "category_example", sku: "sku_example", collection: "collection_example")) // CreateCbxRateQuoteRequest | 
 
 // What would this order earn, and why.
-CBXAPI.createCbxRateQuote() { (response, error) in
+CBXAPI.createCbxRateQuote(createCbxRateQuoteRequest: createCbxRateQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1186,7 +1247,10 @@ CBXAPI.createCbxRateQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRateQuoteRequest** | **CreateCbxRateQuoteRequest** |  | 
 
 ### Return type
 
@@ -1198,14 +1262,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRedemption**
 ```swift
-    open class func createCbxRedemption(completion: @escaping (_ data: CreateCbxRedemptionResponse?, _ error: Error?) -> Void)
+    open class func createCbxRedemption(createCbxRedemptionRequest: CreateCbxRedemptionRequest, completion: @escaping (_ data: CreateCbxRedemptionResponse?, _ error: Error?) -> Void)
 ```
 
 Pay for a service in CBX.
@@ -1217,9 +1281,10 @@ Idempotent on (serviceKind, externalId) rather than externalId alone: a grading 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxRedemptionRequest = CreateCbxRedemptionRequest(serviceKind: "serviceKind_example", listPriceCents: 123, subjectId: "subjectId_example", externalId: "externalId_example") // CreateCbxRedemptionRequest | 
 
 // Pay for a service in CBX.
-CBXAPI.createCbxRedemption() { (response, error) in
+CBXAPI.createCbxRedemption(createCbxRedemptionRequest: createCbxRedemptionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1232,7 +1297,10 @@ CBXAPI.createCbxRedemption() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionRequest** | **CreateCbxRedemptionRequest** |  | 
 
 ### Return type
 
@@ -1244,14 +1312,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRedemptionQuote**
 ```swift
-    open class func createCbxRedemptionQuote(completion: @escaping (_ data: CreateCbxRedemptionQuoteResponse?, _ error: Error?) -> Void)
+    open class func createCbxRedemptionQuote(createCbxRedemptionQuoteRequest: CreateCbxRedemptionQuoteRequest, completion: @escaping (_ data: CreateCbxRedemptionQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 What a service costs in tokens right now.
@@ -1263,9 +1331,10 @@ Refuses with 409 when there is no fresh price. A dollar-priced service has no ho
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxRedemptionQuoteRequest = CreateCbxRedemptionQuoteRequest(serviceKind: "serviceKind_example", listPriceCents: 123) // CreateCbxRedemptionQuoteRequest | 
 
 // What a service costs in tokens right now.
-CBXAPI.createCbxRedemptionQuote() { (response, error) in
+CBXAPI.createCbxRedemptionQuote(createCbxRedemptionQuoteRequest: createCbxRedemptionQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1278,7 +1347,10 @@ CBXAPI.createCbxRedemptionQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionQuoteRequest** | **CreateCbxRedemptionQuoteRequest** |  | 
 
 ### Return type
 
@@ -1290,14 +1362,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxReserve**
 ```swift
-    open class func createCbxReserve(completion: @escaping (_ data: CreateCbxReserveResponse?, _ error: Error?) -> Void)
+    open class func createCbxReserve(createCbxReserveRequest: CreateCbxReserveRequest, completion: @escaping (_ data: CreateCbxReserveResponse?, _ error: Error?) -> Void)
 ```
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
@@ -1307,9 +1379,10 @@ Register your reserve after granting the payout allowance. Verified on chain: mi
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxReserveRequest = CreateCbxReserveRequest(reserveTokenAccount: "reserveTokenAccount_example", approveTxSig: "approveTxSig_example") // CreateCbxReserveRequest | 
 
 // Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
-CBXAPI.createCbxReserve() { (response, error) in
+CBXAPI.createCbxReserve(createCbxReserveRequest: createCbxReserveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1322,7 +1395,10 @@ CBXAPI.createCbxReserve() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxReserveRequest** | **CreateCbxReserveRequest** |  | 
 
 ### Return type
 
@@ -1334,14 +1410,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRevenueSweep**
 ```swift
-    open class func createCbxRevenueSweep(completion: @escaping (_ data: CreateCbxRevenueSweepResponse?, _ error: Error?) -> Void)
+    open class func createCbxRevenueSweep(createCbxRevenueSweepRequest: CreateCbxRevenueSweepRequest? = nil, completion: @escaping (_ data: CreateCbxRevenueSweepResponse?, _ error: Error?) -> Void)
 ```
 
 Move accrued revenue from the reserve to your revenue wallet.
@@ -1353,9 +1429,10 @@ Computes what is genuinely free — reserve minus outstanding balances, minus cl
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxRevenueSweepRequest = CreateCbxRevenueSweepRequest(maxBaseUnits: "TODO", dryRun: false) // CreateCbxRevenueSweepRequest |  (optional)
 
 // Move accrued revenue from the reserve to your revenue wallet.
-CBXAPI.createCbxRevenueSweep() { (response, error) in
+CBXAPI.createCbxRevenueSweep(createCbxRevenueSweepRequest: createCbxRevenueSweepRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1368,7 +1445,10 @@ CBXAPI.createCbxRevenueSweep() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRevenueSweepRequest** | **CreateCbxRevenueSweepRequest** |  | [optional] 
 
 ### Return type
 
@@ -1380,14 +1460,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSpend**
 ```swift
-    open class func createCbxSpend(completion: @escaping (_ data: CreateCbxSpendResponse?, _ error: Error?) -> Void)
+    open class func createCbxSpend(createCbxSpendRequest: CreateCbxSpendRequest, completion: @escaping (_ data: CreateCbxSpendResponse?, _ error: Error?) -> Void)
 ```
 
 Redeem a user's CBX against an order.
@@ -1399,9 +1479,10 @@ Debits the user exactly what they spent — the skim is never added on top, beca
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxSpendRequest = CreateCbxSpendRequest(subjectId: "subjectId_example", baseUnits: "TODO", crosslyFeeCentsOnOrder: 123, externalId: "externalId_example", centsPerToken: 123) // CreateCbxSpendRequest | 
 
 // Redeem a user's CBX against an order.
-CBXAPI.createCbxSpend() { (response, error) in
+CBXAPI.createCbxSpend(createCbxSpendRequest: createCbxSpendRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1414,7 +1495,10 @@ CBXAPI.createCbxSpend() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSpendRequest** | **CreateCbxSpendRequest** |  | 
 
 ### Return type
 
@@ -1426,14 +1510,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSpendReverse**
 ```swift
-    open class func createCbxSpendReverse(externalId: String, completion: @escaping (_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)
+    open class func createCbxSpendReverse(externalId: String, reasonRequest: ReasonRequest, completion: @escaping (_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)
 ```
 
 Refund a spend — give the tokens back and claw the skim back.
@@ -1446,9 +1530,10 @@ Returns the user's tokens AND reverses the skim out of both the community pool a
 import Crossly
 
 let externalId = "externalId_example" // String | 
+let reasonRequest = ReasonRequest(reason: "reason_example") // ReasonRequest | 
 
 // Refund a spend — give the tokens back and claw the skim back.
-CBXAPI.createCbxSpendReverse(externalId: externalId) { (response, error) in
+CBXAPI.createCbxSpendReverse(externalId: externalId, reasonRequest: reasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1465,6 +1550,7 @@ CBXAPI.createCbxSpendReverse(externalId: externalId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **externalId** | **String** |  | 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -1476,14 +1562,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxStakeTier**
 ```swift
-    open class func createCbxStakeTier(completion: @escaping (_ data: CreateCbxStakeTierResponse?, _ error: Error?) -> Void)
+    open class func createCbxStakeTier(createCbxStakeTierRequest: CreateCbxStakeTierRequest, completion: @escaping (_ data: CreateCbxStakeTierResponse?, _ error: Error?) -> Void)
 ```
 
 Define a staking tier.
@@ -1495,9 +1581,10 @@ A user gets the highest tier their amount clears. `cooldownDays` is what makes t
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxStakeTierRequest = CreateCbxStakeTierRequest(slug: "slug_example", label: "label_example", minBaseUnits: "TODO", feeDiscountBps: 123, earnBoostBps: 123, cooldownDays: 123) // CreateCbxStakeTierRequest | 
 
 // Define a staking tier.
-CBXAPI.createCbxStakeTier() { (response, error) in
+CBXAPI.createCbxStakeTier(createCbxStakeTierRequest: createCbxStakeTierRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1510,7 +1597,10 @@ CBXAPI.createCbxStakeTier() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxStakeTierRequest** | **CreateCbxStakeTierRequest** |  | 
 
 ### Return type
 
@@ -1522,14 +1612,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubject**
 ```swift
-    open class func createCbxSubject(completion: @escaping (_ data: CreateCbxSubjectResponse?, _ error: Error?) -> Void)
+    open class func createCbxSubject(createCbxSubjectRequest: CreateCbxSubjectRequest, completion: @escaping (_ data: CreateCbxSubjectResponse?, _ error: Error?) -> Void)
 ```
 
 Map one of your user ids to a CBX subject.
@@ -1541,9 +1631,10 @@ Idempotent. Call it whenever you need a subject id; repeated calls with the same
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxSubjectRequest = CreateCbxSubjectRequest(externalUserId: "externalUserId_example") // CreateCbxSubjectRequest | 
 
 // Map one of your user ids to a CBX subject.
-CBXAPI.createCbxSubject() { (response, error) in
+CBXAPI.createCbxSubject(createCbxSubjectRequest: createCbxSubjectRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1556,7 +1647,10 @@ CBXAPI.createCbxSubject() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectRequest** | **CreateCbxSubjectRequest** |  | 
 
 ### Return type
 
@@ -1568,14 +1662,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubjectGrant**
 ```swift
-    open class func createCbxSubjectGrant(subjectId: String, completion: @escaping (_ data: CreateCbxSubjectGrantResponse?, _ error: Error?) -> Void)
+    open class func createCbxSubjectGrant(subjectId: String, createCbxSubjectGrantRequest: CreateCbxSubjectGrantRequest, completion: @escaping (_ data: CreateCbxSubjectGrantResponse?, _ error: Error?) -> Void)
 ```
 
 Issue grant credit — in-platform, non-withdrawable.
@@ -1588,9 +1682,10 @@ Requires a funding `batchId` for every kind except `grant_makegood`. Grant credi
 import Crossly
 
 let subjectId = "subjectId_example" // String | 
+let createCbxSubjectGrantRequest = CreateCbxSubjectGrantRequest(baseUnits: "TODO", kind: "kind_example", expiresAt: "expiresAt_example", batchId: "batchId_example", externalId: "externalId_example", memo: "memo_example") // CreateCbxSubjectGrantRequest | 
 
 // Issue grant credit — in-platform, non-withdrawable.
-CBXAPI.createCbxSubjectGrant(subjectId: subjectId) { (response, error) in
+CBXAPI.createCbxSubjectGrant(subjectId: subjectId, createCbxSubjectGrantRequest: createCbxSubjectGrantRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1607,6 +1702,7 @@ CBXAPI.createCbxSubjectGrant(subjectId: subjectId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String** |  | 
+ **createCbxSubjectGrantRequest** | **CreateCbxSubjectGrantRequest** |  | 
 
 ### Return type
 
@@ -1618,14 +1714,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubjectSpendPlan**
 ```swift
-    open class func createCbxSubjectSpendPlan(subjectId: String, completion: @escaping (_ data: CreateCbxSubjectSpendPlanResponse?, _ error: Error?) -> Void)
+    open class func createCbxSubjectSpendPlan(subjectId: String, createCbxSubjectSpendPlanRequest: CreateCbxSubjectSpendPlanRequest, completion: @escaping (_ data: CreateCbxSubjectSpendPlanResponse?, _ error: Error?) -> Void)
 ```
 
 Which balances would pay for a spend, and in what order.
@@ -1638,9 +1734,10 @@ The order is granted → earned → connected and you do not get to choose it. G
 import Crossly
 
 let subjectId = "subjectId_example" // String | 
+let createCbxSubjectSpendPlanRequest = CreateCbxSubjectSpendPlanRequest(baseUnits: "TODO", excludeConnected: false) // CreateCbxSubjectSpendPlanRequest | 
 
 // Which balances would pay for a spend, and in what order.
-CBXAPI.createCbxSubjectSpendPlan(subjectId: subjectId) { (response, error) in
+CBXAPI.createCbxSubjectSpendPlan(subjectId: subjectId, createCbxSubjectSpendPlanRequest: createCbxSubjectSpendPlanRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1657,6 +1754,7 @@ CBXAPI.createCbxSubjectSpendPlan(subjectId: subjectId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String** |  | 
+ **createCbxSubjectSpendPlanRequest** | **CreateCbxSubjectSpendPlanRequest** |  | 
 
 ### Return type
 
@@ -1668,14 +1766,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubjectStake**
 ```swift
-    open class func createCbxSubjectStake(subjectId: String, completion: @escaping (_ data: CreateCbxSubjectStakeResponse?, _ error: Error?) -> Void)
+    open class func createCbxSubjectStake(subjectId: String, createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest, completion: @escaping (_ data: CreateCbxSubjectStakeResponse?, _ error: Error?) -> Void)
 ```
 
 Lock a subject's tokens for a tier.
@@ -1688,9 +1786,10 @@ Refuses an amount that clears no tier — locking tokens for no benefit is never
 import Crossly
 
 let subjectId = "subjectId_example" // String | 
+let createCbxSubjectStakeRequest = CreateCbxSubjectStakeRequest(baseUnits: "TODO") // CreateCbxSubjectStakeRequest | 
 
 // Lock a subject's tokens for a tier.
-CBXAPI.createCbxSubjectStake(subjectId: subjectId) { (response, error) in
+CBXAPI.createCbxSubjectStake(subjectId: subjectId, createCbxSubjectStakeRequest: createCbxSubjectStakeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1707,6 +1806,7 @@ CBXAPI.createCbxSubjectStake(subjectId: subjectId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String** |  | 
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest** |  | 
 
 ### Return type
 
@@ -1718,7 +1818,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1775,7 +1875,7 @@ Name | Type | Description  | Notes
 
 # **createCbxWalletChallenge**
 ```swift
-    open class func createCbxWalletChallenge(completion: @escaping (_ data: CreateCbxWalletChallengeResponse?, _ error: Error?) -> Void)
+    open class func createCbxWalletChallenge(createCbxWalletChallengeRequest: CreateCbxWalletChallengeRequest, completion: @escaping (_ data: CreateCbxWalletChallengeResponse?, _ error: Error?) -> Void)
 ```
 
 Start wallet verification. Returns a message for the user to sign.
@@ -1787,9 +1887,10 @@ Present the returned `message` verbatim to the user's wallet for signing. It bin
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxWalletChallengeRequest = CreateCbxWalletChallengeRequest(subjectId: "subjectId_example", address: "address_example") // CreateCbxWalletChallengeRequest | 
 
 // Start wallet verification. Returns a message for the user to sign.
-CBXAPI.createCbxWalletChallenge() { (response, error) in
+CBXAPI.createCbxWalletChallenge(createCbxWalletChallengeRequest: createCbxWalletChallengeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1802,7 +1903,10 @@ CBXAPI.createCbxWalletChallenge() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletChallengeRequest** | **CreateCbxWalletChallengeRequest** |  | 
 
 ### Return type
 
@@ -1814,14 +1918,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletPaymentConfirm**
 ```swift
-    open class func createCbxWalletPaymentConfirm(completion: @escaping (_ data: CreateCbxWalletPaymentConfirmResponse?, _ error: Error?) -> Void)
+    open class func createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest: CreateCbxWalletPaymentConfirmRequest, completion: @escaping (_ data: CreateCbxWalletPaymentConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 Present the signature. Returns a ship / do-not-ship decision.
@@ -1833,9 +1937,10 @@ Everything is read from the CHAIN at finalized commitment — the amount, the pa
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxWalletPaymentConfirmRequest = CreateCbxWalletPaymentConfirmRequest(externalId: "externalId_example", txSig: "txSig_example", subjectId: "subjectId_example", valueCents: 123) // CreateCbxWalletPaymentConfirmRequest | 
 
 // Present the signature. Returns a ship / do-not-ship decision.
-CBXAPI.createCbxWalletPaymentConfirm() { (response, error) in
+CBXAPI.createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest: createCbxWalletPaymentConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1848,7 +1953,10 @@ CBXAPI.createCbxWalletPaymentConfirm() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentConfirmRequest** | **CreateCbxWalletPaymentConfirmRequest** |  | 
 
 ### Return type
 
@@ -1860,14 +1968,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletPaymentQuote**
 ```swift
-    open class func createCbxWalletPaymentQuote(completion: @escaping (_ data: CreateCbxWalletPaymentQuoteResponse?, _ error: Error?) -> Void)
+    open class func createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest: CreateCbxWalletPaymentQuoteRequest, completion: @escaping (_ data: CreateCbxWalletPaymentQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Build a transfer for the buyer to sign themselves.
@@ -1879,9 +1987,10 @@ Returns an unsigned, base64 transaction. The buyer's wallet signs and submits it
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxWalletPaymentQuoteRequest = CreateCbxWalletPaymentQuoteRequest(payerAddress: "payerAddress_example", valueCents: 123) // CreateCbxWalletPaymentQuoteRequest | 
 
 // Build a transfer for the buyer to sign themselves.
-CBXAPI.createCbxWalletPaymentQuote() { (response, error) in
+CBXAPI.createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest: createCbxWalletPaymentQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1894,7 +2003,10 @@ CBXAPI.createCbxWalletPaymentQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentQuoteRequest** | **CreateCbxWalletPaymentQuoteRequest** |  | 
 
 ### Return type
 
@@ -1906,14 +2018,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletPaymentResolve**
 ```swift
-    open class func createCbxWalletPaymentResolve(paymentId: String, completion: @escaping (_ data: CreateCbxWalletPaymentResolveResponse?, _ error: Error?) -> Void)
+    open class func createCbxWalletPaymentResolve(paymentId: String, createCbxWalletPaymentResolveRequest: CreateCbxWalletPaymentResolveRequest, completion: @escaping (_ data: CreateCbxWalletPaymentResolveResponse?, _ error: Error?) -> Void)
 ```
 
 A human decides on a held payment.
@@ -1926,9 +2038,10 @@ Only moves a payment OUT of `review`, never between the other two. A refusal tha
 import Crossly
 
 let paymentId = "paymentId_example" // String | 
+let createCbxWalletPaymentResolveRequest = CreateCbxWalletPaymentResolveRequest(decision: "decision_example", note: "note_example", reviewedBy: "reviewedBy_example") // CreateCbxWalletPaymentResolveRequest | 
 
 // A human decides on a held payment.
-CBXAPI.createCbxWalletPaymentResolve(paymentId: paymentId) { (response, error) in
+CBXAPI.createCbxWalletPaymentResolve(paymentId: paymentId, createCbxWalletPaymentResolveRequest: createCbxWalletPaymentResolveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1945,6 +2058,7 @@ CBXAPI.createCbxWalletPaymentResolve(paymentId: paymentId) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **paymentId** | **String** |  | 
+ **createCbxWalletPaymentResolveRequest** | **CreateCbxWalletPaymentResolveRequest** |  | 
 
 ### Return type
 
@@ -1956,14 +2070,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletVerify**
 ```swift
-    open class func createCbxWalletVerify(completion: @escaping (_ data: CreateCbxWalletVerifyResponse?, _ error: Error?) -> Void)
+    open class func createCbxWalletVerify(createCbxWalletVerifyRequest: CreateCbxWalletVerifyRequest, completion: @escaping (_ data: CreateCbxWalletVerifyResponse?, _ error: Error?) -> Void)
 ```
 
 Complete wallet verification with the user's signature.
@@ -1975,9 +2089,10 @@ The signature is checked against the message WE issued and stored, never one sup
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCbxWalletVerifyRequest = CreateCbxWalletVerifyRequest(subjectId: "subjectId_example", walletId: "walletId_example", signature: "signature_example") // CreateCbxWalletVerifyRequest | 
 
 // Complete wallet verification with the user's signature.
-CBXAPI.createCbxWalletVerify() { (response, error) in
+CBXAPI.createCbxWalletVerify(createCbxWalletVerifyRequest: createCbxWalletVerifyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1990,7 +2105,10 @@ CBXAPI.createCbxWalletVerify() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletVerifyRequest** | **CreateCbxWalletVerifyRequest** |  | 
 
 ### Return type
 
@@ -2002,7 +2120,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

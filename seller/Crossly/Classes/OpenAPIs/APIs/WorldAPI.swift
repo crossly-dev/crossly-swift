@@ -60,12 +60,13 @@ open class WorldAPI {
      Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
      
      - parameter id: (path)  
+     - parameter createGamePackBreakPickRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createGamePackBreakPick(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGamePackBreakPickResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createGamePackBreakPickWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createGamePackBreakPick(id: String, createGamePackBreakPickRequest: CreateGamePackBreakPickRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateGamePackBreakPickResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createGamePackBreakPickWithRequestBuilder(id: id, createGamePackBreakPickRequest: createGamePackBreakPickRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,15 +83,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createGamePackBreakPickRequest: (body)  (optional)
      - returns: RequestBuilder<CreateGamePackBreakPickResponse> 
      */
-    open class func createGamePackBreakPickWithRequestBuilder(id: String) -> RequestBuilder<CreateGamePackBreakPickResponse> {
+    open class func createGamePackBreakPickWithRequestBuilder(id: String, createGamePackBreakPickRequest: CreateGamePackBreakPickRequest? = nil) -> RequestBuilder<CreateGamePackBreakPickResponse> {
         var localVariablePath = "/v1/games/pack-break/{id}/pick"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createGamePackBreakPickRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -108,13 +110,14 @@ open class WorldAPI {
     /**
      Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
      
+     - parameter createShowroomRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createShowroom(storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createShowroomWithRequestBuilder(storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func createShowroom(createShowroomRequest: CreateShowroomRequest, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createShowroomWithRequestBuilder(createShowroomRequest: createShowroomRequest, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -130,13 +133,14 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createShowroomRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - returns: RequestBuilder<CreateShowroomResponse> 
      */
-    open class func createShowroomWithRequestBuilder(storefrontId: UUID? = nil) -> RequestBuilder<CreateShowroomResponse> {
+    open class func createShowroomWithRequestBuilder(createShowroomRequest: CreateShowroomRequest, storefrontId: UUID? = nil) -> RequestBuilder<CreateShowroomResponse> {
         let localVariablePath = "/v1/showrooms"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createShowroomRequest)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -158,13 +162,14 @@ open class WorldAPI {
      Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
      
      - parameter id: (path)  
+     - parameter createShowroomPlacementRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createShowroomPlacement(id: String, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateShowroomPlacementResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createShowroomPlacementWithRequestBuilder(id: id, storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func createShowroomPlacement(id: String, createShowroomPlacementRequest: CreateShowroomPlacementRequest, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateShowroomPlacementResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createShowroomPlacementWithRequestBuilder(id: id, createShowroomPlacementRequest: createShowroomPlacementRequest, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -181,16 +186,17 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createShowroomPlacementRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - returns: RequestBuilder<CreateShowroomPlacementResponse> 
      */
-    open class func createShowroomPlacementWithRequestBuilder(id: String, storefrontId: UUID? = nil) -> RequestBuilder<CreateShowroomPlacementResponse> {
+    open class func createShowroomPlacementWithRequestBuilder(id: String, createShowroomPlacementRequest: CreateShowroomPlacementRequest, storefrontId: UUID? = nil) -> RequestBuilder<CreateShowroomPlacementResponse> {
         var localVariablePath = "/v1/showrooms/{id}/placement"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createShowroomPlacementRequest)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -211,12 +217,13 @@ open class WorldAPI {
     /**
      Redeem an invite code (dashes optional); returns the room it opens.
      
+     - parameter createOrderPackScanRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialInviteAccept(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialInviteAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialInviteAcceptWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSpatialInviteAccept(createOrderPackScanRequest: CreateOrderPackScanRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialInviteAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialInviteAcceptWithRequestBuilder(createOrderPackScanRequest: createOrderPackScanRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -232,12 +239,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createOrderPackScanRequest: (body)  
      - returns: RequestBuilder<CreateSpatialInviteAcceptResponse> 
      */
-    open class func createSpatialInviteAcceptWithRequestBuilder() -> RequestBuilder<CreateSpatialInviteAcceptResponse> {
+    open class func createSpatialInviteAcceptWithRequestBuilder(createOrderPackScanRequest: CreateOrderPackScanRequest) -> RequestBuilder<CreateSpatialInviteAcceptResponse> {
         let localVariablePath = "/v1/spatial/invites/accept"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderPackScanRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -351,12 +359,13 @@ open class WorldAPI {
      Let a specific user into one of your rooms (visitor or staff), no code needed.
      
      - parameter id: (path)  
+     - parameter createSpatialSceneGrantRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialSceneGrant(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialSceneGrantWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createSpatialSceneGrant(id: String, createSpatialSceneGrantRequest: CreateSpatialSceneGrantRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialSceneGrantWithRequestBuilder(id: id, createSpatialSceneGrantRequest: createSpatialSceneGrantRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -373,15 +382,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createSpatialSceneGrantRequest: (body)  
      - returns: RequestBuilder<CreateSpatialSceneGrantResponse> 
      */
-    open class func createSpatialSceneGrantWithRequestBuilder(id: String) -> RequestBuilder<CreateSpatialSceneGrantResponse> {
+    open class func createSpatialSceneGrantWithRequestBuilder(id: String, createSpatialSceneGrantRequest: CreateSpatialSceneGrantRequest) -> RequestBuilder<CreateSpatialSceneGrantResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/grants"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialSceneGrantRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -400,12 +410,13 @@ open class WorldAPI {
      Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
      
      - parameter id: (path)  
+     - parameter createSpatialSceneInviteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialSceneInvite(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialSceneInviteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createSpatialSceneInvite(id: String, createSpatialSceneInviteRequest: CreateSpatialSceneInviteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialSceneInviteWithRequestBuilder(id: id, createSpatialSceneInviteRequest: createSpatialSceneInviteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -422,15 +433,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createSpatialSceneInviteRequest: (body)  (optional)
      - returns: RequestBuilder<CreateSpatialSceneInviteResponse> 
      */
-    open class func createSpatialSceneInviteWithRequestBuilder(id: String) -> RequestBuilder<CreateSpatialSceneInviteResponse> {
+    open class func createSpatialSceneInviteWithRequestBuilder(id: String, createSpatialSceneInviteRequest: CreateSpatialSceneInviteRequest? = nil) -> RequestBuilder<CreateSpatialSceneInviteResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/invites"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialSceneInviteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -449,12 +461,13 @@ open class WorldAPI {
      Add a unit (rack, shelf, bin) to one of your warehouse rooms.
      
      - parameter id: (path)  
+     - parameter createSpatialSceneNodeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialSceneNode(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneNodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialSceneNodeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createSpatialSceneNode(id: String, createSpatialSceneNodeRequest: CreateSpatialSceneNodeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneNodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialSceneNodeWithRequestBuilder(id: id, createSpatialSceneNodeRequest: createSpatialSceneNodeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -471,15 +484,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createSpatialSceneNodeRequest: (body)  
      - returns: RequestBuilder<CreateSpatialSceneNodeResponse> 
      */
-    open class func createSpatialSceneNodeWithRequestBuilder(id: String) -> RequestBuilder<CreateSpatialSceneNodeResponse> {
+    open class func createSpatialSceneNodeWithRequestBuilder(id: String, createSpatialSceneNodeRequest: CreateSpatialSceneNodeRequest) -> RequestBuilder<CreateSpatialSceneNodeResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/nodes"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialSceneNodeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -598,12 +612,13 @@ open class WorldAPI {
      Place an inventory item in a section and display of your shop room.
      
      - parameter id: (path)  
+     - parameter createSpatialSceneShopPlaceRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialSceneShopPlace(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneShopPlaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialSceneShopPlaceWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createSpatialSceneShopPlace(id: String, createSpatialSceneShopPlaceRequest: CreateSpatialSceneShopPlaceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialSceneShopPlaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialSceneShopPlaceWithRequestBuilder(id: id, createSpatialSceneShopPlaceRequest: createSpatialSceneShopPlaceRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -620,15 +635,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createSpatialSceneShopPlaceRequest: (body)  
      - returns: RequestBuilder<CreateSpatialSceneShopPlaceResponse> 
      */
-    open class func createSpatialSceneShopPlaceWithRequestBuilder(id: String) -> RequestBuilder<CreateSpatialSceneShopPlaceResponse> {
+    open class func createSpatialSceneShopPlaceWithRequestBuilder(id: String, createSpatialSceneShopPlaceRequest: CreateSpatialSceneShopPlaceRequest) -> RequestBuilder<CreateSpatialSceneShopPlaceResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/shop/place"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialSceneShopPlaceRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -747,12 +763,13 @@ open class WorldAPI {
      Put an inventory item (or unit) on a rack in one of your warehouse rooms.
      
      - parameter id: (path)  
+     - parameter createSpatialSceneWarehouseStockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialSceneWarehouseStock(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialScenePlaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialSceneWarehouseStockWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createSpatialSceneWarehouseStock(id: String, createSpatialSceneWarehouseStockRequest: CreateSpatialSceneWarehouseStockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialScenePlaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialSceneWarehouseStockWithRequestBuilder(id: id, createSpatialSceneWarehouseStockRequest: createSpatialSceneWarehouseStockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -769,10 +786,60 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createSpatialSceneWarehouseStockRequest: (body)  
      - returns: RequestBuilder<CreateSpatialScenePlaceResponse> 
      */
-    open class func createSpatialSceneWarehouseStockWithRequestBuilder(id: String) -> RequestBuilder<CreateSpatialScenePlaceResponse> {
+    open class func createSpatialSceneWarehouseStockWithRequestBuilder(id: String, createSpatialSceneWarehouseStockRequest: CreateSpatialSceneWarehouseStockRequest) -> RequestBuilder<CreateSpatialScenePlaceResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/warehouse/stock"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialSceneWarehouseStockRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateSpatialScenePlaceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createSpatialStreetAdmissionAccept(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialStreetAdmissionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialStreetAdmissionAcceptWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+     - POST /v1/spatial/streets/admissions/{id}/accept
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<SpatialStreetAdmissionResponse> 
+     */
+    open class func createSpatialStreetAdmissionAcceptWithRequestBuilder(id: String) -> RequestBuilder<SpatialStreetAdmissionResponse> {
+        var localVariablePath = "/v1/spatial/streets/admissions/{id}/accept"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
@@ -787,7 +854,105 @@ open class WorldAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateSpatialScenePlaceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<SpatialStreetAdmissionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createSpatialStreetAdmissionDecline(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialStreetAdmissionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialStreetAdmissionDeclineWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+     - POST /v1/spatial/streets/admissions/{id}/decline
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<SpatialStreetAdmissionResponse> 
+     */
+    open class func createSpatialStreetAdmissionDeclineWithRequestBuilder(id: String) -> RequestBuilder<SpatialStreetAdmissionResponse> {
+        var localVariablePath = "/v1/spatial/streets/admissions/{id}/decline"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SpatialStreetAdmissionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Take back a street admission your store sent: its shop application, or an invitation from its street.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createSpatialStreetAdmissionWithdraw(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialStreetAdmissionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialStreetAdmissionWithdrawWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Take back a street admission your store sent: its shop application, or an invitation from its street.
+     - POST /v1/spatial/streets/admissions/{id}/withdraw
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<SpatialStreetAdmissionResponse> 
+     */
+    open class func createSpatialStreetAdmissionWithdrawWithRequestBuilder(id: String) -> RequestBuilder<SpatialStreetAdmissionResponse> {
+        var localVariablePath = "/v1/spatial/streets/admissions/{id}/withdraw"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SpatialStreetAdmissionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -845,12 +1010,13 @@ open class WorldAPI {
      Invite a shop (by its slug) to open on a street you own.
      
      - parameter slug: (path)  
+     - parameter createSpatialStreetInviteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSpatialStreetInvite(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialStreetApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSpatialStreetInviteWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createSpatialStreetInvite(slug: String, createSpatialStreetInviteRequest: CreateSpatialStreetInviteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSpatialStreetApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSpatialStreetInviteWithRequestBuilder(slug: slug, createSpatialStreetInviteRequest: createSpatialStreetInviteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -867,15 +1033,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter createSpatialStreetInviteRequest: (body)  
      - returns: RequestBuilder<CreateSpatialStreetApplyResponse> 
      */
-    open class func createSpatialStreetInviteWithRequestBuilder(slug: String) -> RequestBuilder<CreateSpatialStreetApplyResponse> {
+    open class func createSpatialStreetInviteWithRequestBuilder(slug: String, createSpatialStreetInviteRequest: CreateSpatialStreetInviteRequest) -> RequestBuilder<CreateSpatialStreetApplyResponse> {
         var localVariablePath = "/v1/spatial/streets/{slug}/invite"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSpatialStreetInviteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -893,12 +1060,13 @@ open class WorldAPI {
     /**
      One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
      
+     - parameter createWorldAttendantTestChatRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldAttendantTestChat(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldAttendantTestChatResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldAttendantTestChatWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldAttendantTestChat(createWorldAttendantTestChatRequest: CreateWorldAttendantTestChatRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldAttendantTestChatResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldAttendantTestChatWithRequestBuilder(createWorldAttendantTestChatRequest: createWorldAttendantTestChatRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -914,12 +1082,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldAttendantTestChatRequest: (body)  
      - returns: RequestBuilder<CreateWorldAttendantTestChatResponse> 
      */
-    open class func createWorldAttendantTestChatWithRequestBuilder() -> RequestBuilder<CreateWorldAttendantTestChatResponse> {
+    open class func createWorldAttendantTestChatWithRequestBuilder(createWorldAttendantTestChatRequest: CreateWorldAttendantTestChatRequest) -> RequestBuilder<CreateWorldAttendantTestChatResponse> {
         let localVariablePath = "/v1/world/attendant/test-chat"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldAttendantTestChatRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1029,12 +1198,13 @@ open class WorldAPI {
     /**
      Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
      
+     - parameter createWorldAvatarWearableRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldAvatarWearable(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldAvatarWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldAvatarWearableWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldAvatarWearable(createWorldAvatarWearableRequest: CreateWorldAvatarWearableRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldAvatarWearableResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldAvatarWearableWithRequestBuilder(createWorldAvatarWearableRequest: createWorldAvatarWearableRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1050,12 +1220,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldAvatarWearableRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldAvatarWearableResponse> 
      */
-    open class func createWorldAvatarWearableWithRequestBuilder() -> RequestBuilder<CreateWorldAvatarWearableResponse> {
+    open class func createWorldAvatarWearableWithRequestBuilder(createWorldAvatarWearableRequest: CreateWorldAvatarWearableRequest? = nil) -> RequestBuilder<CreateWorldAvatarWearableResponse> {
         let localVariablePath = "/v1/world/avatar/wearables"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldAvatarWearableRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1215,12 +1386,13 @@ open class WorldAPI {
     /**
      Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
      
+     - parameter createWorldConventionRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConvention(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldConvention(createWorldConventionRequest: CreateWorldConventionRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionWithRequestBuilder(createWorldConventionRequest: createWorldConventionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1236,12 +1408,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldConventionRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionResponse> 
      */
-    open class func createWorldConventionWithRequestBuilder() -> RequestBuilder<CreateWorldConventionResponse> {
+    open class func createWorldConventionWithRequestBuilder(createWorldConventionRequest: CreateWorldConventionRequest? = nil) -> RequestBuilder<CreateWorldConventionResponse> {
         let localVariablePath = "/v1/world/conventions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1260,12 +1433,13 @@ open class WorldAPI {
      Accept: your own invitation (no body), or, as host, an application (username).
      
      - parameter id: (path)  
+     - parameter createWorldConventionAcceptRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionAccept(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionAcceptWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionAccept(id: String, createWorldConventionAcceptRequest: CreateWorldConventionAcceptRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionAcceptWithRequestBuilder(id: id, createWorldConventionAcceptRequest: createWorldConventionAcceptRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1282,15 +1456,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionAcceptRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionAcceptResponse> 
      */
-    open class func createWorldConventionAcceptWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionAcceptResponse> {
+    open class func createWorldConventionAcceptWithRequestBuilder(id: String, createWorldConventionAcceptRequest: CreateWorldConventionAcceptRequest? = nil) -> RequestBuilder<CreateWorldConventionAcceptResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/accept"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionAcceptRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1358,12 +1533,13 @@ open class WorldAPI {
      Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
      
      - parameter id: (path)  
+     - parameter createWorldConventionBoothApplyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionBoothApply(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionBoothApplyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionBoothApply(id: String, createWorldConventionBoothApplyRequest: CreateWorldConventionBoothApplyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionBoothApplyWithRequestBuilder(id: id, createWorldConventionBoothApplyRequest: createWorldConventionBoothApplyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1380,15 +1556,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionBoothApplyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionBoothApplyResponse> 
      */
-    open class func createWorldConventionBoothApplyWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionBoothApplyResponse> {
+    open class func createWorldConventionBoothApplyWithRequestBuilder(id: String, createWorldConventionBoothApplyRequest: CreateWorldConventionBoothApplyRequest? = nil) -> RequestBuilder<CreateWorldConventionBoothApplyResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/booths/apply"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionBoothApplyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1407,12 +1584,13 @@ open class WorldAPI {
      Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
      
      - parameter id: (path)  
+     - parameter createWorldConventionBoothFeeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionBoothFee(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionBoothFeeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionBoothFeeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionBoothFee(id: String, createWorldConventionBoothFeeRequest: CreateWorldConventionBoothFeeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionBoothFeeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionBoothFeeWithRequestBuilder(id: id, createWorldConventionBoothFeeRequest: createWorldConventionBoothFeeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1429,15 +1607,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionBoothFeeRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionBoothFeeResponse> 
      */
-    open class func createWorldConventionBoothFeeWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionBoothFeeResponse> {
+    open class func createWorldConventionBoothFeeWithRequestBuilder(id: String, createWorldConventionBoothFeeRequest: CreateWorldConventionBoothFeeRequest? = nil) -> RequestBuilder<CreateWorldConventionBoothFeeResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/booth-fee"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionBoothFeeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1456,12 +1635,13 @@ open class WorldAPI {
      Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
      
      - parameter id: (path)  
+     - parameter createWorldConventionCheckInRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionCheckIn(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionCheckInResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionCheckInWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionCheckIn(id: String, createWorldConventionCheckInRequest: CreateWorldConventionCheckInRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionCheckInResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionCheckInWithRequestBuilder(id: id, createWorldConventionCheckInRequest: createWorldConventionCheckInRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1478,15 +1658,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionCheckInRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionCheckInResponse> 
      */
-    open class func createWorldConventionCheckInWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionCheckInResponse> {
+    open class func createWorldConventionCheckInWithRequestBuilder(id: String, createWorldConventionCheckInRequest: CreateWorldConventionCheckInRequest? = nil) -> RequestBuilder<CreateWorldConventionCheckInResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/check-in"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionCheckInRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1504,12 +1685,13 @@ open class WorldAPI {
     /**
      Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
      
+     - parameter createWorldConventionFullRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionFull(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldConventionManageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionFullWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldConventionFull(createWorldConventionFullRequest: CreateWorldConventionFullRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldConventionManageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionFullWithRequestBuilder(createWorldConventionFullRequest: createWorldConventionFullRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1525,12 +1707,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldConventionFullRequest: (body)  (optional)
      - returns: RequestBuilder<GetWorldConventionManageResponse> 
      */
-    open class func createWorldConventionFullWithRequestBuilder() -> RequestBuilder<GetWorldConventionManageResponse> {
+    open class func createWorldConventionFullWithRequestBuilder(createWorldConventionFullRequest: CreateWorldConventionFullRequest? = nil) -> RequestBuilder<GetWorldConventionManageResponse> {
         let localVariablePath = "/v1/world/conventions/full"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionFullRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1549,12 +1732,13 @@ open class WorldAPI {
      Invite a seller (by shop handle) to a convention you host.
      
      - parameter id: (path)  
+     - parameter createWorldConventionPaidRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionInvite(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionInviteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionInvite(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionInviteWithRequestBuilder(id: id, createWorldConventionPaidRequest: createWorldConventionPaidRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1571,15 +1755,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionPaidRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldSpaceInviteResponse> 
      */
-    open class func createWorldConventionInviteWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldSpaceInviteResponse> {
+    open class func createWorldConventionInviteWithRequestBuilder(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil) -> RequestBuilder<CreateWorldSpaceInviteResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/invite"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionPaidRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1598,12 +1783,13 @@ open class WorldAPI {
      Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
      
      - parameter id: (path)  
+     - parameter createWorldConventionMessageRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionMessage(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionMessageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionMessageWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionMessage(id: String, createWorldConventionMessageRequest: CreateWorldConventionMessageRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionMessageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionMessageWithRequestBuilder(id: id, createWorldConventionMessageRequest: createWorldConventionMessageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1620,15 +1806,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionMessageRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionMessageResponse> 
      */
-    open class func createWorldConventionMessageWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionMessageResponse> {
+    open class func createWorldConventionMessageWithRequestBuilder(id: String, createWorldConventionMessageRequest: CreateWorldConventionMessageRequest? = nil) -> RequestBuilder<CreateWorldConventionMessageResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/messages"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionMessageRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1647,12 +1834,13 @@ open class WorldAPI {
      As host, record that a seller (username) paid their table fee off-platform. Moves no money.
      
      - parameter id: (path)  
+     - parameter createWorldConventionPaidRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionPaid(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionPaidWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionPaid(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionPaidWithRequestBuilder(id: id, createWorldConventionPaidRequest: createWorldConventionPaidRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1669,15 +1857,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionPaidRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateGroupBuyResponse> 
      */
-    open class func createWorldConventionPaidWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func createWorldConventionPaidWithRequestBuilder(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/paid"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionPaidRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1696,12 +1885,13 @@ open class WorldAPI {
      Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
      
      - parameter id: (path)  
+     - parameter createWorldConventionSellerAssignRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionSellerAssign(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionSellerAssignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionSellerAssignWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionSellerAssign(id: String, createWorldConventionSellerAssignRequest: CreateWorldConventionSellerAssignRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionSellerAssignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionSellerAssignWithRequestBuilder(id: id, createWorldConventionSellerAssignRequest: createWorldConventionSellerAssignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1718,15 +1908,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionSellerAssignRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionSellerAssignResponse> 
      */
-    open class func createWorldConventionSellerAssignWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionSellerAssignResponse> {
+    open class func createWorldConventionSellerAssignWithRequestBuilder(id: String, createWorldConventionSellerAssignRequest: CreateWorldConventionSellerAssignRequest? = nil) -> RequestBuilder<CreateWorldConventionSellerAssignResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/sellers/assign"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionSellerAssignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1745,12 +1936,13 @@ open class WorldAPI {
      Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
      
      - parameter id: (path)  
+     - parameter createWorldConventionSellerDecideRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionSellerDecide(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionSellerDecideWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionSellerDecide(id: String, createWorldConventionSellerDecideRequest: CreateWorldConventionSellerDecideRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldConventionBoothApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionSellerDecideWithRequestBuilder(id: id, createWorldConventionSellerDecideRequest: createWorldConventionSellerDecideRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1767,15 +1959,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionSellerDecideRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldConventionBoothApplyResponse> 
      */
-    open class func createWorldConventionSellerDecideWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldConventionBoothApplyResponse> {
+    open class func createWorldConventionSellerDecideWithRequestBuilder(id: String, createWorldConventionSellerDecideRequest: CreateWorldConventionSellerDecideRequest? = nil) -> RequestBuilder<CreateWorldConventionBoothApplyResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/sellers/decide"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionSellerDecideRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1794,12 +1987,13 @@ open class WorldAPI {
      Withdraw your table or decline your invitation; as host, decline someone (username).
      
      - parameter id: (path)  
+     - parameter createWorldConventionWithdrawRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionWithdraw(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldConventionWithdrawWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldConventionWithdraw(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldConventionWithdrawWithRequestBuilder(id: id, createWorldConventionWithdrawRequest: createWorldConventionWithdrawRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1816,15 +2010,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldConventionWithdrawRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateGroupBuyResponse> 
      */
-    open class func createWorldConventionWithdrawWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func createWorldConventionWithdrawWithRequestBuilder(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/withdraw"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldConventionWithdrawRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2024,12 +2219,13 @@ open class WorldAPI {
     /**
      Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
      
+     - parameter createWorldDecorDesignRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldDecorDesign(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldDecorDesignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldDecorDesignWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldDecorDesign(createWorldDecorDesignRequest: CreateWorldDecorDesignRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldDecorDesignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldDecorDesignWithRequestBuilder(createWorldDecorDesignRequest: createWorldDecorDesignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2045,12 +2241,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldDecorDesignRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldDecorDesignResponse> 
      */
-    open class func createWorldDecorDesignWithRequestBuilder() -> RequestBuilder<CreateWorldDecorDesignResponse> {
+    open class func createWorldDecorDesignWithRequestBuilder(createWorldDecorDesignRequest: CreateWorldDecorDesignRequest? = nil) -> RequestBuilder<CreateWorldDecorDesignResponse> {
         let localVariablePath = "/v1/world/decor/designs"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldDecorDesignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2117,12 +2314,13 @@ open class WorldAPI {
     /**
      Take a placed decor piece back into your inventory; answers the inventory after.
      
+     - parameter createWorldDecorRetractRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldDecorRetract(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldDecorRetractResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldDecorRetractWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldDecorRetract(createWorldDecorRetractRequest: CreateWorldDecorRetractRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldDecorRetractResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldDecorRetractWithRequestBuilder(createWorldDecorRetractRequest: createWorldDecorRetractRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2138,12 +2336,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldDecorRetractRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldDecorRetractResponse> 
      */
-    open class func createWorldDecorRetractWithRequestBuilder() -> RequestBuilder<CreateWorldDecorRetractResponse> {
+    open class func createWorldDecorRetractWithRequestBuilder(createWorldDecorRetractRequest: CreateWorldDecorRetractRequest? = nil) -> RequestBuilder<CreateWorldDecorRetractResponse> {
         let localVariablePath = "/v1/world/decor/retract"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldDecorRetractRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2312,12 +2511,13 @@ open class WorldAPI {
     /**
      Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
      
+     - parameter createWorldGamePackageRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldGamePackage(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGamePackageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldGamePackageWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldGamePackage(createWorldGamePackageRequest: CreateWorldGamePackageRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGamePackageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldGamePackageWithRequestBuilder(createWorldGamePackageRequest: createWorldGamePackageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2333,12 +2533,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldGamePackageRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGamePackageResponse> 
      */
-    open class func createWorldGamePackageWithRequestBuilder() -> RequestBuilder<CreateWorldGamePackageResponse> {
+    open class func createWorldGamePackageWithRequestBuilder(createWorldGamePackageRequest: CreateWorldGamePackageRequest? = nil) -> RequestBuilder<CreateWorldGamePackageResponse> {
         let localVariablePath = "/v1/world/games/packages"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldGamePackageRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2356,12 +2557,13 @@ open class WorldAPI {
     /**
      Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
      
+     - parameter createTcgCreatorGameRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldGamePackageCheck(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGamePackageCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldGamePackageCheckWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldGamePackageCheck(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGamePackageCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldGamePackageCheckWithRequestBuilder(createTcgCreatorGameRequest: createTcgCreatorGameRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2377,12 +2579,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createTcgCreatorGameRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGamePackageCheckResponse> 
      */
-    open class func createWorldGamePackageCheckWithRequestBuilder() -> RequestBuilder<CreateWorldGamePackageCheckResponse> {
+    open class func createWorldGamePackageCheckWithRequestBuilder(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest? = nil) -> RequestBuilder<CreateWorldGamePackageCheckResponse> {
         let localVariablePath = "/v1/world/games/packages/check"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTcgCreatorGameRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2401,12 +2604,13 @@ open class WorldAPI {
      Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
      
      - parameter id: (path)  
+     - parameter createWorldGamePackagePublishRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldGamePackagePublish(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGamePackagePublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldGamePackagePublishWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldGamePackagePublish(id: String, createWorldGamePackagePublishRequest: CreateWorldGamePackagePublishRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGamePackagePublishResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldGamePackagePublishWithRequestBuilder(id: id, createWorldGamePackagePublishRequest: createWorldGamePackagePublishRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2423,15 +2627,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldGamePackagePublishRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGamePackagePublishResponse> 
      */
-    open class func createWorldGamePackagePublishWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldGamePackagePublishResponse> {
+    open class func createWorldGamePackagePublishWithRequestBuilder(id: String, createWorldGamePackagePublishRequest: CreateWorldGamePackagePublishRequest? = nil) -> RequestBuilder<CreateWorldGamePackagePublishResponse> {
         var localVariablePath = "/v1/world/games/packages/{id}/publish"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldGamePackagePublishRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2602,12 +2807,13 @@ open class WorldAPI {
      Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
      
      - parameter id: (path)  
+     - parameter createWorldGameRatingRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldGameRating(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGameRatingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldGameRatingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldGameRating(id: String, createWorldGameRatingRequest: CreateWorldGameRatingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGameRatingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldGameRatingWithRequestBuilder(id: id, createWorldGameRatingRequest: createWorldGameRatingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2624,15 +2830,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldGameRatingRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGameRatingResponse> 
      */
-    open class func createWorldGameRatingWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldGameRatingResponse> {
+    open class func createWorldGameRatingWithRequestBuilder(id: String, createWorldGameRatingRequest: CreateWorldGameRatingRequest? = nil) -> RequestBuilder<CreateWorldGameRatingResponse> {
         var localVariablePath = "/v1/world/games/{id}/rating"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldGameRatingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2651,12 +2858,13 @@ open class WorldAPI {
      Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
      
      - parameter id: (path)  
+     - parameter createWorldGameReportRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldGameReport(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldGameReportWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldGameReport(id: String, createWorldGameReportRequest: CreateWorldGameReportRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldGameReportWithRequestBuilder(id: id, createWorldGameReportRequest: createWorldGameReportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2673,15 +2881,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldGameReportRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGameReportResponse> 
      */
-    open class func createWorldGameReportWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldGameReportResponse> {
+    open class func createWorldGameReportWithRequestBuilder(id: String, createWorldGameReportRequest: CreateWorldGameReportRequest? = nil) -> RequestBuilder<CreateWorldGameReportResponse> {
         var localVariablePath = "/v1/world/games/{id}/report"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldGameReportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2753,12 +2962,13 @@ open class WorldAPI {
     /**
      Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
      
+     - parameter createWorldGrailMatchRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldGrailMatch(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGrailMatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldGrailMatchWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldGrailMatch(createWorldGrailMatchRequest: CreateWorldGrailMatchRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGrailMatchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldGrailMatchWithRequestBuilder(createWorldGrailMatchRequest: createWorldGrailMatchRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2774,12 +2984,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldGrailMatchRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGrailMatchResponse> 
      */
-    open class func createWorldGrailMatchWithRequestBuilder() -> RequestBuilder<CreateWorldGrailMatchResponse> {
+    open class func createWorldGrailMatchWithRequestBuilder(createWorldGrailMatchRequest: CreateWorldGrailMatchRequest? = nil) -> RequestBuilder<CreateWorldGrailMatchResponse> {
         let localVariablePath = "/v1/world/grails/match"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldGrailMatchRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2797,12 +3008,13 @@ open class WorldAPI {
     /**
      Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
      
+     - parameter createWorldHallLoanRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldHallLoan(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldHallLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldHallLoanWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldHallLoan(createWorldHallLoanRequest: CreateWorldHallLoanRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldHallLoanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldHallLoanWithRequestBuilder(createWorldHallLoanRequest: createWorldHallLoanRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2818,12 +3030,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldHallLoanRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldHallLoanResponse> 
      */
-    open class func createWorldHallLoanWithRequestBuilder() -> RequestBuilder<CreateWorldHallLoanResponse> {
+    open class func createWorldHallLoanWithRequestBuilder(createWorldHallLoanRequest: CreateWorldHallLoanRequest? = nil) -> RequestBuilder<CreateWorldHallLoanResponse> {
         let localVariablePath = "/v1/world/hall/loans"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldHallLoanRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2842,12 +3055,13 @@ open class WorldAPI {
      Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
      
      - parameter slug: (path)  
+     - parameter createWorldHomeAskRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldHomeAsk(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldHomeAskResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldHomeAskWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createWorldHomeAsk(slug: String, createWorldHomeAskRequest: CreateWorldHomeAskRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldHomeAskResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldHomeAskWithRequestBuilder(slug: slug, createWorldHomeAskRequest: createWorldHomeAskRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2864,15 +3078,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter createWorldHomeAskRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldHomeAskResponse> 
      */
-    open class func createWorldHomeAskWithRequestBuilder(slug: String) -> RequestBuilder<CreateWorldHomeAskResponse> {
+    open class func createWorldHomeAskWithRequestBuilder(slug: String, createWorldHomeAskRequest: CreateWorldHomeAskRequest? = nil) -> RequestBuilder<CreateWorldHomeAskResponse> {
         var localVariablePath = "/v1/world/homes/{slug}/ask"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldHomeAskRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2891,12 +3106,13 @@ open class WorldAPI {
      Sign a home guestbook (one short line).
      
      - parameter slug: (path)  
+     - parameter bodyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldHomeGuestbook(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldHomeGuestbookResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldHomeGuestbookWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createWorldHomeGuestbook(slug: String, bodyRequest: BodyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldHomeGuestbookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldHomeGuestbookWithRequestBuilder(slug: slug, bodyRequest: bodyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2913,15 +3129,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter bodyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldHomeGuestbookResponse> 
      */
-    open class func createWorldHomeGuestbookWithRequestBuilder(slug: String) -> RequestBuilder<CreateWorldHomeGuestbookResponse> {
+    open class func createWorldHomeGuestbookWithRequestBuilder(slug: String, bodyRequest: BodyRequest? = nil) -> RequestBuilder<CreateWorldHomeGuestbookResponse> {
         var localVariablePath = "/v1/world/homes/{slug}/guestbook"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bodyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -2941,12 +3158,13 @@ open class WorldAPI {
      
      - parameter slug: (path)  
      - parameter id: (path)  
+     - parameter createWorldHomeGuestbookReportRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldHomeGuestbookReport(slug: String, id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldHomeGuestbookReportWithRequestBuilder(slug: slug, id: id).execute(apiResponseQueue) { result in
+    open class func createWorldHomeGuestbookReport(slug: String, id: String, createWorldHomeGuestbookReportRequest: CreateWorldHomeGuestbookReportRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldGameReportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldHomeGuestbookReportWithRequestBuilder(slug: slug, id: id, createWorldHomeGuestbookReportRequest: createWorldHomeGuestbookReportRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2964,9 +3182,10 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter slug: (path)  
      - parameter id: (path)  
+     - parameter createWorldHomeGuestbookReportRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldGameReportResponse> 
      */
-    open class func createWorldHomeGuestbookReportWithRequestBuilder(slug: String, id: String) -> RequestBuilder<CreateWorldGameReportResponse> {
+    open class func createWorldHomeGuestbookReportWithRequestBuilder(slug: String, id: String, createWorldHomeGuestbookReportRequest: CreateWorldHomeGuestbookReportRequest? = nil) -> RequestBuilder<CreateWorldGameReportResponse> {
         var localVariablePath = "/v1/world/homes/{slug}/guestbook/{id}/report"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2975,7 +3194,7 @@ open class WorldAPI {
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldHomeGuestbookReportRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3037,12 +3256,13 @@ open class WorldAPI {
     /**
      Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
      
+     - parameter createWorldInteractiveAssetRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldInteractiveAsset(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldInteractiveAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldInteractiveAssetWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldInteractiveAsset(createWorldInteractiveAssetRequest: CreateWorldInteractiveAssetRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldInteractiveAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldInteractiveAssetWithRequestBuilder(createWorldInteractiveAssetRequest: createWorldInteractiveAssetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3058,12 +3278,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldInteractiveAssetRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldInteractiveAssetResponse> 
      */
-    open class func createWorldInteractiveAssetWithRequestBuilder() -> RequestBuilder<CreateWorldInteractiveAssetResponse> {
+    open class func createWorldInteractiveAssetWithRequestBuilder(createWorldInteractiveAssetRequest: CreateWorldInteractiveAssetRequest? = nil) -> RequestBuilder<CreateWorldInteractiveAssetResponse> {
         let localVariablePath = "/v1/world/interactive/assets"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldInteractiveAssetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3081,12 +3302,13 @@ open class WorldAPI {
     /**
      Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
      
+     - parameter createWorldInteractiveDesignRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldInteractiveDesign(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldInteractiveDesignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldInteractiveDesignWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldInteractiveDesign(createWorldInteractiveDesignRequest: CreateWorldInteractiveDesignRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldInteractiveDesignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldInteractiveDesignWithRequestBuilder(createWorldInteractiveDesignRequest: createWorldInteractiveDesignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3102,12 +3324,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldInteractiveDesignRequest: (body)  (optional)
      - returns: RequestBuilder<GetWorldInteractiveDesignResponse> 
      */
-    open class func createWorldInteractiveDesignWithRequestBuilder() -> RequestBuilder<GetWorldInteractiveDesignResponse> {
+    open class func createWorldInteractiveDesignWithRequestBuilder(createWorldInteractiveDesignRequest: CreateWorldInteractiveDesignRequest? = nil) -> RequestBuilder<GetWorldInteractiveDesignResponse> {
         let localVariablePath = "/v1/world/interactive/designs"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldInteractiveDesignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3272,12 +3495,13 @@ open class WorldAPI {
     /**
      Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
      
+     - parameter createWorldInteractiveResetRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldInteractiveReset(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldInteractiveResetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldInteractiveResetWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldInteractiveReset(createWorldInteractiveResetRequest: CreateWorldInteractiveResetRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldInteractiveResetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldInteractiveResetWithRequestBuilder(createWorldInteractiveResetRequest: createWorldInteractiveResetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3293,12 +3517,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldInteractiveResetRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldInteractiveResetResponse> 
      */
-    open class func createWorldInteractiveResetWithRequestBuilder() -> RequestBuilder<CreateWorldInteractiveResetResponse> {
+    open class func createWorldInteractiveResetWithRequestBuilder(createWorldInteractiveResetRequest: CreateWorldInteractiveResetRequest? = nil) -> RequestBuilder<CreateWorldInteractiveResetResponse> {
         let localVariablePath = "/v1/world/interactive/reset"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldInteractiveResetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3317,12 +3542,13 @@ open class WorldAPI {
      Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
      
      - parameter id: (path)  
+     - parameter createWorldJobAppraisalAnswerRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldJobAppraisalAnswer(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldJobAppraisalAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldJobAppraisalAnswerWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldJobAppraisalAnswer(id: String, createWorldJobAppraisalAnswerRequest: CreateWorldJobAppraisalAnswerRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldJobAppraisalAnswerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldJobAppraisalAnswerWithRequestBuilder(id: id, createWorldJobAppraisalAnswerRequest: createWorldJobAppraisalAnswerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3339,15 +3565,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldJobAppraisalAnswerRequest: (body)  
      - returns: RequestBuilder<CreateWorldJobAppraisalAnswerResponse> 
      */
-    open class func createWorldJobAppraisalAnswerWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldJobAppraisalAnswerResponse> {
+    open class func createWorldJobAppraisalAnswerWithRequestBuilder(id: String, createWorldJobAppraisalAnswerRequest: CreateWorldJobAppraisalAnswerRequest) -> RequestBuilder<CreateWorldJobAppraisalAnswerResponse> {
         var localVariablePath = "/v1/world/jobs/appraisals/{id}/answers"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldJobAppraisalAnswerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3465,12 +3692,13 @@ open class WorldAPI {
      
      - parameter kind: (path)  
      - parameter id: (path)  
+     - parameter createWorldMarketBuyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldMarketBuy(kind: String, id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMarketBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldMarketBuyWithRequestBuilder(kind: kind, id: id).execute(apiResponseQueue) { result in
+    open class func createWorldMarketBuy(kind: String, id: String, createWorldMarketBuyRequest: CreateWorldMarketBuyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMarketBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldMarketBuyWithRequestBuilder(kind: kind, id: id, createWorldMarketBuyRequest: createWorldMarketBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3488,9 +3716,10 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter kind: (path)  
      - parameter id: (path)  
+     - parameter createWorldMarketBuyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldMarketBuyResponse> 
      */
-    open class func createWorldMarketBuyWithRequestBuilder(kind: String, id: String) -> RequestBuilder<CreateWorldMarketBuyResponse> {
+    open class func createWorldMarketBuyWithRequestBuilder(kind: String, id: String, createWorldMarketBuyRequest: CreateWorldMarketBuyRequest? = nil) -> RequestBuilder<CreateWorldMarketBuyResponse> {
         var localVariablePath = "/v1/world/market/{kind}/{id}/buy"
         let kindPreEscape = "\(APIHelper.mapValueToPathItem(kind))"
         let kindPostEscape = kindPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -3499,7 +3728,7 @@ open class WorldAPI {
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldMarketBuyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3517,12 +3746,13 @@ open class WorldAPI {
     /**
      List a plot for sale or rent, or a street for sale.
      
+     - parameter createWorldMarketListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldMarketListing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMarketListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldMarketListingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldMarketListing(createWorldMarketListingRequest: CreateWorldMarketListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMarketListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldMarketListingWithRequestBuilder(createWorldMarketListingRequest: createWorldMarketListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3538,12 +3768,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldMarketListingRequest: (body)  
      - returns: RequestBuilder<CreateWorldMarketListingResponse> 
      */
-    open class func createWorldMarketListingWithRequestBuilder() -> RequestBuilder<CreateWorldMarketListingResponse> {
+    open class func createWorldMarketListingWithRequestBuilder(createWorldMarketListingRequest: CreateWorldMarketListingRequest) -> RequestBuilder<CreateWorldMarketListingResponse> {
         let localVariablePath = "/v1/world/market/listings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldMarketListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3562,12 +3793,13 @@ open class WorldAPI {
      Rent a plot offered for lease.
      
      - parameter id: (path)  
+     - parameter createWorldMarketBuyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldMarketPlotRent(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMarketPlotRentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldMarketPlotRentWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldMarketPlotRent(id: String, createWorldMarketBuyRequest: CreateWorldMarketBuyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMarketPlotRentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldMarketPlotRentWithRequestBuilder(id: id, createWorldMarketBuyRequest: createWorldMarketBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3584,15 +3816,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldMarketBuyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldMarketPlotRentResponse> 
      */
-    open class func createWorldMarketPlotRentWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldMarketPlotRentResponse> {
+    open class func createWorldMarketPlotRentWithRequestBuilder(id: String, createWorldMarketBuyRequest: CreateWorldMarketBuyRequest? = nil) -> RequestBuilder<CreateWorldMarketPlotRentResponse> {
         var localVariablePath = "/v1/world/market/plot/{id}/rent"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldMarketBuyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3750,12 +3983,13 @@ open class WorldAPI {
      Say something in your party chat (up to 2000 characters).
      
      - parameter id: (path)  
+     - parameter createWorldPartyChatRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPartyChat(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPartyChatWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldPartyChat(id: String, createWorldPartyChatRequest: CreateWorldPartyChatRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPartyChatWithRequestBuilder(id: id, createWorldPartyChatRequest: createWorldPartyChatRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3772,15 +4006,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldPartyChatRequest: (body)  (optional)
      - returns: RequestBuilder<WorldResponse> 
      */
-    open class func createWorldPartyChatWithRequestBuilder(id: String) -> RequestBuilder<WorldResponse> {
+    open class func createWorldPartyChatWithRequestBuilder(id: String, createWorldPartyChatRequest: CreateWorldPartyChatRequest? = nil) -> RequestBuilder<WorldResponse> {
         var localVariablePath = "/v1/world/parties/{id}/chat"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldPartyChatRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3799,12 +4034,13 @@ open class WorldAPI {
      Invite a friend (userId) to your party.
      
      - parameter id: (path)  
+     - parameter userIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPartyInvite(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPartyInviteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldPartyInvite(id: String, userIdRequest: UserIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPartyInviteWithRequestBuilder(id: id, userIdRequest: userIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3821,15 +4057,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter userIdRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldPartyInviteResponse> 
      */
-    open class func createWorldPartyInviteWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldPartyInviteResponse> {
+    open class func createWorldPartyInviteWithRequestBuilder(id: String, userIdRequest: UserIdRequest? = nil) -> RequestBuilder<CreateWorldPartyInviteResponse> {
         var localVariablePath = "/v1/world/parties/{id}/invite"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: userIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3946,12 +4183,13 @@ open class WorldAPI {
      As leader, remove a member (userId).
      
      - parameter id: (path)  
+     - parameter userIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPartyKick(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyKickResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPartyKickWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldPartyKick(id: String, userIdRequest: UserIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyKickResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPartyKickWithRequestBuilder(id: id, userIdRequest: userIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3968,15 +4206,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter userIdRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldPartyKickResponse> 
      */
-    open class func createWorldPartyKickWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldPartyKickResponse> {
+    open class func createWorldPartyKickWithRequestBuilder(id: String, userIdRequest: UserIdRequest? = nil) -> RequestBuilder<CreateWorldPartyKickResponse> {
         var localVariablePath = "/v1/world/parties/{id}/kick"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: userIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -3995,12 +4234,13 @@ open class WorldAPI {
      As leader, pass the lead to a member (userId).
      
      - parameter id: (path)  
+     - parameter userIdRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPartyLeader(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyLeaderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPartyLeaderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldPartyLeader(id: String, userIdRequest: UserIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyLeaderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPartyLeaderWithRequestBuilder(id: id, userIdRequest: userIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4017,15 +4257,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter userIdRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldPartyLeaderResponse> 
      */
-    open class func createWorldPartyLeaderWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldPartyLeaderResponse> {
+    open class func createWorldPartyLeaderWithRequestBuilder(id: String, userIdRequest: UserIdRequest? = nil) -> RequestBuilder<CreateWorldPartyLeaderResponse> {
         var localVariablePath = "/v1/world/parties/{id}/leader"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: userIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4093,12 +4334,13 @@ open class WorldAPI {
      Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
      
      - parameter id: (path)  
+     - parameter createWorldPartyWishlistRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPartyWishlist(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyWishlistResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPartyWishlistWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldPartyWishlist(id: String, createWorldPartyWishlistRequest: CreateWorldPartyWishlistRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPartyWishlistResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPartyWishlistWithRequestBuilder(id: id, createWorldPartyWishlistRequest: createWorldPartyWishlistRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4115,15 +4357,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldPartyWishlistRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldPartyWishlistResponse> 
      */
-    open class func createWorldPartyWishlistWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldPartyWishlistResponse> {
+    open class func createWorldPartyWishlistWithRequestBuilder(id: String, createWorldPartyWishlistRequest: CreateWorldPartyWishlistRequest? = nil) -> RequestBuilder<CreateWorldPartyWishlistResponse> {
         var localVariablePath = "/v1/world/parties/{id}/wishlist"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldPartyWishlistRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4250,12 +4493,13 @@ open class WorldAPI {
      A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
      
      - parameter plotId: (path)  
+     - parameter createWorldPropertyPlotPhotoUploadUrlRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPropertyPlotPhotoUploadUrl(plotId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPropertyPlotPhotoUploadUrlResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPropertyPlotPhotoUploadUrlWithRequestBuilder(plotId: plotId).execute(apiResponseQueue) { result in
+    open class func createWorldPropertyPlotPhotoUploadUrl(plotId: String, createWorldPropertyPlotPhotoUploadUrlRequest: CreateWorldPropertyPlotPhotoUploadUrlRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPropertyPlotPhotoUploadUrlResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPropertyPlotPhotoUploadUrlWithRequestBuilder(plotId: plotId, createWorldPropertyPlotPhotoUploadUrlRequest: createWorldPropertyPlotPhotoUploadUrlRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4272,15 +4516,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter plotId: (path)  
+     - parameter createWorldPropertyPlotPhotoUploadUrlRequest: (body)  
      - returns: RequestBuilder<CreateWorldPropertyPlotPhotoUploadUrlResponse> 
      */
-    open class func createWorldPropertyPlotPhotoUploadUrlWithRequestBuilder(plotId: String) -> RequestBuilder<CreateWorldPropertyPlotPhotoUploadUrlResponse> {
+    open class func createWorldPropertyPlotPhotoUploadUrlWithRequestBuilder(plotId: String, createWorldPropertyPlotPhotoUploadUrlRequest: CreateWorldPropertyPlotPhotoUploadUrlRequest) -> RequestBuilder<CreateWorldPropertyPlotPhotoUploadUrlResponse> {
         var localVariablePath = "/v1/world/property/plots/{plotId}/photo/upload-url"
         let plotIdPreEscape = "\(APIHelper.mapValueToPathItem(plotId))"
         let plotIdPostEscape = plotIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{plotId}", with: plotIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldPropertyPlotPhotoUploadUrlRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4299,12 +4544,13 @@ open class WorldAPI {
      Stand one of your showrooms on a plot you own or rent.
      
      - parameter plotId: (path)  
+     - parameter createWorldPropertyPlotShowroomRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPropertyPlotShowroom(plotId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPropertyPlotShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPropertyPlotShowroomWithRequestBuilder(plotId: plotId).execute(apiResponseQueue) { result in
+    open class func createWorldPropertyPlotShowroom(plotId: String, createWorldPropertyPlotShowroomRequest: CreateWorldPropertyPlotShowroomRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldPropertyPlotShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPropertyPlotShowroomWithRequestBuilder(plotId: plotId, createWorldPropertyPlotShowroomRequest: createWorldPropertyPlotShowroomRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4321,15 +4567,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter plotId: (path)  
+     - parameter createWorldPropertyPlotShowroomRequest: (body)  
      - returns: RequestBuilder<CreateWorldPropertyPlotShowroomResponse> 
      */
-    open class func createWorldPropertyPlotShowroomWithRequestBuilder(plotId: String) -> RequestBuilder<CreateWorldPropertyPlotShowroomResponse> {
+    open class func createWorldPropertyPlotShowroomWithRequestBuilder(plotId: String, createWorldPropertyPlotShowroomRequest: CreateWorldPropertyPlotShowroomRequest) -> RequestBuilder<CreateWorldPropertyPlotShowroomResponse> {
         var localVariablePath = "/v1/world/property/plots/{plotId}/showroom"
         let plotIdPreEscape = "\(APIHelper.mapValueToPathItem(plotId))"
         let plotIdPostEscape = plotIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{plotId}", with: plotIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldPropertyPlotShowroomRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4347,12 +4594,13 @@ open class WorldAPI {
     /**
      Ban someone owner-wide or from one showroom.
      
+     - parameter createWorldPropertyTrespassedRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldPropertyTrespassed(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldPropertyTrespassedResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldPropertyTrespassedWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest: CreateWorldPropertyTrespassedRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldPropertyTrespassedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldPropertyTrespassedWithRequestBuilder(createWorldPropertyTrespassedRequest: createWorldPropertyTrespassedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4368,12 +4616,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldPropertyTrespassedRequest: (body)  
      - returns: RequestBuilder<ListWorldPropertyTrespassedResponse> 
      */
-    open class func createWorldPropertyTrespassedWithRequestBuilder() -> RequestBuilder<ListWorldPropertyTrespassedResponse> {
+    open class func createWorldPropertyTrespassedWithRequestBuilder(createWorldPropertyTrespassedRequest: CreateWorldPropertyTrespassedRequest) -> RequestBuilder<ListWorldPropertyTrespassedResponse> {
         let localVariablePath = "/v1/world/property/trespassed"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldPropertyTrespassedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4391,12 +4640,13 @@ open class WorldAPI {
     /**
      Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
      
+     - parameter createWorldSpaceRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldSpace(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldSpaceWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldSpace(createWorldSpaceRequest: CreateWorldSpaceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldSpaceWithRequestBuilder(createWorldSpaceRequest: createWorldSpaceRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4412,12 +4662,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldSpaceRequest: (body)  
      - returns: RequestBuilder<CreateWorldSpaceResponse> 
      */
-    open class func createWorldSpaceWithRequestBuilder() -> RequestBuilder<CreateWorldSpaceResponse> {
+    open class func createWorldSpaceWithRequestBuilder(createWorldSpaceRequest: CreateWorldSpaceRequest) -> RequestBuilder<CreateWorldSpaceResponse> {
         let localVariablePath = "/v1/world/spaces"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldSpaceRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4436,12 +4687,13 @@ open class WorldAPI {
      As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
      
      - parameter slug: (path)  
+     - parameter createWorldSpaceEventRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldSpaceEvent(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldSpaceEventWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createWorldSpaceEvent(slug: String, createWorldSpaceEventRequest: CreateWorldSpaceEventRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldSpaceEventWithRequestBuilder(slug: slug, createWorldSpaceEventRequest: createWorldSpaceEventRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4458,15 +4710,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter createWorldSpaceEventRequest: (body)  
      - returns: RequestBuilder<CreateWorldSpaceEventResponse> 
      */
-    open class func createWorldSpaceEventWithRequestBuilder(slug: String) -> RequestBuilder<CreateWorldSpaceEventResponse> {
+    open class func createWorldSpaceEventWithRequestBuilder(slug: String, createWorldSpaceEventRequest: CreateWorldSpaceEventRequest) -> RequestBuilder<CreateWorldSpaceEventResponse> {
         var localVariablePath = "/v1/world/spaces/{slug}/events"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldSpaceEventRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4486,12 +4739,13 @@ open class WorldAPI {
      
      - parameter slug: (path)  
      - parameter id: (path)  
+     - parameter createWorldSpaceEventRsvpRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldSpaceEventRsvp(slug: String, id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceEventRsvpResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldSpaceEventRsvpWithRequestBuilder(slug: slug, id: id).execute(apiResponseQueue) { result in
+    open class func createWorldSpaceEventRsvp(slug: String, id: String, createWorldSpaceEventRsvpRequest: CreateWorldSpaceEventRsvpRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceEventRsvpResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldSpaceEventRsvpWithRequestBuilder(slug: slug, id: id, createWorldSpaceEventRsvpRequest: createWorldSpaceEventRsvpRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4509,9 +4763,10 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter slug: (path)  
      - parameter id: (path)  
+     - parameter createWorldSpaceEventRsvpRequest: (body)  
      - returns: RequestBuilder<CreateWorldSpaceEventRsvpResponse> 
      */
-    open class func createWorldSpaceEventRsvpWithRequestBuilder(slug: String, id: String) -> RequestBuilder<CreateWorldSpaceEventRsvpResponse> {
+    open class func createWorldSpaceEventRsvpWithRequestBuilder(slug: String, id: String, createWorldSpaceEventRsvpRequest: CreateWorldSpaceEventRsvpRequest) -> RequestBuilder<CreateWorldSpaceEventRsvpResponse> {
         var localVariablePath = "/v1/world/spaces/{slug}/events/{id}/rsvp"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -4520,7 +4775,7 @@ open class WorldAPI {
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldSpaceEventRsvpRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4539,12 +4794,13 @@ open class WorldAPI {
      Invite somebody (userId) to a Space.
      
      - parameter slug: (path)  
+     - parameter userIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldSpaceInvite(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldSpaceInviteWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createWorldSpaceInvite(slug: String, userIdRequest: UserIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceInviteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldSpaceInviteWithRequestBuilder(slug: slug, userIdRequest: userIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4561,15 +4817,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter userIdRequest: (body)  
      - returns: RequestBuilder<CreateWorldSpaceInviteResponse> 
      */
-    open class func createWorldSpaceInviteWithRequestBuilder(slug: String) -> RequestBuilder<CreateWorldSpaceInviteResponse> {
+    open class func createWorldSpaceInviteWithRequestBuilder(slug: String, userIdRequest: UserIdRequest) -> RequestBuilder<CreateWorldSpaceInviteResponse> {
         var localVariablePath = "/v1/world/spaces/{slug}/invite"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: userIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4687,12 +4944,13 @@ open class WorldAPI {
      
      - parameter slug: (path)  
      - parameter userId: (path)  
+     - parameter createWorldSpaceRequestByUserIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldSpaceRequestByUserId(slug: String, userId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceRequestByUserIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldSpaceRequestByUserIdWithRequestBuilder(slug: slug, userId: userId).execute(apiResponseQueue) { result in
+    open class func createWorldSpaceRequestByUserId(slug: String, userId: String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceRequestByUserIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldSpaceRequestByUserIdWithRequestBuilder(slug: slug, userId: userId, createWorldSpaceRequestByUserIdRequest: createWorldSpaceRequestByUserIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4710,9 +4968,10 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter slug: (path)  
      - parameter userId: (path)  
+     - parameter createWorldSpaceRequestByUserIdRequest: (body)  
      - returns: RequestBuilder<CreateWorldSpaceRequestByUserIdResponse> 
      */
-    open class func createWorldSpaceRequestByUserIdWithRequestBuilder(slug: String, userId: String) -> RequestBuilder<CreateWorldSpaceRequestByUserIdResponse> {
+    open class func createWorldSpaceRequestByUserIdWithRequestBuilder(slug: String, userId: String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest) -> RequestBuilder<CreateWorldSpaceRequestByUserIdResponse> {
         var localVariablePath = "/v1/world/spaces/{slug}/requests/{userId}"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -4721,7 +4980,7 @@ open class WorldAPI {
         let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldSpaceRequestByUserIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4740,12 +4999,13 @@ open class WorldAPI {
      As host, make a member a co-host or back to a member.
      
      - parameter slug: (path)  
+     - parameter createWorldSpaceRoleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldSpaceRole(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldSpaceRoleWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func createWorldSpaceRole(slug: String, createWorldSpaceRoleRequest: CreateWorldSpaceRoleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldSpaceRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldSpaceRoleWithRequestBuilder(slug: slug, createWorldSpaceRoleRequest: createWorldSpaceRoleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4762,15 +5022,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter createWorldSpaceRoleRequest: (body)  
      - returns: RequestBuilder<CreateWorldSpaceRoleResponse> 
      */
-    open class func createWorldSpaceRoleWithRequestBuilder(slug: String) -> RequestBuilder<CreateWorldSpaceRoleResponse> {
+    open class func createWorldSpaceRoleWithRequestBuilder(slug: String, createWorldSpaceRoleRequest: CreateWorldSpaceRoleRequest) -> RequestBuilder<CreateWorldSpaceRoleResponse> {
         var localVariablePath = "/v1/world/spaces/{slug}/role"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldSpaceRoleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4789,12 +5050,13 @@ open class WorldAPI {
      Accept or decline an application.
      
      - parameter id: (path)  
+     - parameter createWorldStaffApplicationDecideRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldStaffApplicationDecide(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStaffApplicationDecideResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldStaffApplicationDecideWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldStaffApplicationDecide(id: String, createWorldStaffApplicationDecideRequest: CreateWorldStaffApplicationDecideRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStaffApplicationDecideResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldStaffApplicationDecideWithRequestBuilder(id: id, createWorldStaffApplicationDecideRequest: createWorldStaffApplicationDecideRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4811,15 +5073,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldStaffApplicationDecideRequest: (body)  
      - returns: RequestBuilder<CreateWorldStaffApplicationDecideResponse> 
      */
-    open class func createWorldStaffApplicationDecideWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldStaffApplicationDecideResponse> {
+    open class func createWorldStaffApplicationDecideWithRequestBuilder(id: String, createWorldStaffApplicationDecideRequest: CreateWorldStaffApplicationDecideRequest) -> RequestBuilder<CreateWorldStaffApplicationDecideResponse> {
         var localVariablePath = "/v1/world/staff/applications/{id}/decide"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldStaffApplicationDecideRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4838,12 +5101,13 @@ open class WorldAPI {
      Rate the worker of one of your seats.
      
      - parameter id: (path)  
+     - parameter createWorldStaffAssignmentRateWorkerRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldStaffAssignmentRateWorker(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldStaffAssignmentRateWorkerWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldStaffAssignmentRateWorker(id: String, createWorldStaffAssignmentRateWorkerRequest: CreateWorldStaffAssignmentRateWorkerRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldStaffAssignmentRateWorkerWithRequestBuilder(id: id, createWorldStaffAssignmentRateWorkerRequest: createWorldStaffAssignmentRateWorkerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4860,15 +5124,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldStaffAssignmentRateWorkerRequest: (body)  
      - returns: RequestBuilder<CreateWorldStaffAssignmentRateWorkerResponse> 
      */
-    open class func createWorldStaffAssignmentRateWorkerWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldStaffAssignmentRateWorkerResponse> {
+    open class func createWorldStaffAssignmentRateWorkerWithRequestBuilder(id: String, createWorldStaffAssignmentRateWorkerRequest: CreateWorldStaffAssignmentRateWorkerRequest) -> RequestBuilder<CreateWorldStaffAssignmentRateWorkerResponse> {
         var localVariablePath = "/v1/world/staff/assignments/{id}/rate-worker"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldStaffAssignmentRateWorkerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4886,12 +5151,13 @@ open class WorldAPI {
     /**
      Post a job: a showroom, stall or convention, pay, recurrence and rules.
      
+     - parameter createWorldStaffPostingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldStaffPosting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldStaffPostingWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createWorldStaffPosting(createWorldStaffPostingRequest: CreateWorldStaffPostingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldStaffPostingWithRequestBuilder(createWorldStaffPostingRequest: createWorldStaffPostingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4907,12 +5173,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createWorldStaffPostingRequest: (body)  
      - returns: RequestBuilder<WorldStaffPostingResponse> 
      */
-    open class func createWorldStaffPostingWithRequestBuilder() -> RequestBuilder<WorldStaffPostingResponse> {
+    open class func createWorldStaffPostingWithRequestBuilder(createWorldStaffPostingRequest: CreateWorldStaffPostingRequest) -> RequestBuilder<WorldStaffPostingResponse> {
         let localVariablePath = "/v1/world/staff/postings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldStaffPostingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4931,12 +5198,13 @@ open class WorldAPI {
      Open, pause or close a posting.
      
      - parameter id: (path)  
+     - parameter createWorldStaffPostingStatusRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldStaffPostingStatus(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldStaffPostingStatusWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldStaffPostingStatus(id: String, createWorldStaffPostingStatusRequest: CreateWorldStaffPostingStatusRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldStaffPostingStatusWithRequestBuilder(id: id, createWorldStaffPostingStatusRequest: createWorldStaffPostingStatusRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4953,15 +5221,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldStaffPostingStatusRequest: (body)  
      - returns: RequestBuilder<WorldStaffPostingResponse> 
      */
-    open class func createWorldStaffPostingStatusWithRequestBuilder(id: String) -> RequestBuilder<WorldStaffPostingResponse> {
+    open class func createWorldStaffPostingStatusWithRequestBuilder(id: String, createWorldStaffPostingStatusRequest: CreateWorldStaffPostingStatusRequest) -> RequestBuilder<WorldStaffPostingResponse> {
         var localVariablePath = "/v1/world/staff/postings/{id}/status"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldStaffPostingStatusRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4977,15 +5246,16 @@ open class WorldAPI {
     }
 
     /**
-     Pay your street's upkeep forward.
+     Pay your store's street upkeep forward.
      
      - parameter id: (path)  
+     - parameter createWorldStreetOwnedUpkeepPayRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldStreetOwnedUpkeepPay(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStreetOwnedUpkeepPayResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldStreetOwnedUpkeepPayWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldStreetOwnedUpkeepPay(id: String, createWorldStreetOwnedUpkeepPayRequest: CreateWorldStreetOwnedUpkeepPayRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStreetOwnedUpkeepPayResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldStreetOwnedUpkeepPayWithRequestBuilder(id: id, createWorldStreetOwnedUpkeepPayRequest: createWorldStreetOwnedUpkeepPayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4996,21 +5266,22 @@ open class WorldAPI {
     }
 
     /**
-     Pay your street's upkeep forward.
+     Pay your store's street upkeep forward.
      - POST /v1/world/streets/owned/{id}/upkeep/pay
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldStreetOwnedUpkeepPayRequest: (body)  
      - returns: RequestBuilder<CreateWorldStreetOwnedUpkeepPayResponse> 
      */
-    open class func createWorldStreetOwnedUpkeepPayWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldStreetOwnedUpkeepPayResponse> {
+    open class func createWorldStreetOwnedUpkeepPayWithRequestBuilder(id: String, createWorldStreetOwnedUpkeepPayRequest: CreateWorldStreetOwnedUpkeepPayRequest) -> RequestBuilder<CreateWorldStreetOwnedUpkeepPayResponse> {
         var localVariablePath = "/v1/world/streets/owned/{id}/upkeep/pay"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldStreetOwnedUpkeepPayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5078,12 +5349,13 @@ open class WorldAPI {
      Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
      
      - parameter id: (path)  
+     - parameter createWorldWorkAssignmentRateEmployerRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldWorkAssignmentRateEmployer(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldWorkAssignmentRateEmployerWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldWorkAssignmentRateEmployer(id: String, createWorldWorkAssignmentRateEmployerRequest: CreateWorldWorkAssignmentRateEmployerRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldStaffAssignmentRateWorkerResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldWorkAssignmentRateEmployerWithRequestBuilder(id: id, createWorldWorkAssignmentRateEmployerRequest: createWorldWorkAssignmentRateEmployerRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5100,15 +5372,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldWorkAssignmentRateEmployerRequest: (body)  
      - returns: RequestBuilder<CreateWorldStaffAssignmentRateWorkerResponse> 
      */
-    open class func createWorldWorkAssignmentRateEmployerWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldStaffAssignmentRateWorkerResponse> {
+    open class func createWorldWorkAssignmentRateEmployerWithRequestBuilder(id: String, createWorldWorkAssignmentRateEmployerRequest: CreateWorldWorkAssignmentRateEmployerRequest) -> RequestBuilder<CreateWorldStaffAssignmentRateWorkerResponse> {
         var localVariablePath = "/v1/world/work/assignments/{id}/rate-employer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldWorkAssignmentRateEmployerRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5127,12 +5400,13 @@ open class WorldAPI {
      Apply for a job.
      
      - parameter id: (path)  
+     - parameter createVideoRequestDeclineRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldWorkPostingApply(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldWorkPostingApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createWorldWorkPostingApplyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createWorldWorkPostingApply(id: String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldWorkPostingApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorldWorkPostingApplyWithRequestBuilder(id: id, createVideoRequestDeclineRequest: createVideoRequestDeclineRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5149,15 +5423,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createVideoRequestDeclineRequest: (body)  (optional)
      - returns: RequestBuilder<CreateWorldWorkPostingApplyResponse> 
      */
-    open class func createWorldWorkPostingApplyWithRequestBuilder(id: String) -> RequestBuilder<CreateWorldWorkPostingApplyResponse> {
+    open class func createWorldWorkPostingApplyWithRequestBuilder(id: String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = nil) -> RequestBuilder<CreateWorldWorkPostingApplyResponse> {
         var localVariablePath = "/v1/world/work/postings/{id}/apply"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createVideoRequestDeclineRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5343,12 +5618,13 @@ open class WorldAPI {
      Remove units (by id, up to 500) from one of your warehouse rooms.
      
      - parameter id: (path)  
+     - parameter deleteSpatialSceneNodeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteSpatialSceneNode(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteSpatialSceneNodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteSpatialSceneNodeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func deleteSpatialSceneNode(id: String, deleteSpatialSceneNodeRequest: DeleteSpatialSceneNodeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteSpatialSceneNodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteSpatialSceneNodeWithRequestBuilder(id: id, deleteSpatialSceneNodeRequest: deleteSpatialSceneNodeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5365,15 +5641,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter deleteSpatialSceneNodeRequest: (body)  
      - returns: RequestBuilder<DeleteSpatialSceneNodeResponse> 
      */
-    open class func deleteSpatialSceneNodeWithRequestBuilder(id: String) -> RequestBuilder<DeleteSpatialSceneNodeResponse> {
+    open class func deleteSpatialSceneNodeWithRequestBuilder(id: String, deleteSpatialSceneNodeRequest: DeleteSpatialSceneNodeRequest) -> RequestBuilder<DeleteSpatialSceneNodeResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/nodes"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deleteSpatialSceneNodeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5392,12 +5669,13 @@ open class WorldAPI {
      Take an inventory item (or unit) off its rack.
      
      - parameter id: (path)  
+     - parameter deleteSpatialSceneWarehouseStockRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteSpatialSceneWarehouseStock(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteSpatialSceneWarehouseStockWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func deleteSpatialSceneWarehouseStock(id: String, deleteSpatialSceneWarehouseStockRequest: DeleteSpatialSceneWarehouseStockRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteSpatialSceneWarehouseStockWithRequestBuilder(id: id, deleteSpatialSceneWarehouseStockRequest: deleteSpatialSceneWarehouseStockRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5414,15 +5692,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter deleteSpatialSceneWarehouseStockRequest: (body)  
      - returns: RequestBuilder<DeleteSpatialSceneGrantResponse> 
      */
-    open class func deleteSpatialSceneWarehouseStockWithRequestBuilder(id: String) -> RequestBuilder<DeleteSpatialSceneGrantResponse> {
+    open class func deleteSpatialSceneWarehouseStockWithRequestBuilder(id: String, deleteSpatialSceneWarehouseStockRequest: DeleteSpatialSceneWarehouseStockRequest) -> RequestBuilder<DeleteSpatialSceneGrantResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/warehouse/stock"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deleteSpatialSceneWarehouseStockRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -5642,12 +5921,13 @@ open class WorldAPI {
      Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
      
      - parameter id: (path)  
+     - parameter deleteWorldExperienceRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWorldGamePackage(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteWorldGamePackageResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteWorldGamePackageWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func deleteWorldGamePackage(id: String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteWorldGamePackageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteWorldGamePackageWithRequestBuilder(id: id, deleteWorldExperienceRequest: deleteWorldExperienceRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5664,15 +5944,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter deleteWorldExperienceRequest: (body)  (optional)
      - returns: RequestBuilder<DeleteWorldGamePackageResponse> 
      */
-    open class func deleteWorldGamePackageWithRequestBuilder(id: String) -> RequestBuilder<DeleteWorldGamePackageResponse> {
+    open class func deleteWorldGamePackageWithRequestBuilder(id: String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = nil) -> RequestBuilder<DeleteWorldGamePackageResponse> {
         var localVariablePath = "/v1/world/games/packages/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deleteWorldExperienceRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -6157,12 +6438,13 @@ open class WorldAPI {
      Lift a ban.
      
      - parameter userId: (path)  
+     - parameter place: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWorldPropertyTrespassed(userId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return deleteWorldPropertyTrespassedWithRequestBuilder(userId: userId).execute(apiResponseQueue) { result in
+    open class func deleteWorldPropertyTrespassed(userId: String, place: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteSpatialSceneGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteWorldPropertyTrespassedWithRequestBuilder(userId: userId, place: place).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -6179,9 +6461,10 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter userId: (path)  
+     - parameter place: (query)  
      - returns: RequestBuilder<DeleteSpatialSceneGrantResponse> 
      */
-    open class func deleteWorldPropertyTrespassedWithRequestBuilder(userId: String) -> RequestBuilder<DeleteSpatialSceneGrantResponse> {
+    open class func deleteWorldPropertyTrespassedWithRequestBuilder(userId: String, place: String) -> RequestBuilder<DeleteSpatialSceneGrantResponse> {
         var localVariablePath = "/v1/world/property/trespassed/{userId}"
         let userIdPreEscape = "\(APIHelper.mapValueToPathItem(userId))"
         let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -6189,7 +6472,10 @@ open class WorldAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "place": place.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -8448,12 +8734,13 @@ open class WorldAPI {
      Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
      
      - parameter id: (path)  
+     - parameter days: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldGamePackageStat(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldGamePackageStatResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldGamePackageStatWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func getWorldGamePackageStat(id: String, days: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldGamePackageStatResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldGamePackageStatWithRequestBuilder(id: id, days: days).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -8470,9 +8757,10 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter days: (query)  (optional)
      - returns: RequestBuilder<GetWorldGamePackageStatResponse> 
      */
-    open class func getWorldGamePackageStatWithRequestBuilder(id: String) -> RequestBuilder<GetWorldGamePackageStatResponse> {
+    open class func getWorldGamePackageStatWithRequestBuilder(id: String, days: Double? = nil) -> RequestBuilder<GetWorldGamePackageStatResponse> {
         var localVariablePath = "/v1/world/games/packages/{id}/stats"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -8480,7 +8768,10 @@ open class WorldAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "days": days?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -8546,12 +8837,14 @@ open class WorldAPI {
      A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
      
      - parameter kind: (path)  
+     - parameter id: (query)  (optional)
+     - parameter name: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldGameTemplate(kind: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldGameTemplateResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldGameTemplateWithRequestBuilder(kind: kind).execute(apiResponseQueue) { result in
+    open class func getWorldGameTemplate(kind: String, id: String? = nil, name: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldGameTemplateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldGameTemplateWithRequestBuilder(kind: kind, id: id, name: name).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -8568,9 +8861,11 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter kind: (path)  
+     - parameter id: (query)  (optional)
+     - parameter name: (query)  (optional)
      - returns: RequestBuilder<GetWorldGameTemplateResponse> 
      */
-    open class func getWorldGameTemplateWithRequestBuilder(kind: String) -> RequestBuilder<GetWorldGameTemplateResponse> {
+    open class func getWorldGameTemplateWithRequestBuilder(kind: String, id: String? = nil, name: String? = nil) -> RequestBuilder<GetWorldGameTemplateResponse> {
         var localVariablePath = "/v1/world/games/templates/{kind}"
         let kindPreEscape = "\(APIHelper.mapValueToPathItem(kind))"
         let kindPostEscape = kindPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -8578,7 +8873,11 @@ open class WorldAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "id": id?.encodeToJSON(),
+            "name": name?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -10061,6 +10360,114 @@ open class WorldAPI {
     }
 
     /**
+     The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+     
+     - parameter kind: (path)  
+     - parameter id: (path)  
+     - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getWorldStand(kind: String, id: String, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldStandResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldStandWithRequestBuilder(kind: kind, id: id, storefrontId: storefrontId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+     - GET /v1/world/stands/{kind}/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter kind: (path)  
+     - parameter id: (path)  
+     - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
+     - returns: RequestBuilder<GetWorldStandResponse> 
+     */
+    open class func getWorldStandWithRequestBuilder(kind: String, id: String, storefrontId: UUID? = nil) -> RequestBuilder<GetWorldStandResponse> {
+        var localVariablePath = "/v1/world/stands/{kind}/{id}"
+        let kindPreEscape = "\(APIHelper.mapValueToPathItem(kind))"
+        let kindPostEscape = kindPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{kind}", with: kindPostEscape, options: .literal, range: nil)
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "storefrontId": storefrontId?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetWorldStandResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+     
+     - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getWorldStandShop(storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldStandResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldStandShopWithRequestBuilder(storefrontId: storefrontId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+     - GET /v1/world/stands/shop
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
+     - returns: RequestBuilder<GetWorldStandResponse> 
+     */
+    open class func getWorldStandShopWithRequestBuilder(storefrontId: UUID? = nil) -> RequestBuilder<GetWorldStandResponse> {
+        let localVariablePath = "/v1/world/stands/shop"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "storefrontId": storefrontId?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetWorldStandResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      A street's fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
      
      - parameter slug: (path)  
@@ -10110,7 +10517,7 @@ open class WorldAPI {
     }
 
     /**
-     A street you own: tenants, applications, upkeep, look, fund.
+     A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -10129,7 +10536,7 @@ open class WorldAPI {
     }
 
     /**
-     A street you own: tenants, applications, upkeep, look, fund.
+     A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
      - GET /v1/world/streets/owned/{id}
      - BASIC:
        - type: http
@@ -10304,12 +10711,14 @@ open class WorldAPI {
      What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
      
      - parameter id: (path)  
+     - parameter startsOn: (query)  
+     - parameter endsOn: (query)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldVenueQuote(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldVenueQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldVenueQuoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func getWorldVenueQuote(id: String, startsOn: String, endsOn: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldVenueQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldVenueQuoteWithRequestBuilder(id: id, startsOn: startsOn, endsOn: endsOn).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10326,9 +10735,11 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter startsOn: (query)  
+     - parameter endsOn: (query)  
      - returns: RequestBuilder<GetWorldVenueQuoteResponse> 
      */
-    open class func getWorldVenueQuoteWithRequestBuilder(id: String) -> RequestBuilder<GetWorldVenueQuoteResponse> {
+    open class func getWorldVenueQuoteWithRequestBuilder(id: String, startsOn: String, endsOn: String) -> RequestBuilder<GetWorldVenueQuoteResponse> {
         var localVariablePath = "/v1/world/venues/{id}/quote"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -10336,7 +10747,11 @@ open class WorldAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "startsOn": startsOn.encodeToJSON(),
+            "endsOn": endsOn.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -10570,16 +10985,30 @@ open class WorldAPI {
     }
 
     /**
+     * enum for parameter listed
+     */
+    public enum Listed_listShowroomItemSearch: String, CaseIterable {
+        case any = "any"
+        case unlisted = "unlisted"
+        case listed = "listed"
+    }
+
+    /**
      Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
      
      - parameter id: (path)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
+     - parameter q: (query)  (optional)
+     - parameter brand: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter condition: (query)  (optional)
+     - parameter listed: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listShowroomItemSearch(id: String, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListShowroomItemSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listShowroomItemSearchWithRequestBuilder(id: id, storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func listShowroomItemSearch(id: String, storefrontId: UUID? = nil, q: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, listed: Listed_listShowroomItemSearch? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListShowroomItemSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listShowroomItemSearchWithRequestBuilder(id: id, storefrontId: storefrontId, q: q, brand: brand, category: category, condition: condition, listed: listed).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10597,9 +11026,14 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
+     - parameter q: (query)  (optional)
+     - parameter brand: (query)  (optional)
+     - parameter category: (query)  (optional)
+     - parameter condition: (query)  (optional)
+     - parameter listed: (query)  (optional)
      - returns: RequestBuilder<ListShowroomItemSearchResponse> 
      */
-    open class func listShowroomItemSearchWithRequestBuilder(id: String, storefrontId: UUID? = nil) -> RequestBuilder<ListShowroomItemSearchResponse> {
+    open class func listShowroomItemSearchWithRequestBuilder(id: String, storefrontId: UUID? = nil, q: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, listed: Listed_listShowroomItemSearch? = nil) -> RequestBuilder<ListShowroomItemSearchResponse> {
         var localVariablePath = "/v1/showrooms/{id}/item-search"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -10610,6 +11044,11 @@ open class WorldAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "storefrontId": storefrontId?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "brand": brand?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "condition": condition?.encodeToJSON(),
+            "listed": listed?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -10769,12 +11208,14 @@ open class WorldAPI {
      Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
      
      - parameter id: (path)  
+     - parameter q: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listSpatialSceneWarehouseUnplaced(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSpatialSceneWarehouseUnplacedResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listSpatialSceneWarehouseUnplacedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func listSpatialSceneWarehouseUnplaced(id: String, q: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSpatialSceneWarehouseUnplacedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listSpatialSceneWarehouseUnplacedWithRequestBuilder(id: id, q: q, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -10791,9 +11232,11 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter q: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListSpatialSceneWarehouseUnplacedResponse> 
      */
-    open class func listSpatialSceneWarehouseUnplacedWithRequestBuilder(id: String) -> RequestBuilder<ListSpatialSceneWarehouseUnplacedResponse> {
+    open class func listSpatialSceneWarehouseUnplacedWithRequestBuilder(id: String, q: String? = nil, limit: Double? = nil) -> RequestBuilder<ListSpatialSceneWarehouseUnplacedResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/warehouse/unplaced"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -10801,7 +11244,11 @@ open class WorldAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -11325,12 +11772,13 @@ open class WorldAPI {
      Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
      
      - parameter id: (path)  
+     - parameter with: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldConventionMessages(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldConventionMessagesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldConventionMessagesWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func listWorldConventionMessages(id: String, with: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldConventionMessagesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldConventionMessagesWithRequestBuilder(id: id, with: with).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11347,9 +11795,10 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter with: (query)  (optional)
      - returns: RequestBuilder<ListWorldConventionMessagesResponse> 
      */
-    open class func listWorldConventionMessagesWithRequestBuilder(id: String) -> RequestBuilder<ListWorldConventionMessagesResponse> {
+    open class func listWorldConventionMessagesWithRequestBuilder(id: String, with: String? = nil) -> RequestBuilder<ListWorldConventionMessagesResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/messages"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -11357,7 +11806,10 @@ open class WorldAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "with": with?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -11758,12 +12210,13 @@ open class WorldAPI {
     /**
      Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
      
+     - parameter pair: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldDecorMarket(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldDecorMarketResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldDecorMarketWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldDecorMarket(pair: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldDecorMarketResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldDecorMarketWithRequestBuilder(pair: pair).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -11779,14 +12232,18 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter pair: (query)  (optional)
      - returns: RequestBuilder<ListWorldDecorMarketResponse> 
      */
-    open class func listWorldDecorMarketWithRequestBuilder() -> RequestBuilder<ListWorldDecorMarketResponse> {
+    open class func listWorldDecorMarketWithRequestBuilder(pair: String? = nil) -> RequestBuilder<ListWorldDecorMarketResponse> {
         let localVariablePath = "/v1/world/decor/market"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "pair": pair?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -12479,14 +12936,75 @@ open class WorldAPI {
     }
 
     /**
+     * enum for parameter role
+     */
+    public enum Role_listWorldJobBoard: String, CaseIterable {
+        case host = "host"
+        case stock = "stock"
+        case floor = "floor"
+        case appraiser = "appraiser"
+        case greeter = "greeter"
+        case cashier = "cashier"
+        case stylist = "stylist"
+        case security = "security"
+    }
+
+    /**
+     * enum for parameter rail
+     */
+    public enum Rail_listWorldJobBoard: String, CaseIterable {
+        case cash = "cash"
+        case cbx = "cbx"
+        case bucks = "bucks"
+    }
+
+    /**
+     * enum for parameter basis
+     */
+    public enum Basis_listWorldJobBoard: String, CaseIterable {
+        case shift = "shift"
+        case hour = "hour"
+        case commission = "commission"
+    }
+
+    /**
+     * enum for parameter place
+     */
+    public enum Place_listWorldJobBoard: String, CaseIterable {
+        case showroom = "showroom"
+        case convention = "convention"
+        case stall = "stall"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listWorldJobBoard: String, CaseIterable {
+        case pay = "pay"
+        case soonest = "soonest"
+        case employer = "employer"
+    }
+
+    /**
      The public Job Board, filterable.
      
+     - parameter role: (query)  (optional)
+     - parameter rail: (query)  (optional)
+     - parameter basis: (query)  (optional)
+     - parameter place: (query)  (optional)
+     - parameter minPayCents: (query)  (optional)
+     - parameter minEmployerRep: (query)  (optional)
+     - parameter after: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldJobBoard(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldJobBoardResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldJobBoardWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldJobBoard(role: Role_listWorldJobBoard? = nil, rail: Rail_listWorldJobBoard? = nil, basis: Basis_listWorldJobBoard? = nil, place: Place_listWorldJobBoard? = nil, minPayCents: Double? = nil, minEmployerRep: Double? = nil, after: String? = nil, before: String? = nil, q: String? = nil, sort: Sort_listWorldJobBoard? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldJobBoardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldJobBoardWithRequestBuilder(role: role, rail: rail, basis: basis, place: place, minPayCents: minPayCents, minEmployerRep: minEmployerRep, after: after, before: before, q: q, sort: sort, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -12502,14 +13020,38 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter role: (query)  (optional)
+     - parameter rail: (query)  (optional)
+     - parameter basis: (query)  (optional)
+     - parameter place: (query)  (optional)
+     - parameter minPayCents: (query)  (optional)
+     - parameter minEmployerRep: (query)  (optional)
+     - parameter after: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWorldJobBoardResponse> 
      */
-    open class func listWorldJobBoardWithRequestBuilder() -> RequestBuilder<ListWorldJobBoardResponse> {
+    open class func listWorldJobBoardWithRequestBuilder(role: Role_listWorldJobBoard? = nil, rail: Rail_listWorldJobBoard? = nil, basis: Basis_listWorldJobBoard? = nil, place: Place_listWorldJobBoard? = nil, minPayCents: Double? = nil, minEmployerRep: Double? = nil, after: String? = nil, before: String? = nil, q: String? = nil, sort: Sort_listWorldJobBoard? = nil, limit: Double? = nil) -> RequestBuilder<ListWorldJobBoardResponse> {
         let localVariablePath = "/v1/world/jobs/board"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "role": role?.encodeToJSON(),
+            "rail": rail?.encodeToJSON(),
+            "basis": basis?.encodeToJSON(),
+            "place": place?.encodeToJSON(),
+            "minPayCents": minPayCents?.encodeToJSON(),
+            "minEmployerRep": minEmployerRep?.encodeToJSON(),
+            "after": after?.encodeToJSON(),
+            "before": before?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -12567,14 +13109,69 @@ open class WorldAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_listWorldMarket: String, CaseIterable {
+        case plot = "plot"
+        case street = "street"
+    }
+
+    /**
+     * enum for parameter mode
+     */
+    public enum Mode_listWorldMarket: String, CaseIterable {
+        case sale = "sale"
+        case rent = "rent"
+    }
+
+    /**
+     * enum for parameter size
+     */
+    public enum Size_listWorldMarket: String, CaseIterable {
+        case small = "small"
+        case large = "large"
+        case medium = "medium"
+    }
+
+    /**
+     * enum for parameter traffic
+     */
+    public enum Traffic_listWorldMarket: String, CaseIterable {
+        case quiet = "quiet"
+        case steady = "steady"
+        case busy = "busy"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listWorldMarket: String, CaseIterable {
+        case newest = "newest"
+        case priceAsc = "price_asc"
+        case priceDesc = "price_desc"
+        case trafficDesc = "traffic_desc"
+    }
+
+    /**
      Plots and streets for sale or rent in the Worlds Market.
      
+     - parameter kind: (query)  (optional)
+     - parameter mode: (query)  (optional)
+     - parameter street: (query)  (optional)
+     - parameter theme: (query)  (optional)
+     - parameter minPrice: (query)  (optional)
+     - parameter maxPrice: (query)  (optional)
+     - parameter size: (query)  (optional)
+     - parameter traffic: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter offset: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldMarket(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldMarketResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldMarketWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldMarket(kind: Kind_listWorldMarket? = nil, mode: Mode_listWorldMarket? = nil, street: String? = nil, theme: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, size: Size_listWorldMarket? = nil, traffic: Traffic_listWorldMarket? = nil, sort: Sort_listWorldMarket? = nil, offset: Double? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldMarketResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldMarketWithRequestBuilder(kind: kind, mode: mode, street: street, theme: theme, minPrice: minPrice, maxPrice: maxPrice, size: size, traffic: traffic, sort: sort, offset: offset, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -12590,14 +13187,38 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter kind: (query)  (optional)
+     - parameter mode: (query)  (optional)
+     - parameter street: (query)  (optional)
+     - parameter theme: (query)  (optional)
+     - parameter minPrice: (query)  (optional)
+     - parameter maxPrice: (query)  (optional)
+     - parameter size: (query)  (optional)
+     - parameter traffic: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter offset: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWorldMarketResponse> 
      */
-    open class func listWorldMarketWithRequestBuilder() -> RequestBuilder<ListWorldMarketResponse> {
+    open class func listWorldMarketWithRequestBuilder(kind: Kind_listWorldMarket? = nil, mode: Mode_listWorldMarket? = nil, street: String? = nil, theme: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, size: Size_listWorldMarket? = nil, traffic: Traffic_listWorldMarket? = nil, sort: Sort_listWorldMarket? = nil, offset: Double? = nil, limit: Double? = nil) -> RequestBuilder<ListWorldMarketResponse> {
         let localVariablePath = "/v1/world/market"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kind": kind?.encodeToJSON(),
+            "mode": mode?.encodeToJSON(),
+            "street": street?.encodeToJSON(),
+            "theme": theme?.encodeToJSON(),
+            "minPrice": minPrice?.encodeToJSON(),
+            "maxPrice": maxPrice?.encodeToJSON(),
+            "size": size?.encodeToJSON(),
+            "traffic": traffic?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "offset": offset?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -13047,14 +13668,24 @@ open class WorldAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_listWorldPromoted: String, CaseIterable {
+        case showroom = "showroom"
+        case convention = "convention"
+    }
+
+    /**
      Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
      
+     - parameter kind: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldPromoted(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldPromotedResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldPromotedWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldPromoted(kind: Kind_listWorldPromoted? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldPromotedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldPromotedWithRequestBuilder(kind: kind, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -13070,14 +13701,20 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter kind: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWorldPromotedResponse> 
      */
-    open class func listWorldPromotedWithRequestBuilder() -> RequestBuilder<ListWorldPromotedResponse> {
+    open class func listWorldPromotedWithRequestBuilder(kind: Kind_listWorldPromoted? = nil, limit: Double? = nil) -> RequestBuilder<ListWorldPromotedResponse> {
         let localVariablePath = "/v1/world/promoted"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kind": kind?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -13269,12 +13906,13 @@ open class WorldAPI {
     /**
      Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
      
+     - parameter listingIds: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldProvenance(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldProvenanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldProvenanceWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldProvenance(listingIds: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldProvenanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldProvenanceWithRequestBuilder(listingIds: listingIds).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -13290,14 +13928,18 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter listingIds: (query)  (optional)
      - returns: RequestBuilder<ListWorldProvenanceResponse> 
      */
-    open class func listWorldProvenanceWithRequestBuilder() -> RequestBuilder<ListWorldProvenanceResponse> {
+    open class func listWorldProvenanceWithRequestBuilder(listingIds: String? = nil) -> RequestBuilder<ListWorldProvenanceResponse> {
         let localVariablePath = "/v1/world/provenance"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "listingIds": listingIds?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -13492,14 +14134,27 @@ open class WorldAPI {
     }
 
     /**
+     * enum for parameter venue
+     */
+    public enum Venue_listWorldSpaces: String, CaseIterable {
+        case stage = "stage"
+        case gallery = "gallery"
+        case cardClub = "card_club"
+        case sneakerMeet = "sneaker_meet"
+        case vintageMarket = "vintage_market"
+        case clubhouse = "clubhouse"
+    }
+
+    /**
      The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
      
+     - parameter venue: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldSpaces(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldSpacesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldSpacesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldSpaces(venue: Venue_listWorldSpaces? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldSpacesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldSpacesWithRequestBuilder(venue: venue).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -13515,14 +14170,18 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter venue: (query)  (optional)
      - returns: RequestBuilder<ListWorldSpacesResponse> 
      */
-    open class func listWorldSpacesWithRequestBuilder() -> RequestBuilder<ListWorldSpacesResponse> {
+    open class func listWorldSpacesWithRequestBuilder(venue: Venue_listWorldSpaces? = nil) -> RequestBuilder<ListWorldSpacesResponse> {
         let localVariablePath = "/v1/world/spaces"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "venue": venue?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -13538,12 +14197,13 @@ open class WorldAPI {
     /**
      Who applied to your postings, with their worker reputation.
      
+     - parameter postingId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldStaffApplicants(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldStaffApplicantsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldStaffApplicantsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldStaffApplicants(postingId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldStaffApplicantsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldStaffApplicantsWithRequestBuilder(postingId: postingId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -13559,14 +14219,18 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter postingId: (query)  (optional)
      - returns: RequestBuilder<ListWorldStaffApplicantsResponse> 
      */
-    open class func listWorldStaffApplicantsWithRequestBuilder() -> RequestBuilder<ListWorldStaffApplicantsResponse> {
+    open class func listWorldStaffApplicantsWithRequestBuilder(postingId: String? = nil) -> RequestBuilder<ListWorldStaffApplicantsResponse> {
         let localVariablePath = "/v1/world/staff/applicants"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "postingId": postingId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -13934,12 +14598,14 @@ open class WorldAPI {
     /**
      The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
      
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldVenues(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldVenuesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorldVenuesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listWorldVenues(from: String? = nil, to: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldVenuesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorldVenuesWithRequestBuilder(from: from, to: to).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -13955,14 +14621,20 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
      - returns: RequestBuilder<ListWorldVenuesResponse> 
      */
-    open class func listWorldVenuesWithRequestBuilder() -> RequestBuilder<ListWorldVenuesResponse> {
+    open class func listWorldVenuesWithRequestBuilder(from: String? = nil, to: String? = nil) -> RequestBuilder<ListWorldVenuesResponse> {
         let localVariablePath = "/v1/world/venues"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -13978,13 +14650,14 @@ open class WorldAPI {
     /**
      Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
      
+     - parameter updateShowroomRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateShowroom(storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateShowroomWithRequestBuilder(storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func updateShowroom(updateShowroomRequest: UpdateShowroomRequest, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateShowroomWithRequestBuilder(updateShowroomRequest: updateShowroomRequest, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14000,13 +14673,14 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateShowroomRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - returns: RequestBuilder<UpdateShowroomResponse> 
      */
-    open class func updateShowroomWithRequestBuilder(storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroomResponse> {
+    open class func updateShowroomWithRequestBuilder(updateShowroomRequest: UpdateShowroomRequest, storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroomResponse> {
         let localVariablePath = "/v1/showroom"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateShowroomRequest)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -14027,13 +14701,14 @@ open class WorldAPI {
     /**
      Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
      
+     - parameter updateShowroom2Request: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateShowroom2(storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateShowroom2WithRequestBuilder(storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func updateShowroom2(updateShowroom2Request: UpdateShowroom2Request, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateShowroom2WithRequestBuilder(updateShowroom2Request: updateShowroom2Request, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14049,13 +14724,14 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateShowroom2Request: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - returns: RequestBuilder<UpdateShowroom2Response> 
      */
-    open class func updateShowroom2WithRequestBuilder(storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroom2Response> {
+    open class func updateShowroom2WithRequestBuilder(updateShowroom2Request: UpdateShowroom2Request, storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroom2Response> {
         let localVariablePath = "/v1/showroom"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateShowroom2Request)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -14077,13 +14753,14 @@ open class WorldAPI {
      Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
      
      - parameter id: (path)  
+     - parameter updateShowroom2Request: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateShowroom3(id: String, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateShowroom3WithRequestBuilder(id: id, storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func updateShowroom3(id: String, updateShowroom2Request: UpdateShowroom2Request, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroom2Response?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateShowroom3WithRequestBuilder(id: id, updateShowroom2Request: updateShowroom2Request, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14100,16 +14777,17 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateShowroom2Request: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - returns: RequestBuilder<UpdateShowroom2Response> 
      */
-    open class func updateShowroom3WithRequestBuilder(id: String, storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroom2Response> {
+    open class func updateShowroom3WithRequestBuilder(id: String, updateShowroom2Request: UpdateShowroom2Request, storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroom2Response> {
         var localVariablePath = "/v1/showrooms/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateShowroom2Request)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -14131,13 +14809,14 @@ open class WorldAPI {
      Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
      
      - parameter id: (path)  
+     - parameter updateShowroomRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateShowroomById(id: String, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateShowroomByIdWithRequestBuilder(id: id, storefrontId: storefrontId).execute(apiResponseQueue) { result in
+    open class func updateShowroomById(id: String, updateShowroomRequest: UpdateShowroomRequest, storefrontId: UUID? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateShowroomResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateShowroomByIdWithRequestBuilder(id: id, updateShowroomRequest: updateShowroomRequest, storefrontId: storefrontId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14154,16 +14833,17 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateShowroomRequest: (body)  
      - parameter storefrontId: (query) Which store (else X-Storefront-Id, else your default store). (optional)
      - returns: RequestBuilder<UpdateShowroomResponse> 
      */
-    open class func updateShowroomByIdWithRequestBuilder(id: String, storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroomResponse> {
+    open class func updateShowroomByIdWithRequestBuilder(id: String, updateShowroomRequest: UpdateShowroomRequest, storefrontId: UUID? = nil) -> RequestBuilder<UpdateShowroomResponse> {
         var localVariablePath = "/v1/showrooms/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateShowroomRequest)
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
@@ -14235,12 +14915,13 @@ open class WorldAPI {
      
      - parameter id: (path)  
      - parameter nodeId: (path)  
+     - parameter updateSpatialSceneNodeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSpatialSceneNode(id: String, nodeId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateSpatialSceneNodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSpatialSceneNodeWithRequestBuilder(id: id, nodeId: nodeId).execute(apiResponseQueue) { result in
+    open class func updateSpatialSceneNode(id: String, nodeId: String, updateSpatialSceneNodeRequest: UpdateSpatialSceneNodeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateSpatialSceneNodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSpatialSceneNodeWithRequestBuilder(id: id, nodeId: nodeId, updateSpatialSceneNodeRequest: updateSpatialSceneNodeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14258,9 +14939,10 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter nodeId: (path)  
+     - parameter updateSpatialSceneNodeRequest: (body)  
      - returns: RequestBuilder<UpdateSpatialSceneNodeResponse> 
      */
-    open class func updateSpatialSceneNodeWithRequestBuilder(id: String, nodeId: String) -> RequestBuilder<UpdateSpatialSceneNodeResponse> {
+    open class func updateSpatialSceneNodeWithRequestBuilder(id: String, nodeId: String, updateSpatialSceneNodeRequest: UpdateSpatialSceneNodeRequest) -> RequestBuilder<UpdateSpatialSceneNodeResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/nodes/{nodeId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -14269,7 +14951,7 @@ open class WorldAPI {
         let nodeIdPostEscape = nodeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{nodeId}", with: nodeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSpatialSceneNodeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14288,12 +14970,13 @@ open class WorldAPI {
      How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
      
      - parameter id: (path)  
+     - parameter updateSpatialSceneSettingRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSpatialSceneSetting(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialSceneResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSpatialSceneSettingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateSpatialSceneSetting(id: String, updateSpatialSceneSettingRequest: UpdateSpatialSceneSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialSceneResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSpatialSceneSettingWithRequestBuilder(id: id, updateSpatialSceneSettingRequest: updateSpatialSceneSettingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14310,15 +14993,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateSpatialSceneSettingRequest: (body)  (optional)
      - returns: RequestBuilder<SpatialSceneResponse> 
      */
-    open class func updateSpatialSceneSettingWithRequestBuilder(id: String) -> RequestBuilder<SpatialSceneResponse> {
+    open class func updateSpatialSceneSettingWithRequestBuilder(id: String, updateSpatialSceneSettingRequest: UpdateSpatialSceneSettingRequest? = nil) -> RequestBuilder<SpatialSceneResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/settings"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSpatialSceneSettingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14337,12 +15021,13 @@ open class WorldAPI {
      Save your shop room's sections and displays (validated server-side; the response is the stored layout).
      
      - parameter id: (path)  
+     - parameter updateSpatialSceneShopLayoutRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSpatialSceneShopLayout(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateSpatialSceneShopLayoutResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSpatialSceneShopLayoutWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateSpatialSceneShopLayout(id: String, updateSpatialSceneShopLayoutRequest: UpdateSpatialSceneShopLayoutRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateSpatialSceneShopLayoutResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSpatialSceneShopLayoutWithRequestBuilder(id: id, updateSpatialSceneShopLayoutRequest: updateSpatialSceneShopLayoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14359,15 +15044,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateSpatialSceneShopLayoutRequest: (body)  
      - returns: RequestBuilder<UpdateSpatialSceneShopLayoutResponse> 
      */
-    open class func updateSpatialSceneShopLayoutWithRequestBuilder(id: String) -> RequestBuilder<UpdateSpatialSceneShopLayoutResponse> {
+    open class func updateSpatialSceneShopLayoutWithRequestBuilder(id: String, updateSpatialSceneShopLayoutRequest: UpdateSpatialSceneShopLayoutRequest) -> RequestBuilder<UpdateSpatialSceneShopLayoutResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/shop/layout"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSpatialSceneShopLayoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14386,12 +15072,13 @@ open class WorldAPI {
      Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
      
      - parameter id: (path)  
+     - parameter updateBrandDropListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSpatialSceneWindow(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateSpatialSceneWindowResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSpatialSceneWindowWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateSpatialSceneWindow(id: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateSpatialSceneWindowResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSpatialSceneWindowWithRequestBuilder(id: id, updateBrandDropListingRequest: updateBrandDropListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14408,15 +15095,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateBrandDropListingRequest: (body)  
      - returns: RequestBuilder<UpdateSpatialSceneWindowResponse> 
      */
-    open class func updateSpatialSceneWindowWithRequestBuilder(id: String) -> RequestBuilder<UpdateSpatialSceneWindowResponse> {
+    open class func updateSpatialSceneWindowWithRequestBuilder(id: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest) -> RequestBuilder<UpdateSpatialSceneWindowResponse> {
         var localVariablePath = "/v1/spatial/scenes/{id}/window"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBrandDropListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14484,12 +15172,13 @@ open class WorldAPI {
      Who may open a shop on a street you own (open, apply or invite).
      
      - parameter id: (path)  
+     - parameter updateSpatialStreetOwnedRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSpatialStreetOwned(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialStreetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSpatialStreetOwnedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateSpatialStreetOwned(id: String, updateSpatialStreetOwnedRequest: UpdateSpatialStreetOwnedRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SpatialStreetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSpatialStreetOwnedWithRequestBuilder(id: id, updateSpatialStreetOwnedRequest: updateSpatialStreetOwnedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14506,15 +15195,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateSpatialStreetOwnedRequest: (body)  
      - returns: RequestBuilder<SpatialStreetResponse> 
      */
-    open class func updateSpatialStreetOwnedWithRequestBuilder(id: String) -> RequestBuilder<SpatialStreetResponse> {
+    open class func updateSpatialStreetOwnedWithRequestBuilder(id: String, updateSpatialStreetOwnedRequest: UpdateSpatialStreetOwnedRequest) -> RequestBuilder<SpatialStreetResponse> {
         var localVariablePath = "/v1/spatial/streets/owned/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSpatialStreetOwnedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14532,12 +15222,13 @@ open class WorldAPI {
     /**
      Create or replace your AI attendant (BYOK: switching it on needs your AI key).
      
+     - parameter updateWorldAttendantRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldAttendant(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldAttendantResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldAttendantWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldAttendant(updateWorldAttendantRequest: UpdateWorldAttendantRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldAttendantResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldAttendantWithRequestBuilder(updateWorldAttendantRequest: updateWorldAttendantRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14553,12 +15244,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldAttendantRequest: (body)  
      - returns: RequestBuilder<UpdateWorldAttendantResponse> 
      */
-    open class func updateWorldAttendantWithRequestBuilder() -> RequestBuilder<UpdateWorldAttendantResponse> {
+    open class func updateWorldAttendantWithRequestBuilder(updateWorldAttendantRequest: UpdateWorldAttendantRequest) -> RequestBuilder<UpdateWorldAttendantResponse> {
         let localVariablePath = "/v1/world/attendant"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldAttendantRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14576,12 +15268,13 @@ open class WorldAPI {
     /**
      Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
      
+     - parameter updateWorldAvatarIdentityRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldAvatarIdentity(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldAvatarIdentityResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldAvatarIdentityWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest: UpdateWorldAvatarIdentityRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldAvatarIdentityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldAvatarIdentityWithRequestBuilder(updateWorldAvatarIdentityRequest: updateWorldAvatarIdentityRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14597,12 +15290,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldAvatarIdentityRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldAvatarIdentityResponse> 
      */
-    open class func updateWorldAvatarIdentityWithRequestBuilder() -> RequestBuilder<UpdateWorldAvatarIdentityResponse> {
+    open class func updateWorldAvatarIdentityWithRequestBuilder(updateWorldAvatarIdentityRequest: UpdateWorldAvatarIdentityRequest? = nil) -> RequestBuilder<UpdateWorldAvatarIdentityResponse> {
         let localVariablePath = "/v1/world/avatar/identity"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldAvatarIdentityRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14620,12 +15314,13 @@ open class WorldAPI {
     /**
      Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
      
+     - parameter updateWorldAvatarLookRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldAvatarLook(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldAvatarLookResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldAvatarLookWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldAvatarLook(updateWorldAvatarLookRequest: UpdateWorldAvatarLookRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldAvatarLookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldAvatarLookWithRequestBuilder(updateWorldAvatarLookRequest: updateWorldAvatarLookRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14641,12 +15336,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldAvatarLookRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldAvatarLookResponse> 
      */
-    open class func updateWorldAvatarLookWithRequestBuilder() -> RequestBuilder<UpdateWorldAvatarLookResponse> {
+    open class func updateWorldAvatarLookWithRequestBuilder(updateWorldAvatarLookRequest: UpdateWorldAvatarLookRequest? = nil) -> RequestBuilder<UpdateWorldAvatarLookResponse> {
         let localVariablePath = "/v1/world/avatar/look"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldAvatarLookRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14708,12 +15404,13 @@ open class WorldAPI {
     /**
      Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
      
+     - parameter updateWorldCapabilityWearRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldCapabilityWear(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldCapabilityWearResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldCapabilityWearWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldCapabilityWear(updateWorldCapabilityWearRequest: UpdateWorldCapabilityWearRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldCapabilityWearResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldCapabilityWearWithRequestBuilder(updateWorldCapabilityWearRequest: updateWorldCapabilityWearRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14729,12 +15426,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldCapabilityWearRequest: (body)  (optional)
      - returns: RequestBuilder<GetWorldCapabilityWearResponse> 
      */
-    open class func updateWorldCapabilityWearWithRequestBuilder() -> RequestBuilder<GetWorldCapabilityWearResponse> {
+    open class func updateWorldCapabilityWearWithRequestBuilder(updateWorldCapabilityWearRequest: UpdateWorldCapabilityWearRequest? = nil) -> RequestBuilder<GetWorldCapabilityWearResponse> {
         let localVariablePath = "/v1/world/capabilities/wear"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldCapabilityWearRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14806,12 +15504,13 @@ open class WorldAPI {
     /**
      Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
      
+     - parameter updateWorldControlRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldControl(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldControlResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldControlWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldControl(updateWorldControlRequest: UpdateWorldControlRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldControlResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldControlWithRequestBuilder(updateWorldControlRequest: updateWorldControlRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14827,12 +15526,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldControlRequest: (body)  (optional)
      - returns: RequestBuilder<GetWorldControlResponse> 
      */
-    open class func updateWorldControlWithRequestBuilder() -> RequestBuilder<GetWorldControlResponse> {
+    open class func updateWorldControlWithRequestBuilder(updateWorldControlRequest: UpdateWorldControlRequest? = nil) -> RequestBuilder<GetWorldControlResponse> {
         let localVariablePath = "/v1/world/controls"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldControlRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14851,12 +15551,13 @@ open class WorldAPI {
      Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
      
      - parameter id: (path)  
+     - parameter updateWorldConventionHallRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldConventionHall(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldConventionHallResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldConventionHallWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldConventionHall(id: String, updateWorldConventionHallRequest: UpdateWorldConventionHallRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldConventionHallResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldConventionHallWithRequestBuilder(id: id, updateWorldConventionHallRequest: updateWorldConventionHallRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14873,15 +15574,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWorldConventionHallRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldConventionHallResponse> 
      */
-    open class func updateWorldConventionHallWithRequestBuilder(id: String) -> RequestBuilder<UpdateWorldConventionHallResponse> {
+    open class func updateWorldConventionHallWithRequestBuilder(id: String, updateWorldConventionHallRequest: UpdateWorldConventionHallRequest? = nil) -> RequestBuilder<UpdateWorldConventionHallResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/hall"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldConventionHallRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14900,12 +15602,13 @@ open class WorldAPI {
      Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
      
      - parameter id: (path)  
+     - parameter updateBrandDropListingRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldConventionMyBooth(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldConventionMyBoothResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldConventionMyBoothWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldConventionMyBooth(id: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldConventionMyBoothResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldConventionMyBoothWithRequestBuilder(id: id, updateBrandDropListingRequest: updateBrandDropListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14922,15 +15625,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateBrandDropListingRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldConventionMyBoothResponse> 
      */
-    open class func updateWorldConventionMyBoothWithRequestBuilder(id: String) -> RequestBuilder<UpdateWorldConventionMyBoothResponse> {
+    open class func updateWorldConventionMyBoothWithRequestBuilder(id: String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = nil) -> RequestBuilder<UpdateWorldConventionMyBoothResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/my-booth"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBrandDropListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14949,12 +15653,13 @@ open class WorldAPI {
      Open, start, end or cancel a convention you host.
      
      - parameter id: (path)  
+     - parameter updateWorldConventionStatusRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldConventionStatus(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldConventionStatusResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldConventionStatusWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldConventionStatus(id: String, updateWorldConventionStatusRequest: UpdateWorldConventionStatusRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldConventionStatusResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldConventionStatusWithRequestBuilder(id: id, updateWorldConventionStatusRequest: updateWorldConventionStatusRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -14971,15 +15676,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWorldConventionStatusRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldConventionStatusResponse> 
      */
-    open class func updateWorldConventionStatusWithRequestBuilder(id: String) -> RequestBuilder<UpdateWorldConventionStatusResponse> {
+    open class func updateWorldConventionStatusWithRequestBuilder(id: String, updateWorldConventionStatusRequest: UpdateWorldConventionStatusRequest? = nil) -> RequestBuilder<UpdateWorldConventionStatusResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/status"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldConventionStatusRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -14998,12 +15704,13 @@ open class WorldAPI {
      Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
      
      - parameter id: (path)  
+     - parameter enabledRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldCosmDesignChainAutoUnlock(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldCosmDesignChainAutoUnlockWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldCosmDesignChainAutoUnlock(id: String, enabledRequest: EnabledRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldCosmDesignChainAutoUnlockWithRequestBuilder(id: id, enabledRequest: enabledRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15020,15 +15727,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter enabledRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCosmDesignerChainAutoUnlockResponse> 
      */
-    open class func updateWorldCosmDesignChainAutoUnlockWithRequestBuilder(id: String) -> RequestBuilder<CreateCosmDesignerChainAutoUnlockResponse> {
+    open class func updateWorldCosmDesignChainAutoUnlockWithRequestBuilder(id: String, enabledRequest: EnabledRequest? = nil) -> RequestBuilder<CreateCosmDesignerChainAutoUnlockResponse> {
         var localVariablePath = "/v1/world/cosm/designs/{id}/chain-auto-unlock"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: enabledRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15092,12 +15800,13 @@ open class WorldAPI {
     /**
      Whether people in a room can see what your outfit is worth.
      
+     - parameter updateWorldFitValueShareRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldFitValueShare(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldFitValueShareResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldFitValueShareWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldFitValueShare(updateWorldFitValueShareRequest: UpdateWorldFitValueShareRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldFitValueShareResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldFitValueShareWithRequestBuilder(updateWorldFitValueShareRequest: updateWorldFitValueShareRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15113,12 +15822,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldFitValueShareRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldFitValueShareResponse> 
      */
-    open class func updateWorldFitValueShareWithRequestBuilder() -> RequestBuilder<UpdateWorldFitValueShareResponse> {
+    open class func updateWorldFitValueShareWithRequestBuilder(updateWorldFitValueShareRequest: UpdateWorldFitValueShareRequest? = nil) -> RequestBuilder<UpdateWorldFitValueShareResponse> {
         let localVariablePath = "/v1/world/fit-value/share"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldFitValueShareRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15136,12 +15846,13 @@ open class WorldAPI {
     /**
      Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
      
+     - parameter updateWorldHomeRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldHome(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldHomeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldHome(updateWorldHomeRequest: UpdateWorldHomeRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldHomeWithRequestBuilder(updateWorldHomeRequest: updateWorldHomeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15157,12 +15868,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldHomeRequest: (body)  (optional)
      - returns: RequestBuilder<WorldHomeResponse> 
      */
-    open class func updateWorldHomeWithRequestBuilder() -> RequestBuilder<WorldHomeResponse> {
+    open class func updateWorldHomeWithRequestBuilder(updateWorldHomeRequest: UpdateWorldHomeRequest? = nil) -> RequestBuilder<WorldHomeResponse> {
         let localVariablePath = "/v1/world/home"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldHomeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15226,12 +15938,13 @@ open class WorldAPI {
     /**
      Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
      
+     - parameter updateWorldHomeLayoutRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldHomeLayout(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldHomeLayoutWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateWorldHomeLayout(updateWorldHomeLayoutRequest: UpdateWorldHomeLayoutRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldHomeLayoutWithRequestBuilder(updateWorldHomeLayoutRequest: updateWorldHomeLayoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15247,12 +15960,13 @@ open class WorldAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateWorldHomeLayoutRequest: (body)  (optional)
      - returns: RequestBuilder<WorldHomeResponse> 
      */
-    open class func updateWorldHomeLayoutWithRequestBuilder() -> RequestBuilder<WorldHomeResponse> {
+    open class func updateWorldHomeLayoutWithRequestBuilder(updateWorldHomeLayoutRequest: UpdateWorldHomeLayoutRequest? = nil) -> RequestBuilder<WorldHomeResponse> {
         let localVariablePath = "/v1/world/home/layout"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldHomeLayoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15271,12 +15985,13 @@ open class WorldAPI {
      Rearrange a home you co-build (never adding the owner bought pieces).
      
      - parameter slug: (path)  
+     - parameter updateWorldHomeLayoutRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldHomeLayoutBySlug(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldHomeLayoutBySlugWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func updateWorldHomeLayoutBySlug(slug: String, updateWorldHomeLayoutRequest: UpdateWorldHomeLayoutRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldHomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldHomeLayoutBySlugWithRequestBuilder(slug: slug, updateWorldHomeLayoutRequest: updateWorldHomeLayoutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15293,15 +16008,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter updateWorldHomeLayoutRequest: (body)  (optional)
      - returns: RequestBuilder<WorldHomeResponse> 
      */
-    open class func updateWorldHomeLayoutBySlugWithRequestBuilder(slug: String) -> RequestBuilder<WorldHomeResponse> {
+    open class func updateWorldHomeLayoutBySlugWithRequestBuilder(slug: String, updateWorldHomeLayoutRequest: UpdateWorldHomeLayoutRequest? = nil) -> RequestBuilder<WorldHomeResponse> {
         var localVariablePath = "/v1/world/homes/{slug}/layout"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldHomeLayoutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15320,12 +16036,13 @@ open class WorldAPI {
      Save the draft MML source (up to 64 KB); the response carries its static check.
      
      - parameter id: (path)  
+     - parameter updateWorldInteractiveDesignDraftRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldInteractiveDesignDraft(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldInteractiveDesignDraftResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldInteractiveDesignDraftWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldInteractiveDesignDraft(id: String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldInteractiveDesignDraftResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldInteractiveDesignDraftWithRequestBuilder(id: id, updateWorldInteractiveDesignDraftRequest: updateWorldInteractiveDesignDraftRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15342,15 +16059,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWorldInteractiveDesignDraftRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldInteractiveDesignDraftResponse> 
      */
-    open class func updateWorldInteractiveDesignDraftWithRequestBuilder(id: String) -> RequestBuilder<UpdateWorldInteractiveDesignDraftResponse> {
+    open class func updateWorldInteractiveDesignDraftWithRequestBuilder(id: String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = nil) -> RequestBuilder<UpdateWorldInteractiveDesignDraftResponse> {
         var localVariablePath = "/v1/world/interactive/designs/{id}/draft"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldInteractiveDesignDraftRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15369,12 +16087,13 @@ open class WorldAPI {
      Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
      
      - parameter id: (path)  
+     - parameter enabledRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldListingHoldersOnly(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldListingHoldersOnlyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldListingHoldersOnlyWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldListingHoldersOnly(id: String, enabledRequest: EnabledRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldListingHoldersOnlyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldListingHoldersOnlyWithRequestBuilder(id: id, enabledRequest: enabledRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15391,15 +16110,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter enabledRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldListingHoldersOnlyResponse> 
      */
-    open class func updateWorldListingHoldersOnlyWithRequestBuilder(id: String) -> RequestBuilder<UpdateWorldListingHoldersOnlyResponse> {
+    open class func updateWorldListingHoldersOnlyWithRequestBuilder(id: String, enabledRequest: EnabledRequest? = nil) -> RequestBuilder<UpdateWorldListingHoldersOnlyResponse> {
         var localVariablePath = "/v1/world/listings/{id}/holders-only"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: enabledRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15515,12 +16235,13 @@ open class WorldAPI {
      Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
      
      - parameter plotId: (path)  
+     - parameter updateWorldPropertyPlotPhotoRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldPropertyPlotPhoto(plotId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldPropertyPlotPhotoResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldPropertyPlotPhotoWithRequestBuilder(plotId: plotId).execute(apiResponseQueue) { result in
+    open class func updateWorldPropertyPlotPhoto(plotId: String, updateWorldPropertyPlotPhotoRequest: UpdateWorldPropertyPlotPhotoRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldPropertyPlotPhotoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldPropertyPlotPhotoWithRequestBuilder(plotId: plotId, updateWorldPropertyPlotPhotoRequest: updateWorldPropertyPlotPhotoRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15537,15 +16258,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter plotId: (path)  
+     - parameter updateWorldPropertyPlotPhotoRequest: (body)  
      - returns: RequestBuilder<UpdateWorldPropertyPlotPhotoResponse> 
      */
-    open class func updateWorldPropertyPlotPhotoWithRequestBuilder(plotId: String) -> RequestBuilder<UpdateWorldPropertyPlotPhotoResponse> {
+    open class func updateWorldPropertyPlotPhotoWithRequestBuilder(plotId: String, updateWorldPropertyPlotPhotoRequest: UpdateWorldPropertyPlotPhotoRequest) -> RequestBuilder<UpdateWorldPropertyPlotPhotoResponse> {
         var localVariablePath = "/v1/world/property/plots/{plotId}/photo"
         let plotIdPreEscape = "\(APIHelper.mapValueToPathItem(plotId))"
         let plotIdPostEscape = plotIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{plotId}", with: plotIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldPropertyPlotPhotoRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15564,12 +16286,13 @@ open class WorldAPI {
      Turn weekly autopay on or off (card leases).
      
      - parameter leaseId: (path)  
+     - parameter updateWorldPropertyRentingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldPropertyRenting(leaseId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldPropertyRentingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldPropertyRentingWithRequestBuilder(leaseId: leaseId).execute(apiResponseQueue) { result in
+    open class func updateWorldPropertyRenting(leaseId: String, updateWorldPropertyRentingRequest: UpdateWorldPropertyRentingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldPropertyRentingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldPropertyRentingWithRequestBuilder(leaseId: leaseId, updateWorldPropertyRentingRequest: updateWorldPropertyRentingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15586,15 +16309,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter leaseId: (path)  
+     - parameter updateWorldPropertyRentingRequest: (body)  
      - returns: RequestBuilder<UpdateWorldPropertyRentingResponse> 
      */
-    open class func updateWorldPropertyRentingWithRequestBuilder(leaseId: String) -> RequestBuilder<UpdateWorldPropertyRentingResponse> {
+    open class func updateWorldPropertyRentingWithRequestBuilder(leaseId: String, updateWorldPropertyRentingRequest: UpdateWorldPropertyRentingRequest) -> RequestBuilder<UpdateWorldPropertyRentingResponse> {
         var localVariablePath = "/v1/world/property/renting/{leaseId}"
         let leaseIdPreEscape = "\(APIHelper.mapValueToPathItem(leaseId))"
         let leaseIdPostEscape = leaseIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{leaseId}", with: leaseIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldPropertyRentingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15708,12 +16432,13 @@ open class WorldAPI {
      As host, change a Space name, about or membership.
      
      - parameter slug: (path)  
+     - parameter updateWorldSpaceRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldSpace(slug: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldSpaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldSpaceWithRequestBuilder(slug: slug).execute(apiResponseQueue) { result in
+    open class func updateWorldSpace(slug: String, updateWorldSpaceRequest: UpdateWorldSpaceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldSpaceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldSpaceWithRequestBuilder(slug: slug, updateWorldSpaceRequest: updateWorldSpaceRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15730,15 +16455,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter slug: (path)  
+     - parameter updateWorldSpaceRequest: (body)  
      - returns: RequestBuilder<UpdateWorldSpaceResponse> 
      */
-    open class func updateWorldSpaceWithRequestBuilder(slug: String) -> RequestBuilder<UpdateWorldSpaceResponse> {
+    open class func updateWorldSpaceWithRequestBuilder(slug: String, updateWorldSpaceRequest: UpdateWorldSpaceRequest) -> RequestBuilder<UpdateWorldSpaceResponse> {
         var localVariablePath = "/v1/world/spaces/{slug}"
         let slugPreEscape = "\(APIHelper.mapValueToPathItem(slug))"
         let slugPostEscape = slugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{slug}", with: slugPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldSpaceRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15806,12 +16532,13 @@ open class WorldAPI {
      Replace a posting; its future unstaffed shifts are re-made.
      
      - parameter id: (path)  
+     - parameter createWorldStaffPostingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldStaffPosting(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldStaffPostingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldStaffPosting(id: String, createWorldStaffPostingRequest: CreateWorldStaffPostingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: WorldStaffPostingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldStaffPostingWithRequestBuilder(id: id, createWorldStaffPostingRequest: createWorldStaffPostingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15828,15 +16555,16 @@ open class WorldAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createWorldStaffPostingRequest: (body)  
      - returns: RequestBuilder<WorldStaffPostingResponse> 
      */
-    open class func updateWorldStaffPostingWithRequestBuilder(id: String) -> RequestBuilder<WorldStaffPostingResponse> {
+    open class func updateWorldStaffPostingWithRequestBuilder(id: String, createWorldStaffPostingRequest: CreateWorldStaffPostingRequest) -> RequestBuilder<WorldStaffPostingResponse> {
         var localVariablePath = "/v1/world/staff/postings/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorldStaffPostingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -15901,15 +16629,16 @@ open class WorldAPI {
     }
 
     /**
-     Set your street's theme.
+     Set your store's street theme.
      
      - parameter id: (path)  
+     - parameter updateWorldStreetOwnedThemeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldStreetOwnedTheme(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldStreetOwnedThemeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldStreetOwnedThemeWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateWorldStreetOwnedTheme(id: String, updateWorldStreetOwnedThemeRequest: UpdateWorldStreetOwnedThemeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldStreetOwnedThemeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldStreetOwnedThemeWithRequestBuilder(id: id, updateWorldStreetOwnedThemeRequest: updateWorldStreetOwnedThemeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -15920,21 +16649,22 @@ open class WorldAPI {
     }
 
     /**
-     Set your street's theme.
+     Set your store's street theme.
      - PUT /v1/world/streets/owned/{id}/theme
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateWorldStreetOwnedThemeRequest: (body)  
      - returns: RequestBuilder<UpdateWorldStreetOwnedThemeResponse> 
      */
-    open class func updateWorldStreetOwnedThemeWithRequestBuilder(id: String) -> RequestBuilder<UpdateWorldStreetOwnedThemeResponse> {
+    open class func updateWorldStreetOwnedThemeWithRequestBuilder(id: String, updateWorldStreetOwnedThemeRequest: UpdateWorldStreetOwnedThemeRequest) -> RequestBuilder<UpdateWorldStreetOwnedThemeResponse> {
         var localVariablePath = "/v1/world/streets/owned/{id}/theme"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateWorldStreetOwnedThemeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

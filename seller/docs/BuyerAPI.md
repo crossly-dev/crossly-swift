@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 # **createSpatialAuctionRoomBid**
 ```swift
-    open class func createSpatialAuctionRoomBid(sceneId: UUID, completion: @escaping (_ data: CreateSpatialAuctionRoomBidResponse?, _ error: Error?) -> Void)
+    open class func createSpatialAuctionRoomBid(sceneId: UUID, createSpatialAuctionRoomBidRequest: CreateSpatialAuctionRoomBidRequest, completion: @escaping (_ data: CreateSpatialAuctionRoomBidResponse?, _ error: Error?) -> Void)
 ```
 
 Bid on the lot currently up in a room.
@@ -22,9 +22,10 @@ Bids on whatever the auctioneer has up RIGHT NOW. Pass `lotId` to say which lot 
 import Crossly
 
 let sceneId = 987 // UUID | 
+let createSpatialAuctionRoomBidRequest = CreateSpatialAuctionRoomBidRequest(amountCents: "TODO", lotId: "lotId_example") // CreateSpatialAuctionRoomBidRequest | 
 
 // Bid on the lot currently up in a room.
-BuyerAPI.createSpatialAuctionRoomBid(sceneId: sceneId) { (response, error) in
+BuyerAPI.createSpatialAuctionRoomBid(sceneId: sceneId, createSpatialAuctionRoomBidRequest: createSpatialAuctionRoomBidRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -41,6 +42,7 @@ BuyerAPI.createSpatialAuctionRoomBid(sceneId: sceneId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sceneId** | **UUID** |  | 
+ **createSpatialAuctionRoomBidRequest** | **CreateSpatialAuctionRoomBidRequest** |  | 
 
 ### Return type
 
@@ -52,7 +54,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

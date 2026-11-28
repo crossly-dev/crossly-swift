@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**deleteStorefrontSectionBySectionId**](StorefrontsAPI.md#deletestorefrontsectionbysectionid) | **DELETE** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**deleteStorefrontTeamAccess**](StorefrontsAPI.md#deletestorefrontteamaccess) | **DELETE** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
 [**getHubSetup**](StorefrontsAPI.md#gethubsetup) | **GET** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
-[**getStorefrontById**](StorefrontsAPI.md#getstorefrontbyid) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+[**getStorefrontById**](StorefrontsAPI.md#getstorefrontbyid) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 [**getStorefrontOnboarding**](StorefrontsAPI.md#getstorefrontonboarding) | **GET** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**getStorefrontPolicy**](StorefrontsAPI.md#getstorefrontpolicy) | **GET** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
 [**getStorefrontRequirement**](StorefrontsAPI.md#getstorefrontrequirement) | **GET** /v1/storefronts/{id}/requirements | What this store still needs before a NEW Crossly listing can publish into it: ship_from, shipping_policy, return_policy, payouts — with where to fix each.
@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**listStorefrontTeamAccess**](StorefrontsAPI.md#liststorefrontteamaccess) | **GET** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 [**listStorefronts**](StorefrontsAPI.md#liststorefronts) | **GET** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
 [**updateStorefrontById**](StorefrontsAPI.md#updatestorefrontbyid) | **PATCH** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
+[**updateStorefrontCurrency**](StorefrontsAPI.md#updatestorefrontcurrency) | **PUT** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**updateStorefrontDefault**](StorefrontsAPI.md#updatestorefrontdefault) | **PUT** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
 [**updateStorefrontPolicy**](StorefrontsAPI.md#updatestorefrontpolicy) | **PUT** /v1/storefronts/{id}/policies | Set a store&#39;s policies: shippingPresetId, returnPresetId, paymentPresetId (a policy preset of that kind you own, or null for your default). Omitted &#x3D; unchanged. Listings in the store with no preset of their own follow these.
 [**updateStorefrontSectionBySectionId**](StorefrontsAPI.md#updatestorefrontsectionbysectionid) | **PATCH** /v1/storefronts/{id}/sections/{sectionId} | Rename, show/hide, refill (listings shelves) or reconfigure one section of a store.
@@ -605,7 +606,7 @@ Name | Type | Description  | Notes
     open class func getStorefrontById(id: String, completion: @escaping (_ data: StorefrontResponse?, _ error: Error?) -> Void)
 ```
 
-One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 
 ### Example
 ```swift
@@ -614,7 +615,7 @@ import Crossly
 
 let id = "id_example" // String | 
 
-// One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+// One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 StorefrontsAPI.getStorefrontById(id: id) { (response, error) in
     guard error == nil else {
         print(error)
@@ -838,7 +839,7 @@ Name | Type | Description  | Notes
 
 # **getStorefrontSlugAvailable**
 ```swift
-    open class func getStorefrontSlugAvailable(completion: @escaping (_ data: GetStorefrontSlugAvailableResponse?, _ error: Error?) -> Void)
+    open class func getStorefrontSlugAvailable(slug: String, completion: @escaping (_ data: GetStorefrontSlugAvailableResponse?, _ error: Error?) -> Void)
 ```
 
 Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
@@ -848,9 +849,10 @@ Is this store slug free? Checks shape, reserved words, current slugs and retired
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let slug = "slug_example" // String | 
 
 // Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
-StorefrontsAPI.getStorefrontSlugAvailable() { (response, error) in
+StorefrontsAPI.getStorefrontSlugAvailable(slug: slug) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -863,7 +865,10 @@ StorefrontsAPI.getStorefrontSlugAvailable() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | **String** |  | 
 
 ### Return type
 
@@ -974,7 +979,7 @@ This endpoint does not need any parameter.
 
 # **listStorefronts**
 ```swift
-    open class func listStorefronts(completion: @escaping (_ data: ListStorefrontsResponse?, _ error: Error?) -> Void)
+    open class func listStorefronts(includeArchived: IncludeArchived_listStorefronts? = nil, completion: @escaping (_ data: ListStorefrontsResponse?, _ error: Error?) -> Void)
 ```
 
 Your stores (default first). includeArchived=true adds archived ones.
@@ -984,9 +989,10 @@ Your stores (default first). includeArchived=true adds archived ones.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let includeArchived = "includeArchived_example" // String |  (optional)
 
 // Your stores (default first). includeArchived=true adds archived ones.
-StorefrontsAPI.listStorefronts() { (response, error) in
+StorefrontsAPI.listStorefronts(includeArchived: includeArchived) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -999,7 +1005,10 @@ StorefrontsAPI.listStorefronts() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeArchived** | **String** |  | [optional] 
 
 ### Return type
 
@@ -1032,6 +1041,54 @@ let id = "id_example" // String |
 
 // Rename a store. Never changes the slug or your @handle.
 StorefrontsAPI.updateStorefrontById(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**StorefrontResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateStorefrontCurrency**
+```swift
+    open class func updateStorefrontCurrency(id: String, completion: @escaping (_ data: StorefrontResponse?, _ error: Error?) -> Void)
+```
+
+Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+StorefrontsAPI.updateStorefrontCurrency(id: id) { (response, error) in
     guard error == nil else {
         print(error)
         return

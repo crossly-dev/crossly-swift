@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListAutomaticDiscountsItemAppliesTo: Codable, JSONEncodable, Hashable {
 
     public enum Mode: String, Codable, CaseIterable {
-        case selection = "selection"
         case all = "all"
+        case selection = "selection"
     }
     public var mode: Mode
     public var listingIds: [String]

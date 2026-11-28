@@ -23,10 +23,15 @@ public struct ListEmailProvidersItem: Codable, JSONEncodable, Hashable {
     public var isDefault: Bool
     public var lastTestedAt: Date?
     public var lastTestOk: Bool?
+    /** A sanitized line (spec SE4), never the provider's own text. */
     public var lastTestError: String?
+    public var storefrontId: String?
+    public var lastUsedAt: Date?
+    /** What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts. */
+    public var uses: [String]
     public var createdAt: Date
 
-    public init(id: String, provider: String, providerLabel: String, label: String, fromEmail: String, fromName: String? = nil, replyTo: String? = nil, configPreview: [String: AnyCodable], isDefault: Bool, lastTestedAt: Date? = nil, lastTestOk: Bool? = nil, lastTestError: String? = nil, createdAt: Date) {
+    public init(id: String, provider: String, providerLabel: String, label: String, fromEmail: String, fromName: String? = nil, replyTo: String? = nil, configPreview: [String: AnyCodable], isDefault: Bool, lastTestedAt: Date? = nil, lastTestOk: Bool? = nil, lastTestError: String? = nil, storefrontId: String? = nil, lastUsedAt: Date? = nil, uses: [String], createdAt: Date) {
         self.id = id
         self.provider = provider
         self.providerLabel = providerLabel
@@ -39,6 +44,9 @@ public struct ListEmailProvidersItem: Codable, JSONEncodable, Hashable {
         self.lastTestedAt = lastTestedAt
         self.lastTestOk = lastTestOk
         self.lastTestError = lastTestError
+        self.storefrontId = storefrontId
+        self.lastUsedAt = lastUsedAt
+        self.uses = uses
         self.createdAt = createdAt
     }
 
@@ -55,6 +63,9 @@ public struct ListEmailProvidersItem: Codable, JSONEncodable, Hashable {
         case lastTestedAt
         case lastTestOk
         case lastTestError
+        case storefrontId
+        case lastUsedAt
+        case uses
         case createdAt
     }
 
@@ -74,6 +85,9 @@ public struct ListEmailProvidersItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(lastTestedAt, forKey: .lastTestedAt)
         try container.encodeIfPresent(lastTestOk, forKey: .lastTestOk)
         try container.encodeIfPresent(lastTestError, forKey: .lastTestError)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encodeIfPresent(lastUsedAt, forKey: .lastUsedAt)
+        try container.encode(uses, forKey: .uses)
         try container.encode(createdAt, forKey: .createdAt)
     }
 }

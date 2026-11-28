@@ -4,6 +4,9 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createCreatorCardGame**](CreatorStudioAPI.md#createcreatorcardgame) | **POST** /v1/creator/cards/games | Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+[**createCreatorCardGameCheck**](CreatorStudioAPI.md#createcreatorcardgamecheck) | **POST** /v1/creator/cards/games/{id}/check | The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+[**createCreatorCardGamePublish**](CreatorStudioAPI.md#createcreatorcardgamepublish) | **POST** /v1/creator/cards/games/{id}/publish | Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
 [**createCreatorCardSet**](CreatorStudioAPI.md#createcreatorcardset) | **POST** /v1/creator/cards/sets | Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 [**createCreatorCardSetArt**](CreatorStudioAPI.md#createcreatorcardsetart) | **POST** /v1/creator/cards/sets/{id}/art/{slug} | One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 [**createCreatorCardSetCheck**](CreatorStudioAPI.md#createcreatorcardsetcheck) | **POST** /v1/creator/cards/sets/{id}/check | The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
@@ -21,9 +24,11 @@ Method | HTTP request | Description
 [**createCreatorReviewReply**](CreatorStudioAPI.md#createcreatorreviewreply) | **POST** /v1/creator/reviews/{reviewId}/reply | Reply to a buyer review of your creation (or change your reply).
 [**createCreatorReviewReport**](CreatorStudioAPI.md#createcreatorreviewreport) | **POST** /v1/creator/reviews/{reviewId}/report | Report a buyer review to Crossly (abuse, spam, not a real buyer).
 [**createCreatorReviewUnhide**](CreatorStudioAPI.md#createcreatorreviewunhide) | **POST** /v1/creator/reviews/{reviewId}/unhide | Show a hidden buyer review on your page again.
+[**deleteCreatorCardGame**](CreatorStudioAPI.md#deletecreatorcardgame) | **DELETE** /v1/creator/cards/games/{id} | Delete a composed card game that was never published.
 [**deleteCreatorCardSet**](CreatorStudioAPI.md#deletecreatorcardset) | **DELETE** /v1/creator/cards/sets/{id} | Delete a set draft that was never published.
 [**deleteCreatorItemModel**](CreatorStudioAPI.md#deletecreatoritemmodel) | **DELETE** /v1/creator/items/models/{id} | Delete a draft or rejected model.
 [**deleteCreatorItemWearable**](CreatorStudioAPI.md#deletecreatoritemwearable) | **DELETE** /v1/creator/items/wearables/{id} | Delete a draft wearable.
+[**getCreatorCardGame**](CreatorStudioAPI.md#getcreatorcardgame) | **GET** /v1/creator/cards/games/{id} | One composed card game with its check: issues by field and conformance problems.
 [**getCreatorCardSet**](CreatorStudioAPI.md#getcreatorcardset) | **GET** /v1/creator/cards/sets/{id} | One set draft with its check: draft issues by field and tcgStaticConformance problems.
 [**getCreatorCardSetProgress**](CreatorStudioAPI.md#getcreatorcardsetprogress) | **GET** /v1/creator/cards/sets/{id}/progress | A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
 [**getCreatorCollection**](CreatorStudioAPI.md#getcreatorcollection) | **GET** /v1/creator/collections/{collectionId} | One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
@@ -40,6 +45,7 @@ Method | HTTP request | Description
 [**getCreatorOverview**](CreatorStudioAPI.md#getcreatoroverview) | **GET** /v1/creator/overview | Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
 [**getCreatorTemplate**](CreatorStudioAPI.md#getcreatortemplate) | **GET** /v1/creator/templates/{format} | The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
 [**getCreatorTemplateZip**](CreatorStudioAPI.md#getcreatortemplatezip) | **GET** /v1/creator/templates/{format}/zip | A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
+[**listCreatorCardGames**](CreatorStudioAPI.md#listcreatorcardgames) | **GET** /v1/creator/cards/games | Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
 [**listCreatorCardSets**](CreatorStudioAPI.md#listcreatorcardsets) | **GET** /v1/creator/cards/sets | Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 [**listCreatorCreationReviews**](CreatorStudioAPI.md#listcreatorcreationreviews) | **GET** /v1/creator/creations/{format}/{id}/reviews | Buyer reviews of one creation, newest first (hidden ones included).
 [**listCreatorCreations**](CreatorStudioAPI.md#listcreatorcreations) | **GET** /v1/creator/creations | Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
@@ -49,17 +55,18 @@ Method | HTTP request | Description
 [**listCreatorItemWearables**](CreatorStudioAPI.md#listcreatoritemwearables) | **GET** /v1/creator/items/wearables | Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
 [**listCreatorItems**](CreatorStudioAPI.md#listcreatoritems) | **GET** /v1/creator/items | Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
 [**listCreatorReviews**](CreatorStudioAPI.md#listcreatorreviews) | **GET** /v1/creator/reviews | Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
+[**updateCreatorCardGame**](CreatorStudioAPI.md#updatecreatorcardgame) | **PUT** /v1/creator/cards/games/{id} | Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
 [**updateCreatorCardSet**](CreatorStudioAPI.md#updatecreatorcardset) | **PUT** /v1/creator/cards/sets/{id} | Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
 [**updateCreatorCollectionPerk**](CreatorStudioAPI.md#updatecreatorcollectionperk) | **PUT** /v1/creator/collections/{collectionId}/perks | Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
 [**updateCreatorItemWearable**](CreatorStudioAPI.md#updatecreatoritemwearable) | **PATCH** /v1/creator/items/wearables/{id} | Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
 
-# **createCreatorCardSet**
+# **createCreatorCardGame**
 ```swift
-    open class func createCreatorCardSet(completion: @escaping (_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)
+    open class func createCreatorCardGame(completion: @escaping (_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)
 ```
 
-Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
 
 ### Example
 ```swift
@@ -67,8 +74,8 @@ Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. 
 import Crossly
 
 
-// Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
-CreatorStudioAPI.createCreatorCardSet() { (response, error) in
+// Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+CreatorStudioAPI.createCreatorCardGame() { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -85,7 +92,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**CreatorCardSetResponse**
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -98,9 +105,153 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createCreatorCardGameCheck**
+```swift
+    open class func createCreatorCardGameCheck(id: String, completion: @escaping (_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)
+```
+
+The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+CreatorStudioAPI.createCreatorCardGameCheck(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createCreatorCardGamePublish**
+```swift
+    open class func createCreatorCardGamePublish(id: String, completion: @escaping (_ data: CreateCreatorCardGamePublishResponse?, _ error: Error?) -> Void)
+```
+
+Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+CreatorStudioAPI.createCreatorCardGamePublish(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreateCreatorCardGamePublishResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createCreatorCardSet**
+```swift
+    open class func createCreatorCardSet(createCreatorCardSetRequest: CreateCreatorCardSetRequest? = nil, completion: @escaping (_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)
+```
+
+Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createCreatorCardSetRequest = CreateCreatorCardSetRequest(gameId: "gameId_example", setCode: "setCode_example", name: "name_example") // CreateCreatorCardSetRequest |  (optional)
+
+// Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+CreatorStudioAPI.createCreatorCardSet(createCreatorCardSetRequest: createCreatorCardSetRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetRequest** | **CreateCreatorCardSetRequest** |  | [optional] 
+
+### Return type
+
+**CreatorCardSetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createCreatorCardSetArt**
 ```swift
-    open class func createCreatorCardSetArt(id: String, slug: String, completion: @escaping (_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)
+    open class func createCreatorCardSetArt(id: String, slug: String, createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = nil, completion: @escaping (_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)
 ```
 
 One card's art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
@@ -112,9 +263,10 @@ import Crossly
 
 let id = "id_example" // String | 
 let slug = "slug_example" // String | 
+let createCreatorCardSetArtRequest = CreateCreatorCardSetArtRequest(pngBase64: "pngBase64_example") // CreateCreatorCardSetArtRequest |  (optional)
 
 // One card's art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
-CreatorStudioAPI.createCreatorCardSetArt(id: id, slug: slug) { (response, error) in
+CreatorStudioAPI.createCreatorCardSetArt(id: id, slug: slug, createCreatorCardSetArtRequest: createCreatorCardSetArtRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -132,6 +284,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **slug** | **String** |  | 
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest** |  | [optional] 
 
 ### Return type
 
@@ -143,7 +296,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -246,7 +399,7 @@ Name | Type | Description  | Notes
 
 # **createCreatorCreationSubmit**
 ```swift
-    open class func createCreatorCreationSubmit(format: String, id: String, completion: @escaping (_ data: CreateCreatorCreationSubmitResponse?, _ error: Error?) -> Void)
+    open class func createCreatorCreationSubmit(format: String, id: String, createCreatorCreationSubmitRequest: CreateCreatorCreationSubmitRequest? = nil, completion: @escaping (_ data: CreateCreatorCreationSubmitResponse?, _ error: Error?) -> Void)
 ```
 
 Send one creation to review through its format's own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
@@ -258,9 +411,10 @@ import Crossly
 
 let format = "format_example" // String | 
 let id = "id_example" // String | 
+let createCreatorCreationSubmitRequest = CreateCreatorCreationSubmitRequest(previewImageUrl: "previewImageUrl_example") // CreateCreatorCreationSubmitRequest |  (optional)
 
 // Send one creation to review through its format's own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
-CreatorStudioAPI.createCreatorCreationSubmit(format: format, id: id) { (response, error) in
+CreatorStudioAPI.createCreatorCreationSubmit(format: format, id: id, createCreatorCreationSubmitRequest: createCreatorCreationSubmitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -278,6 +432,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **String** |  | 
  **id** | **String** |  | 
+ **createCreatorCreationSubmitRequest** | **CreateCreatorCreationSubmitRequest** |  | [optional] 
 
 ### Return type
 
@@ -289,14 +444,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorImport**
 ```swift
-    open class func createCreatorImport(completion: @escaping (_ data: GetCreatorImportResponse?, _ error: Error?) -> Void)
+    open class func createCreatorImport(createCreatorImportRequest: CreateCreatorImportRequest? = nil, completion: @escaping (_ data: GetCreatorImportResponse?, _ error: Error?) -> Void)
 ```
 
 Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
@@ -306,9 +461,10 @@ Validate a filled-in template (manifest text, CSV text, every path in the upload
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCreatorImportRequest = CreateCreatorImportRequest(manifest: "manifest_example", texts: "TODO", paths: ["paths_example"]) // CreateCreatorImportRequest |  (optional)
 
 // Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
-CreatorStudioAPI.createCreatorImport() { (response, error) in
+CreatorStudioAPI.createCreatorImport(createCreatorImportRequest: createCreatorImportRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -321,7 +477,10 @@ CreatorStudioAPI.createCreatorImport() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorImportRequest** | **CreateCreatorImportRequest** |  | [optional] 
 
 ### Return type
 
@@ -333,7 +492,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -388,7 +547,7 @@ Name | Type | Description  | Notes
 
 # **createCreatorItemModel**
 ```swift
-    open class func createCreatorItemModel(completion: @escaping (_ data: CreatorItemModelResponse?, _ error: Error?) -> Void)
+    open class func createCreatorItemModel(createCreatorItemModelRequest: CreateCreatorItemModelRequest? = nil, completion: @escaping (_ data: CreatorItemModelResponse?, _ error: Error?) -> Void)
 ```
 
 Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
@@ -398,9 +557,10 @@ Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCreatorItemModelRequest = CreateCreatorItemModelRequest(glbBase64: "glbBase64_example", name: "name_example", use: "use_example") // CreateCreatorItemModelRequest |  (optional)
 
 // Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
-CreatorStudioAPI.createCreatorItemModel() { (response, error) in
+CreatorStudioAPI.createCreatorItemModel(createCreatorItemModelRequest: createCreatorItemModelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -413,7 +573,10 @@ CreatorStudioAPI.createCreatorItemModel() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelRequest** | **CreateCreatorItemModelRequest** |  | [optional] 
 
 ### Return type
 
@@ -425,14 +588,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemModelCheck**
 ```swift
-    open class func createCreatorItemModelCheck(completion: @escaping (_ data: CreateCreatorItemModelCheckResponse?, _ error: Error?) -> Void)
+    open class func createCreatorItemModelCheck(createCreatorItemModelCheckRequest: CreateCreatorItemModelCheckRequest? = nil, completion: @escaping (_ data: CreateCreatorItemModelCheckResponse?, _ error: Error?) -> Void)
 ```
 
 The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
@@ -442,9 +605,10 @@ The budget report for a .glb (base64), storing nothing: every limit (triangles, 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCreatorItemModelCheckRequest = CreateCreatorItemModelCheckRequest(glbBase64: "glbBase64_example", use: "use_example") // CreateCreatorItemModelCheckRequest |  (optional)
 
 // The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
-CreatorStudioAPI.createCreatorItemModelCheck() { (response, error) in
+CreatorStudioAPI.createCreatorItemModelCheck(createCreatorItemModelCheckRequest: createCreatorItemModelCheckRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -457,7 +621,10 @@ CreatorStudioAPI.createCreatorItemModelCheck() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelCheckRequest** | **CreateCreatorItemModelCheckRequest** |  | [optional] 
 
 ### Return type
 
@@ -469,7 +636,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -524,7 +691,7 @@ Name | Type | Description  | Notes
 
 # **createCreatorItemPreview**
 ```swift
-    open class func createCreatorItemPreview(completion: @escaping (_ data: CreateCreatorItemPreviewResponse?, _ error: Error?) -> Void)
+    open class func createCreatorItemPreview(createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = nil, completion: @escaping (_ data: CreateCreatorItemPreviewResponse?, _ error: Error?) -> Void)
 ```
 
 Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
@@ -534,9 +701,10 @@ Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and sto
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCreatorCardSetArtRequest = CreateCreatorCardSetArtRequest(pngBase64: "pngBase64_example") // CreateCreatorCardSetArtRequest |  (optional)
 
 // Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
-CreatorStudioAPI.createCreatorItemPreview() { (response, error) in
+CreatorStudioAPI.createCreatorItemPreview(createCreatorCardSetArtRequest: createCreatorCardSetArtRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -549,7 +717,10 @@ CreatorStudioAPI.createCreatorItemPreview() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest** |  | [optional] 
 
 ### Return type
 
@@ -561,14 +732,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemWearable**
 ```swift
-    open class func createCreatorItemWearable(completion: @escaping (_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)
+    open class func createCreatorItemWearable(createCreatorItemWearableRequest: CreateCreatorItemWearableRequest? = nil, completion: @escaping (_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)
 ```
 
 Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
@@ -578,9 +749,10 @@ Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a C
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createCreatorItemWearableRequest = CreateCreatorItemWearableRequest(templateKey: "templateKey_example", slug: "slug_example", name: "name_example", colourways: [ListCreatorItemWearablesItemColourways(name: "name_example", colors: "TODO")], priceCosm: 123, description: "description_example", maxSupply: 123) // CreateCreatorItemWearableRequest |  (optional)
 
 // Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
-CreatorStudioAPI.createCreatorItemWearable() { (response, error) in
+CreatorStudioAPI.createCreatorItemWearable(createCreatorItemWearableRequest: createCreatorItemWearableRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -593,7 +765,10 @@ CreatorStudioAPI.createCreatorItemWearable() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemWearableRequest** | **CreateCreatorItemWearableRequest** |  | [optional] 
 
 ### Return type
 
@@ -605,14 +780,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemWearableSubmit**
 ```swift
-    open class func createCreatorItemWearableSubmit(id: String, completion: @escaping (_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)
+    open class func createCreatorItemWearableSubmit(id: String, createCreatorItemWearableSubmitRequest: CreateCreatorItemWearableSubmitRequest? = nil, completion: @escaping (_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)
 ```
 
 Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
@@ -623,9 +798,10 @@ Submit a wearable whose checks pass: each colourway becomes a COSM design (inact
 import Crossly
 
 let id = "id_example" // String | 
+let createCreatorItemWearableSubmitRequest = CreateCreatorItemWearableSubmitRequest(previewImageUrl: "previewImageUrl_example") // CreateCreatorItemWearableSubmitRequest |  (optional)
 
 // Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
-CreatorStudioAPI.createCreatorItemWearableSubmit(id: id) { (response, error) in
+CreatorStudioAPI.createCreatorItemWearableSubmit(id: id, createCreatorItemWearableSubmitRequest: createCreatorItemWearableSubmitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -642,6 +818,7 @@ CreatorStudioAPI.createCreatorItemWearableSubmit(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createCreatorItemWearableSubmitRequest** | **CreateCreatorItemWearableSubmitRequest** |  | [optional] 
 
 ### Return type
 
@@ -653,14 +830,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewHide**
 ```swift
-    open class func createCreatorReviewHide(reviewId: String, completion: @escaping (_ data: CreatorReviewResponse?, _ error: Error?) -> Void)
+    open class func createCreatorReviewHide(reviewId: String, reasonRequest2: ReasonRequest2? = nil, completion: @escaping (_ data: CreatorReviewResponse?, _ error: Error?) -> Void)
 ```
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
@@ -671,9 +848,10 @@ Hide a buyer review from your public page (it is kept, and its rating still coun
 import Crossly
 
 let reviewId = "reviewId_example" // String | 
+let reasonRequest2 = ReasonRequest2(reason: "reason_example") // ReasonRequest2 |  (optional)
 
 // Hide a buyer review from your public page (it is kept, and its rating still counts).
-CreatorStudioAPI.createCreatorReviewHide(reviewId: reviewId) { (response, error) in
+CreatorStudioAPI.createCreatorReviewHide(reviewId: reviewId, reasonRequest2: reasonRequest2) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -690,6 +868,7 @@ CreatorStudioAPI.createCreatorReviewHide(reviewId: reviewId) { (response, error)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String** |  | 
+ **reasonRequest2** | **ReasonRequest2** |  | [optional] 
 
 ### Return type
 
@@ -701,14 +880,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewReply**
 ```swift
-    open class func createCreatorReviewReply(reviewId: String, completion: @escaping (_ data: CreatorReviewResponse?, _ error: Error?) -> Void)
+    open class func createCreatorReviewReply(reviewId: String, createCreatorReviewReplyRequest: CreateCreatorReviewReplyRequest? = nil, completion: @escaping (_ data: CreatorReviewResponse?, _ error: Error?) -> Void)
 ```
 
 Reply to a buyer review of your creation (or change your reply).
@@ -719,9 +898,10 @@ Reply to a buyer review of your creation (or change your reply).
 import Crossly
 
 let reviewId = "reviewId_example" // String | 
+let createCreatorReviewReplyRequest = CreateCreatorReviewReplyRequest(reply: "reply_example") // CreateCreatorReviewReplyRequest |  (optional)
 
 // Reply to a buyer review of your creation (or change your reply).
-CreatorStudioAPI.createCreatorReviewReply(reviewId: reviewId) { (response, error) in
+CreatorStudioAPI.createCreatorReviewReply(reviewId: reviewId, createCreatorReviewReplyRequest: createCreatorReviewReplyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -738,6 +918,7 @@ CreatorStudioAPI.createCreatorReviewReply(reviewId: reviewId) { (response, error
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String** |  | 
+ **createCreatorReviewReplyRequest** | **CreateCreatorReviewReplyRequest** |  | [optional] 
 
 ### Return type
 
@@ -749,14 +930,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewReport**
 ```swift
-    open class func createCreatorReviewReport(reviewId: String, completion: @escaping (_ data: CreatorReviewResponse?, _ error: Error?) -> Void)
+    open class func createCreatorReviewReport(reviewId: String, reasonRequest: ReasonRequest? = nil, completion: @escaping (_ data: CreatorReviewResponse?, _ error: Error?) -> Void)
 ```
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
@@ -767,9 +948,10 @@ Report a buyer review to Crossly (abuse, spam, not a real buyer).
 import Crossly
 
 let reviewId = "reviewId_example" // String | 
+let reasonRequest = ReasonRequest(reason: "reason_example") // ReasonRequest |  (optional)
 
 // Report a buyer review to Crossly (abuse, spam, not a real buyer).
-CreatorStudioAPI.createCreatorReviewReport(reviewId: reviewId) { (response, error) in
+CreatorStudioAPI.createCreatorReviewReport(reviewId: reviewId, reasonRequest: reasonRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -786,6 +968,7 @@ CreatorStudioAPI.createCreatorReviewReport(reviewId: reviewId) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String** |  | 
+ **reasonRequest** | **ReasonRequest** |  | [optional] 
 
 ### Return type
 
@@ -797,7 +980,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -838,6 +1021,54 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreatorReviewResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteCreatorCardGame**
+```swift
+    open class func deleteCreatorCardGame(id: String, completion: @escaping (_ data: Void?, _ error: Error?) -> Void)
+```
+
+Delete a composed card game that was never published.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Delete a composed card game that was never published.
+CreatorStudioAPI.deleteCreatorCardGame(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+Void (empty response body)
 
 ### Authorization
 
@@ -982,6 +1213,54 @@ Name | Type | Description  | Notes
 ### Return type
 
 Void (empty response body)
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getCreatorCardGame**
+```swift
+    open class func getCreatorCardGame(id: String, completion: @escaping (_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)
+```
+
+One composed card game with its check: issues by field and conformance problems.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// One composed card game with its check: issues by field and conformance problems.
+CreatorStudioAPI.getCreatorCardGame(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -1764,6 +2043,50 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listCreatorCardGames**
+```swift
+    open class func listCreatorCardGames(completion: @escaping (_ data: ListCreatorCardGamesResponse?, _ error: Error?) -> Void)
+```
+
+Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+CreatorStudioAPI.listCreatorCardGames() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListCreatorCardGamesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listCreatorCardSets**
 ```swift
     open class func listCreatorCardSets(completion: @escaping (_ data: ListCreatorCardSetsResponse?, _ error: Error?) -> Void)
@@ -1810,7 +2133,7 @@ This endpoint does not need any parameter.
 
 # **listCreatorCreationReviews**
 ```swift
-    open class func listCreatorCreationReviews(format: String, id: String, completion: @escaping (_ data: ListCreatorCreationReviewsResponse?, _ error: Error?) -> Void)
+    open class func listCreatorCreationReviews(format: String, id: String, cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListCreatorCreationReviewsResponse?, _ error: Error?) -> Void)
 ```
 
 Buyer reviews of one creation, newest first (hidden ones included).
@@ -1822,9 +2145,11 @@ import Crossly
 
 let format = "format_example" // String | 
 let id = "id_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // Buyer reviews of one creation, newest first (hidden ones included).
-CreatorStudioAPI.listCreatorCreationReviews(format: format, id: id) { (response, error) in
+CreatorStudioAPI.listCreatorCreationReviews(format: format, id: id, cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1842,6 +2167,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **String** |  | 
  **id** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1860,7 +2187,7 @@ Name | Type | Description  | Notes
 
 # **listCreatorCreations**
 ```swift
-    open class func listCreatorCreations(completion: @escaping (_ data: ListCreatorCreationsResponse?, _ error: Error?) -> Void)
+    open class func listCreatorCreations(kind: Kind_listCreatorCreations? = nil, format: Format_listCreatorCreations? = nil, status: Status_listCreatorCreations? = nil, collection: String? = nil, q: String? = nil, completion: @escaping (_ data: ListCreatorCreationsResponse?, _ error: Error?) -> Void)
 ```
 
 Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
@@ -1870,9 +2197,14 @@ Every creation of your shop in one list: wearables, 3D objects, decor, interacti
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let kind = "kind_example" // String |  (optional)
+let format = "format_example" // String |  (optional)
+let status = "status_example" // String |  (optional)
+let collection = "collection_example" // String |  (optional)
+let q = "q_example" // String |  (optional)
 
 // Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
-CreatorStudioAPI.listCreatorCreations() { (response, error) in
+CreatorStudioAPI.listCreatorCreations(kind: kind, format: format, status: status, collection: collection, q: q) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1885,7 +2217,14 @@ CreatorStudioAPI.listCreatorCreations() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | [optional] 
+ **format** | **String** |  | [optional] 
+ **status** | **String** |  | [optional] 
+ **collection** | **String** |  | [optional] 
+ **q** | **String** |  | [optional] 
 
 ### Return type
 
@@ -2216,6 +2555,54 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateCreatorCardGame**
+```swift
+    open class func updateCreatorCardGame(id: String, completion: @escaping (_ data: CreatorCardGameResponse?, _ error: Error?) -> Void)
+```
+
+Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+CreatorStudioAPI.updateCreatorCardGame(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateCreatorCardSet**
 ```swift
     open class func updateCreatorCardSet(id: String, completion: @escaping (_ data: CreatorCardSetResponse?, _ error: Error?) -> Void)
@@ -2314,7 +2701,7 @@ Name | Type | Description  | Notes
 
 # **updateCreatorItemWearable**
 ```swift
-    open class func updateCreatorItemWearable(id: String, completion: @escaping (_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)
+    open class func updateCreatorItemWearable(id: String, updateCreatorItemWearableRequest: UpdateCreatorItemWearableRequest? = nil, completion: @escaping (_ data: CreatorItemWearableResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
@@ -2325,9 +2712,10 @@ Edit a draft wearable (name, description, colourways, price, edition). Submitted
 import Crossly
 
 let id = "id_example" // String | 
+let updateCreatorItemWearableRequest = UpdateCreatorItemWearableRequest(name: "name_example", description: "description_example", maxSupply: 123, colourways: [ListCreatorItemWearablesItemColourways(name: "name_example", colors: "TODO")], priceCosm: 123) // UpdateCreatorItemWearableRequest |  (optional)
 
 // Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
-CreatorStudioAPI.updateCreatorItemWearable(id: id) { (response, error) in
+CreatorStudioAPI.updateCreatorItemWearable(id: id, updateCreatorItemWearableRequest: updateCreatorItemWearableRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2344,6 +2732,7 @@ CreatorStudioAPI.updateCreatorItemWearable(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateCreatorItemWearableRequest** | **UpdateCreatorItemWearableRequest** |  | [optional] 
 
 ### Return type
 
@@ -2355,7 +2744,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

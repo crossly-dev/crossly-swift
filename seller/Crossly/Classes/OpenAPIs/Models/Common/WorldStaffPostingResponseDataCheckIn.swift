@@ -12,11 +12,8 @@ import AnyCodable
 
 public struct WorldStaffPostingResponseDataCheckIn: Codable, JSONEncodable, Hashable {
 
-    /** How early a worker may check in, and how late before it counts as missed. */
     public var graceMinutes: Double
-    /** Share of the shift (less unpaid breaks) the server must see the worker in the place. */
     public var presenceRatio: Double
-    /** In-world: the worker must check in at the place (true), or presence alone counts (false). */
     public var requireCheckIn: Bool
 
     public init(graceMinutes: Double, presenceRatio: Double, requireCheckIn: Bool) {

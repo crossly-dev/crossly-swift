@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct UpdateWorldFitValueShareResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: UpdateWorldFitValueShareResponseData
+    public var data: UpdateWorldFitValueShareRequest
 
-    public init(data: UpdateWorldFitValueShareResponseData) {
+    public init(data: UpdateWorldFitValueShareRequest) {
         self.data = data
     }
 

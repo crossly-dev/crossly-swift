@@ -15,12 +15,13 @@ open class CreatorAPI {
     /**
      Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
      
+     - parameter createCreatorExperienceKeyRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorExperienceKey(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorExperienceKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorExperienceKeyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCreatorExperienceKey(createCreatorExperienceKeyRequest: CreateCreatorExperienceKeyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorExperienceKeyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorExperienceKeyWithRequestBuilder(createCreatorExperienceKeyRequest: createCreatorExperienceKeyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class CreatorAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCreatorExperienceKeyRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCreatorExperienceKeyResponse> 
      */
-    open class func createCreatorExperienceKeyWithRequestBuilder() -> RequestBuilder<CreateCreatorExperienceKeyResponse> {
+    open class func createCreatorExperienceKeyWithRequestBuilder(createCreatorExperienceKeyRequest: CreateCreatorExperienceKeyRequest? = nil) -> RequestBuilder<CreateCreatorExperienceKeyResponse> {
         let localVariablePath = "/v1/creator/experience-keys"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorExperienceKeyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -60,12 +62,13 @@ open class CreatorAPI {
      Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
      
      - parameter id: (path)  
+     - parameter createCreatorExperienceKeyRotateRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCreatorExperienceKeyRotate(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorExperienceKeyRotateResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCreatorExperienceKeyRotateWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createCreatorExperienceKeyRotate(id: String, createCreatorExperienceKeyRotateRequest: CreateCreatorExperienceKeyRotateRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCreatorExperienceKeyRotateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCreatorExperienceKeyRotateWithRequestBuilder(id: id, createCreatorExperienceKeyRotateRequest: createCreatorExperienceKeyRotateRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,15 +85,16 @@ open class CreatorAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createCreatorExperienceKeyRotateRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCreatorExperienceKeyRotateResponse> 
      */
-    open class func createCreatorExperienceKeyRotateWithRequestBuilder(id: String) -> RequestBuilder<CreateCreatorExperienceKeyRotateResponse> {
+    open class func createCreatorExperienceKeyRotateWithRequestBuilder(id: String, createCreatorExperienceKeyRotateRequest: CreateCreatorExperienceKeyRotateRequest? = nil) -> RequestBuilder<CreateCreatorExperienceKeyRotateResponse> {
         var localVariablePath = "/v1/creator/experience-keys/{id}/rotate"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCreatorExperienceKeyRotateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -199,14 +203,24 @@ open class CreatorAPI {
     }
 
     /**
+     * enum for parameter includeRevoked
+     */
+    public enum IncludeRevoked_listCreatorExperienceKeys: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
      
+     - parameter includeRevoked: (query)  (optional)
+     - parameter experienceId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCreatorExperienceKeys(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCreatorExperienceKeysWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listCreatorExperienceKeys(includeRevoked: IncludeRevoked_listCreatorExperienceKeys? = nil, experienceId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCreatorExperienceKeysWithRequestBuilder(includeRevoked: includeRevoked, experienceId: experienceId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -222,14 +236,20 @@ open class CreatorAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter includeRevoked: (query)  (optional)
+     - parameter experienceId: (query)  (optional)
      - returns: RequestBuilder<ListCreatorExperienceKeysResponse> 
      */
-    open class func listCreatorExperienceKeysWithRequestBuilder() -> RequestBuilder<ListCreatorExperienceKeysResponse> {
+    open class func listCreatorExperienceKeysWithRequestBuilder(includeRevoked: IncludeRevoked_listCreatorExperienceKeys? = nil, experienceId: String? = nil) -> RequestBuilder<ListCreatorExperienceKeysResponse> {
         let localVariablePath = "/v1/creator/experience-keys"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "includeRevoked": includeRevoked?.encodeToJSON(),
+            "experienceId": experienceId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

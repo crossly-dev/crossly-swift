@@ -15,12 +15,13 @@ open class CBXAPI {
     /**
      Record cashback a user earned, in cents.
      
+     - parameter createCbxAccrualRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxAccrual(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAccrualResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxAccrualWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxAccrual(createCbxAccrualRequest: CreateCbxAccrualRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAccrualResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxAccrualWithRequestBuilder(createCbxAccrualRequest: createCbxAccrualRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,12 +38,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxAccrualRequest: (body)  
      - returns: RequestBuilder<CreateCbxAccrualResponse> 
      */
-    open class func createCbxAccrualWithRequestBuilder() -> RequestBuilder<CreateCbxAccrualResponse> {
+    open class func createCbxAccrualWithRequestBuilder(createCbxAccrualRequest: CreateCbxAccrualRequest) -> RequestBuilder<CreateCbxAccrualResponse> {
         let localVariablePath = "/v1/cbx/accruals"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxAccrualRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -60,12 +62,13 @@ open class CBXAPI {
     /**
      Accrue cashback for an order at the resolved rate.
      
+     - parameter createCbxAccrualPurchaseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxAccrualPurchase(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAccrualPurchaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxAccrualPurchaseWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxAccrualPurchase(createCbxAccrualPurchaseRequest: CreateCbxAccrualPurchaseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAccrualPurchaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxAccrualPurchaseWithRequestBuilder(createCbxAccrualPurchaseRequest: createCbxAccrualPurchaseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,12 +85,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxAccrualPurchaseRequest: (body)  
      - returns: RequestBuilder<CreateCbxAccrualPurchaseResponse> 
      */
-    open class func createCbxAccrualPurchaseWithRequestBuilder() -> RequestBuilder<CreateCbxAccrualPurchaseResponse> {
+    open class func createCbxAccrualPurchaseWithRequestBuilder(createCbxAccrualPurchaseRequest: CreateCbxAccrualPurchaseRequest) -> RequestBuilder<CreateCbxAccrualPurchaseResponse> {
         let localVariablePath = "/v1/cbx/accruals/purchase"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxAccrualPurchaseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -106,12 +110,13 @@ open class CBXAPI {
      Claw back a pending accrual — a refund, a cancellation, fraud.
      
      - parameter accrualId: (path)  
+     - parameter reasonRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxAccrualReverse(accrualId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxAccrualReverseWithRequestBuilder(accrualId: accrualId).execute(apiResponseQueue) { result in
+    open class func createCbxAccrualReverse(accrualId: String, reasonRequest: ReasonRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxAccrualReverseWithRequestBuilder(accrualId: accrualId, reasonRequest: reasonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -129,15 +134,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter accrualId: (path)  
+     - parameter reasonRequest: (body)  
      - returns: RequestBuilder<CreateCbxSpendReverseResponse> 
      */
-    open class func createCbxAccrualReverseWithRequestBuilder(accrualId: String) -> RequestBuilder<CreateCbxSpendReverseResponse> {
+    open class func createCbxAccrualReverseWithRequestBuilder(accrualId: String, reasonRequest: ReasonRequest) -> RequestBuilder<CreateCbxSpendReverseResponse> {
         var localVariablePath = "/v1/cbx/accruals/{accrualId}/reverse"
         let accrualIdPreEscape = "\(APIHelper.mapValueToPathItem(accrualId))"
         let accrualIdPostEscape = accrualIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{accrualId}", with: accrualIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -155,12 +161,13 @@ open class CBXAPI {
     /**
      Claim ad credit against a CBX transfer you sent.
      
+     - parameter createCbxAdCreditPurchaseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxAdCreditPurchase(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAdCreditPurchaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxAdCreditPurchaseWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest: CreateCbxAdCreditPurchaseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAdCreditPurchaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxAdCreditPurchaseWithRequestBuilder(createCbxAdCreditPurchaseRequest: createCbxAdCreditPurchaseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -177,12 +184,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxAdCreditPurchaseRequest: (body)  
      - returns: RequestBuilder<CreateCbxAdCreditPurchaseResponse> 
      */
-    open class func createCbxAdCreditPurchaseWithRequestBuilder() -> RequestBuilder<CreateCbxAdCreditPurchaseResponse> {
+    open class func createCbxAdCreditPurchaseWithRequestBuilder(createCbxAdCreditPurchaseRequest: CreateCbxAdCreditPurchaseRequest) -> RequestBuilder<CreateCbxAdCreditPurchaseResponse> {
         let localVariablePath = "/v1/cbx/ad-credit/purchase"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxAdCreditPurchaseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -200,12 +208,13 @@ open class CBXAPI {
     /**
      What a given number of tokens buys in ad credit.
      
+     - parameter createCbxSubjectStakeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxAdCreditQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAdCreditQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxAdCreditQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxAdCreditQuote(createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAdCreditQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxAdCreditQuoteWithRequestBuilder(createCbxSubjectStakeRequest: createCbxSubjectStakeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -222,12 +231,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxSubjectStakeRequest: (body)  
      - returns: RequestBuilder<CreateCbxAdCreditQuoteResponse> 
      */
-    open class func createCbxAdCreditQuoteWithRequestBuilder() -> RequestBuilder<CreateCbxAdCreditQuoteResponse> {
+    open class func createCbxAdCreditQuoteWithRequestBuilder(createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) -> RequestBuilder<CreateCbxAdCreditQuoteResponse> {
         let localVariablePath = "/v1/cbx/ad-credit/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxSubjectStakeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -245,12 +255,13 @@ open class CBXAPI {
     /**
      Consume credit for a billing period.
      
+     - parameter createCbxAdCreditSpendRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxAdCreditSpend(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAdCreditSpendResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxAdCreditSpendWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxAdCreditSpend(createCbxAdCreditSpendRequest: CreateCbxAdCreditSpendRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxAdCreditSpendResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxAdCreditSpendWithRequestBuilder(createCbxAdCreditSpendRequest: createCbxAdCreditSpendRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -267,12 +278,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxAdCreditSpendRequest: (body)  
      - returns: RequestBuilder<CreateCbxAdCreditSpendResponse> 
      */
-    open class func createCbxAdCreditSpendWithRequestBuilder() -> RequestBuilder<CreateCbxAdCreditSpendResponse> {
+    open class func createCbxAdCreditSpendWithRequestBuilder(createCbxAdCreditSpendRequest: CreateCbxAdCreditSpendRequest) -> RequestBuilder<CreateCbxAdCreditSpendResponse> {
         let localVariablePath = "/v1/cbx/ad-credit/spend"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxAdCreditSpendRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -290,12 +302,13 @@ open class CBXAPI {
     /**
      Fund elevated cashback on matching items.
      
+     - parameter createCbxBoostRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxBoost(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxBoostResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxBoostWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxBoost(createCbxBoostRequest: CreateCbxBoostRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxBoostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxBoostWithRequestBuilder(createCbxBoostRequest: createCbxBoostRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -312,12 +325,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxBoostRequest: (body)  
      - returns: RequestBuilder<CreateCbxBoostResponse> 
      */
-    open class func createCbxBoostWithRequestBuilder() -> RequestBuilder<CreateCbxBoostResponse> {
+    open class func createCbxBoostWithRequestBuilder(createCbxBoostRequest: CreateCbxBoostRequest) -> RequestBuilder<CreateCbxBoostResponse> {
         let localVariablePath = "/v1/cbx/boosts"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxBoostRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -385,12 +399,13 @@ open class CBXAPI {
     /**
      Create a campaign in draft.
      
+     - parameter createCbxCampaignRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxCampaign(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxCampaignWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxCampaign(createCbxCampaignRequest: CreateCbxCampaignRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxCampaignWithRequestBuilder(createCbxCampaignRequest: createCbxCampaignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -407,12 +422,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxCampaignRequest: (body)  
      - returns: RequestBuilder<CreateCbxCampaignResponse> 
      */
-    open class func createCbxCampaignWithRequestBuilder() -> RequestBuilder<CreateCbxCampaignResponse> {
+    open class func createCbxCampaignWithRequestBuilder(createCbxCampaignRequest: CreateCbxCampaignRequest) -> RequestBuilder<CreateCbxCampaignResponse> {
         let localVariablePath = "/v1/cbx/campaigns"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxCampaignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -480,12 +496,13 @@ open class CBXAPI {
      Pay an approved campaign.
      
      - parameter campaignId: (path)  
+     - parameter createCbxCampaignExecuteByCampaignIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxCampaignExecuteByCampaignId(campaignId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCampaignExecuteByCampaignIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxCampaignExecuteByCampaignIdWithRequestBuilder(campaignId: campaignId).execute(apiResponseQueue) { result in
+    open class func createCbxCampaignExecuteByCampaignId(campaignId: String, createCbxCampaignExecuteByCampaignIdRequest: CreateCbxCampaignExecuteByCampaignIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCampaignExecuteByCampaignIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxCampaignExecuteByCampaignIdWithRequestBuilder(campaignId: campaignId, createCbxCampaignExecuteByCampaignIdRequest: createCbxCampaignExecuteByCampaignIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -503,15 +520,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter campaignId: (path)  
+     - parameter createCbxCampaignExecuteByCampaignIdRequest: (body)  
      - returns: RequestBuilder<CreateCbxCampaignExecuteByCampaignIdResponse> 
      */
-    open class func createCbxCampaignExecuteByCampaignIdWithRequestBuilder(campaignId: String) -> RequestBuilder<CreateCbxCampaignExecuteByCampaignIdResponse> {
+    open class func createCbxCampaignExecuteByCampaignIdWithRequestBuilder(campaignId: String, createCbxCampaignExecuteByCampaignIdRequest: CreateCbxCampaignExecuteByCampaignIdRequest) -> RequestBuilder<CreateCbxCampaignExecuteByCampaignIdResponse> {
         var localVariablePath = "/v1/cbx/campaigns/{campaignId}/execute"
         let campaignIdPreEscape = "\(APIHelper.mapValueToPathItem(campaignId))"
         let campaignIdPostEscape = campaignIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{campaignId}", with: campaignIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxCampaignExecuteByCampaignIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -579,12 +597,13 @@ open class CBXAPI {
     /**
      Reserve a claim. Debits the balance and queues the transfer.
      
+     - parameter createCbxClaimRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxClaim(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxClaimResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxClaimWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxClaim(createCbxClaimRequest: CreateCbxClaimRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxClaimResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxClaimWithRequestBuilder(createCbxClaimRequest: createCbxClaimRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -601,12 +620,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxClaimRequest: (body)  
      - returns: RequestBuilder<CreateCbxClaimResponse> 
      */
-    open class func createCbxClaimWithRequestBuilder() -> RequestBuilder<CreateCbxClaimResponse> {
+    open class func createCbxClaimWithRequestBuilder(createCbxClaimRequest: CreateCbxClaimRequest) -> RequestBuilder<CreateCbxClaimResponse> {
         let localVariablePath = "/v1/cbx/claims"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxClaimRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -624,12 +644,13 @@ open class CBXAPI {
     /**
      What a claim would cost, without committing to it.
      
+     - parameter createCbxClaimQuoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxClaimQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxClaimQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxClaimQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxClaimQuote(createCbxClaimQuoteRequest: CreateCbxClaimQuoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxClaimQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxClaimQuoteWithRequestBuilder(createCbxClaimQuoteRequest: createCbxClaimQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -646,12 +667,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxClaimQuoteRequest: (body)  
      - returns: RequestBuilder<CreateCbxClaimQuoteResponse> 
      */
-    open class func createCbxClaimQuoteWithRequestBuilder() -> RequestBuilder<CreateCbxClaimQuoteResponse> {
+    open class func createCbxClaimQuoteWithRequestBuilder(createCbxClaimQuoteRequest: CreateCbxClaimQuoteRequest) -> RequestBuilder<CreateCbxClaimQuoteResponse> {
         let localVariablePath = "/v1/cbx/claims/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxClaimQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -719,12 +741,13 @@ open class CBXAPI {
     /**
      Draw against a line, receiving grant credit.
      
+     - parameter createCbxCreditDrawRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxCreditDraw(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCreditDrawResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxCreditDrawWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxCreditDraw(createCbxCreditDrawRequest: CreateCbxCreditDrawRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCreditDrawResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxCreditDrawWithRequestBuilder(createCbxCreditDrawRequest: createCbxCreditDrawRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -741,12 +764,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxCreditDrawRequest: (body)  
      - returns: RequestBuilder<CreateCbxCreditDrawResponse> 
      */
-    open class func createCbxCreditDrawWithRequestBuilder() -> RequestBuilder<CreateCbxCreditDrawResponse> {
+    open class func createCbxCreditDrawWithRequestBuilder(createCbxCreditDrawRequest: CreateCbxCreditDrawRequest) -> RequestBuilder<CreateCbxCreditDrawResponse> {
         let localVariablePath = "/v1/cbx/credit/draw"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxCreditDrawRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -764,12 +788,13 @@ open class CBXAPI {
     /**
      Stop new draws. Leaves the drawn balance on its terms.
      
+     - parameter createCbxCreditFreezeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxCreditFreeze(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCreditFreezeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxCreditFreezeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxCreditFreeze(createCbxCreditFreezeRequest: CreateCbxCreditFreezeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCreditFreezeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxCreditFreezeWithRequestBuilder(createCbxCreditFreezeRequest: createCbxCreditFreezeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -786,12 +811,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxCreditFreezeRequest: (body)  
      - returns: RequestBuilder<CreateCbxCreditFreezeResponse> 
      */
-    open class func createCbxCreditFreezeWithRequestBuilder() -> RequestBuilder<CreateCbxCreditFreezeResponse> {
+    open class func createCbxCreditFreezeWithRequestBuilder(createCbxCreditFreezeRequest: CreateCbxCreditFreezeRequest) -> RequestBuilder<CreateCbxCreditFreezeResponse> {
         let localVariablePath = "/v1/cbx/credit/freeze"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxCreditFreezeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -854,12 +880,13 @@ open class CBXAPI {
     /**
      Apply a repayment to a line.
      
+     - parameter createCbxCreditRepayRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxCreditRepay(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCreditRepayResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxCreditRepayWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxCreditRepay(createCbxCreditRepayRequest: CreateCbxCreditRepayRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxCreditRepayResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxCreditRepayWithRequestBuilder(createCbxCreditRepayRequest: createCbxCreditRepayRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -876,12 +903,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxCreditRepayRequest: (body)  
      - returns: RequestBuilder<CreateCbxCreditRepayResponse> 
      */
-    open class func createCbxCreditRepayWithRequestBuilder() -> RequestBuilder<CreateCbxCreditRepayResponse> {
+    open class func createCbxCreditRepayWithRequestBuilder(createCbxCreditRepayRequest: CreateCbxCreditRepayRequest) -> RequestBuilder<CreateCbxCreditRepayResponse> {
         let localVariablePath = "/v1/cbx/credit/repay"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxCreditRepayRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -899,12 +927,13 @@ open class CBXAPI {
     /**
      Fire a distribution when the events pool crosses a threshold.
      
+     - parameter createCbxDisbursementRuleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxDisbursementRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxDisbursementRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxDisbursementRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxDisbursementRule(createCbxDisbursementRuleRequest: CreateCbxDisbursementRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxDisbursementRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxDisbursementRuleWithRequestBuilder(createCbxDisbursementRuleRequest: createCbxDisbursementRuleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -921,12 +950,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxDisbursementRuleRequest: (body)  
      - returns: RequestBuilder<CreateCbxDisbursementRuleResponse> 
      */
-    open class func createCbxDisbursementRuleWithRequestBuilder() -> RequestBuilder<CreateCbxDisbursementRuleResponse> {
+    open class func createCbxDisbursementRuleWithRequestBuilder(createCbxDisbursementRuleRequest: CreateCbxDisbursementRuleRequest) -> RequestBuilder<CreateCbxDisbursementRuleResponse> {
         let localVariablePath = "/v1/cbx/disbursement-rules"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxDisbursementRuleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1043,12 +1073,13 @@ open class CBXAPI {
     /**
      Define an earn term.
      
+     - parameter createCbxEarnTierRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxEarnTier(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxEarnTierResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxEarnTierWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxEarnTier(createCbxEarnTierRequest: CreateCbxEarnTierRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxEarnTierResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxEarnTierWithRequestBuilder(createCbxEarnTierRequest: createCbxEarnTierRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1065,12 +1096,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxEarnTierRequest: (body)  
      - returns: RequestBuilder<CreateCbxEarnTierResponse> 
      */
-    open class func createCbxEarnTierWithRequestBuilder() -> RequestBuilder<CreateCbxEarnTierResponse> {
+    open class func createCbxEarnTierWithRequestBuilder(createCbxEarnTierRequest: CreateCbxEarnTierRequest) -> RequestBuilder<CreateCbxEarnTierResponse> {
         let localVariablePath = "/v1/cbx/earn-tiers"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxEarnTierRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1088,12 +1120,13 @@ open class CBXAPI {
     /**
      What would this order earn, and why.
      
+     - parameter createCbxRateQuoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxRateQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRateQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxRateQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxRateQuote(createCbxRateQuoteRequest: CreateCbxRateQuoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRateQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxRateQuoteWithRequestBuilder(createCbxRateQuoteRequest: createCbxRateQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1110,12 +1143,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxRateQuoteRequest: (body)  
      - returns: RequestBuilder<CreateCbxRateQuoteResponse> 
      */
-    open class func createCbxRateQuoteWithRequestBuilder() -> RequestBuilder<CreateCbxRateQuoteResponse> {
+    open class func createCbxRateQuoteWithRequestBuilder(createCbxRateQuoteRequest: CreateCbxRateQuoteRequest) -> RequestBuilder<CreateCbxRateQuoteResponse> {
         let localVariablePath = "/v1/cbx/rates/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxRateQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1133,12 +1167,13 @@ open class CBXAPI {
     /**
      Pay for a service in CBX.
      
+     - parameter createCbxRedemptionRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxRedemption(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRedemptionResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxRedemptionWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxRedemption(createCbxRedemptionRequest: CreateCbxRedemptionRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRedemptionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxRedemptionWithRequestBuilder(createCbxRedemptionRequest: createCbxRedemptionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1155,12 +1190,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxRedemptionRequest: (body)  
      - returns: RequestBuilder<CreateCbxRedemptionResponse> 
      */
-    open class func createCbxRedemptionWithRequestBuilder() -> RequestBuilder<CreateCbxRedemptionResponse> {
+    open class func createCbxRedemptionWithRequestBuilder(createCbxRedemptionRequest: CreateCbxRedemptionRequest) -> RequestBuilder<CreateCbxRedemptionResponse> {
         let localVariablePath = "/v1/cbx/redemptions"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxRedemptionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1178,12 +1214,13 @@ open class CBXAPI {
     /**
      What a service costs in tokens right now.
      
+     - parameter createCbxRedemptionQuoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxRedemptionQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRedemptionQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxRedemptionQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxRedemptionQuote(createCbxRedemptionQuoteRequest: CreateCbxRedemptionQuoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRedemptionQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxRedemptionQuoteWithRequestBuilder(createCbxRedemptionQuoteRequest: createCbxRedemptionQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1200,12 +1237,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxRedemptionQuoteRequest: (body)  
      - returns: RequestBuilder<CreateCbxRedemptionQuoteResponse> 
      */
-    open class func createCbxRedemptionQuoteWithRequestBuilder() -> RequestBuilder<CreateCbxRedemptionQuoteResponse> {
+    open class func createCbxRedemptionQuoteWithRequestBuilder(createCbxRedemptionQuoteRequest: CreateCbxRedemptionQuoteRequest) -> RequestBuilder<CreateCbxRedemptionQuoteResponse> {
         let localVariablePath = "/v1/cbx/redemptions/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxRedemptionQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1223,12 +1261,13 @@ open class CBXAPI {
     /**
      Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
      
+     - parameter createCbxReserveRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxReserve(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxReserveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxReserveWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxReserve(createCbxReserveRequest: CreateCbxReserveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxReserveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxReserveWithRequestBuilder(createCbxReserveRequest: createCbxReserveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1244,12 +1283,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxReserveRequest: (body)  
      - returns: RequestBuilder<CreateCbxReserveResponse> 
      */
-    open class func createCbxReserveWithRequestBuilder() -> RequestBuilder<CreateCbxReserveResponse> {
+    open class func createCbxReserveWithRequestBuilder(createCbxReserveRequest: CreateCbxReserveRequest) -> RequestBuilder<CreateCbxReserveResponse> {
         let localVariablePath = "/v1/cbx/reserve"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxReserveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1267,12 +1307,13 @@ open class CBXAPI {
     /**
      Move accrued revenue from the reserve to your revenue wallet.
      
+     - parameter createCbxRevenueSweepRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxRevenueSweep(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRevenueSweepResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxRevenueSweepWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxRevenueSweep(createCbxRevenueSweepRequest: CreateCbxRevenueSweepRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxRevenueSweepResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxRevenueSweepWithRequestBuilder(createCbxRevenueSweepRequest: createCbxRevenueSweepRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1289,12 +1330,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxRevenueSweepRequest: (body)  (optional)
      - returns: RequestBuilder<CreateCbxRevenueSweepResponse> 
      */
-    open class func createCbxRevenueSweepWithRequestBuilder() -> RequestBuilder<CreateCbxRevenueSweepResponse> {
+    open class func createCbxRevenueSweepWithRequestBuilder(createCbxRevenueSweepRequest: CreateCbxRevenueSweepRequest? = nil) -> RequestBuilder<CreateCbxRevenueSweepResponse> {
         let localVariablePath = "/v1/cbx/revenue/sweep"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxRevenueSweepRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1312,12 +1354,13 @@ open class CBXAPI {
     /**
      Redeem a user's CBX against an order.
      
+     - parameter createCbxSpendRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxSpend(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSpendResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxSpendWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxSpend(createCbxSpendRequest: CreateCbxSpendRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSpendResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxSpendWithRequestBuilder(createCbxSpendRequest: createCbxSpendRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1334,12 +1377,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxSpendRequest: (body)  
      - returns: RequestBuilder<CreateCbxSpendResponse> 
      */
-    open class func createCbxSpendWithRequestBuilder() -> RequestBuilder<CreateCbxSpendResponse> {
+    open class func createCbxSpendWithRequestBuilder(createCbxSpendRequest: CreateCbxSpendRequest) -> RequestBuilder<CreateCbxSpendResponse> {
         let localVariablePath = "/v1/cbx/spends"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxSpendRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1358,12 +1402,13 @@ open class CBXAPI {
      Refund a spend — give the tokens back and claw the skim back.
      
      - parameter externalId: (path)  
+     - parameter reasonRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxSpendReverse(externalId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxSpendReverseWithRequestBuilder(externalId: externalId).execute(apiResponseQueue) { result in
+    open class func createCbxSpendReverse(externalId: String, reasonRequest: ReasonRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSpendReverseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxSpendReverseWithRequestBuilder(externalId: externalId, reasonRequest: reasonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1381,15 +1426,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter externalId: (path)  
+     - parameter reasonRequest: (body)  
      - returns: RequestBuilder<CreateCbxSpendReverseResponse> 
      */
-    open class func createCbxSpendReverseWithRequestBuilder(externalId: String) -> RequestBuilder<CreateCbxSpendReverseResponse> {
+    open class func createCbxSpendReverseWithRequestBuilder(externalId: String, reasonRequest: ReasonRequest) -> RequestBuilder<CreateCbxSpendReverseResponse> {
         var localVariablePath = "/v1/cbx/spends/{externalId}/reverse"
         let externalIdPreEscape = "\(APIHelper.mapValueToPathItem(externalId))"
         let externalIdPostEscape = externalIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{externalId}", with: externalIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1407,12 +1453,13 @@ open class CBXAPI {
     /**
      Define a staking tier.
      
+     - parameter createCbxStakeTierRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxStakeTier(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxStakeTierResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxStakeTierWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxStakeTier(createCbxStakeTierRequest: CreateCbxStakeTierRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxStakeTierResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxStakeTierWithRequestBuilder(createCbxStakeTierRequest: createCbxStakeTierRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1429,12 +1476,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxStakeTierRequest: (body)  
      - returns: RequestBuilder<CreateCbxStakeTierResponse> 
      */
-    open class func createCbxStakeTierWithRequestBuilder() -> RequestBuilder<CreateCbxStakeTierResponse> {
+    open class func createCbxStakeTierWithRequestBuilder(createCbxStakeTierRequest: CreateCbxStakeTierRequest) -> RequestBuilder<CreateCbxStakeTierResponse> {
         let localVariablePath = "/v1/cbx/stake-tiers"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxStakeTierRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1452,12 +1500,13 @@ open class CBXAPI {
     /**
      Map one of your user ids to a CBX subject.
      
+     - parameter createCbxSubjectRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxSubject(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxSubjectWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxSubject(createCbxSubjectRequest: CreateCbxSubjectRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxSubjectWithRequestBuilder(createCbxSubjectRequest: createCbxSubjectRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1474,12 +1523,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxSubjectRequest: (body)  
      - returns: RequestBuilder<CreateCbxSubjectResponse> 
      */
-    open class func createCbxSubjectWithRequestBuilder() -> RequestBuilder<CreateCbxSubjectResponse> {
+    open class func createCbxSubjectWithRequestBuilder(createCbxSubjectRequest: CreateCbxSubjectRequest) -> RequestBuilder<CreateCbxSubjectResponse> {
         let localVariablePath = "/v1/cbx/subjects"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxSubjectRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1498,12 +1548,13 @@ open class CBXAPI {
      Issue grant credit — in-platform, non-withdrawable.
      
      - parameter subjectId: (path)  
+     - parameter createCbxSubjectGrantRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxSubjectGrant(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxSubjectGrantWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
+    open class func createCbxSubjectGrant(subjectId: String, createCbxSubjectGrantRequest: CreateCbxSubjectGrantRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectGrantResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxSubjectGrantWithRequestBuilder(subjectId: subjectId, createCbxSubjectGrantRequest: createCbxSubjectGrantRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1521,15 +1572,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter subjectId: (path)  
+     - parameter createCbxSubjectGrantRequest: (body)  
      - returns: RequestBuilder<CreateCbxSubjectGrantResponse> 
      */
-    open class func createCbxSubjectGrantWithRequestBuilder(subjectId: String) -> RequestBuilder<CreateCbxSubjectGrantResponse> {
+    open class func createCbxSubjectGrantWithRequestBuilder(subjectId: String, createCbxSubjectGrantRequest: CreateCbxSubjectGrantRequest) -> RequestBuilder<CreateCbxSubjectGrantResponse> {
         var localVariablePath = "/v1/cbx/subjects/{subjectId}/grants"
         let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
         let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxSubjectGrantRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1548,12 +1600,13 @@ open class CBXAPI {
      Which balances would pay for a spend, and in what order.
      
      - parameter subjectId: (path)  
+     - parameter createCbxSubjectSpendPlanRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxSubjectSpendPlan(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectSpendPlanResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxSubjectSpendPlanWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
+    open class func createCbxSubjectSpendPlan(subjectId: String, createCbxSubjectSpendPlanRequest: CreateCbxSubjectSpendPlanRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectSpendPlanResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxSubjectSpendPlanWithRequestBuilder(subjectId: subjectId, createCbxSubjectSpendPlanRequest: createCbxSubjectSpendPlanRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1571,15 +1624,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter subjectId: (path)  
+     - parameter createCbxSubjectSpendPlanRequest: (body)  
      - returns: RequestBuilder<CreateCbxSubjectSpendPlanResponse> 
      */
-    open class func createCbxSubjectSpendPlanWithRequestBuilder(subjectId: String) -> RequestBuilder<CreateCbxSubjectSpendPlanResponse> {
+    open class func createCbxSubjectSpendPlanWithRequestBuilder(subjectId: String, createCbxSubjectSpendPlanRequest: CreateCbxSubjectSpendPlanRequest) -> RequestBuilder<CreateCbxSubjectSpendPlanResponse> {
         var localVariablePath = "/v1/cbx/subjects/{subjectId}/spend-plan"
         let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
         let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxSubjectSpendPlanRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1598,12 +1652,13 @@ open class CBXAPI {
      Lock a subject's tokens for a tier.
      
      - parameter subjectId: (path)  
+     - parameter createCbxSubjectStakeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxSubjectStake(subjectId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectStakeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxSubjectStakeWithRequestBuilder(subjectId: subjectId).execute(apiResponseQueue) { result in
+    open class func createCbxSubjectStake(subjectId: String, createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxSubjectStakeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxSubjectStakeWithRequestBuilder(subjectId: subjectId, createCbxSubjectStakeRequest: createCbxSubjectStakeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1621,15 +1676,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter subjectId: (path)  
+     - parameter createCbxSubjectStakeRequest: (body)  
      - returns: RequestBuilder<CreateCbxSubjectStakeResponse> 
      */
-    open class func createCbxSubjectStakeWithRequestBuilder(subjectId: String) -> RequestBuilder<CreateCbxSubjectStakeResponse> {
+    open class func createCbxSubjectStakeWithRequestBuilder(subjectId: String, createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) -> RequestBuilder<CreateCbxSubjectStakeResponse> {
         var localVariablePath = "/v1/cbx/subjects/{subjectId}/stake"
         let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
         let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxSubjectStakeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1697,12 +1753,13 @@ open class CBXAPI {
     /**
      Start wallet verification. Returns a message for the user to sign.
      
+     - parameter createCbxWalletChallengeRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxWalletChallenge(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletChallengeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxWalletChallengeWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxWalletChallenge(createCbxWalletChallengeRequest: CreateCbxWalletChallengeRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletChallengeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxWalletChallengeWithRequestBuilder(createCbxWalletChallengeRequest: createCbxWalletChallengeRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1719,12 +1776,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxWalletChallengeRequest: (body)  
      - returns: RequestBuilder<CreateCbxWalletChallengeResponse> 
      */
-    open class func createCbxWalletChallengeWithRequestBuilder() -> RequestBuilder<CreateCbxWalletChallengeResponse> {
+    open class func createCbxWalletChallengeWithRequestBuilder(createCbxWalletChallengeRequest: CreateCbxWalletChallengeRequest) -> RequestBuilder<CreateCbxWalletChallengeResponse> {
         let localVariablePath = "/v1/cbx/wallets/challenge"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxWalletChallengeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1742,12 +1800,13 @@ open class CBXAPI {
     /**
      Present the signature. Returns a ship / do-not-ship decision.
      
+     - parameter createCbxWalletPaymentConfirmRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxWalletPaymentConfirm(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletPaymentConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxWalletPaymentConfirmWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest: CreateCbxWalletPaymentConfirmRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletPaymentConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxWalletPaymentConfirmWithRequestBuilder(createCbxWalletPaymentConfirmRequest: createCbxWalletPaymentConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1764,12 +1823,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxWalletPaymentConfirmRequest: (body)  
      - returns: RequestBuilder<CreateCbxWalletPaymentConfirmResponse> 
      */
-    open class func createCbxWalletPaymentConfirmWithRequestBuilder() -> RequestBuilder<CreateCbxWalletPaymentConfirmResponse> {
+    open class func createCbxWalletPaymentConfirmWithRequestBuilder(createCbxWalletPaymentConfirmRequest: CreateCbxWalletPaymentConfirmRequest) -> RequestBuilder<CreateCbxWalletPaymentConfirmResponse> {
         let localVariablePath = "/v1/cbx/wallet-payments/confirm"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxWalletPaymentConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1787,12 +1847,13 @@ open class CBXAPI {
     /**
      Build a transfer for the buyer to sign themselves.
      
+     - parameter createCbxWalletPaymentQuoteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxWalletPaymentQuote(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletPaymentQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxWalletPaymentQuoteWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest: CreateCbxWalletPaymentQuoteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletPaymentQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxWalletPaymentQuoteWithRequestBuilder(createCbxWalletPaymentQuoteRequest: createCbxWalletPaymentQuoteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1809,12 +1870,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxWalletPaymentQuoteRequest: (body)  
      - returns: RequestBuilder<CreateCbxWalletPaymentQuoteResponse> 
      */
-    open class func createCbxWalletPaymentQuoteWithRequestBuilder() -> RequestBuilder<CreateCbxWalletPaymentQuoteResponse> {
+    open class func createCbxWalletPaymentQuoteWithRequestBuilder(createCbxWalletPaymentQuoteRequest: CreateCbxWalletPaymentQuoteRequest) -> RequestBuilder<CreateCbxWalletPaymentQuoteResponse> {
         let localVariablePath = "/v1/cbx/wallet-payments/quote"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxWalletPaymentQuoteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1833,12 +1895,13 @@ open class CBXAPI {
      A human decides on a held payment.
      
      - parameter paymentId: (path)  
+     - parameter createCbxWalletPaymentResolveRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxWalletPaymentResolve(paymentId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletPaymentResolveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxWalletPaymentResolveWithRequestBuilder(paymentId: paymentId).execute(apiResponseQueue) { result in
+    open class func createCbxWalletPaymentResolve(paymentId: String, createCbxWalletPaymentResolveRequest: CreateCbxWalletPaymentResolveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletPaymentResolveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxWalletPaymentResolveWithRequestBuilder(paymentId: paymentId, createCbxWalletPaymentResolveRequest: createCbxWalletPaymentResolveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1856,15 +1919,16 @@ open class CBXAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter paymentId: (path)  
+     - parameter createCbxWalletPaymentResolveRequest: (body)  
      - returns: RequestBuilder<CreateCbxWalletPaymentResolveResponse> 
      */
-    open class func createCbxWalletPaymentResolveWithRequestBuilder(paymentId: String) -> RequestBuilder<CreateCbxWalletPaymentResolveResponse> {
+    open class func createCbxWalletPaymentResolveWithRequestBuilder(paymentId: String, createCbxWalletPaymentResolveRequest: CreateCbxWalletPaymentResolveRequest) -> RequestBuilder<CreateCbxWalletPaymentResolveResponse> {
         var localVariablePath = "/v1/cbx/wallet-payments/{paymentId}/resolve"
         let paymentIdPreEscape = "\(APIHelper.mapValueToPathItem(paymentId))"
         let paymentIdPostEscape = paymentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{paymentId}", with: paymentIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxWalletPaymentResolveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1882,12 +1946,13 @@ open class CBXAPI {
     /**
      Complete wallet verification with the user's signature.
      
+     - parameter createCbxWalletVerifyRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createCbxWalletVerify(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletVerifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createCbxWalletVerifyWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createCbxWalletVerify(createCbxWalletVerifyRequest: CreateCbxWalletVerifyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateCbxWalletVerifyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createCbxWalletVerifyWithRequestBuilder(createCbxWalletVerifyRequest: createCbxWalletVerifyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1904,12 +1969,13 @@ open class CBXAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createCbxWalletVerifyRequest: (body)  
      - returns: RequestBuilder<CreateCbxWalletVerifyResponse> 
      */
-    open class func createCbxWalletVerifyWithRequestBuilder() -> RequestBuilder<CreateCbxWalletVerifyResponse> {
+    open class func createCbxWalletVerifyWithRequestBuilder(createCbxWalletVerifyRequest: CreateCbxWalletVerifyRequest) -> RequestBuilder<CreateCbxWalletVerifyResponse> {
         let localVariablePath = "/v1/cbx/wallets/verify"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createCbxWalletVerifyRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

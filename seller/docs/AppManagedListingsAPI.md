@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 
 # **createListingCommandComplete**
 ```swift
-    open class func createListingCommandComplete(id: UUID, completion: @escaping (_ data: ListListingCommandsItem?, _ error: Error?) -> Void)
+    open class func createListingCommandComplete(id: UUID, createListingCommandCompleteRequest: CreateListingCommandCompleteRequest? = nil, completion: @escaping (_ data: ListListingCommandsItem?, _ error: Error?) -> Void)
 ```
 
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
@@ -84,9 +84,10 @@ Report a command done on the marketplace. relist: newExternalId when a new id wa
 import Crossly
 
 let id = 987 // UUID | 
+let createListingCommandCompleteRequest = CreateListingCommandCompleteRequest(newExternalId: "newExternalId_example", platformRefundId: "platformRefundId_example", amount: 123, trackingNumber: "trackingNumber_example", carrier: "carrier_example", platformMessageId: "platformMessageId_example") // CreateListingCommandCompleteRequest |  (optional)
 
 // Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
-AppManagedListingsAPI.createListingCommandComplete(id: id) { (response, error) in
+AppManagedListingsAPI.createListingCommandComplete(id: id, createListingCommandCompleteRequest: createListingCommandCompleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -103,6 +104,7 @@ AppManagedListingsAPI.createListingCommandComplete(id: id) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createListingCommandCompleteRequest** | **CreateListingCommandCompleteRequest** |  | [optional] 
 
 ### Return type
 
@@ -114,14 +116,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingCommandFail**
 ```swift
-    open class func createListingCommandFail(id: UUID, completion: @escaping (_ data: ListListingCommandsItem?, _ error: Error?) -> Void)
+    open class func createListingCommandFail(id: UUID, createListingCommandFailRequest: CreateListingCommandFailRequest, completion: @escaping (_ data: ListListingCommandsItem?, _ error: Error?) -> Void)
 ```
 
 Report a command failed, with a reason the seller will see.
@@ -132,9 +134,10 @@ Report a command failed, with a reason the seller will see.
 import Crossly
 
 let id = 987 // UUID | 
+let createListingCommandFailRequest = CreateListingCommandFailRequest(reason: "reason_example", permanent: false) // CreateListingCommandFailRequest | 
 
 // Report a command failed, with a reason the seller will see.
-AppManagedListingsAPI.createListingCommandFail(id: id) { (response, error) in
+AppManagedListingsAPI.createListingCommandFail(id: id, createListingCommandFailRequest: createListingCommandFailRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -151,6 +154,7 @@ AppManagedListingsAPI.createListingCommandFail(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createListingCommandFailRequest** | **CreateListingCommandFailRequest** |  | 
 
 ### Return type
 
@@ -162,14 +166,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingEvent**
 ```swift
-    open class func createListingEvent(id: UUID, completion: @escaping (_ data: CreateListingEventResponse?, _ error: Error?) -> Void)
+    open class func createListingEvent(id: UUID, createListingEventRequest: CreateListingEventRequest, completion: @escaping (_ data: CreateListingEventResponse?, _ error: Error?) -> Void)
 ```
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
@@ -182,9 +186,10 @@ Idempotent on `eventId`. State events apply only when `sequence` is higher than 
 import Crossly
 
 let id = 987 // UUID | 
+let createListingEventRequest = CreateListingEventRequest(type: "type_example", changes: CreateListingEventRequestOneOfChanges(title: "title_example", price: 123, quantity: 123, url: "url_example", images: ["images_example"]), eventId: "eventId_example", sequence: 123, occurredAt: "occurredAt_example", reason: "reason_example", newExternalId: "newExternalId_example", price: 123, quantity: 123, order: CreateListingEventRequestOneOf3Order(orderId: "orderId_example", salePrice: 123, lineId: "lineId_example", lineCount: 123, quantity: 123, shippingCharged: 123, platformFee: 123, currency: "currency_example", soldAt: "soldAt_example", buyer: CreateListingEventRequestOneOf3OrderBuyer(username: "username_example", name: "name_example", email: "email_example", address: "TODO"))) // CreateListingEventRequest | 
 
 // Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
-AppManagedListingsAPI.createListingEvent(id: id) { (response, error) in
+AppManagedListingsAPI.createListingEvent(id: id, createListingEventRequest: createListingEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -201,6 +206,7 @@ AppManagedListingsAPI.createListingEvent(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createListingEventRequest** | **CreateListingEventRequest** |  | 
 
 ### Return type
 
@@ -212,14 +218,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingEvent2**
 ```swift
-    open class func createListingEvent2(completion: @escaping (_ data: CreateListingEvent2Response?, _ error: Error?) -> Void)
+    open class func createListingEvent2(createListingEvent2Request: CreateListingEvent2Request, completion: @escaping (_ data: CreateListingEvent2Response?, _ error: Error?) -> Void)
 ```
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
@@ -229,9 +235,10 @@ Report up to 100 marketplace events keyed by platform + externalId. One bad even
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingEvent2Request = CreateListingEvent2Request(events: ["TODO"]) // CreateListingEvent2Request | 
 
 // Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
-AppManagedListingsAPI.createListingEvent2() { (response, error) in
+AppManagedListingsAPI.createListingEvent2(createListingEvent2Request: createListingEvent2Request) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -244,7 +251,10 @@ AppManagedListingsAPI.createListingEvent2() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingEvent2Request** | **CreateListingEvent2Request** |  | 
 
 ### Return type
 
@@ -256,14 +266,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingLink**
 ```swift
-    open class func createListingLink(completion: @escaping (_ data: CreateListingLinkResponse?, _ error: Error?) -> Void)
+    open class func createListingLink(createListingLinkRequest: CreateListingLinkRequest, completion: @escaping (_ data: CreateListingLinkResponse?, _ error: Error?) -> Void)
 ```
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
@@ -275,9 +285,10 @@ Direct when Crossly holds the seller's own connection (verified by item id: exis
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingLinkRequest = CreateListingLinkRequest(platform: "platform_example", externalId: "externalId_example", crosslyListingId: "crosslyListingId_example", snapshot: CreateListingLinkRequestSnapshot(title: "title_example", price: 123, quantity: 123, status: "status_example", currency: "currency_example", url: "url_example", images: ["images_example"], description: "description_example", sku: "sku_example", identifiers: "TODO", condition: "condition_example", brand: "brand_example", categoryId: "categoryId_example"), sequence: 123) // CreateListingLinkRequest | 
 
 // Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
-AppManagedListingsAPI.createListingLink() { (response, error) in
+AppManagedListingsAPI.createListingLink(createListingLinkRequest: createListingLinkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -290,7 +301,10 @@ AppManagedListingsAPI.createListingLink() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkRequest** | **CreateListingLinkRequest** |  | 
 
 ### Return type
 
@@ -302,14 +316,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingLinkBulk**
 ```swift
-    open class func createListingLinkBulk(completion: @escaping (_ data: CreateListingLinkBulkResponse?, _ error: Error?) -> Void)
+    open class func createListingLinkBulk(createListingLinkBulkRequest: CreateListingLinkBulkRequest, completion: @escaping (_ data: CreateListingLinkBulkResponse?, _ error: Error?) -> Void)
 ```
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
@@ -319,9 +333,10 @@ Link up to 100 live marketplace listings. Each item succeeds or fails on its own
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createListingLinkBulkRequest = CreateListingLinkBulkRequest(items: [CreateListingLinkRequest(platform: "platform_example", externalId: "externalId_example", crosslyListingId: "crosslyListingId_example", snapshot: CreateListingLinkRequestSnapshot(title: "title_example", price: 123, quantity: 123, status: "status_example", currency: "currency_example", url: "url_example", images: ["images_example"], description: "description_example", sku: "sku_example", identifiers: "TODO", condition: "condition_example", brand: "brand_example", categoryId: "categoryId_example"), sequence: 123)]) // CreateListingLinkBulkRequest | 
 
 // Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
-AppManagedListingsAPI.createListingLinkBulk() { (response, error) in
+AppManagedListingsAPI.createListingLinkBulk(createListingLinkBulkRequest: createListingLinkBulkRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -334,7 +349,10 @@ AppManagedListingsAPI.createListingLinkBulk() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkBulkRequest** | **CreateListingLinkBulkRequest** |  | 
 
 ### Return type
 
@@ -346,14 +364,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingPlatformReclone**
 ```swift
-    open class func createListingPlatformReclone(id: UUID, platform: String, completion: @escaping (_ data: CreateListingPlatformRecloneResponse?, _ error: Error?) -> Void)
+    open class func createListingPlatformReclone(id: UUID, platform: String, createListingPlatformRecloneRequest: CreateListingPlatformRecloneRequest? = nil, completion: @escaping (_ data: CreateListingPlatformRecloneResponse?, _ error: Error?) -> Void)
 ```
 
 End this marketplace item and relist it under Crossly. Requires consent: true.
@@ -367,9 +385,10 @@ import Crossly
 
 let id = 987 // UUID | 
 let platform = "platform_example" // String | 
+let createListingPlatformRecloneRequest = CreateListingPlatformRecloneRequest(consent: false, acceptPendingOffers: false, returnTo: "returnTo_example") // CreateListingPlatformRecloneRequest |  (optional)
 
 // End this marketplace item and relist it under Crossly. Requires consent: true.
-AppManagedListingsAPI.createListingPlatformReclone(id: id, platform: platform) { (response, error) in
+AppManagedListingsAPI.createListingPlatformReclone(id: id, platform: platform, createListingPlatformRecloneRequest: createListingPlatformRecloneRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -387,6 +406,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
  **platform** | **String** |  | 
+ **createListingPlatformRecloneRequest** | **CreateListingPlatformRecloneRequest** |  | [optional] 
 
 ### Return type
 
@@ -398,7 +418,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -505,7 +525,7 @@ Name | Type | Description  | Notes
 
 # **createListingPlatformTakeOver**
 ```swift
-    open class func createListingPlatformTakeOver(id: UUID, platform: String, completion: @escaping (_ data: CreateListingPlatformTakeOverResponse?, _ error: Error?) -> Void)
+    open class func createListingPlatformTakeOver(id: UUID, platform: String, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = nil, completion: @escaping (_ data: CreateListingPlatformTakeOverResponse?, _ error: Error?) -> Void)
 ```
 
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
@@ -519,9 +539,10 @@ import Crossly
 
 let id = 987 // UUID | 
 let platform = "platform_example" // String | 
+let createOrderTakeOverRequest = CreateOrderTakeOverRequest(mode: "mode_example", confirm: false, returnTo: "returnTo_example") // CreateOrderTakeOverRequest |  (optional)
 
 // Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
-AppManagedListingsAPI.createListingPlatformTakeOver(id: id, platform: platform) { (response, error) in
+AppManagedListingsAPI.createListingPlatformTakeOver(id: id, platform: platform, createOrderTakeOverRequest: createOrderTakeOverRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -539,6 +560,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
  **platform** | **String** |  | 
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest** |  | [optional] 
 
 ### Return type
 
@@ -550,7 +572,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -605,7 +627,7 @@ Name | Type | Description  | Notes
 
 # **createOrderEvent**
 ```swift
-    open class func createOrderEvent(completion: @escaping (_ data: CreateOrderEventResponse?, _ error: Error?) -> Void)
+    open class func createOrderEvent(createOrderEventRequest: CreateOrderEventRequest, completion: @escaping (_ data: CreateOrderEventResponse?, _ error: Error?) -> Void)
 ```
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
@@ -615,9 +637,10 @@ Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createOrderEventRequest = CreateOrderEventRequest(events: [CreateOrderEventRequestEvents(type: "type_example", eventId: "eventId_example", platform: "platform_example", platformOrderId: "platformOrderId_example", occurredAt: "occurredAt_example", tracking: CreateOrderEventRequestEventsTracking(number: "number_example", carrier: "carrier_example"), platformRefundId: "platformRefundId_example", amount: 123, reason: "reason_example")]) // CreateOrderEventRequest | 
 
 // Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
-AppManagedListingsAPI.createOrderEvent() { (response, error) in
+AppManagedListingsAPI.createOrderEvent(createOrderEventRequest: createOrderEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -630,7 +653,10 @@ AppManagedListingsAPI.createOrderEvent() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderEventRequest** | **CreateOrderEventRequest** |  | 
 
 ### Return type
 
@@ -642,14 +668,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderTakeOver**
 ```swift
-    open class func createOrderTakeOver(id: UUID, completion: @escaping (_ data: CreateOrderTakeOverResponse?, _ error: Error?) -> Void)
+    open class func createOrderTakeOver(id: UUID, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = nil, completion: @escaping (_ data: CreateOrderTakeOverResponse?, _ error: Error?) -> Void)
 ```
 
 Take over the app-managed item behind an order; its actions then go through your own connection.
@@ -660,9 +686,10 @@ Take over the app-managed item behind an order; its actions then go through your
 import Crossly
 
 let id = 987 // UUID | 
+let createOrderTakeOverRequest = CreateOrderTakeOverRequest(mode: "mode_example", confirm: false, returnTo: "returnTo_example") // CreateOrderTakeOverRequest |  (optional)
 
 // Take over the app-managed item behind an order; its actions then go through your own connection.
-AppManagedListingsAPI.createOrderTakeOver(id: id) { (response, error) in
+AppManagedListingsAPI.createOrderTakeOver(id: id, createOrderTakeOverRequest: createOrderTakeOverRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -679,6 +706,7 @@ AppManagedListingsAPI.createOrderTakeOver(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest** |  | [optional] 
 
 ### Return type
 
@@ -690,7 +718,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

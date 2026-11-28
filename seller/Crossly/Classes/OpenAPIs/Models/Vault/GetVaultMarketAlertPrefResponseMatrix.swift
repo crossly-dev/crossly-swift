@@ -12,29 +12,30 @@ import AnyCodable
 
 public struct GetVaultMarketAlertPrefResponseMatrix: Codable, JSONEncodable, Hashable {
 
-    public var account: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var price: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var fill: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var auction: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var prediction: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var optionExpiry: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var marginCall: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var adl: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var p2pLoan: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var marketOpen: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var receiptToken: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var setGoal: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var follow: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var shareOffering: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var shareVote: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var optionSettlement: GetVaultMarketAlertPrefResponseMatrixAccount
-    public var predictionOdds: GetVaultMarketAlertPrefResponseMatrixAccount
+    public var fill: GetVaultMarketAlertPrefResponseMatrixFill
+    public var account: GetVaultMarketAlertPrefResponseMatrixFill
+    public var price: GetVaultMarketAlertPrefResponseMatrixFill
+    public var auction: GetVaultMarketAlertPrefResponseMatrixFill
+    public var follow: GetVaultMarketAlertPrefResponseMatrixFill
+    public var prediction: GetVaultMarketAlertPrefResponseMatrixFill
+    public var optionExpiry: GetVaultMarketAlertPrefResponseMatrixFill
+    public var marginCall: GetVaultMarketAlertPrefResponseMatrixFill
+    public var adl: GetVaultMarketAlertPrefResponseMatrixFill
+    public var p2pLoan: GetVaultMarketAlertPrefResponseMatrixFill
+    public var marketOpen: GetVaultMarketAlertPrefResponseMatrixFill
+    public var receiptToken: GetVaultMarketAlertPrefResponseMatrixFill
+    public var setGoal: GetVaultMarketAlertPrefResponseMatrixFill
+    public var shareOffering: GetVaultMarketAlertPrefResponseMatrixFill
+    public var shareVote: GetVaultMarketAlertPrefResponseMatrixFill
+    public var optionSettlement: GetVaultMarketAlertPrefResponseMatrixFill
+    public var predictionOdds: GetVaultMarketAlertPrefResponseMatrixFill
 
-    public init(account: GetVaultMarketAlertPrefResponseMatrixAccount, price: GetVaultMarketAlertPrefResponseMatrixAccount, fill: GetVaultMarketAlertPrefResponseMatrixAccount, auction: GetVaultMarketAlertPrefResponseMatrixAccount, prediction: GetVaultMarketAlertPrefResponseMatrixAccount, optionExpiry: GetVaultMarketAlertPrefResponseMatrixAccount, marginCall: GetVaultMarketAlertPrefResponseMatrixAccount, adl: GetVaultMarketAlertPrefResponseMatrixAccount, p2pLoan: GetVaultMarketAlertPrefResponseMatrixAccount, marketOpen: GetVaultMarketAlertPrefResponseMatrixAccount, receiptToken: GetVaultMarketAlertPrefResponseMatrixAccount, setGoal: GetVaultMarketAlertPrefResponseMatrixAccount, follow: GetVaultMarketAlertPrefResponseMatrixAccount, shareOffering: GetVaultMarketAlertPrefResponseMatrixAccount, shareVote: GetVaultMarketAlertPrefResponseMatrixAccount, optionSettlement: GetVaultMarketAlertPrefResponseMatrixAccount, predictionOdds: GetVaultMarketAlertPrefResponseMatrixAccount) {
+    public init(fill: GetVaultMarketAlertPrefResponseMatrixFill, account: GetVaultMarketAlertPrefResponseMatrixFill, price: GetVaultMarketAlertPrefResponseMatrixFill, auction: GetVaultMarketAlertPrefResponseMatrixFill, follow: GetVaultMarketAlertPrefResponseMatrixFill, prediction: GetVaultMarketAlertPrefResponseMatrixFill, optionExpiry: GetVaultMarketAlertPrefResponseMatrixFill, marginCall: GetVaultMarketAlertPrefResponseMatrixFill, adl: GetVaultMarketAlertPrefResponseMatrixFill, p2pLoan: GetVaultMarketAlertPrefResponseMatrixFill, marketOpen: GetVaultMarketAlertPrefResponseMatrixFill, receiptToken: GetVaultMarketAlertPrefResponseMatrixFill, setGoal: GetVaultMarketAlertPrefResponseMatrixFill, shareOffering: GetVaultMarketAlertPrefResponseMatrixFill, shareVote: GetVaultMarketAlertPrefResponseMatrixFill, optionSettlement: GetVaultMarketAlertPrefResponseMatrixFill, predictionOdds: GetVaultMarketAlertPrefResponseMatrixFill) {
+        self.fill = fill
         self.account = account
         self.price = price
-        self.fill = fill
         self.auction = auction
+        self.follow = follow
         self.prediction = prediction
         self.optionExpiry = optionExpiry
         self.marginCall = marginCall
@@ -43,7 +44,6 @@ public struct GetVaultMarketAlertPrefResponseMatrix: Codable, JSONEncodable, Has
         self.marketOpen = marketOpen
         self.receiptToken = receiptToken
         self.setGoal = setGoal
-        self.follow = follow
         self.shareOffering = shareOffering
         self.shareVote = shareVote
         self.optionSettlement = optionSettlement
@@ -51,10 +51,11 @@ public struct GetVaultMarketAlertPrefResponseMatrix: Codable, JSONEncodable, Has
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case fill
         case account
         case price
-        case fill
         case auction
+        case follow
         case prediction
         case optionExpiry = "option_expiry"
         case marginCall = "margin_call"
@@ -63,7 +64,6 @@ public struct GetVaultMarketAlertPrefResponseMatrix: Codable, JSONEncodable, Has
         case marketOpen = "market_open"
         case receiptToken = "receipt_token"
         case setGoal = "set_goal"
-        case follow
         case shareOffering = "share_offering"
         case shareVote = "share_vote"
         case optionSettlement = "option_settlement"
@@ -74,10 +74,11 @@ public struct GetVaultMarketAlertPrefResponseMatrix: Codable, JSONEncodable, Has
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(fill, forKey: .fill)
         try container.encode(account, forKey: .account)
         try container.encode(price, forKey: .price)
-        try container.encode(fill, forKey: .fill)
         try container.encode(auction, forKey: .auction)
+        try container.encode(follow, forKey: .follow)
         try container.encode(prediction, forKey: .prediction)
         try container.encode(optionExpiry, forKey: .optionExpiry)
         try container.encode(marginCall, forKey: .marginCall)
@@ -86,7 +87,6 @@ public struct GetVaultMarketAlertPrefResponseMatrix: Codable, JSONEncodable, Has
         try container.encode(marketOpen, forKey: .marketOpen)
         try container.encode(receiptToken, forKey: .receiptToken)
         try container.encode(setGoal, forKey: .setGoal)
-        try container.encode(follow, forKey: .follow)
         try container.encode(shareOffering, forKey: .shareOffering)
         try container.encode(shareVote, forKey: .shareVote)
         try container.encode(optionSettlement, forKey: .optionSettlement)

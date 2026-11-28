@@ -16,21 +16,21 @@ public struct ListNetworkPoolLogItem: Codable, JSONEncodable, Hashable {
     public var platform: String
     public var actionType: String
     public var targetUserId: String
-    public var ruleId: String?
     public var engagerUserId: String
     public var targetListingId: String?
     public var targetPlatformListingId: String?
+    public var ruleId: String?
     public var performedAt: Date
 
-    public init(id: String, platform: String, actionType: String, targetUserId: String, ruleId: String? = nil, engagerUserId: String, targetListingId: String? = nil, targetPlatformListingId: String? = nil, performedAt: Date) {
+    public init(id: String, platform: String, actionType: String, targetUserId: String, engagerUserId: String, targetListingId: String? = nil, targetPlatformListingId: String? = nil, ruleId: String? = nil, performedAt: Date) {
         self.id = id
         self.platform = platform
         self.actionType = actionType
         self.targetUserId = targetUserId
-        self.ruleId = ruleId
         self.engagerUserId = engagerUserId
         self.targetListingId = targetListingId
         self.targetPlatformListingId = targetPlatformListingId
+        self.ruleId = ruleId
         self.performedAt = performedAt
     }
 
@@ -39,10 +39,10 @@ public struct ListNetworkPoolLogItem: Codable, JSONEncodable, Hashable {
         case platform
         case actionType
         case targetUserId
-        case ruleId
         case engagerUserId
         case targetListingId
         case targetPlatformListingId
+        case ruleId
         case performedAt
     }
 
@@ -54,10 +54,10 @@ public struct ListNetworkPoolLogItem: Codable, JSONEncodable, Hashable {
         try container.encode(platform, forKey: .platform)
         try container.encode(actionType, forKey: .actionType)
         try container.encode(targetUserId, forKey: .targetUserId)
-        try container.encodeIfPresent(ruleId, forKey: .ruleId)
         try container.encode(engagerUserId, forKey: .engagerUserId)
         try container.encodeIfPresent(targetListingId, forKey: .targetListingId)
         try container.encodeIfPresent(targetPlatformListingId, forKey: .targetPlatformListingId)
+        try container.encodeIfPresent(ruleId, forKey: .ruleId)
         try container.encode(performedAt, forKey: .performedAt)
     }
 }

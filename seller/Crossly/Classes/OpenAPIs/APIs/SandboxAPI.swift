@@ -59,12 +59,13 @@ open class SandboxAPI {
     /**
      Change stock (set, increase or decrease); the new quantity is pushed to every channel.
      
+     - parameter createSandboxSimulateInventoryRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateInventory(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateInventoryWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateInventory(createSandboxSimulateInventoryRequest: CreateSandboxSimulateInventoryRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateInventoryWithRequestBuilder(createSandboxSimulateInventoryRequest: createSandboxSimulateInventoryRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +81,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSandboxSimulateInventoryRequest: (body)  
      - returns: RequestBuilder<CreateInboxConversationBulkResponse> 
      */
-    open class func createSandboxSimulateInventoryWithRequestBuilder() -> RequestBuilder<CreateInboxConversationBulkResponse> {
+    open class func createSandboxSimulateInventoryWithRequestBuilder(createSandboxSimulateInventoryRequest: CreateSandboxSimulateInventoryRequest) -> RequestBuilder<CreateInboxConversationBulkResponse> {
         let localVariablePath = "/v1/sandbox/simulate/inventory"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSandboxSimulateInventoryRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -103,12 +105,13 @@ open class SandboxAPI {
     /**
      A listing sells out on a marketplace with no order (stock moves, other channels delist).
      
+     - parameter createSandboxSimulateListingSoldOutRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateListingSoldOut(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateListingSoldOutResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateListingSoldOutWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest: CreateSandboxSimulateListingSoldOutRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateListingSoldOutResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateListingSoldOutWithRequestBuilder(createSandboxSimulateListingSoldOutRequest: createSandboxSimulateListingSoldOutRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -124,12 +127,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSandboxSimulateListingSoldOutRequest: (body)  
      - returns: RequestBuilder<CreateSandboxSimulateListingSoldOutResponse> 
      */
-    open class func createSandboxSimulateListingSoldOutWithRequestBuilder() -> RequestBuilder<CreateSandboxSimulateListingSoldOutResponse> {
+    open class func createSandboxSimulateListingSoldOutWithRequestBuilder(createSandboxSimulateListingSoldOutRequest: CreateSandboxSimulateListingSoldOutRequest) -> RequestBuilder<CreateSandboxSimulateListingSoldOutResponse> {
         let localVariablePath = "/v1/sandbox/simulate/listing.sold_out"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSandboxSimulateListingSoldOutRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -147,12 +151,13 @@ open class SandboxAPI {
     /**
      Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
      
+     - parameter createSandboxSimulateOrderRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateOrder(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateOrderWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateOrder(createSandboxSimulateOrderRequest: CreateSandboxSimulateOrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateOrderWithRequestBuilder(createSandboxSimulateOrderRequest: createSandboxSimulateOrderRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -168,12 +173,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSandboxSimulateOrderRequest: (body)  
      - returns: RequestBuilder<CreateSandboxSimulateOrderResponse> 
      */
-    open class func createSandboxSimulateOrderWithRequestBuilder() -> RequestBuilder<CreateSandboxSimulateOrderResponse> {
+    open class func createSandboxSimulateOrderWithRequestBuilder(createSandboxSimulateOrderRequest: CreateSandboxSimulateOrderRequest) -> RequestBuilder<CreateSandboxSimulateOrderResponse> {
         let localVariablePath = "/v1/sandbox/simulate/order"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSandboxSimulateOrderRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -191,12 +197,13 @@ open class SandboxAPI {
     /**
      The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
      
+     - parameter createSandboxSimulateOrderAddressRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateOrderAddress(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderAddressResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateOrderAddressWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest: CreateSandboxSimulateOrderAddressRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderAddressResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateOrderAddressWithRequestBuilder(createSandboxSimulateOrderAddressRequest: createSandboxSimulateOrderAddressRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -212,12 +219,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSandboxSimulateOrderAddressRequest: (body)  
      - returns: RequestBuilder<CreateSandboxSimulateOrderAddressResponse> 
      */
-    open class func createSandboxSimulateOrderAddressWithRequestBuilder() -> RequestBuilder<CreateSandboxSimulateOrderAddressResponse> {
+    open class func createSandboxSimulateOrderAddressWithRequestBuilder(createSandboxSimulateOrderAddressRequest: CreateSandboxSimulateOrderAddressRequest) -> RequestBuilder<CreateSandboxSimulateOrderAddressResponse> {
         let localVariablePath = "/v1/sandbox/simulate/order.address"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSandboxSimulateOrderAddressRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -235,12 +243,13 @@ open class SandboxAPI {
     /**
      The buyer or the marketplace cancels an order (order.cancelled).
      
+     - parameter orderIdReasonRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateOrderCancelled(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderCancelledResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateOrderCancelledWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateOrderCancelled(orderIdReasonRequest: OrderIdReasonRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderCancelledResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateOrderCancelledWithRequestBuilder(orderIdReasonRequest: orderIdReasonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -256,12 +265,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter orderIdReasonRequest: (body)  
      - returns: RequestBuilder<CreateSandboxSimulateOrderCancelledResponse> 
      */
-    open class func createSandboxSimulateOrderCancelledWithRequestBuilder() -> RequestBuilder<CreateSandboxSimulateOrderCancelledResponse> {
+    open class func createSandboxSimulateOrderCancelledWithRequestBuilder(orderIdReasonRequest: OrderIdReasonRequest) -> RequestBuilder<CreateSandboxSimulateOrderCancelledResponse> {
         let localVariablePath = "/v1/sandbox/simulate/order.cancelled"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: orderIdReasonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -279,12 +289,13 @@ open class SandboxAPI {
     /**
      The carrier delivers a shipped order (order.delivered).
      
+     - parameter orderIdReasonRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateOrderDelivered(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderDeliveredResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateOrderDeliveredWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateOrderDelivered(orderIdReasonRequest: OrderIdReasonRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateOrderDeliveredResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateOrderDeliveredWithRequestBuilder(orderIdReasonRequest: orderIdReasonRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -300,12 +311,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter orderIdReasonRequest: (body)  
      - returns: RequestBuilder<CreateSandboxSimulateOrderDeliveredResponse> 
      */
-    open class func createSandboxSimulateOrderDeliveredWithRequestBuilder() -> RequestBuilder<CreateSandboxSimulateOrderDeliveredResponse> {
+    open class func createSandboxSimulateOrderDeliveredWithRequestBuilder(orderIdReasonRequest: OrderIdReasonRequest) -> RequestBuilder<CreateSandboxSimulateOrderDeliveredResponse> {
         let localVariablePath = "/v1/sandbox/simulate/order.delivered"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: orderIdReasonRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -323,12 +335,13 @@ open class SandboxAPI {
     /**
      Refund an order in full or in part (refund.issued).
      
+     - parameter createSandboxSimulateRefundRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSandboxSimulateRefund(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateRefundResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSandboxSimulateRefundWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSandboxSimulateRefund(createSandboxSimulateRefundRequest: CreateSandboxSimulateRefundRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSandboxSimulateRefundResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSandboxSimulateRefundWithRequestBuilder(createSandboxSimulateRefundRequest: createSandboxSimulateRefundRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -344,12 +357,13 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSandboxSimulateRefundRequest: (body)  
      - returns: RequestBuilder<CreateSandboxSimulateRefundResponse> 
      */
-    open class func createSandboxSimulateRefundWithRequestBuilder() -> RequestBuilder<CreateSandboxSimulateRefundResponse> {
+    open class func createSandboxSimulateRefundWithRequestBuilder(createSandboxSimulateRefundRequest: CreateSandboxSimulateRefundRequest) -> RequestBuilder<CreateSandboxSimulateRefundResponse> {
         let localVariablePath = "/v1/sandbox/simulate/refund"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSandboxSimulateRefundRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -411,12 +425,13 @@ open class SandboxAPI {
     /**
      The simulated marketplaces' call log: verb, channel, outcome, latency.
      
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listSandboxEvents(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSandboxEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listSandboxEventsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listSandboxEvents(limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListSandboxEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listSandboxEventsWithRequestBuilder(limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -432,14 +447,18 @@ open class SandboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListSandboxEventsResponse> 
      */
-    open class func listSandboxEventsWithRequestBuilder() -> RequestBuilder<ListSandboxEventsResponse> {
+    open class func listSandboxEventsWithRequestBuilder(limit: Double? = nil) -> RequestBuilder<ListSandboxEventsResponse> {
         let localVariablePath = "/v1/sandbox/events"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

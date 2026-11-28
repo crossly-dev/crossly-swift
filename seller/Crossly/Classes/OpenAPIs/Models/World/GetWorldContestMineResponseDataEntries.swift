@@ -22,19 +22,19 @@ public struct GetWorldContestMineResponseDataEntries: Codable, JSONEncodable, Ha
     public var id: String
     public var createdAt: Date
     public var userId: String
-    public var stripePaymentIntentId: String?
     public var attempts: Double
+    public var stripePaymentIntentId: String?
     public var contestId: String
     public var bestScore: Double?
     public var bestAt: Date?
     public var paymentState: PaymentState
 
-    public init(id: String, createdAt: Date, userId: String, stripePaymentIntentId: String? = nil, attempts: Double, contestId: String, bestScore: Double? = nil, bestAt: Date? = nil, paymentState: PaymentState) {
+    public init(id: String, createdAt: Date, userId: String, attempts: Double, stripePaymentIntentId: String? = nil, contestId: String, bestScore: Double? = nil, bestAt: Date? = nil, paymentState: PaymentState) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
-        self.stripePaymentIntentId = stripePaymentIntentId
         self.attempts = attempts
+        self.stripePaymentIntentId = stripePaymentIntentId
         self.contestId = contestId
         self.bestScore = bestScore
         self.bestAt = bestAt
@@ -45,8 +45,8 @@ public struct GetWorldContestMineResponseDataEntries: Codable, JSONEncodable, Ha
         case id
         case createdAt
         case userId
-        case stripePaymentIntentId
         case attempts
+        case stripePaymentIntentId
         case contestId
         case bestScore
         case bestAt
@@ -60,8 +60,8 @@ public struct GetWorldContestMineResponseDataEntries: Codable, JSONEncodable, Ha
         try container.encode(id, forKey: .id)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(userId, forKey: .userId)
-        try container.encodeIfPresent(stripePaymentIntentId, forKey: .stripePaymentIntentId)
         try container.encode(attempts, forKey: .attempts)
+        try container.encodeIfPresent(stripePaymentIntentId, forKey: .stripePaymentIntentId)
         try container.encode(contestId, forKey: .contestId)
         try container.encodeIfPresent(bestScore, forKey: .bestScore)
         try container.encodeIfPresent(bestAt, forKey: .bestAt)

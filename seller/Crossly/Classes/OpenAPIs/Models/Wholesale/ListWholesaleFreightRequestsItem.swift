@@ -17,24 +17,24 @@ public struct ListWholesaleFreightRequestsItem: Codable, JSONEncodable, Hashable
     public var createdAt: Date
     public var updatedAt: Date
     public var status: String
+    public var note: String?
     public var buyerUserId: String
     public var sellerUserId: String
-    public var note: String?
     public var lines: [CreateWholesaleFreightRequestAnswerResponseDataLines]
     public var shipTo: [String: AnyCodable]?
     public var sellerNote: String?
     public var quotedCents: Double?
     public var weightLbs: Double?
 
-    public init(buyerName: String? = nil, id: String, createdAt: Date, updatedAt: Date, status: String, buyerUserId: String, sellerUserId: String, note: String? = nil, lines: [CreateWholesaleFreightRequestAnswerResponseDataLines], shipTo: [String: AnyCodable]? = nil, sellerNote: String? = nil, quotedCents: Double? = nil, weightLbs: Double? = nil) {
+    public init(buyerName: String? = nil, id: String, createdAt: Date, updatedAt: Date, status: String, note: String? = nil, buyerUserId: String, sellerUserId: String, lines: [CreateWholesaleFreightRequestAnswerResponseDataLines], shipTo: [String: AnyCodable]? = nil, sellerNote: String? = nil, quotedCents: Double? = nil, weightLbs: Double? = nil) {
         self.buyerName = buyerName
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
+        self.note = note
         self.buyerUserId = buyerUserId
         self.sellerUserId = sellerUserId
-        self.note = note
         self.lines = lines
         self.shipTo = shipTo
         self.sellerNote = sellerNote
@@ -48,9 +48,9 @@ public struct ListWholesaleFreightRequestsItem: Codable, JSONEncodable, Hashable
         case createdAt
         case updatedAt
         case status
+        case note
         case buyerUserId
         case sellerUserId
-        case note
         case lines
         case shipTo
         case sellerNote
@@ -67,9 +67,9 @@ public struct ListWholesaleFreightRequestsItem: Codable, JSONEncodable, Hashable
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encode(sellerUserId, forKey: .sellerUserId)
-        try container.encodeIfPresent(note, forKey: .note)
         try container.encode(lines, forKey: .lines)
         try container.encodeIfPresent(shipTo, forKey: .shipTo)
         try container.encodeIfPresent(sellerNote, forKey: .sellerNote)

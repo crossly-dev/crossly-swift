@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct CreateWorldSpaceRoleResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: CreateWorldSpaceRoleResponseData
+    public var data: CreateWorldSpaceRoleRequest
 
-    public init(data: CreateWorldSpaceRoleResponseData) {
+    public init(data: CreateWorldSpaceRoleRequest) {
         self.data = data
     }
 

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **createNftMarketExternalResale**
 ```swift
-    open class func createNftMarketExternalResale(completion: @escaping (_ data: CreateNftMarketExternalResaleResponse?, _ error: Error?) -> Void)
+    open class func createNftMarketExternalResale(createNftMarketExternalResaleRequest: CreateNftMarketExternalResaleRequest, completion: @escaping (_ data: CreateNftMarketExternalResaleResponse?, _ error: Error?) -> Void)
 ```
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
@@ -23,9 +23,10 @@ Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createNftMarketExternalResaleRequest = CreateNftMarketExternalResaleRequest(mintAddress: "mintAddress_example", grossSaleCents: "TODO", txSig: "txSig_example") // CreateNftMarketExternalResaleRequest | 
 
 // Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
-NFTMarketAPI.createNftMarketExternalResale() { (response, error) in
+NFTMarketAPI.createNftMarketExternalResale(createNftMarketExternalResaleRequest: createNftMarketExternalResaleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -38,7 +39,10 @@ NFTMarketAPI.createNftMarketExternalResale() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketExternalResaleRequest** | **CreateNftMarketExternalResaleRequest** |  | 
 
 ### Return type
 
@@ -50,14 +54,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createNftMarketListing**
 ```swift
-    open class func createNftMarketListing(completion: @escaping (_ data: CreateNftMarketListingResponse?, _ error: Error?) -> Void)
+    open class func createNftMarketListing(createNftMarketListingRequest: CreateNftMarketListingRequest, completion: @escaping (_ data: CreateNftMarketListingResponse?, _ error: Error?) -> Void)
 ```
 
 List an NFT you own for resale on the Crossly marketplace.
@@ -67,9 +71,10 @@ List an NFT you own for resale on the Crossly marketplace.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createNftMarketListingRequest = CreateNftMarketListingRequest(ownershipId: "ownershipId_example", priceCents: "TODO") // CreateNftMarketListingRequest | 
 
 // List an NFT you own for resale on the Crossly marketplace.
-NFTMarketAPI.createNftMarketListing() { (response, error) in
+NFTMarketAPI.createNftMarketListing(createNftMarketListingRequest: createNftMarketListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -82,7 +87,10 @@ NFTMarketAPI.createNftMarketListing() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketListingRequest** | **CreateNftMarketListingRequest** |  | 
 
 ### Return type
 
@@ -94,7 +102,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -149,7 +157,7 @@ Name | Type | Description  | Notes
 
 # **createNftMarketListingConfirmSale**
 ```swift
-    open class func createNftMarketListingConfirmSale(id: String, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
+    open class func createNftMarketListingConfirmSale(id: String, createNftMarketListingConfirmSaleRequest: CreateNftMarketListingConfirmSaleRequest, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
@@ -160,9 +168,10 @@ Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds 
 import Crossly
 
 let id = "id_example" // String | 
+let createNftMarketListingConfirmSaleRequest = CreateNftMarketListingConfirmSaleRequest(buyerUserId: "buyerUserId_example", txSig: "txSig_example") // CreateNftMarketListingConfirmSaleRequest | 
 
 // Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
-NFTMarketAPI.createNftMarketListingConfirmSale(id: id) { (response, error) in
+NFTMarketAPI.createNftMarketListingConfirmSale(id: id, createNftMarketListingConfirmSaleRequest: createNftMarketListingConfirmSaleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -179,6 +188,7 @@ NFTMarketAPI.createNftMarketListingConfirmSale(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createNftMarketListingConfirmSaleRequest** | **CreateNftMarketListingConfirmSaleRequest** |  | 
 
 ### Return type
 
@@ -190,7 +200,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

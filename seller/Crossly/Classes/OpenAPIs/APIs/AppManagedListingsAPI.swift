@@ -65,12 +65,13 @@ open class AppManagedListingsAPI {
      Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
      
      - parameter id: (path)  
+     - parameter createListingCommandCompleteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingCommandComplete(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingCommandsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingCommandCompleteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createListingCommandComplete(id: UUID, createListingCommandCompleteRequest: CreateListingCommandCompleteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingCommandsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingCommandCompleteWithRequestBuilder(id: id, createListingCommandCompleteRequest: createListingCommandCompleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,15 +88,16 @@ open class AppManagedListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createListingCommandCompleteRequest: (body)  (optional)
      - returns: RequestBuilder<ListListingCommandsItem> 
      */
-    open class func createListingCommandCompleteWithRequestBuilder(id: UUID) -> RequestBuilder<ListListingCommandsItem> {
+    open class func createListingCommandCompleteWithRequestBuilder(id: UUID, createListingCommandCompleteRequest: CreateListingCommandCompleteRequest? = nil) -> RequestBuilder<ListListingCommandsItem> {
         var localVariablePath = "/v1/listing-commands/{id}/complete"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingCommandCompleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -114,12 +116,13 @@ open class AppManagedListingsAPI {
      Report a command failed, with a reason the seller will see.
      
      - parameter id: (path)  
+     - parameter createListingCommandFailRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingCommandFail(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingCommandsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingCommandFailWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createListingCommandFail(id: UUID, createListingCommandFailRequest: CreateListingCommandFailRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingCommandsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingCommandFailWithRequestBuilder(id: id, createListingCommandFailRequest: createListingCommandFailRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -136,15 +139,16 @@ open class AppManagedListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createListingCommandFailRequest: (body)  
      - returns: RequestBuilder<ListListingCommandsItem> 
      */
-    open class func createListingCommandFailWithRequestBuilder(id: UUID) -> RequestBuilder<ListListingCommandsItem> {
+    open class func createListingCommandFailWithRequestBuilder(id: UUID, createListingCommandFailRequest: CreateListingCommandFailRequest) -> RequestBuilder<ListListingCommandsItem> {
         var localVariablePath = "/v1/listing-commands/{id}/fail"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingCommandFailRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -163,12 +167,13 @@ open class AppManagedListingsAPI {
      Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
      
      - parameter id: (path)  
+     - parameter createListingEventRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingEvent(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingEventWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createListingEvent(id: UUID, createListingEventRequest: CreateListingEventRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingEventWithRequestBuilder(id: id, createListingEventRequest: createListingEventRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -186,15 +191,16 @@ open class AppManagedListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createListingEventRequest: (body)  
      - returns: RequestBuilder<CreateListingEventResponse> 
      */
-    open class func createListingEventWithRequestBuilder(id: UUID) -> RequestBuilder<CreateListingEventResponse> {
+    open class func createListingEventWithRequestBuilder(id: UUID, createListingEventRequest: CreateListingEventRequest) -> RequestBuilder<CreateListingEventResponse> {
         var localVariablePath = "/v1/listings/{id}/events"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingEventRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -212,12 +218,13 @@ open class AppManagedListingsAPI {
     /**
      Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
      
+     - parameter createListingEvent2Request: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingEvent2(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingEvent2Response?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingEvent2WithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createListingEvent2(createListingEvent2Request: CreateListingEvent2Request, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingEvent2Response?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingEvent2WithRequestBuilder(createListingEvent2Request: createListingEvent2Request).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -233,12 +240,13 @@ open class AppManagedListingsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createListingEvent2Request: (body)  
      - returns: RequestBuilder<CreateListingEvent2Response> 
      */
-    open class func createListingEvent2WithRequestBuilder() -> RequestBuilder<CreateListingEvent2Response> {
+    open class func createListingEvent2WithRequestBuilder(createListingEvent2Request: CreateListingEvent2Request) -> RequestBuilder<CreateListingEvent2Response> {
         let localVariablePath = "/v1/listings/events"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingEvent2Request)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -256,12 +264,13 @@ open class AppManagedListingsAPI {
     /**
      Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
      
+     - parameter createListingLinkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingLink(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingLinkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createListingLink(createListingLinkRequest: CreateListingLinkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingLinkWithRequestBuilder(createListingLinkRequest: createListingLinkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -278,12 +287,13 @@ open class AppManagedListingsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createListingLinkRequest: (body)  
      - returns: RequestBuilder<CreateListingLinkResponse> 
      */
-    open class func createListingLinkWithRequestBuilder() -> RequestBuilder<CreateListingLinkResponse> {
+    open class func createListingLinkWithRequestBuilder(createListingLinkRequest: CreateListingLinkRequest) -> RequestBuilder<CreateListingLinkResponse> {
         let localVariablePath = "/v1/listings/link"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingLinkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -301,12 +311,13 @@ open class AppManagedListingsAPI {
     /**
      Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
      
+     - parameter createListingLinkBulkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingLinkBulk(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingLinkBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingLinkBulkWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createListingLinkBulk(createListingLinkBulkRequest: CreateListingLinkBulkRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingLinkBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingLinkBulkWithRequestBuilder(createListingLinkBulkRequest: createListingLinkBulkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -322,12 +333,13 @@ open class AppManagedListingsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createListingLinkBulkRequest: (body)  
      - returns: RequestBuilder<CreateListingLinkBulkResponse> 
      */
-    open class func createListingLinkBulkWithRequestBuilder() -> RequestBuilder<CreateListingLinkBulkResponse> {
+    open class func createListingLinkBulkWithRequestBuilder(createListingLinkBulkRequest: CreateListingLinkBulkRequest) -> RequestBuilder<CreateListingLinkBulkResponse> {
         let localVariablePath = "/v1/listings/link/bulk"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingLinkBulkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -347,12 +359,13 @@ open class AppManagedListingsAPI {
      
      - parameter id: (path)  
      - parameter platform: (path)  
+     - parameter createListingPlatformRecloneRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingPlatformReclone(id: UUID, platform: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPlatformRecloneResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingPlatformRecloneWithRequestBuilder(id: id, platform: platform).execute(apiResponseQueue) { result in
+    open class func createListingPlatformReclone(id: UUID, platform: String, createListingPlatformRecloneRequest: CreateListingPlatformRecloneRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPlatformRecloneResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingPlatformRecloneWithRequestBuilder(id: id, platform: platform, createListingPlatformRecloneRequest: createListingPlatformRecloneRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -371,9 +384,10 @@ open class AppManagedListingsAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter platform: (path)  
+     - parameter createListingPlatformRecloneRequest: (body)  (optional)
      - returns: RequestBuilder<CreateListingPlatformRecloneResponse> 
      */
-    open class func createListingPlatformRecloneWithRequestBuilder(id: UUID, platform: String) -> RequestBuilder<CreateListingPlatformRecloneResponse> {
+    open class func createListingPlatformRecloneWithRequestBuilder(id: UUID, platform: String, createListingPlatformRecloneRequest: CreateListingPlatformRecloneRequest? = nil) -> RequestBuilder<CreateListingPlatformRecloneResponse> {
         var localVariablePath = "/v1/listings/{id}/platforms/{platform}/reclone"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -382,7 +396,7 @@ open class AppManagedListingsAPI {
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingPlatformRecloneRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -510,12 +524,13 @@ open class AppManagedListingsAPI {
      
      - parameter id: (path)  
      - parameter platform: (path)  
+     - parameter createOrderTakeOverRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingPlatformTakeOver(id: UUID, platform: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPlatformTakeOverResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingPlatformTakeOverWithRequestBuilder(id: id, platform: platform).execute(apiResponseQueue) { result in
+    open class func createListingPlatformTakeOver(id: UUID, platform: String, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPlatformTakeOverResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingPlatformTakeOverWithRequestBuilder(id: id, platform: platform, createOrderTakeOverRequest: createOrderTakeOverRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -534,9 +549,10 @@ open class AppManagedListingsAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter platform: (path)  
+     - parameter createOrderTakeOverRequest: (body)  (optional)
      - returns: RequestBuilder<CreateListingPlatformTakeOverResponse> 
      */
-    open class func createListingPlatformTakeOverWithRequestBuilder(id: UUID, platform: String) -> RequestBuilder<CreateListingPlatformTakeOverResponse> {
+    open class func createListingPlatformTakeOverWithRequestBuilder(id: UUID, platform: String, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = nil) -> RequestBuilder<CreateListingPlatformTakeOverResponse> {
         var localVariablePath = "/v1/listings/{id}/platforms/{platform}/take-over"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -545,7 +561,7 @@ open class AppManagedListingsAPI {
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderTakeOverRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -612,12 +628,13 @@ open class AppManagedListingsAPI {
     /**
      Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
      
+     - parameter createOrderEventRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createOrderEvent(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createOrderEventWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createOrderEvent(createOrderEventRequest: CreateOrderEventRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderEventResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderEventWithRequestBuilder(createOrderEventRequest: createOrderEventRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -633,12 +650,13 @@ open class AppManagedListingsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createOrderEventRequest: (body)  
      - returns: RequestBuilder<CreateOrderEventResponse> 
      */
-    open class func createOrderEventWithRequestBuilder() -> RequestBuilder<CreateOrderEventResponse> {
+    open class func createOrderEventWithRequestBuilder(createOrderEventRequest: CreateOrderEventRequest) -> RequestBuilder<CreateOrderEventResponse> {
         let localVariablePath = "/v1/orders/events"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderEventRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -657,12 +675,13 @@ open class AppManagedListingsAPI {
      Take over the app-managed item behind an order; its actions then go through your own connection.
      
      - parameter id: (path)  
+     - parameter createOrderTakeOverRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createOrderTakeOver(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderTakeOverResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createOrderTakeOverWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createOrderTakeOver(id: UUID, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderTakeOverResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderTakeOverWithRequestBuilder(id: id, createOrderTakeOverRequest: createOrderTakeOverRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -679,15 +698,16 @@ open class AppManagedListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createOrderTakeOverRequest: (body)  (optional)
      - returns: RequestBuilder<CreateOrderTakeOverResponse> 
      */
-    open class func createOrderTakeOverWithRequestBuilder(id: UUID) -> RequestBuilder<CreateOrderTakeOverResponse> {
+    open class func createOrderTakeOverWithRequestBuilder(id: UUID, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = nil) -> RequestBuilder<CreateOrderTakeOverResponse> {
         var localVariablePath = "/v1/orders/{id}/take-over"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderTakeOverRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

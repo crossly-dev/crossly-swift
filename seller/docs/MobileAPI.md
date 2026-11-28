@@ -56,7 +56,7 @@ This endpoint does not need any parameter.
 
 # **createMobilePushToken**
 ```swift
-    open class func createMobilePushToken(completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
+    open class func createMobilePushToken(createMobilePushTokenRequest: CreateMobilePushTokenRequest, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
 Register an Expo push token for this user.
@@ -66,9 +66,10 @@ Register an Expo push token for this user.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createMobilePushTokenRequest = CreateMobilePushTokenRequest(token: "token_example", platform: "platform_example") // CreateMobilePushTokenRequest | 
 
 // Register an Expo push token for this user.
-MobileAPI.createMobilePushToken() { (response, error) in
+MobileAPI.createMobilePushToken(createMobilePushTokenRequest: createMobilePushTokenRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -81,7 +82,10 @@ MobileAPI.createMobilePushToken() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMobilePushTokenRequest** | **CreateMobilePushTokenRequest** |  | 
 
 ### Return type
 
@@ -93,7 +97,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

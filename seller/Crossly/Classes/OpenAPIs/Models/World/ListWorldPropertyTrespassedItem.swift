@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListWorldPropertyTrespassedItem: Codable, JSONEncodable, Hashable {
 
     public enum Scope: String, Codable, CaseIterable {
-        case place = "place"
         case owner = "owner"
+        case place = "place"
     }
     public var userId: String
     public var name: String

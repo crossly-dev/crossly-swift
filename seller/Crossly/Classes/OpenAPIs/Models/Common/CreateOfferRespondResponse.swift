@@ -12,15 +12,26 @@ import AnyCodable
 
 public struct CreateOfferRespondResponse: Codable, JSONEncodable, Hashable {
 
+    public enum FloorSource: String, Codable, CaseIterable {
+        case listing = "listing"
+        case item = "item"
+        case breakEven = "break_even"
+    }
+    public var floorCents: Double?
+    public var floorSource: FloorSource?
     public var ok: Bool
     public var status: String
 
-    public init(ok: Bool, status: String) {
+    public init(floorCents: Double? = nil, floorSource: FloorSource? = nil, ok: Bool, status: String) {
+        self.floorCents = floorCents
+        self.floorSource = floorSource
         self.ok = ok
         self.status = status
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case floorCents
+        case floorSource
         case ok
         case status
     }
@@ -29,6 +40,8 @@ public struct CreateOfferRespondResponse: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(floorCents, forKey: .floorCents)
+        try container.encodeIfPresent(floorSource, forKey: .floorSource)
         try container.encode(ok, forKey: .ok)
         try container.encode(status, forKey: .status)
     }

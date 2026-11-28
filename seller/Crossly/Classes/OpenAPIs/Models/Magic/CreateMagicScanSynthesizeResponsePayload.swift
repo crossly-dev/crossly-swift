@@ -40,7 +40,7 @@ public struct CreateMagicScanSynthesizeResponsePayload: Codable, JSONEncodable, 
     /** Poshmark/Vestiaire size system — \"US\", \"EU\", \"UK\", etc. */
     public var sizeSystem: String?
     public var weightOz: Double?
-    public var dimensions: CreateMagicScanSynthesizeResponsePayloadDimensions?
+    public var dimensions: CreateMeTemplateRequestDimensions?
     /** Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest. */
     public var priceCents: Double?
     /** The seller's own words about this item — the pre-scan hint, or the post-scan note that supersedes it (see synthesize/seller-note.ts). Carried on the payload so the TAXONOMY resolvers see it too: category and facet picking happen in their own LLM calls, which never saw the note even after the main synthesis prompt did. A seller correcting the variant was still getting the category of the wrong one. */
@@ -59,10 +59,10 @@ public struct CreateMagicScanSynthesizeResponsePayload: Codable, JSONEncodable, 
     public var unitsPerListing: Double?
     /** What the seller paid, per physical unit, in cents — the auto-created inventory item's `costBasisCents`. Nothing wrote that column from any create path, so every Magic List item had a NULL cost basis and every sale of one reported its full sale price as profit. Undefined = unknown, which stays NULL (0 would be a claim that the item was free). */
     public var costBasisCents: Double?
-    public var chosenDimensions: CreateMagicScanSynthesizeResponsePayloadDimensions?
+    public var chosenDimensions: CreateMeTemplateRequestDimensions?
     /** Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload. */
     public var imageUrls: [String]?
-    public var category: CreateMagicScanSynthesizeResponsePayloadCategory?
+    public var category: CreateMeTemplateRequestCategoryPath?
     /** eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them. */
     public var department: String?
     public var gender: String?
@@ -87,7 +87,7 @@ public struct CreateMagicScanSynthesizeResponsePayload: Codable, JSONEncodable, 
     public var notes: String?
     public var sectionApplicability: CreateMagicScanSynthesizeResponsePayloadSectionApplicability?
 
-    public init(title: String, description: String, brand: String? = nil, condition: Condition? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, color: String? = nil, material: String? = nil, size: String? = nil, sizeSystem: String? = nil, weightOz: Double? = nil, dimensions: CreateMagicScanSynthesizeResponsePayloadDimensions? = nil, priceCents: Double? = nil, sellerNote: String? = nil, priceLowCents: Double? = nil, priceMedianCents: Double? = nil, priceHighCents: Double? = nil, quantity: Double? = nil, createInventoryItem: Bool? = nil, inventoryQuantity: Double? = nil, unitsPerListing: Double? = nil, costBasisCents: Double? = nil, chosenDimensions: CreateMagicScanSynthesizeResponsePayloadDimensions? = nil, imageUrls: [String]? = nil, category: CreateMagicScanSynthesizeResponsePayloadCategory? = nil, department: String? = nil, gender: String? = nil, style: String? = nil, pattern: String? = nil, itemType: String? = nil, upc: String? = nil, shippingPaidBy: ShippingPaidBy? = nil, handlingTimeDays: String? = nil, returnsAccepted: ReturnsAccepted? = nil, returnWindowDays: String? = nil, tags: [String]? = nil, itemSpecifics: String? = nil, perPlatformOverrides: [String: AnyCodable], confidence: Double, notes: String? = nil, sectionApplicability: CreateMagicScanSynthesizeResponsePayloadSectionApplicability? = nil) {
+    public init(title: String, description: String, brand: String? = nil, condition: Condition? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, color: String? = nil, material: String? = nil, size: String? = nil, sizeSystem: String? = nil, weightOz: Double? = nil, dimensions: CreateMeTemplateRequestDimensions? = nil, priceCents: Double? = nil, sellerNote: String? = nil, priceLowCents: Double? = nil, priceMedianCents: Double? = nil, priceHighCents: Double? = nil, quantity: Double? = nil, createInventoryItem: Bool? = nil, inventoryQuantity: Double? = nil, unitsPerListing: Double? = nil, costBasisCents: Double? = nil, chosenDimensions: CreateMeTemplateRequestDimensions? = nil, imageUrls: [String]? = nil, category: CreateMeTemplateRequestCategoryPath? = nil, department: String? = nil, gender: String? = nil, style: String? = nil, pattern: String? = nil, itemType: String? = nil, upc: String? = nil, shippingPaidBy: ShippingPaidBy? = nil, handlingTimeDays: String? = nil, returnsAccepted: ReturnsAccepted? = nil, returnWindowDays: String? = nil, tags: [String]? = nil, itemSpecifics: String? = nil, perPlatformOverrides: [String: AnyCodable], confidence: Double, notes: String? = nil, sectionApplicability: CreateMagicScanSynthesizeResponsePayloadSectionApplicability? = nil) {
         self.title = title
         self.description = description
         self.brand = brand

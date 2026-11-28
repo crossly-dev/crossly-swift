@@ -59,7 +59,7 @@ This endpoint does not need any parameter.
 
 # **createBuyerAgentSessionAct**
 ```swift
-    open class func createBuyerAgentSessionAct(id: String, completion: @escaping (_ data: CreateBuyerAgentSessionActResponse?, _ error: Error?) -> Void)
+    open class func createBuyerAgentSessionAct(id: String, createBuyerAgentSessionActRequest: CreateBuyerAgentSessionActRequest, completion: @escaping (_ data: CreateBuyerAgentSessionActResponse?, _ error: Error?) -> Void)
 ```
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
@@ -70,9 +70,10 @@ Act on an option: save, cart, alert, registry, price (real-sales check), offer (
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerAgentSessionActRequest = CreateBuyerAgentSessionActRequest(type: "type_example", slug: "slug_example", amountCents: 123) // CreateBuyerAgentSessionActRequest | 
 
 // Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
-BuyerAgentAPI.createBuyerAgentSessionAct(id: id) { (response, error) in
+BuyerAgentAPI.createBuyerAgentSessionAct(id: id, createBuyerAgentSessionActRequest: createBuyerAgentSessionActRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -89,6 +90,7 @@ BuyerAgentAPI.createBuyerAgentSessionAct(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerAgentSessionActRequest** | **CreateBuyerAgentSessionActRequest** |  | 
 
 ### Return type
 
@@ -100,14 +102,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerAgentSessionReact**
 ```swift
-    open class func createBuyerAgentSessionReact(id: String, completion: @escaping (_ data: DeleteBuyerAgentSessionResponse?, _ error: Error?) -> Void)
+    open class func createBuyerAgentSessionReact(id: String, createBuyerAgentSessionReactRequest: CreateBuyerAgentSessionReactRequest, completion: @escaping (_ data: DeleteBuyerAgentSessionResponse?, _ error: Error?) -> Void)
 ```
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
@@ -118,9 +120,10 @@ Like or dislike an option; the next search leans toward likes and drops dislikes
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerAgentSessionReactRequest = CreateBuyerAgentSessionReactRequest(slug: "slug_example", reaction: "reaction_example") // CreateBuyerAgentSessionReactRequest | 
 
 // Like or dislike an option; the next search leans toward likes and drops dislikes.
-BuyerAgentAPI.createBuyerAgentSessionReact(id: id) { (response, error) in
+BuyerAgentAPI.createBuyerAgentSessionReact(id: id, createBuyerAgentSessionReactRequest: createBuyerAgentSessionReactRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -137,6 +140,7 @@ BuyerAgentAPI.createBuyerAgentSessionReact(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerAgentSessionReactRequest** | **CreateBuyerAgentSessionReactRequest** |  | 
 
 ### Return type
 
@@ -148,14 +152,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerAgentSessionTurn**
 ```swift
-    open class func createBuyerAgentSessionTurn(id: String, completion: @escaping (_ data: CreateBuyerAgentSessionTurnResponse?, _ error: Error?) -> Void)
+    open class func createBuyerAgentSessionTurn(id: String, createBuyerAgentSessionTurnRequest: CreateBuyerAgentSessionTurnRequest, completion: @escaping (_ data: CreateBuyerAgentSessionTurnResponse?, _ error: Error?) -> Void)
 ```
 
 Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
@@ -166,9 +170,10 @@ Say something to the agent: what you want, a critique of the options (\"cheaper\
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerAgentSessionTurnRequest = CreateBuyerAgentSessionTurnRequest(text: "text_example", imageBase64: "imageBase64_example") // CreateBuyerAgentSessionTurnRequest | 
 
 // Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
-BuyerAgentAPI.createBuyerAgentSessionTurn(id: id) { (response, error) in
+BuyerAgentAPI.createBuyerAgentSessionTurn(id: id, createBuyerAgentSessionTurnRequest: createBuyerAgentSessionTurnRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -185,6 +190,7 @@ BuyerAgentAPI.createBuyerAgentSessionTurn(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerAgentSessionTurnRequest** | **CreateBuyerAgentSessionTurnRequest** |  | 
 
 ### Return type
 
@@ -196,7 +202,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

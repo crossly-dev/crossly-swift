@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct GetAnalyticDashboardResponseSellThroughCohort: Codable, JSONEncodable, Hashable {
 
-    public var window: FromTo2
+    public var window: CreateListingTagRenameRequest
     public var maturityDays: Double
     public var rate: Double?
     public var sold: Double
@@ -21,7 +21,7 @@ public struct GetAnalyticDashboardResponseSellThroughCohort: Codable, JSONEncoda
     public var prev: GetAnalyticDashboardResponseSellThroughCohortPrev?
     public var delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta
 
-    public init(window: FromTo2, maturityDays: Double, rate: Double? = nil, sold: Double, n: Double, immature: Double, prev: GetAnalyticDashboardResponseSellThroughCohortPrev? = nil, delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta) {
+    public init(window: CreateListingTagRenameRequest, maturityDays: Double, rate: Double? = nil, sold: Double, n: Double, immature: Double, prev: GetAnalyticDashboardResponseSellThroughCohortPrev? = nil, delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta) {
         self.window = window
         self.maturityDays = maturityDays
         self.rate = rate

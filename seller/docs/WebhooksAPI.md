@@ -4,30 +4,35 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createWebhook**](WebhooksAPI.md#createwebhook) | **POST** /v1/webhooks | Register a webhook endpoint (returns the signing secret once).
+[**createWebhook**](WebhooksAPI.md#createwebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**createWebhookDeliveryRedeliver**](WebhooksAPI.md#createwebhookdeliveryredeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**createWebhookTest**](WebhooksAPI.md#createwebhooktest) | **POST** /v1/webhooks/{id}/test | Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+[**createWebhookRotateSecret**](WebhooksAPI.md#createwebhookrotatesecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+[**createWebhookTest**](WebhooksAPI.md#createwebhooktest) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**deleteWebhook**](WebhooksAPI.md#deletewebhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
 [**getWebhookStream**](WebhooksAPI.md#getwebhookstream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**listWebhookDeliveries**](WebhooksAPI.md#listwebhookdeliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
-[**listWebhooks**](WebhooksAPI.md#listwebhooks) | **GET** /v1/webhooks | List your registered webhook endpoints.
+[**listWebhookEvents**](WebhooksAPI.md#listwebhookevents) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+[**listWebhookTypes**](WebhooksAPI.md#listwebhooktypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+[**listWebhooks**](WebhooksAPI.md#listwebhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
+[**updateWebhook**](WebhooksAPI.md#updatewebhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
 
 # **createWebhook**
 ```swift
-    open class func createWebhook(completion: @escaping (_ data: CreateWebhookResponse?, _ error: Error?) -> Void)
+    open class func createWebhook(createWebhookRequest: CreateWebhookRequest, completion: @escaping (_ data: CreateWebhookResponse?, _ error: Error?) -> Void)
 ```
 
-Register a webhook endpoint (returns the signing secret once).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createWebhookRequest = CreateWebhookRequest(kind: "kind_example", url: "url_example", botToken: "botToken_example", chatId: "chatId_example", channel: "channel_example", headers: "TODO", events: ["events_example"], description: "description_example", name: "name_example", eventDelivery: false) // CreateWebhookRequest | 
 
-// Register a webhook endpoint (returns the signing secret once).
-WebhooksAPI.createWebhook() { (response, error) in
+// Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+WebhooksAPI.createWebhook(createWebhookRequest: createWebhookRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -40,7 +45,10 @@ WebhooksAPI.createWebhook() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWebhookRequest** | **CreateWebhookRequest** |  | 
 
 ### Return type
 
@@ -52,7 +60,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -107,12 +115,14 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createWebhookTest**
+# **createWebhookRotateSecret**
 ```swift
-    open class func createWebhookTest(id: UUID, completion: @escaping (_ data: CreateWebhookTestResponse?, _ error: Error?) -> Void)
+    open class func createWebhookRotateSecret(id: UUID, completion: @escaping (_ data: CreateWebhookRotateSecretResponse?, _ error: Error?) -> Void)
 ```
 
-Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+
+Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
 
 ### Example
 ```swift
@@ -121,8 +131,8 @@ import Crossly
 
 let id = 987 // UUID | 
 
-// Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
-WebhooksAPI.createWebhookTest(id: id) { (response, error) in
+// Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+WebhooksAPI.createWebhookRotateSecret(id: id) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -142,7 +152,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWebhookTestResponse**
+**CreateWebhookRotateSecretResponse**
 
 ### Authorization
 
@@ -151,6 +161,56 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createWebhookTest**
+```swift
+    open class func createWebhookTest(id: UUID, createWebhookTestRequest: CreateWebhookTestRequest? = nil, completion: @escaping (_ data: CreateWebhookTestResponse?, _ error: Error?) -> Void)
+```
+
+Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let createWebhookTestRequest = CreateWebhookTestRequest(event: "event_example") // CreateWebhookTestRequest |  (optional)
+
+// Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+WebhooksAPI.createWebhookTest(id: id, createWebhookTestRequest: createWebhookTestRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createWebhookTestRequest** | **CreateWebhookTestRequest** |  | [optional] 
+
+### Return type
+
+**CreateWebhookTestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -301,12 +361,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **listWebhooks**
+# **listWebhookEvents**
 ```swift
-    open class func listWebhooks(completion: @escaping (_ data: ListWebhooksResponse?, _ error: Error?) -> Void)
+    open class func listWebhookEvents(completion: @escaping (_ data: ListWebhookEventsResponse?, _ error: Error?) -> Void)
 ```
 
-List your registered webhook endpoints.
+List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
 
 ### Example
 ```swift
@@ -314,7 +374,95 @@ List your registered webhook endpoints.
 import Crossly
 
 
-// List your registered webhook endpoints.
+// List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+WebhooksAPI.listWebhookEvents() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWebhookEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listWebhookTypes**
+```swift
+    open class func listWebhookTypes(completion: @escaping (_ data: ListWebhookTypesResponse?, _ error: Error?) -> Void)
+```
+
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+WebhooksAPI.listWebhookTypes() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWebhookTypesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listWebhooks**
+```swift
+    open class func listWebhooks(completion: @escaping (_ data: ListWebhooksResponse?, _ error: Error?) -> Void)
+```
+
+List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
 WebhooksAPI.listWebhooks() { (response, error) in
     guard error == nil else {
         print(error)
@@ -341,6 +489,56 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateWebhook**
+```swift
+    open class func updateWebhook(id: UUID, updateWebhookRequest: UpdateWebhookRequest? = nil, completion: @escaping (_ data: UpdateWebhookResponse?, _ error: Error?) -> Void)
+```
+
+Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let updateWebhookRequest = UpdateWebhookRequest(kind: "kind_example", url: "url_example", botToken: "botToken_example", chatId: "chatId_example", channel: "channel_example", headers: "TODO", events: ["events_example"], description: "description_example", name: "name_example", eventDelivery: false, enabled: false) // UpdateWebhookRequest |  (optional)
+
+// Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+WebhooksAPI.updateWebhook(id: id, updateWebhookRequest: updateWebhookRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **updateWebhookRequest** | **UpdateWebhookRequest** |  | [optional] 
+
+### Return type
+
+**UpdateWebhookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

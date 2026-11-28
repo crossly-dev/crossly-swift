@@ -21,11 +21,12 @@ public struct ListPolicyPresetsItem: Codable, JSONEncodable, Hashable {
     public var updatedAt: Date
     public var userId: String
     public var isDefault: Bool
+    public var storefrontId: String?
     public var kind: String
     public var revision: Double
     public var hasDomesticRules: Bool
 
-    public init(summary: String, incomplete: Bool, listingCount: Double, id: String, name: String, createdAt: Date, updatedAt: Date, userId: String, isDefault: Bool, kind: String, revision: Double, hasDomesticRules: Bool) {
+    public init(summary: String, incomplete: Bool, listingCount: Double, id: String, name: String, createdAt: Date, updatedAt: Date, userId: String, isDefault: Bool, storefrontId: String? = nil, kind: String, revision: Double, hasDomesticRules: Bool) {
         self.summary = summary
         self.incomplete = incomplete
         self.listingCount = listingCount
@@ -35,6 +36,7 @@ public struct ListPolicyPresetsItem: Codable, JSONEncodable, Hashable {
         self.updatedAt = updatedAt
         self.userId = userId
         self.isDefault = isDefault
+        self.storefrontId = storefrontId
         self.kind = kind
         self.revision = revision
         self.hasDomesticRules = hasDomesticRules
@@ -50,6 +52,7 @@ public struct ListPolicyPresetsItem: Codable, JSONEncodable, Hashable {
         case updatedAt
         case userId
         case isDefault
+        case storefrontId
         case kind
         case revision
         case hasDomesticRules
@@ -68,6 +71,7 @@ public struct ListPolicyPresetsItem: Codable, JSONEncodable, Hashable {
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(userId, forKey: .userId)
         try container.encode(isDefault, forKey: .isDefault)
+        try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(kind, forKey: .kind)
         try container.encode(revision, forKey: .revision)
         try container.encode(hasDomesticRules, forKey: .hasDomesticRules)

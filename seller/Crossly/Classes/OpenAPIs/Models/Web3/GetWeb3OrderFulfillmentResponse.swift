@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetWeb3OrderFulfillmentResponse: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
+        case listing = "listing"
         case bundle = "bundle"
         case offer = "offer"
-        case listing = "listing"
         case privateListing = "private_listing"
         case collectionOffer = "collection_offer"
         case traitOffer = "trait_offer"

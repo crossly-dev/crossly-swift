@@ -14,8 +14,8 @@ public struct StorefrontResponse3DataDraftFooter: Codable, JSONEncodable, Hashab
 
     public enum Layout: String, Codable, CaseIterable {
         case columns = "columns"
-        case minimal = "minimal"
         case centered = "centered"
+        case minimal = "minimal"
     }
     public var layout: Layout
     public var columns: [[String: AnyCodable]]

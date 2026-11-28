@@ -47,6 +47,7 @@ Method | HTTP request | Description
 [**createBuyerListingSplit**](BuyerAPI.md#createbuyerlistingsplit) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**createBuyerListingSubscribe**](BuyerAPI.md#createbuyerlistingsubscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe &amp; save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerListingTryOn**](BuyerAPI.md#createbuyerlistingtryon) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**createBuyerLoyaltyRewardRedeem**](BuyerAPI.md#createbuyerloyaltyrewardredeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**createBuyerMarketBid**](BuyerAPI.md#createbuyermarketbid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerMarketWatch**](BuyerAPI.md#createbuyermarketwatch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**createBuyerOffer**](BuyerAPI.md#createbuyeroffer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -137,7 +138,7 @@ Method | HTTP request | Description
 [**getBuyerCase**](BuyerAPI.md#getbuyercase) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**getBuyerCatalogListingMySize**](BuyerAPI.md#getbuyercataloglistingmysize) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**getBuyerCatalogListingPrice**](BuyerAPI.md#getbuyercataloglistingprice) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (&#x60;priceMatch&#x60; says where from), and &#x60;lowestAnywhere&#x60; lists the marketplaces it is guaranteed not to be cheaper on. &#x60;priceCheck&#x60; rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**getBuyerCatalogListingRental**](BuyerAPI.md#getbuyercataloglistingrental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**getBuyerCatalogListingRental**](BuyerAPI.md#getbuyercataloglistingrental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**getBuyerCheckoutUsdc**](BuyerAPI.md#getbuyercheckoutusdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**getBuyerCollectionOffer**](BuyerAPI.md#getbuyercollectionoffer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**getBuyerCollectionSet**](BuyerAPI.md#getbuyercollectionset) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -147,7 +148,9 @@ Method | HTTP request | Description
 [**getBuyerEvent**](BuyerAPI.md#getbuyerevent) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**getBuyerFitVocabulary**](BuyerAPI.md#getbuyerfitvocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**getBuyerGiftFinderOption**](BuyerAPI.md#getbuyergiftfinderoption) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**getBuyerGroupBuyShareLink**](BuyerAPI.md#getbuyergroupbuysharelink) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**getBuyerHome**](BuyerAPI.md#getbuyerhome) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**getBuyerHomePet**](BuyerAPI.md#getbuyerhomepet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**getBuyerHomePlaceable**](BuyerAPI.md#getbuyerhomeplaceable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**getBuyerImpact**](BuyerAPI.md#getbuyerimpact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**getBuyerLayaway**](BuyerAPI.md#getbuyerlayaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -162,6 +165,7 @@ Method | HTTP request | Description
 [**getBuyerListingSubscribeOffer**](BuyerAPI.md#getbuyerlistingsubscribeoffer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe &amp; save discount and intervals on a listing; null when the seller has none.
 [**getBuyerListingTryOn**](BuyerAPI.md#getbuyerlistingtryon) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**getBuyerLiveStreamAuction**](BuyerAPI.md#getbuyerlivestreamauction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its &#x60;slug&#x60; at POST /v1/buyer/auctions/:slug/bids.
+[**getBuyerLoyaltyReward**](BuyerAPI.md#getbuyerloyaltyreward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**getBuyerMarketPurchaseOption**](BuyerAPI.md#getbuyermarketpurchaseoption) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**getBuyerOrderEligibility**](BuyerAPI.md#getbuyerordereligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**getBuyerOrderExport**](BuyerAPI.md#getbuyerorderexport) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -248,6 +252,7 @@ Method | HTTP request | Description
 [**listBuyerLiveShipments**](BuyerAPI.md#listbuyerliveshipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**listBuyerLiveStreamLineup**](BuyerAPI.md#listbuyerlivestreamlineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**listBuyerLoyalty**](BuyerAPI.md#listbuyerloyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**listBuyerLoyaltyPoints**](BuyerAPI.md#listbuyerloyaltypoints) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**listBuyerMarketBids**](BuyerAPI.md#listbuyermarketbids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 [**listBuyerMarketWatches**](BuyerAPI.md#listbuyermarketwatches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**listBuyerOffers**](BuyerAPI.md#listbuyeroffers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -312,6 +317,7 @@ Method | HTTP request | Description
 [**updateBuyerHome**](BuyerAPI.md#updatebuyerhome) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**updateBuyerHomeBuilder**](BuyerAPI.md#updatebuyerhomebuilder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**updateBuyerHomeLayout**](BuyerAPI.md#updatebuyerhomelayout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**updateBuyerHomePetActive**](BuyerAPI.md#updatebuyerhomepetactive) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**updateBuyerHunt**](BuyerAPI.md#updatebuyerhunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**updateBuyerPaymentMethodDefault**](BuyerAPI.md#updatebuyerpaymentmethoddefault) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**updateBuyerPurchaseStory**](BuyerAPI.md#updatebuyerpurchasestory) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -529,7 +535,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerBoard**
 ```swift
-    open class func createBuyerBoard(completion: @escaping (_ data: CreateBuyerBoardResponse?, _ error: Error?) -> Void)
+    open class func createBuyerBoard(createBuyerBoardRequest: CreateBuyerBoardRequest, completion: @escaping (_ data: CreateBuyerBoardResponse?, _ error: Error?) -> Void)
 ```
 
 Create an outfit board.
@@ -539,9 +545,10 @@ Create an outfit board.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerBoardRequest = CreateBuyerBoardRequest(title: "title_example", description: "description_example", isPublic: false) // CreateBuyerBoardRequest | 
 
 // Create an outfit board.
-BuyerAPI.createBuyerBoard() { (response, error) in
+BuyerAPI.createBuyerBoard(createBuyerBoardRequest: createBuyerBoardRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -554,7 +561,10 @@ BuyerAPI.createBuyerBoard() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerBoardRequest** | **CreateBuyerBoardRequest** |  | 
 
 ### Return type
 
@@ -566,14 +576,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerBoardItem**
 ```swift
-    open class func createBuyerBoardItem(id: String, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
+    open class func createBuyerBoardItem(id: String, createBuyerBoardItemRequest: CreateBuyerBoardItemRequest, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
 ```
 
 Add a listing (by slug) to a board, at the next free spot.
@@ -584,9 +594,10 @@ Add a listing (by slug) to a board, at the next free spot.
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerBoardItemRequest = CreateBuyerBoardItemRequest(slug: "slug_example") // CreateBuyerBoardItemRequest | 
 
 // Add a listing (by slug) to a board, at the next free spot.
-BuyerAPI.createBuyerBoardItem(id: id) { (response, error) in
+BuyerAPI.createBuyerBoardItem(id: id, createBuyerBoardItemRequest: createBuyerBoardItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -603,6 +614,7 @@ BuyerAPI.createBuyerBoardItem(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerBoardItemRequest** | **CreateBuyerBoardItemRequest** |  | 
 
 ### Return type
 
@@ -614,7 +626,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -817,7 +829,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerCartOptimizer**
 ```swift
-    open class func createBuyerCartOptimizer(completion: @escaping (_ data: CreateBuyerCartOptimizerResponse?, _ error: Error?) -> Void)
+    open class func createBuyerCartOptimizer(createBuyerCartOptimizerRequest: CreateBuyerCartOptimizerRequest, completion: @escaping (_ data: CreateBuyerCartOptimizerResponse?, _ error: Error?) -> Void)
 ```
 
 Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
@@ -827,9 +839,10 @@ Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerCartOptimizerRequest = CreateBuyerCartOptimizerRequest(text: "text_example", fewestPackages: false) // CreateBuyerCartOptimizerRequest | 
 
 // Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
-BuyerAPI.createBuyerCartOptimizer() { (response, error) in
+BuyerAPI.createBuyerCartOptimizer(createBuyerCartOptimizerRequest: createBuyerCartOptimizerRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -842,7 +855,10 @@ BuyerAPI.createBuyerCartOptimizer() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartOptimizerRequest** | **CreateBuyerCartOptimizerRequest** |  | 
 
 ### Return type
 
@@ -854,14 +870,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCartQuote**
 ```swift
-    open class func createBuyerCartQuote(completion: @escaping (_ data: CreateBuyerCartQuoteResponse?, _ error: Error?) -> Void)
+    open class func createBuyerCartQuote(createBuyerCartQuoteRequest: CreateBuyerCartQuoteRequest? = nil, completion: @escaping (_ data: CreateBuyerCartQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Price the cart, delivered — item, shipping, tax, total.
@@ -873,9 +889,10 @@ Runs the real checkout cascade and returns the totals instead of charging. Nothi
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerCartQuoteRequest = CreateBuyerCartQuoteRequest(shippingServiceBySeller: "TODO", registryToken: "registryToken_example") // CreateBuyerCartQuoteRequest |  (optional)
 
 // Price the cart, delivered — item, shipping, tax, total.
-BuyerAPI.createBuyerCartQuote() { (response, error) in
+BuyerAPI.createBuyerCartQuote(createBuyerCartQuoteRequest: createBuyerCartQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -888,7 +905,10 @@ BuyerAPI.createBuyerCartQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartQuoteRequest** | **CreateBuyerCartQuoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -900,7 +920,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1211,7 +1231,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerCatalogListingRental**
 ```swift
-    open class func createBuyerCatalogListingRental(slug: String, completion: @escaping (_ data: CreateBuyerCatalogListingRentalResponse?, _ error: Error?) -> Void)
+    open class func createBuyerCatalogListingRental(slug: String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest, completion: @escaping (_ data: CreateBuyerCatalogListingRentalResponse?, _ error: Error?) -> Void)
 ```
 
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
@@ -1222,9 +1242,10 @@ Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping 
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let createBuyerCatalogListingRentalRequest = CreateBuyerCatalogListingRentalRequest(startDate: "startDate_example", days: 123, shipTo: CreateBuyerCatalogListingRentalRequestShipTo(name: "name_example", street1: "street1_example", city: "city_example", state: "state_example", zip: "zip_example", street2: "street2_example", country: "country_example", phone: "phone_example"), addressId: "addressId_example", damageWaiver: false, fulfilment: "fulfilment_example", code: "code_example") // CreateBuyerCatalogListingRentalRequest | 
 
 // Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
-BuyerAPI.createBuyerCatalogListingRental(slug: slug) { (response, error) in
+BuyerAPI.createBuyerCatalogListingRental(slug: slug, createBuyerCatalogListingRentalRequest: createBuyerCatalogListingRentalRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1241,6 +1262,7 @@ BuyerAPI.createBuyerCatalogListingRental(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest** |  | 
 
 ### Return type
 
@@ -1252,14 +1274,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCatalogListingRentalQuote**
 ```swift
-    open class func createBuyerCatalogListingRentalQuote(slug: String, completion: @escaping (_ data: CreateBuyerCatalogListingRentalQuoteResponse?, _ error: Error?) -> Void)
+    open class func createBuyerCatalogListingRentalQuote(slug: String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest, completion: @escaping (_ data: CreateBuyerCatalogListingRentalQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
@@ -1270,9 +1292,10 @@ Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping 
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let createBuyerCatalogListingRentalRequest = CreateBuyerCatalogListingRentalRequest(startDate: "startDate_example", days: 123, shipTo: CreateBuyerCatalogListingRentalRequestShipTo(name: "name_example", street1: "street1_example", city: "city_example", state: "state_example", zip: "zip_example", street2: "street2_example", country: "country_example", phone: "phone_example"), addressId: "addressId_example", damageWaiver: false, fulfilment: "fulfilment_example", code: "code_example") // CreateBuyerCatalogListingRentalRequest | 
 
 // Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
-BuyerAPI.createBuyerCatalogListingRentalQuote(slug: slug) { (response, error) in
+BuyerAPI.createBuyerCatalogListingRentalQuote(slug: slug, createBuyerCatalogListingRentalRequest: createBuyerCatalogListingRentalRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1289,6 +1312,7 @@ BuyerAPI.createBuyerCatalogListingRentalQuote(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest** |  | 
 
 ### Return type
 
@@ -1300,14 +1324,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCatalogListingVideoRequest**
 ```swift
-    open class func createBuyerCatalogListingVideoRequest(slug: String, completion: @escaping (_ data: CreateBuyerCatalogListingVideoRequestResponse?, _ error: Error?) -> Void)
+    open class func createBuyerCatalogListingVideoRequest(slug: String, createBuyerCatalogListingVideoRequestRequest: CreateBuyerCatalogListingVideoRequestRequest? = nil, completion: @escaping (_ data: CreateBuyerCatalogListingVideoRequestResponse?, _ error: Error?) -> Void)
 ```
 
 Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
@@ -1318,9 +1342,10 @@ Ask the seller for a video of an item (one open request per item). The seller is
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let createBuyerCatalogListingVideoRequestRequest = CreateBuyerCatalogListingVideoRequestRequest(note: "note_example") // CreateBuyerCatalogListingVideoRequestRequest |  (optional)
 
 // Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
-BuyerAPI.createBuyerCatalogListingVideoRequest(slug: slug) { (response, error) in
+BuyerAPI.createBuyerCatalogListingVideoRequest(slug: slug, createBuyerCatalogListingVideoRequestRequest: createBuyerCatalogListingVideoRequestRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1337,6 +1362,7 @@ BuyerAPI.createBuyerCatalogListingVideoRequest(slug: slug) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createBuyerCatalogListingVideoRequestRequest** | **CreateBuyerCatalogListingVideoRequestRequest** |  | [optional] 
 
 ### Return type
 
@@ -1348,7 +1374,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1631,7 +1657,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerEventRsvp**
 ```swift
-    open class func createBuyerEventRsvp(slug: String, completion: @escaping (_ data: CreateBuyerEventRsvpResponse?, _ error: Error?) -> Void)
+    open class func createBuyerEventRsvp(slug: String, createBuyerEventRsvpRequest: CreateBuyerEventRsvpRequest? = nil, completion: @escaping (_ data: CreateBuyerEventRsvpResponse?, _ error: Error?) -> Void)
 ```
 
 RSVP to an event: going (counts against its capacity) or interested.
@@ -1642,9 +1668,10 @@ RSVP to an event: going (counts against its capacity) or interested.
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let createBuyerEventRsvpRequest = CreateBuyerEventRsvpRequest(status: "status_example") // CreateBuyerEventRsvpRequest |  (optional)
 
 // RSVP to an event: going (counts against its capacity) or interested.
-BuyerAPI.createBuyerEventRsvp(slug: slug) { (response, error) in
+BuyerAPI.createBuyerEventRsvp(slug: slug, createBuyerEventRsvpRequest: createBuyerEventRsvpRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1661,6 +1688,7 @@ BuyerAPI.createBuyerEventRsvp(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createBuyerEventRsvpRequest** | **CreateBuyerEventRsvpRequest** |  | [optional] 
 
 ### Return type
 
@@ -1672,7 +1700,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2157,7 +2185,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerLayawayPay**
 ```swift
-    open class func createBuyerLayawayPay(id: String, completion: @escaping (_ data: BuyerLayawayResponse?, _ error: Error?) -> Void)
+    open class func createBuyerLayawayPay(id: String, createBuyerLayawayPayRequest: CreateBuyerLayawayPayRequest? = nil, completion: @escaping (_ data: BuyerLayawayResponse?, _ error: Error?) -> Void)
 ```
 
 Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
@@ -2168,9 +2196,10 @@ Pay some (at least $1) or all of what is left now, on the saved card. Paid in fu
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerLayawayPayRequest = CreateBuyerLayawayPayRequest(amountCents: 123) // CreateBuyerLayawayPayRequest |  (optional)
 
 // Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
-BuyerAPI.createBuyerLayawayPay(id: id) { (response, error) in
+BuyerAPI.createBuyerLayawayPay(id: id, createBuyerLayawayPayRequest: createBuyerLayawayPayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2187,6 +2216,7 @@ BuyerAPI.createBuyerLayawayPay(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerLayawayPayRequest** | **CreateBuyerLayawayPayRequest** |  | [optional] 
 
 ### Return type
 
@@ -2198,7 +2228,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2349,7 +2379,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerListingTryOn**
 ```swift
-    open class func createBuyerListingTryOn(slug: String, completion: @escaping (_ data: CreateBuyerListingTryOnResponse?, _ error: Error?) -> Void)
+    open class func createBuyerListingTryOn(slug: String, createBuyerListingTryOnRequest: CreateBuyerListingTryOnRequest, completion: @escaping (_ data: CreateBuyerListingTryOnResponse?, _ error: Error?) -> Void)
 ```
 
 Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
@@ -2360,9 +2390,10 @@ Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, 
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let createBuyerListingTryOnRequest = CreateBuyerListingTryOnRequest(confirmSelfAdult: false, photo: "photo_example", reuseLastPhoto: false) // CreateBuyerListingTryOnRequest | 
 
 // Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
-BuyerAPI.createBuyerListingTryOn(slug: slug) { (response, error) in
+BuyerAPI.createBuyerListingTryOn(slug: slug, createBuyerListingTryOnRequest: createBuyerListingTryOnRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2379,10 +2410,61 @@ BuyerAPI.createBuyerListingTryOn(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createBuyerListingTryOnRequest** | **CreateBuyerListingTryOnRequest** |  | 
 
 ### Return type
 
 **CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createBuyerLoyaltyRewardRedeem**
+```swift
+    open class func createBuyerLoyaltyRewardRedeem(clubId: String, rewardId: String, completion: @escaping (_ data: CreateBuyerLoyaltyRewardRedeemResponse?, _ error: Error?) -> Void)
+```
+
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+let clubId = "clubId_example" // String | 
+let rewardId = "rewardId_example" // String | 
+
+// Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+BuyerAPI.createBuyerLoyaltyRewardRedeem(clubId: clubId, rewardId: rewardId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **String** |  | 
+ **rewardId** | **String** |  | 
+
+### Return type
+
+**CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -2787,7 +2869,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerPackFairnessRotate**
 ```swift
-    open class func createBuyerPackFairnessRotate(completion: @escaping (_ data: GetBuyerPackFairnessResponse?, _ error: Error?) -> Void)
+    open class func createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest: CreateBuyerPackFairnessRotateRequest? = nil, completion: @escaping (_ data: GetBuyerPackFairnessResponse?, _ error: Error?) -> Void)
 ```
 
 Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
@@ -2797,9 +2879,10 @@ Reveal your current server seed and start a new one (optionally with your own cl
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerPackFairnessRotateRequest = CreateBuyerPackFairnessRotateRequest(clientSeed: "clientSeed_example") // CreateBuyerPackFairnessRotateRequest |  (optional)
 
 // Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
-BuyerAPI.createBuyerPackFairnessRotate() { (response, error) in
+BuyerAPI.createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest: createBuyerPackFairnessRotateRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2812,7 +2895,10 @@ BuyerAPI.createBuyerPackFairnessRotate() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerPackFairnessRotateRequest** | **CreateBuyerPackFairnessRotateRequest** |  | [optional] 
 
 ### Return type
 
@@ -2824,14 +2910,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerPackOpen**
 ```swift
-    open class func createBuyerPackOpen(slug: String, completion: @escaping (_ data: CreateBuyerPackOpenResponse?, _ error: Error?) -> Void)
+    open class func createBuyerPackOpen(slug: String, createBuyerPackOpenRequest: CreateBuyerPackOpenRequest, completion: @escaping (_ data: CreateBuyerPackOpenResponse?, _ error: Error?) -> Void)
 ```
 
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
@@ -2842,9 +2928,10 @@ Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let createBuyerPackOpenRequest = CreateBuyerPackOpenRequest(confirmAdult: false, paymentMethodId: "paymentMethodId_example") // CreateBuyerPackOpenRequest | 
 
 // Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
-BuyerAPI.createBuyerPackOpen(slug: slug) { (response, error) in
+BuyerAPI.createBuyerPackOpen(slug: slug, createBuyerPackOpenRequest: createBuyerPackOpenRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2861,6 +2948,7 @@ BuyerAPI.createBuyerPackOpen(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **createBuyerPackOpenRequest** | **CreateBuyerPackOpenRequest** |  | 
 
 ### Return type
 
@@ -2872,7 +2960,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2927,7 +3015,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerPassportClaim**
 ```swift
-    open class func createBuyerPassportClaim(code: String, completion: @escaping (_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)
+    open class func createBuyerPassportClaim(code: String, createBuyerPassportClaimRequest: CreateBuyerPassportClaimRequest? = nil, completion: @escaping (_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)
 ```
 
 Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
@@ -2938,9 +3026,10 @@ Claim a passport as the item’s current owner — the buyer of its latest Cross
 import CrosslyBuyer
 
 let code = "code_example" // String | 
+let createBuyerPassportClaimRequest = CreateBuyerPassportClaimRequest(tagUid: "tagUid_example", transferCode: "transferCode_example") // CreateBuyerPassportClaimRequest |  (optional)
 
 // Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
-BuyerAPI.createBuyerPassportClaim(code: code) { (response, error) in
+BuyerAPI.createBuyerPassportClaim(code: code, createBuyerPassportClaimRequest: createBuyerPassportClaimRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2957,6 +3046,7 @@ BuyerAPI.createBuyerPassportClaim(code: code) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **String** |  | 
+ **createBuyerPassportClaimRequest** | **CreateBuyerPassportClaimRequest** |  | [optional] 
 
 ### Return type
 
@@ -2968,7 +3058,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3023,7 +3113,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerPurchaseFit**
 ```swift
-    open class func createBuyerPurchaseFit(id: String, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
+    open class func createBuyerPurchaseFit(id: String, createBuyerPurchaseFitRequest: CreateBuyerPurchaseFitRequest, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
 ```
 
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
@@ -3034,9 +3124,10 @@ Say how a delivered purchase fit: true_to_size, small or large. It teaches your 
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerPurchaseFitRequest = CreateBuyerPurchaseFitRequest(fit: "fit_example") // CreateBuyerPurchaseFitRequest | 
 
 // Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
-BuyerAPI.createBuyerPurchaseFit(id: id) { (response, error) in
+BuyerAPI.createBuyerPurchaseFit(id: id, createBuyerPurchaseFitRequest: createBuyerPurchaseFitRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3053,6 +3144,7 @@ BuyerAPI.createBuyerPurchaseFit(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerPurchaseFitRequest** | **CreateBuyerPurchaseFitRequest** |  | 
 
 ### Return type
 
@@ -3064,7 +3156,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3119,7 +3211,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerRegistry**
 ```swift
-    open class func createBuyerRegistry(completion: @escaping (_ data: CreateBuyerRegistryResponse?, _ error: Error?) -> Void)
+    open class func createBuyerRegistry(createBuyerRegistryRequest: CreateBuyerRegistryRequest? = nil, completion: @escaping (_ data: CreateBuyerRegistryResponse?, _ error: Error?) -> Void)
 ```
 
 Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
@@ -3129,9 +3221,10 @@ Start a gift registry (wedding, baby, birthday, housewarming, graduation, other)
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let createBuyerRegistryRequest = CreateBuyerRegistryRequest(title: "title_example", kind: "kind_example", eventDate: "eventDate_example", message: "message_example", shipAddressId: "shipAddressId_example") // CreateBuyerRegistryRequest |  (optional)
 
 // Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
-BuyerAPI.createBuyerRegistry() { (response, error) in
+BuyerAPI.createBuyerRegistry(createBuyerRegistryRequest: createBuyerRegistryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3144,7 +3237,10 @@ BuyerAPI.createBuyerRegistry() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest** |  | [optional] 
 
 ### Return type
 
@@ -3156,14 +3252,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRegistryGiftThanked**
 ```swift
-    open class func createBuyerRegistryGiftThanked(id: String, giftId: String, completion: @escaping (_ data: CreateBuyerRegistryGiftThankedResponse?, _ error: Error?) -> Void)
+    open class func createBuyerRegistryGiftThanked(id: String, giftId: String, createBuyerRegistryGiftThankedRequest: CreateBuyerRegistryGiftThankedRequest, completion: @escaping (_ data: CreateBuyerRegistryGiftThankedResponse?, _ error: Error?) -> Void)
 ```
 
 Tick a gift as thanked (or untick it).
@@ -3175,9 +3271,10 @@ import CrosslyBuyer
 
 let id = "id_example" // String | 
 let giftId = "giftId_example" // String | 
+let createBuyerRegistryGiftThankedRequest = CreateBuyerRegistryGiftThankedRequest(thanked: false) // CreateBuyerRegistryGiftThankedRequest | 
 
 // Tick a gift as thanked (or untick it).
-BuyerAPI.createBuyerRegistryGiftThanked(id: id, giftId: giftId) { (response, error) in
+BuyerAPI.createBuyerRegistryGiftThanked(id: id, giftId: giftId, createBuyerRegistryGiftThankedRequest: createBuyerRegistryGiftThankedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3195,6 +3292,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **giftId** | **String** |  | 
+ **createBuyerRegistryGiftThankedRequest** | **CreateBuyerRegistryGiftThankedRequest** |  | 
 
 ### Return type
 
@@ -3206,14 +3304,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRentalArrivalPhoto**
 ```swift
-    open class func createBuyerRentalArrivalPhoto(id: String, completion: @escaping (_ data: BuyerRentalResponse?, _ error: Error?) -> Void)
+    open class func createBuyerRentalArrivalPhoto(id: String, createBuyerRentalArrivalPhotoRequest: CreateBuyerRentalArrivalPhotoRequest, completion: @escaping (_ data: BuyerRentalResponse?, _ error: Error?) -> Void)
 ```
 
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
@@ -3224,9 +3322,10 @@ Photograph a rental on arrival (URLs you uploaded): your side of the condition r
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerRentalArrivalPhotoRequest = CreateBuyerRentalArrivalPhotoRequest(photos: ["photos_example"]) // CreateBuyerRentalArrivalPhotoRequest | 
 
 // Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
-BuyerAPI.createBuyerRentalArrivalPhoto(id: id) { (response, error) in
+BuyerAPI.createBuyerRentalArrivalPhoto(id: id, createBuyerRentalArrivalPhotoRequest: createBuyerRentalArrivalPhotoRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3243,6 +3342,7 @@ BuyerAPI.createBuyerRentalArrivalPhoto(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerRentalArrivalPhotoRequest** | **CreateBuyerRentalArrivalPhotoRequest** |  | 
 
 ### Return type
 
@@ -3254,7 +3354,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3357,7 +3457,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerRentalClaimResponse**
 ```swift
-    open class func createBuyerRentalClaimResponse(id: String, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
+    open class func createBuyerRentalClaimResponse(id: String, createBuyerRentalClaimResponseRequest: CreateBuyerRentalClaimResponseRequest, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
 ```
 
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
@@ -3368,9 +3468,10 @@ Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerRentalClaimResponseRequest = CreateBuyerRentalClaimResponseRequest(accept: false) // CreateBuyerRentalClaimResponseRequest | 
 
 // Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
-BuyerAPI.createBuyerRentalClaimResponse(id: id) { (response, error) in
+BuyerAPI.createBuyerRentalClaimResponse(id: id, createBuyerRentalClaimResponseRequest: createBuyerRentalClaimResponseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3387,6 +3488,7 @@ BuyerAPI.createBuyerRentalClaimResponse(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerRentalClaimResponseRequest** | **CreateBuyerRentalClaimResponseRequest** |  | 
 
 ### Return type
 
@@ -3398,7 +3500,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3453,7 +3555,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerRentalExtension**
 ```swift
-    open class func createBuyerRentalExtension(id: String, completion: @escaping (_ data: CreateBuyerRentalExtensionResponse?, _ error: Error?) -> Void)
+    open class func createBuyerRentalExtension(id: String, createBuyerRentalExtensionRequest: CreateBuyerRentalExtensionRequest, completion: @escaping (_ data: CreateBuyerRentalExtensionResponse?, _ error: Error?) -> Void)
 ```
 
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
@@ -3464,9 +3566,10 @@ Ask for more days. Auto-approved extensions return a clientSecret to pay with St
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerRentalExtensionRequest = CreateBuyerRentalExtensionRequest(days: 123) // CreateBuyerRentalExtensionRequest | 
 
 // Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
-BuyerAPI.createBuyerRentalExtension(id: id) { (response, error) in
+BuyerAPI.createBuyerRentalExtension(id: id, createBuyerRentalExtensionRequest: createBuyerRentalExtensionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3483,6 +3586,7 @@ BuyerAPI.createBuyerRentalExtension(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerRentalExtensionRequest** | **CreateBuyerRentalExtensionRequest** |  | 
 
 ### Return type
 
@@ -3494,7 +3598,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3595,7 +3699,7 @@ This endpoint does not need any parameter.
 
 # **createBuyerRentalReturnShipped**
 ```swift
-    open class func createBuyerRentalReturnShipped(id: String, completion: @escaping (_ data: BuyerRentalResponse?, _ error: Error?) -> Void)
+    open class func createBuyerRentalReturnShipped(id: String, createBuyerRentalReturnShippedRequest: CreateBuyerRentalReturnShippedRequest? = nil, completion: @escaping (_ data: BuyerRentalResponse?, _ error: Error?) -> Void)
 ```
 
 Say you sent your rental back (optionally with photos).
@@ -3606,9 +3710,10 @@ Say you sent your rental back (optionally with photos).
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerRentalReturnShippedRequest = CreateBuyerRentalReturnShippedRequest(photos: ["photos_example"]) // CreateBuyerRentalReturnShippedRequest |  (optional)
 
 // Say you sent your rental back (optionally with photos).
-BuyerAPI.createBuyerRentalReturnShipped(id: id) { (response, error) in
+BuyerAPI.createBuyerRentalReturnShipped(id: id, createBuyerRentalReturnShippedRequest: createBuyerRentalReturnShippedRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3625,6 +3730,7 @@ BuyerAPI.createBuyerRentalReturnShipped(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerRentalReturnShippedRequest** | **CreateBuyerRentalReturnShippedRequest** |  | [optional] 
 
 ### Return type
 
@@ -3636,7 +3742,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4323,7 +4429,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerVaultList**
 ```swift
-    open class func createBuyerVaultList(id: String, completion: @escaping (_ data: CreateBuyerVaultListResponse?, _ error: Error?) -> Void)
+    open class func createBuyerVaultList(id: String, createBuyerVaultListRequest: CreateBuyerVaultListRequest, completion: @escaping (_ data: CreateBuyerVaultListResponse?, _ error: Error?) -> Void)
 ```
 
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
@@ -4334,9 +4440,10 @@ Sell a vault item on the market at your price. It is already authenticated, so w
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerVaultListRequest = CreateBuyerVaultListRequest(priceCents: 123, expiresInDays: 123) // CreateBuyerVaultListRequest | 
 
 // Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
-BuyerAPI.createBuyerVaultList(id: id) { (response, error) in
+BuyerAPI.createBuyerVaultList(id: id, createBuyerVaultListRequest: createBuyerVaultListRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4353,6 +4460,7 @@ BuyerAPI.createBuyerVaultList(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerVaultListRequest** | **CreateBuyerVaultListRequest** |  | 
 
 ### Return type
 
@@ -4364,7 +4472,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4419,7 +4527,7 @@ Name | Type | Description  | Notes
 
 # **createBuyerVaultWithdraw**
 ```swift
-    open class func createBuyerVaultWithdraw(id: String, completion: @escaping (_ data: CreateBuyerVaultWithdrawResponse?, _ error: Error?) -> Void)
+    open class func createBuyerVaultWithdraw(id: String, createBuyerVaultWithdrawRequest: CreateBuyerVaultWithdrawRequest? = nil, completion: @escaping (_ data: CreateBuyerVaultWithdrawResponse?, _ error: Error?) -> Void)
 ```
 
 Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
@@ -4430,9 +4538,10 @@ Ship a vault item home, standard or expedited. The shipping, any storage it owes
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerVaultWithdrawRequest = CreateBuyerVaultWithdrawRequest(speed: "speed_example") // CreateBuyerVaultWithdrawRequest |  (optional)
 
 // Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
-BuyerAPI.createBuyerVaultWithdraw(id: id) { (response, error) in
+BuyerAPI.createBuyerVaultWithdraw(id: id, createBuyerVaultWithdrawRequest: createBuyerVaultWithdrawRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4449,6 +4558,7 @@ BuyerAPI.createBuyerVaultWithdraw(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerVaultWithdrawRequest** | **CreateBuyerVaultWithdrawRequest** |  | [optional] 
 
 ### Return type
 
@@ -4460,7 +4570,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6728,7 +6838,7 @@ Name | Type | Description  | Notes
     open class func getBuyerCatalogListingRental(slug: String, completion: @escaping (_ data: GetBuyerCatalogListingRentalResponse?, _ error: Error?) -> Void)
 ```
 
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Example
 ```swift
@@ -6737,7 +6847,7 @@ import CrosslyBuyer
 
 let slug = "slug_example" // String | 
 
-// Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+// Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 BuyerAPI.getBuyerCatalogListingRental(slug: slug) { (response, error) in
     guard error == nil else {
         print(error)
@@ -7193,6 +7303,54 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getBuyerGroupBuyShareLink**
+```swift
+    open class func getBuyerGroupBuyShareLink(id: String, completion: @escaping (_ data: GetBuyerGroupBuyShareLinkResponse?, _ error: Error?) -> Void)
+```
+
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+let id = "id_example" // String | 
+
+// Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+BuyerAPI.getBuyerGroupBuyShareLink(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getBuyerHome**
 ```swift
     open class func getBuyerHome(completion: @escaping (_ data: BuyerHomeResponse?, _ error: Error?) -> Void)
@@ -7225,6 +7383,50 @@ This endpoint does not need any parameter.
 ### Return type
 
 **BuyerHomeResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getBuyerHomePet**
+```swift
+    open class func getBuyerHomePet(completion: @escaping (_ data: GetBuyerHomePetResponse?, _ error: Error?) -> Void)
+```
+
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+
+// Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+BuyerAPI.getBuyerHomePet() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -7901,21 +8103,22 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **getBuyerMarketPurchaseOption**
+# **getBuyerLoyaltyReward**
 ```swift
-    open class func getBuyerMarketPurchaseOption(completion: @escaping (_ data: GetBuyerMarketPurchaseOptionResponse?, _ error: Error?) -> Void)
+    open class func getBuyerLoyaltyReward(clubId: String, completion: @escaping (_ data: GetBuyerLoyaltyRewardResponse?, _ error: Error?) -> Void)
 ```
 
-Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let clubId = "clubId_example" // String | 
 
-// Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
-BuyerAPI.getBuyerMarketPurchaseOption() { (response, error) in
+// A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+BuyerAPI.getBuyerLoyaltyReward(clubId: clubId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -7928,7 +8131,60 @@ BuyerAPI.getBuyerMarketPurchaseOption() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **String** |  | 
+
+### Return type
+
+**GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getBuyerMarketPurchaseOption**
+```swift
+    open class func getBuyerMarketPurchaseOption(variantId: String, condition: Condition_getBuyerMarketPurchaseOption? = nil, completion: @escaping (_ data: GetBuyerMarketPurchaseOptionResponse?, _ error: Error?) -> Void)
+```
+
+Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+let variantId = "variantId_example" // String | 
+let condition = "condition_example" // String |  (optional)
+
+// Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+BuyerAPI.getBuyerMarketPurchaseOption(variantId: variantId, condition: condition) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variantId** | **String** |  | 
+ **condition** | **String** |  | [optional] 
 
 ### Return type
 
@@ -8237,7 +8493,7 @@ Name | Type | Description  | Notes
 
 # **getBuyerPassport**
 ```swift
-    open class func getBuyerPassport(code: String, completion: @escaping (_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)
+    open class func getBuyerPassport(code: String, uid: String? = nil, completion: @escaping (_ data: GetBuyerPassportResponse?, _ error: Error?) -> Void)
 ```
 
 What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
@@ -8248,9 +8504,10 @@ What a product passport tag opens: the item, the verify verdict (registered, tag
 import CrosslyBuyer
 
 let code = "code_example" // String | 
+let uid = "uid_example" // String |  (optional)
 
 // What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
-BuyerAPI.getBuyerPassport(code: code) { (response, error) in
+BuyerAPI.getBuyerPassport(code: code, uid: uid) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -8267,6 +8524,7 @@ BuyerAPI.getBuyerPassport(code: code) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **String** |  | 
+ **uid** | **String** |  | [optional] 
 
 ### Return type
 
@@ -11485,7 +11743,7 @@ This endpoint does not need any parameter.
 
 # **listBuyerHotspots**
 ```swift
-    open class func listBuyerHotspots(completion: @escaping (_ data: ListBuyerHotspotsResponse?, _ error: Error?) -> Void)
+    open class func listBuyerHotspots(targetType: TargetType_listBuyerHotspots, targetId: String, completion: @escaping (_ data: ListBuyerHotspotsResponse?, _ error: Error?) -> Void)
 ```
 
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
@@ -11495,9 +11753,11 @@ Shop-the-look tags on a story or lookbook photo: each tagged listing and where i
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let targetType = "targetType_example" // String | 
+let targetId = "targetId_example" // String | 
 
 // Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
-BuyerAPI.listBuyerHotspots() { (response, error) in
+BuyerAPI.listBuyerHotspots(targetType: targetType, targetId: targetId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -11510,7 +11770,11 @@ BuyerAPI.listBuyerHotspots() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **targetType** | **String** |  | 
+ **targetId** | **String** |  | 
 
 ### Return type
 
@@ -11879,6 +12143,54 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListBuyerLoyaltyResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listBuyerLoyaltyPoints**
+```swift
+    open class func listBuyerLoyaltyPoints(clubId: String, completion: @escaping (_ data: ListBuyerLoyaltyPointsResponse?, _ error: Error?) -> Void)
+```
+
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+let clubId = "clubId_example" // String | 
+
+// Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+BuyerAPI.listBuyerLoyaltyPoints(clubId: clubId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **String** |  | 
+
+### Return type
+
+**ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -12487,7 +12799,7 @@ Name | Type | Description  | Notes
 
 # **listBuyerRegistrySearch**
 ```swift
-    open class func listBuyerRegistrySearch(completion: @escaping (_ data: ListBuyerRegistrySearchResponse?, _ error: Error?) -> Void)
+    open class func listBuyerRegistrySearch(q: String? = nil, completion: @escaping (_ data: ListBuyerRegistrySearchResponse?, _ error: Error?) -> Void)
 ```
 
 Find a registry by its name or the registrant’s name. Current and recent registries only.
@@ -12497,9 +12809,10 @@ Find a registry by its name or the registrant’s name. Current and recent regis
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let q = "q_example" // String |  (optional)
 
 // Find a registry by its name or the registrant’s name. Current and recent registries only.
-BuyerAPI.listBuyerRegistrySearch() { (response, error) in
+BuyerAPI.listBuyerRegistrySearch(q: q) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -12512,7 +12825,10 @@ BuyerAPI.listBuyerRegistrySearch() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | [optional] 
 
 ### Return type
 
@@ -12707,7 +13023,7 @@ This endpoint does not need any parameter.
 
 # **listBuyerStoreListings**
 ```swift
-    open class func listBuyerStoreListings(slug: String, completion: @escaping (_ data: ListBuyerStoreListingsResponse?, _ error: Error?) -> Void)
+    open class func listBuyerStoreListings(slug: String, tag: String? = nil, category: String? = nil, sub: String? = nil, q: String? = nil, sort: Sort_listBuyerStoreListings? = nil, f: String? = nil, limit: Double? = nil, offset: Double? = nil, completion: @escaping (_ data: ListBuyerStoreListingsResponse?, _ error: Error?) -> Void)
 ```
 
 A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
@@ -12718,9 +13034,17 @@ A store's live listings, filtered by tag, category, text and program chips (f: o
 import CrosslyBuyer
 
 let slug = "slug_example" // String | 
+let tag = "tag_example" // String |  (optional)
+let category = "category_example" // String |  (optional)
+let sub = "sub_example" // String |  (optional)
+let q = "q_example" // String |  (optional)
+let sort = "sort_example" // String |  (optional)
+let f = "f_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let offset = 987 // Double |  (optional)
 
 // A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
-BuyerAPI.listBuyerStoreListings(slug: slug) { (response, error) in
+BuyerAPI.listBuyerStoreListings(slug: slug, tag: tag, category: category, sub: sub, q: q, sort: sort, f: f, limit: limit, offset: offset) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -12737,6 +13061,14 @@ BuyerAPI.listBuyerStoreListings(slug: slug) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String** |  | 
+ **tag** | **String** |  | [optional] 
+ **category** | **String** |  | [optional] 
+ **sub** | **String** |  | [optional] 
+ **q** | **String** |  | [optional] 
+ **sort** | **String** |  | [optional] 
+ **f** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **offset** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -14261,7 +14593,7 @@ This endpoint does not need any parameter.
 
 # **updateBuyerBoard**
 ```swift
-    open class func updateBuyerBoard(id: String, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerBoard(id: String, updateBuyerBoardRequest: UpdateBuyerBoardRequest, completion: @escaping (_ data: BuyerResponse?, _ error: Error?) -> Void)
 ```
 
 Rename a board, change its description, or make it public / private.
@@ -14272,9 +14604,10 @@ Rename a board, change its description, or make it public / private.
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let updateBuyerBoardRequest = UpdateBuyerBoardRequest(title: "title_example", description: "description_example", isPublic: false) // UpdateBuyerBoardRequest | 
 
 // Rename a board, change its description, or make it public / private.
-BuyerAPI.updateBuyerBoard(id: id) { (response, error) in
+BuyerAPI.updateBuyerBoard(id: id, updateBuyerBoardRequest: updateBuyerBoardRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14291,6 +14624,7 @@ BuyerAPI.updateBuyerBoard(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateBuyerBoardRequest** | **UpdateBuyerBoardRequest** |  | 
 
 ### Return type
 
@@ -14302,14 +14636,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerBoardLayout**
 ```swift
-    open class func updateBuyerBoardLayout(id: String, completion: @escaping (_ data: BuyerBoardResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerBoardLayout(id: String, updateBuyerBoardLayoutRequest: UpdateBuyerBoardLayoutRequest, completion: @escaping (_ data: BuyerBoardResponse?, _ error: Error?) -> Void)
 ```
 
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
@@ -14320,9 +14654,10 @@ Replace a board’s layout: items by platform listing id or slug, with x, y, w (
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let updateBuyerBoardLayoutRequest = UpdateBuyerBoardLayoutRequest(items: [UpdateBuyerBoardLayoutRequestItems(platformListingId: "platformListingId_example", x: 123, y: 123, w: 123, z: 123, note: "note_example")]) // UpdateBuyerBoardLayoutRequest | 
 
 // Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
-BuyerAPI.updateBuyerBoardLayout(id: id) { (response, error) in
+BuyerAPI.updateBuyerBoardLayout(id: id, updateBuyerBoardLayoutRequest: updateBuyerBoardLayoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14339,6 +14674,7 @@ BuyerAPI.updateBuyerBoardLayout(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **updateBuyerBoardLayoutRequest** | **UpdateBuyerBoardLayoutRequest** |  | 
 
 ### Return type
 
@@ -14350,14 +14686,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerCollectionSetLeaderboard**
 ```swift
-    open class func updateBuyerCollectionSetLeaderboard(completion: @escaping (_ data: UpdateBuyerCollectionSetLeaderboardResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest: UpdateBuyerCollectionSetLeaderboardRequest, completion: @escaping (_ data: UpdateBuyerCollectionSetLeaderboardResponse?, _ error: Error?) -> Void)
 ```
 
 Show or hide yourself (by your public handle) on set leaderboards.
@@ -14367,9 +14703,10 @@ Show or hide yourself (by your public handle) on set leaderboards.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let updateBuyerCollectionSetLeaderboardRequest = UpdateBuyerCollectionSetLeaderboardRequest(optIn: false) // UpdateBuyerCollectionSetLeaderboardRequest | 
 
 // Show or hide yourself (by your public handle) on set leaderboards.
-BuyerAPI.updateBuyerCollectionSetLeaderboard() { (response, error) in
+BuyerAPI.updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest: updateBuyerCollectionSetLeaderboardRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14382,7 +14719,10 @@ BuyerAPI.updateBuyerCollectionSetLeaderboard() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCollectionSetLeaderboardRequest** | **UpdateBuyerCollectionSetLeaderboardRequest** |  | 
 
 ### Return type
 
@@ -14394,7 +14734,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14643,7 +14983,7 @@ Name | Type | Description  | Notes
 
 # **updateBuyerHome**
 ```swift
-    open class func updateBuyerHome(completion: @escaping (_ data: BuyerHomeResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerHome(updateBuyerHomeRequest: UpdateBuyerHomeRequest? = nil, completion: @escaping (_ data: BuyerHomeResponse?, _ error: Error?) -> Void)
 ```
 
 Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
@@ -14653,9 +14993,10 @@ Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let updateBuyerHomeRequest = UpdateBuyerHomeRequest(privacy: "privacy_example", theme: "theme_example", decor: UpdateBuyerHomeRequestDecor(wall: "wall_example", floor: "floor_example", mood: "mood_example"), vaultWallValues: false) // UpdateBuyerHomeRequest |  (optional)
 
 // Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
-BuyerAPI.updateBuyerHome() { (response, error) in
+BuyerAPI.updateBuyerHome(updateBuyerHomeRequest: updateBuyerHomeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14668,7 +15009,10 @@ BuyerAPI.updateBuyerHome() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeRequest** | **UpdateBuyerHomeRequest** |  | [optional] 
 
 ### Return type
 
@@ -14680,14 +15024,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerHomeBuilder**
 ```swift
-    open class func updateBuyerHomeBuilder(completion: @escaping (_ data: ListBuyerHomeBuildersResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest: UpdateBuyerHomeBuilderRequest? = nil, completion: @escaping (_ data: ListBuyerHomeBuildersResponse?, _ error: Error?) -> Void)
 ```
 
 Set your co-builders (friends only, at most 4).
@@ -14697,9 +15041,10 @@ Set your co-builders (friends only, at most 4).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let updateBuyerHomeBuilderRequest = UpdateBuyerHomeBuilderRequest(userIds: ["userIds_example"]) // UpdateBuyerHomeBuilderRequest |  (optional)
 
 // Set your co-builders (friends only, at most 4).
-BuyerAPI.updateBuyerHomeBuilder() { (response, error) in
+BuyerAPI.updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest: updateBuyerHomeBuilderRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14712,7 +15057,10 @@ BuyerAPI.updateBuyerHomeBuilder() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeBuilderRequest** | **UpdateBuyerHomeBuilderRequest** |  | [optional] 
 
 ### Return type
 
@@ -14724,14 +15072,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerHomeLayout**
 ```swift
-    open class func updateBuyerHomeLayout(completion: @escaping (_ data: BuyerHomeResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerHomeLayout(updateBuyerHomeLayoutRequest: UpdateBuyerHomeLayoutRequest? = nil, completion: @escaping (_ data: BuyerHomeResponse?, _ error: Error?) -> Void)
 ```
 
 Arrange your home: the whole layout, checked against what you own.
@@ -14741,9 +15089,10 @@ Arrange your home: the whole layout, checked against what you own.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import CrosslyBuyer
 
+let updateBuyerHomeLayoutRequest = UpdateBuyerHomeLayoutRequest(layout: ["TODO"]) // UpdateBuyerHomeLayoutRequest |  (optional)
 
 // Arrange your home: the whole layout, checked against what you own.
-BuyerAPI.updateBuyerHomeLayout() { (response, error) in
+BuyerAPI.updateBuyerHomeLayout(updateBuyerHomeLayoutRequest: updateBuyerHomeLayoutRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14756,7 +15105,10 @@ BuyerAPI.updateBuyerHomeLayout() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeLayoutRequest** | **UpdateBuyerHomeLayoutRequest** |  | [optional] 
 
 ### Return type
 
@@ -14768,7 +15120,55 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateBuyerHomePetActive**
+```swift
+    open class func updateBuyerHomePetActive(updateBuyerHomePetActiveRequest: UpdateBuyerHomePetActiveRequest? = nil, completion: @escaping (_ data: UpdateBuyerHomePetActiveResponse?, _ error: Error?) -> Void)
+```
+
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+let updateBuyerHomePetActiveRequest = UpdateBuyerHomePetActiveRequest(kind: "kind_example") // UpdateBuyerHomePetActiveRequest |  (optional)
+
+// Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+BuyerAPI.updateBuyerHomePetActive(updateBuyerHomePetActiveRequest: updateBuyerHomePetActiveRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomePetActiveRequest** | **UpdateBuyerHomePetActiveRequest** |  | [optional] 
+
+### Return type
+
+**UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14921,7 +15321,7 @@ Name | Type | Description  | Notes
 
 # **updateBuyerRegistry**
 ```swift
-    open class func updateBuyerRegistry(id: String, completion: @escaping (_ data: BuyerRegistryResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerRegistry(id: String, createBuyerRegistryRequest: CreateBuyerRegistryRequest? = nil, completion: @escaping (_ data: BuyerRegistryResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a registry: title, kind, date, message, ship-to address.
@@ -14932,9 +15332,10 @@ Edit a registry: title, kind, date, message, ship-to address.
 import CrosslyBuyer
 
 let id = "id_example" // String | 
+let createBuyerRegistryRequest = CreateBuyerRegistryRequest(title: "title_example", kind: "kind_example", eventDate: "eventDate_example", message: "message_example", shipAddressId: "shipAddressId_example") // CreateBuyerRegistryRequest |  (optional)
 
 // Edit a registry: title, kind, date, message, ship-to address.
-BuyerAPI.updateBuyerRegistry(id: id) { (response, error) in
+BuyerAPI.updateBuyerRegistry(id: id, createBuyerRegistryRequest: createBuyerRegistryRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -14951,6 +15352,7 @@ BuyerAPI.updateBuyerRegistry(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest** |  | [optional] 
 
 ### Return type
 
@@ -14962,14 +15364,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerRegistryItem**
 ```swift
-    open class func updateBuyerRegistryItem(id: String, platformListingId: String, completion: @escaping (_ data: UpdateBuyerRegistryItemResponse?, _ error: Error?) -> Void)
+    open class func updateBuyerRegistryItem(id: String, platformListingId: String, updateBuyerRegistryItemRequest: UpdateBuyerRegistryItemRequest, completion: @escaping (_ data: UpdateBuyerRegistryItemResponse?, _ error: Error?) -> Void)
 ```
 
 How many of an item you want (1–50).
@@ -14981,9 +15383,10 @@ import CrosslyBuyer
 
 let id = "id_example" // String | 
 let platformListingId = "platformListingId_example" // String | 
+let updateBuyerRegistryItemRequest = UpdateBuyerRegistryItemRequest(desired: 123) // UpdateBuyerRegistryItemRequest | 
 
 // How many of an item you want (1–50).
-BuyerAPI.updateBuyerRegistryItem(id: id, platformListingId: platformListingId) { (response, error) in
+BuyerAPI.updateBuyerRegistryItem(id: id, platformListingId: platformListingId, updateBuyerRegistryItemRequest: updateBuyerRegistryItemRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -15001,6 +15404,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **platformListingId** | **String** |  | 
+ **updateBuyerRegistryItemRequest** | **UpdateBuyerRegistryItemRequest** |  | 
 
 ### Return type
 
@@ -15012,7 +15416,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

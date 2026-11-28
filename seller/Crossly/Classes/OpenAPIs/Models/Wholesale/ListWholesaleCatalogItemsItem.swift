@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListWholesaleCatalogItemsItem: Codable, JSONEncodable, Hashable {
 
     public enum Source: String, Codable, CaseIterable {
-        case vault = "vault"
         case listing = "listing"
+        case vault = "vault"
     }
     public var platformListingId: String
     public var position: Double

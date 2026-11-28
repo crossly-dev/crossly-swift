@@ -22,6 +22,7 @@ public struct GetWorldStreetOwnedResponseData: Codable, JSONEncodable, Hashable 
     public var id: String
     public var slug: String
     public var name: String
+    public var store: IdName2?
     public var admission: String
     public var theme: Theme?
     public var themes: [GetWorldStreetOwnedResponseDataThemes]
@@ -32,11 +33,12 @@ public struct GetWorldStreetOwnedResponseData: Codable, JSONEncodable, Hashable 
     public var fund: GetWorldStreetOwnedResponseDataFund
     public var listing: ListingIdPriceCents?
 
-    public init(street: ListSpatialStreetMineItem, id: String, slug: String, name: String, admission: String, theme: Theme? = nil, themes: [GetWorldStreetOwnedResponseDataThemes], tenants: [GetWorldStreetOwnedResponseDataTenantsItem], applications: [GetSpatialStreetAdmissionResponseDataToDecide], upkeep: GetWorldStreetOwnedResponseDataUpkeep, look: ListWorldDecorStreetsItem, fund: GetWorldStreetOwnedResponseDataFund, listing: ListingIdPriceCents? = nil) {
+    public init(street: ListSpatialStreetMineItem, id: String, slug: String, name: String, store: IdName2? = nil, admission: String, theme: Theme? = nil, themes: [GetWorldStreetOwnedResponseDataThemes], tenants: [GetWorldStreetOwnedResponseDataTenantsItem], applications: [GetSpatialStreetAdmissionResponseDataToDecide], upkeep: GetWorldStreetOwnedResponseDataUpkeep, look: ListWorldDecorStreetsItem, fund: GetWorldStreetOwnedResponseDataFund, listing: ListingIdPriceCents? = nil) {
         self.street = street
         self.id = id
         self.slug = slug
         self.name = name
+        self.store = store
         self.admission = admission
         self.theme = theme
         self.themes = themes
@@ -53,6 +55,7 @@ public struct GetWorldStreetOwnedResponseData: Codable, JSONEncodable, Hashable 
         case id
         case slug
         case name
+        case store
         case admission
         case theme
         case themes
@@ -72,6 +75,7 @@ public struct GetWorldStreetOwnedResponseData: Codable, JSONEncodable, Hashable 
         try container.encode(id, forKey: .id)
         try container.encode(slug, forKey: .slug)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(store, forKey: .store)
         try container.encode(admission, forKey: .admission)
         try container.encodeIfPresent(theme, forKey: .theme)
         try container.encode(themes, forKey: .themes)

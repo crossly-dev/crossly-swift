@@ -12,30 +12,30 @@ import AnyCodable
 
 public struct GetStorefrontResponseDataSocialLinks: Codable, JSONEncodable, Hashable {
 
+    public var facebook: String?
     public var website: String?
     public var x: String?
-    public var facebook: String?
-    public var tiktok: String?
     public var instagram: String?
+    public var tiktok: String?
     public var youtube: String?
     public var pinterest: String?
 
-    public init(website: String? = nil, x: String? = nil, facebook: String? = nil, tiktok: String? = nil, instagram: String? = nil, youtube: String? = nil, pinterest: String? = nil) {
+    public init(facebook: String? = nil, website: String? = nil, x: String? = nil, instagram: String? = nil, tiktok: String? = nil, youtube: String? = nil, pinterest: String? = nil) {
+        self.facebook = facebook
         self.website = website
         self.x = x
-        self.facebook = facebook
-        self.tiktok = tiktok
         self.instagram = instagram
+        self.tiktok = tiktok
         self.youtube = youtube
         self.pinterest = pinterest
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case facebook
         case website
         case x
-        case facebook
-        case tiktok
         case instagram
+        case tiktok
         case youtube
         case pinterest
     }
@@ -44,11 +44,11 @@ public struct GetStorefrontResponseDataSocialLinks: Codable, JSONEncodable, Hash
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(facebook, forKey: .facebook)
         try container.encodeIfPresent(website, forKey: .website)
         try container.encodeIfPresent(x, forKey: .x)
-        try container.encodeIfPresent(facebook, forKey: .facebook)
-        try container.encodeIfPresent(tiktok, forKey: .tiktok)
         try container.encodeIfPresent(instagram, forKey: .instagram)
+        try container.encodeIfPresent(tiktok, forKey: .tiktok)
         try container.encodeIfPresent(youtube, forKey: .youtube)
         try container.encodeIfPresent(pinterest, forKey: .pinterest)
     }

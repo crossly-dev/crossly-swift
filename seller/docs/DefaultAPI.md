@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 # **createCosmDesignerChainAutoUnlock**
 ```swift
-    open class func createCosmDesignerChainAutoUnlock(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest: CreateCosmDesignerChainAutoUnlockRequest, completion: @escaping (_ data: CreateCosmDesignerChainAutoUnlockResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -44,9 +44,9 @@ Opt a design in or out of the free chain unlock a popular limited design earns (
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerChainAutoUnlockRequest = CreateCosmDesignerChainAutoUnlockRequest(cosmeticId: "cosmeticId_example", subjectId: "subjectId_example", enabled: false) // CreateCosmDesignerChainAutoUnlockRequest | 
 
-DefaultAPI.createCosmDesignerChainAutoUnlock(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest: createCosmDesignerChainAutoUnlockRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -62,7 +62,7 @@ DefaultAPI.createCosmDesignerChainAutoUnlock(requestBody: requestBody) { (respon
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerChainAutoUnlockRequest** | **CreateCosmDesignerChainAutoUnlockRequest** |  | 
 
 ### Return type
 
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 
 # **createCosmDesignerChainUnlock**
 ```swift
-    open class func createCosmDesignerChainUnlock(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateCosmDesignerChainUnlockResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest, completion: @escaping (_ data: CreateCosmDesignerChainUnlockResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -93,9 +93,9 @@ Burn COSM to make a design mintable on chain. Designer-only and idempotent: payi
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerChainUnlockRequest = CreateCosmDesignerChainUnlockRequest(subjectId: "subjectId_example", cosmeticId: "cosmeticId_example") // CreateCosmDesignerChainUnlockRequest | 
 
-DefaultAPI.createCosmDesignerChainUnlock(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest: createCosmDesignerChainUnlockRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -111,7 +111,7 @@ DefaultAPI.createCosmDesignerChainUnlock(requestBody: requestBody) { (response, 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest** |  | 
 
 ### Return type
 
@@ -130,7 +130,7 @@ Name | Type | Description  | Notes
 
 # **createCosmDesignerMaterialise**
 ```swift
-    open class func createCosmDesignerMaterialise(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateCosmDesignerMaterialiseResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest: CreateCosmDesignerMaterialiseRequest, completion: @escaping (_ data: CreateCosmDesignerMaterialiseResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -142,9 +142,9 @@ Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. On
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerMaterialiseRequest = CreateCosmDesignerMaterialiseRequest(subjectId: "subjectId_example", ownershipId: "ownershipId_example", destinationOwner: "destinationOwner_example") // CreateCosmDesignerMaterialiseRequest | 
 
-DefaultAPI.createCosmDesignerMaterialise(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest: createCosmDesignerMaterialiseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -160,7 +160,7 @@ DefaultAPI.createCosmDesignerMaterialise(requestBody: requestBody) { (response, 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerMaterialiseRequest** | **CreateCosmDesignerMaterialiseRequest** |  | 
 
 ### Return type
 
@@ -179,7 +179,7 @@ Name | Type | Description  | Notes
 
 # **createCosmDesignerMaterialiseConfirm**
 ```swift
-    open class func createCosmDesignerMaterialiseConfirm(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateCosmDesignerMaterialiseConfirmResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest: CreateCosmDesignerMaterialiseConfirmRequest, completion: @escaping (_ data: CreateCosmDesignerMaterialiseConfirmResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -191,9 +191,9 @@ Record a confirmed mint and void the in-world copy, in one transaction. The call
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerMaterialiseConfirmRequest = CreateCosmDesignerMaterialiseConfirmRequest(mintRequestId: "mintRequestId_example", mintAddress: "mintAddress_example", txSig: "txSig_example") // CreateCosmDesignerMaterialiseConfirmRequest | 
 
-DefaultAPI.createCosmDesignerMaterialiseConfirm(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest: createCosmDesignerMaterialiseConfirmRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -209,7 +209,7 @@ DefaultAPI.createCosmDesignerMaterialiseConfirm(requestBody: requestBody) { (res
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerMaterialiseConfirmRequest** | **CreateCosmDesignerMaterialiseConfirmRequest** |  | 
 
 ### Return type
 
@@ -228,7 +228,7 @@ Name | Type | Description  | Notes
 
 # **createCosmDesignerMaterialiseRelease**
 ```swift
-    open class func createCosmDesignerMaterialiseRelease(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateWorldJobShiftReleaseResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest: CreateCosmDesignerMaterialiseReleaseRequest, completion: @escaping (_ data: CreateWorldJobShiftReleaseResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -240,9 +240,9 @@ Release a mint lock that was never signed. The ordinary outcome of somebody clos
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerMaterialiseReleaseRequest = CreateCosmDesignerMaterialiseReleaseRequest(mintRequestId: "mintRequestId_example", reason: "reason_example") // CreateCosmDesignerMaterialiseReleaseRequest | 
 
-DefaultAPI.createCosmDesignerMaterialiseRelease(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest: createCosmDesignerMaterialiseReleaseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -258,7 +258,7 @@ DefaultAPI.createCosmDesignerMaterialiseRelease(requestBody: requestBody) { (res
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerMaterialiseReleaseRequest** | **CreateCosmDesignerMaterialiseReleaseRequest** |  | 
 
 ### Return type
 
@@ -277,7 +277,7 @@ Name | Type | Description  | Notes
 
 # **createCosmDesignerSubmitForReview**
 ```swift
-    open class func createCosmDesignerSubmitForReview(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateCosmDesignerSubmitForReviewResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest, completion: @escaping (_ data: CreateCosmDesignerSubmitForReviewResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -289,9 +289,9 @@ Submit a user-authored design for moderation. Designer-only, and refuses a desig
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerChainUnlockRequest = CreateCosmDesignerChainUnlockRequest(subjectId: "subjectId_example", cosmeticId: "cosmeticId_example") // CreateCosmDesignerChainUnlockRequest | 
 
-DefaultAPI.createCosmDesignerSubmitForReview(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest: createCosmDesignerChainUnlockRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -307,7 +307,7 @@ DefaultAPI.createCosmDesignerSubmitForReview(requestBody: requestBody) { (respon
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest** |  | 
 
 ### Return type
 
@@ -326,7 +326,7 @@ Name | Type | Description  | Notes
 
 # **createCosmDesignerTerm**
 ```swift
-    open class func createCosmDesignerTerm(requestBody: [String: AnyCodable], completion: @escaping (_ data: CreateCosmDesignerTermResponse?, _ error: Error?) -> Void)
+    open class func createCosmDesignerTerm(createCosmDesignerTermRequest: CreateCosmDesignerTermRequest, completion: @escaping (_ data: CreateCosmDesignerTermResponse?, _ error: Error?) -> Void)
 ```
 
 
@@ -338,9 +338,9 @@ Publish terms for a design. Never edits: every change is a new version, and a co
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let requestBody = "TODO" // [String: AnyCodable] | 
+let createCosmDesignerTermRequest = CreateCosmDesignerTermRequest(subjectId: "subjectId_example", cosmeticId: "cosmeticId_example", resaleAllowed: false, maxResaleBaseUnits: "maxResaleBaseUnits_example", minResaleBaseUnits: "minResaleBaseUnits_example", secondaryRoyaltyBps: 123, splits: [CreateCosmDesignerTermRequestSplits(recipientSubjectId: "recipientSubjectId_example", shareBps: 123, memo: "memo_example")]) // CreateCosmDesignerTermRequest | 
 
-DefaultAPI.createCosmDesignerTerm(requestBody: requestBody) { (response, error) in
+DefaultAPI.createCosmDesignerTerm(createCosmDesignerTermRequest: createCosmDesignerTermRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -356,7 +356,7 @@ DefaultAPI.createCosmDesignerTerm(requestBody: requestBody) { (response, error) 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+ **createCosmDesignerTermRequest** | **CreateCosmDesignerTermRequest** |  | 
 
 ### Return type
 

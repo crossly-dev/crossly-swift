@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListListingAdPlatformsItem: Codable, JSONEncodable, Hashable {
 
     public enum Track: String, Codable, CaseIterable {
-        case cookie = "cookie"
         case api = "api"
+        case cookie = "cookie"
         case native = "native"
     }
     public var platform: String

@@ -13,10 +13,10 @@ import AnyCodable
 public struct GetAnalyticOverviewResponseDataKpisNetSalesDelta: Codable, JSONEncodable, Hashable {
 
     public enum State: String, Codable, CaseIterable {
+        case flat = "flat"
         case _none = "none"
         case up = "up"
         case down = "down"
-        case flat = "flat"
         case new = "new"
         case insufficient = "insufficient"
     }

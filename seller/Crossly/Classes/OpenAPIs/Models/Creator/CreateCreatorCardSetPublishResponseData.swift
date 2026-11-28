@@ -17,14 +17,14 @@ public struct CreateCreatorCardSetPublishResponseData: Codable, JSONEncodable, H
     public var updatedAt: String
     public var check: CreatorCardSetResponseDataCheck
     public var publishedAt: String?
-    public var submitted: CreateCreatorCardSetPublishResponseDataSubmitted
+    public var submitted: CreateCreatorCardGamePublishResponseDataSubmitted
     public var gameId: String
     public var setCode: String
     public var publishedVersion: Double?
     public var publishedSemver: String?
     public var draft: CreatorCardSetResponseDataDraft
 
-    public init(id: String, name: String, updatedAt: String, check: CreatorCardSetResponseDataCheck, publishedAt: String? = nil, submitted: CreateCreatorCardSetPublishResponseDataSubmitted, gameId: String, setCode: String, publishedVersion: Double? = nil, publishedSemver: String? = nil, draft: CreatorCardSetResponseDataDraft) {
+    public init(id: String, name: String, updatedAt: String, check: CreatorCardSetResponseDataCheck, publishedAt: String? = nil, submitted: CreateCreatorCardGamePublishResponseDataSubmitted, gameId: String, setCode: String, publishedVersion: Double? = nil, publishedSemver: String? = nil, draft: CreatorCardSetResponseDataDraft) {
         self.id = id
         self.name = name
         self.updatedAt = updatedAt

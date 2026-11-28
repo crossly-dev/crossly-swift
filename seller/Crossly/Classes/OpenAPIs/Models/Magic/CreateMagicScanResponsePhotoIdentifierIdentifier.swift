@@ -13,11 +13,11 @@ import AnyCodable
 public struct CreateMagicScanResponsePhotoIdentifierIdentifier: Codable, JSONEncodable, Hashable {
 
     public enum Namespace: String, Codable, CaseIterable {
+        case discogs = "discogs"
+        case tcgplayer = "tcgplayer"
         case gtin = "gtin"
         case styleCode = "style_code"
         case legoSet = "lego_set"
-        case tcgplayer = "tcgplayer"
-        case discogs = "discogs"
         case asin = "asin"
     }
     public var namespace: Namespace

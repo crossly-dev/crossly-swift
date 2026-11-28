@@ -19,7 +19,7 @@ public struct ListAutomaticDiscountsItem: Codable, JSONEncodable, Hashable {
     public var id: String
     public var name: String
     public var kind: Kind
-    public var tiers: [ListAutomaticDiscountsItemTiers]
+    public var tiers: [MinQtyPercentBps]
     public var appliesTo: ListAutomaticDiscountsItemAppliesTo
     public var exclusions: ListAutomaticDiscountsItemExclusions
     public var channels: [ListAutomaticDiscountsItemChannelsItem]
@@ -29,7 +29,7 @@ public struct ListAutomaticDiscountsItem: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, name: String, kind: Kind, tiers: [ListAutomaticDiscountsItemTiers], appliesTo: ListAutomaticDiscountsItemAppliesTo, exclusions: ListAutomaticDiscountsItemExclusions, channels: [ListAutomaticDiscountsItemChannelsItem], schedule: ListAutomaticDiscountsItemSchedule, stacking: ListAutomaticDiscountsItemStacking, active: Bool, createdAt: String, updatedAt: String) {
+    public init(id: String, name: String, kind: Kind, tiers: [MinQtyPercentBps], appliesTo: ListAutomaticDiscountsItemAppliesTo, exclusions: ListAutomaticDiscountsItemExclusions, channels: [ListAutomaticDiscountsItemChannelsItem], schedule: ListAutomaticDiscountsItemSchedule, stacking: ListAutomaticDiscountsItemStacking, active: Bool, createdAt: String, updatedAt: String) {
         self.id = id
         self.name = name
         self.kind = kind

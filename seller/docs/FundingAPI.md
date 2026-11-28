@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**getFundingControl**](FundingAPI.md#getfundingcontrol) | **GET** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 [**getFundingDraw**](FundingAPI.md#getfundingdraw) | **GET** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
 [**getFundingDrawInvoice**](FundingAPI.md#getfundingdrawinvoice) | **GET** /v1/funding/draws/{id}/invoice | A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
+[**getFundingInvoiceAdvanceEligibility**](FundingAPI.md#getfundinginvoiceadvanceeligibility) | **GET** /v1/funding/invoice-advance-eligibility | What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
 [**getFundingLine**](FundingAPI.md#getfundingline) | **GET** /v1/funding/line | Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
 [**getFundingOffer**](FundingAPI.md#getfundingoffer) | **GET** /v1/funding/offer | Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
 [**getFundingPool**](FundingAPI.md#getfundingpool) | **GET** /v1/funding/pool | The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
@@ -40,7 +41,7 @@ Method | HTTP request | Description
 
 # **createFundingApply**
 ```swift
-    open class func createFundingApply(completion: @escaping (_ data: CreateFundingApplyResponse?, _ error: Error?) -> Void)
+    open class func createFundingApply(createFundingApplyRequest: CreateFundingApplyRequest, completion: @escaping (_ data: CreateFundingApplyResponse?, _ error: Error?) -> Void)
 ```
 
 Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
@@ -50,9 +51,10 @@ Apply for Crossly Funding. Decided at once on the checklist rules: approved open
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingApplyRequest = CreateFundingApplyRequest(requestedCents: 123, legalName: "legalName_example", entityType: "entityType_example", yearsOperating: 123, monthlyRevenueCrosslyCents: 123, monthlyRevenueOtherCents: 123, uses: [CreateFundingApplyRequestUsesItem()], useBreakdown: [CreateFundingApplyRequestUseBreakdown(use: "use_example", cents: 123)], termDays: "TODO", autorepayPct: 123, documentFileIds: ["documentFileIds_example"], attest: false, acceptedTermsVersion: "acceptedTermsVersion_example", intendedUse: "intendedUse_example", note: "note_example") // CreateFundingApplyRequest | 
 
 // Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
-FundingAPI.createFundingApply() { (response, error) in
+FundingAPI.createFundingApply(createFundingApplyRequest: createFundingApplyRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -65,7 +67,10 @@ FundingAPI.createFundingApply() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingApplyRequest** | **CreateFundingApplyRequest** |  | 
 
 ### Return type
 
@@ -77,14 +82,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingDraw**
 ```swift
-    open class func createFundingDraw(completion: @escaping (_ data: CreateFundingDrawResponse?, _ error: Error?) -> Void)
+    open class func createFundingDraw(createFundingDrawRequest: CreateFundingDrawRequest, completion: @escaping (_ data: CreateFundingDrawResponse?, _ error: Error?) -> Void)
 ```
 
 Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
@@ -94,9 +99,10 @@ Draw on your line for a supplier order. Send the supplier, the invoice (an uploa
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingDrawRequest = CreateFundingDrawRequest(amountCents: 123, supplierName: "supplierName_example", acceptedAprBps: 123, idempotencyKey: "idempotencyKey_example", invoiceRef: "invoiceRef_example", invoiceUrl: "invoiceUrl_example", invoiceFileId: "invoiceFileId_example") // CreateFundingDrawRequest | 
 
 // Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
-FundingAPI.createFundingDraw() { (response, error) in
+FundingAPI.createFundingDraw(createFundingDrawRequest: createFundingDrawRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -109,7 +115,10 @@ FundingAPI.createFundingDraw() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingDrawRequest** | **CreateFundingDrawRequest** |  | 
 
 ### Return type
 
@@ -121,14 +130,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingDrawApprove**
 ```swift
-    open class func createFundingDrawApprove(id: String, completion: @escaping (_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)
+    open class func createFundingDrawApprove(id: String, noteRequest: NoteRequest? = nil, completion: @escaping (_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)
 ```
 
 Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
@@ -139,9 +148,10 @@ Approve a held draw. The two-person rule needs two distinct approvers; the reque
 import Crossly
 
 let id = "id_example" // String | 
+let noteRequest = NoteRequest(note: "note_example") // NoteRequest |  (optional)
 
 // Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
-FundingAPI.createFundingDrawApprove(id: id) { (response, error) in
+FundingAPI.createFundingDrawApprove(id: id, noteRequest: noteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -158,6 +168,7 @@ FundingAPI.createFundingDrawApprove(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **noteRequest** | **NoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -169,14 +180,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingDrawQuote**
 ```swift
-    open class func createFundingDrawQuote(completion: @escaping (_ data: CreateFundingDrawQuoteResponse?, _ error: Error?) -> Void)
+    open class func createFundingDrawQuote(createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest, completion: @escaping (_ data: CreateFundingDrawQuoteResponse?, _ error: Error?) -> Void)
 ```
 
 The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
@@ -186,9 +197,10 @@ The disclosure for a draw of amountCents: APR, the simple-interest fee for the f
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingDrawQuoteRequest = CreateFundingDrawQuoteRequest(amountCents: 123) // CreateFundingDrawQuoteRequest | 
 
 // The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
-FundingAPI.createFundingDrawQuote() { (response, error) in
+FundingAPI.createFundingDrawQuote(createFundingDrawQuoteRequest: createFundingDrawQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -201,7 +213,10 @@ FundingAPI.createFundingDrawQuote() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingDrawQuoteRequest** | **CreateFundingDrawQuoteRequest** |  | 
 
 ### Return type
 
@@ -213,14 +228,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingDrawReject**
 ```swift
-    open class func createFundingDrawReject(id: String, completion: @escaping (_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)
+    open class func createFundingDrawReject(id: String, noteRequest: NoteRequest? = nil, completion: @escaping (_ data: CreateFundingDrawRejectResponse?, _ error: Error?) -> Void)
 ```
 
 Reject a held draw. Nothing was drawn, so nothing is owed.
@@ -231,9 +246,10 @@ Reject a held draw. Nothing was drawn, so nothing is owed.
 import Crossly
 
 let id = "id_example" // String | 
+let noteRequest = NoteRequest(note: "note_example") // NoteRequest |  (optional)
 
 // Reject a held draw. Nothing was drawn, so nothing is owed.
-FundingAPI.createFundingDrawReject(id: id) { (response, error) in
+FundingAPI.createFundingDrawReject(id: id, noteRequest: noteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -250,6 +266,7 @@ FundingAPI.createFundingDrawReject(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
+ **noteRequest** | **NoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -261,14 +278,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingDrawUse**
 ```swift
-    open class func createFundingDrawUse(completion: @escaping (_ data: CreateFundingDrawUseResponse?, _ error: Error?) -> Void)
+    open class func createFundingDrawUse(createFundingDrawUseRequest: CreateFundingDrawUseRequest, completion: @escaping (_ data: CreateFundingDrawUseResponse?, _ error: Error?) -> Void)
 ```
 
 Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
@@ -278,9 +295,10 @@ Request a draw for an approved use. Refused by the spend controls, held for appr
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingDrawUseRequest = CreateFundingDrawUseRequest(cents: 123, use: "use_example", acceptedAprBps: 123, idempotencyKey: "idempotencyKey_example", counterpartyUserId: "counterpartyUserId_example", forMemberUserId: "forMemberUserId_example", note: "note_example") // CreateFundingDrawUseRequest | 
 
 // Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
-FundingAPI.createFundingDrawUse() { (response, error) in
+FundingAPI.createFundingDrawUse(createFundingDrawUseRequest: createFundingDrawUseRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -293,7 +311,10 @@ FundingAPI.createFundingDrawUse() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingDrawUseRequest** | **CreateFundingDrawUseRequest** |  | 
 
 ### Return type
 
@@ -305,14 +326,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingInvoiceFile**
 ```swift
-    open class func createFundingInvoiceFile(completion: @escaping (_ data: CreateFundingInvoiceFileResponse?, _ error: Error?) -> Void)
+    open class func createFundingInvoiceFile(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest, completion: @escaping (_ data: CreateFundingInvoiceFileResponse?, _ error: Error?) -> Void)
 ```
 
 Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
@@ -322,9 +343,10 @@ Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jp
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingInvoiceFileRequest = CreateFundingInvoiceFileRequest(fileName: "fileName_example", contentType: "contentType_example", contentLength: 123) // CreateFundingInvoiceFileRequest | 
 
 // Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
-FundingAPI.createFundingInvoiceFile() { (response, error) in
+FundingAPI.createFundingInvoiceFile(createFundingInvoiceFileRequest: createFundingInvoiceFileRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -337,7 +359,10 @@ FundingAPI.createFundingInvoiceFile() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingInvoiceFileRequest** | **CreateFundingInvoiceFileRequest** |  | 
 
 ### Return type
 
@@ -349,14 +374,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingPayCrosslyFee**
 ```swift
-    open class func createFundingPayCrosslyFee(completion: @escaping (_ data: CreateFundingPayCrosslyFeeResponse?, _ error: Error?) -> Void)
+    open class func createFundingPayCrosslyFee(createFundingPayCrosslyFeeRequest: CreateFundingPayCrosslyFeeRequest, completion: @escaping (_ data: CreateFundingPayCrosslyFeeResponse?, _ error: Error?) -> Void)
 ```
 
 Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
@@ -366,9 +391,10 @@ Pay an open invoice of your Crossly plan with restricted funding CBX (no card is
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingPayCrosslyFeeRequest = CreateFundingPayCrosslyFeeRequest(invoiceId: "invoiceId_example") // CreateFundingPayCrosslyFeeRequest | 
 
 // Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
-FundingAPI.createFundingPayCrosslyFee() { (response, error) in
+FundingAPI.createFundingPayCrosslyFee(createFundingPayCrosslyFeeRequest: createFundingPayCrosslyFeeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -381,7 +407,10 @@ FundingAPI.createFundingPayCrosslyFee() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPayCrosslyFeeRequest** | **CreateFundingPayCrosslyFeeRequest** |  | 
 
 ### Return type
 
@@ -393,14 +422,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingPayShippingLabel**
 ```swift
-    open class func createFundingPayShippingLabel(completion: @escaping (_ data: CreateFundingPayShippingLabelResponse?, _ error: Error?) -> Void)
+    open class func createFundingPayShippingLabel(createFundingPayShippingLabelRequest: CreateFundingPayShippingLabelRequest, completion: @escaping (_ data: CreateFundingPayShippingLabelResponse?, _ error: Error?) -> Void)
 ```
 
 Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
@@ -410,9 +439,10 @@ Top up your shipping wallet with restricted funding CBX; labels you buy are then
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingPayShippingLabelRequest = CreateFundingPayShippingLabelRequest(amountCents: "TODO", idempotencyKey: "idempotencyKey_example") // CreateFundingPayShippingLabelRequest | 
 
 // Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
-FundingAPI.createFundingPayShippingLabel() { (response, error) in
+FundingAPI.createFundingPayShippingLabel(createFundingPayShippingLabelRequest: createFundingPayShippingLabelRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -425,7 +455,10 @@ FundingAPI.createFundingPayShippingLabel() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPayShippingLabelRequest** | **CreateFundingPayShippingLabelRequest** |  | 
 
 ### Return type
 
@@ -437,14 +470,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingPayVaultFee**
 ```swift
-    open class func createFundingPayVaultFee(completion: @escaping (_ data: CreateFundingPayVaultFeeResponse?, _ error: Error?) -> Void)
+    open class func createFundingPayVaultFee(createFundingPayVaultFeeRequest: CreateFundingPayVaultFeeRequest, completion: @escaping (_ data: CreateFundingPayVaultFeeResponse?, _ error: Error?) -> Void)
 ```
 
 Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
@@ -454,9 +487,10 @@ Ship a stored Vault unit home and pay its fee (shipping, storage owed, early wit
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingPayVaultFeeRequest = CreateFundingPayVaultFeeRequest(vaultItemId: "vaultItemId_example", speed: "speed_example") // CreateFundingPayVaultFeeRequest | 
 
 // Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
-FundingAPI.createFundingPayVaultFee() { (response, error) in
+FundingAPI.createFundingPayVaultFee(createFundingPayVaultFeeRequest: createFundingPayVaultFeeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -469,7 +503,10 @@ FundingAPI.createFundingPayVaultFee() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPayVaultFeeRequest** | **CreateFundingPayVaultFeeRequest** |  | 
 
 ### Return type
 
@@ -481,14 +518,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingPoolStake**
 ```swift
-    open class func createFundingPoolStake(completion: @escaping (_ data: CreateFundingPoolStakeResponse?, _ error: Error?) -> Void)
+    open class func createFundingPoolStake(createFundingPoolStakeRequest: CreateFundingPoolStakeRequest, completion: @escaping (_ data: CreateFundingPoolStakeResponse?, _ error: Error?) -> Void)
 ```
 
 Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
@@ -498,9 +535,10 @@ Stake earned CBX into the funding pool. Refused, with the reason, until the pool
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingPoolStakeRequest = CreateFundingPoolStakeRequest(baseUnits: "baseUnits_example", acceptedDisclosure: false, idempotencyKey: "idempotencyKey_example", lockupDays: "TODO") // CreateFundingPoolStakeRequest | 
 
 // Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
-FundingAPI.createFundingPoolStake() { (response, error) in
+FundingAPI.createFundingPoolStake(createFundingPoolStakeRequest: createFundingPoolStakeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -513,7 +551,10 @@ FundingAPI.createFundingPoolStake() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPoolStakeRequest** | **CreateFundingPoolStakeRequest** |  | 
 
 ### Return type
 
@@ -525,14 +566,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFundingPoolUnstake**
 ```swift
-    open class func createFundingPoolUnstake(completion: @escaping (_ data: FundingPoolResponse?, _ error: Error?) -> Void)
+    open class func createFundingPoolUnstake(createFundingPoolUnstakeRequest: CreateFundingPoolUnstakeRequest, completion: @escaping (_ data: FundingPoolResponse?, _ error: Error?) -> Void)
 ```
 
 Queue an unstake. Paid first-in first-out once your lockup has passed.
@@ -542,9 +583,10 @@ Queue an unstake. Paid first-in first-out once your lockup has passed.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingPoolUnstakeRequest = CreateFundingPoolUnstakeRequest(shares: "shares_example", idempotencyKey: "idempotencyKey_example") // CreateFundingPoolUnstakeRequest | 
 
 // Queue an unstake. Paid first-in first-out once your lockup has passed.
-FundingAPI.createFundingPoolUnstake() { (response, error) in
+FundingAPI.createFundingPoolUnstake(createFundingPoolUnstakeRequest: createFundingPoolUnstakeRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -557,7 +599,10 @@ FundingAPI.createFundingPoolUnstake() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPoolUnstakeRequest** | **CreateFundingPoolUnstakeRequest** |  | 
 
 ### Return type
 
@@ -569,7 +614,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -668,7 +713,7 @@ This endpoint does not need any parameter.
 
 # **createFundingRepay**
 ```swift
-    open class func createFundingRepay(completion: @escaping (_ data: CreateFundingRepayResponse?, _ error: Error?) -> Void)
+    open class func createFundingRepay(createFundingRepayRequest: CreateFundingRepayRequest, completion: @escaping (_ data: CreateFundingRepayResponse?, _ error: Error?) -> Void)
 ```
 
 Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
@@ -678,9 +723,10 @@ Repay. source \"balance\" (default) takes it from your available Stripe payout b
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createFundingRepayRequest = CreateFundingRepayRequest(amountCents: 123, idempotencyKey: "idempotencyKey_example", source: "source_example") // CreateFundingRepayRequest | 
 
 // Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
-FundingAPI.createFundingRepay() { (response, error) in
+FundingAPI.createFundingRepay(createFundingRepayRequest: createFundingRepayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -693,7 +739,10 @@ FundingAPI.createFundingRepay() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingRepayRequest** | **CreateFundingRepayRequest** |  | 
 
 ### Return type
 
@@ -705,7 +754,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -886,6 +935,50 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetFundingDrawInvoiceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getFundingInvoiceAdvanceEligibility**
+```swift
+    open class func getFundingInvoiceAdvanceEligibility(completion: @escaping (_ data: GetFundingInvoiceAdvanceEligibilityResponse?, _ error: Error?) -> Void)
+```
+
+What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+FundingAPI.getFundingInvoiceAdvanceEligibility() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetFundingInvoiceAdvanceEligibilityResponse**
 
 ### Authorization
 
@@ -1252,7 +1345,7 @@ This endpoint does not need any parameter.
 
 # **listFundingReceipts**
 ```swift
-    open class func listFundingReceipts(completion: @escaping (_ data: ListFundingReceiptsResponse?, _ error: Error?) -> Void)
+    open class func listFundingReceipts(limit: Double? = nil, completion: @escaping (_ data: ListFundingReceiptsResponse?, _ error: Error?) -> Void)
 ```
 
 Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
@@ -1262,9 +1355,10 @@ Your funding payments to Crossly, newest first: the use, what it paid for, cents
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let limit = 987 // Double |  (optional)
 
 // Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
-FundingAPI.listFundingReceipts() { (response, error) in
+FundingAPI.listFundingReceipts(limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1277,7 +1371,10 @@ FundingAPI.listFundingReceipts() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -1340,7 +1437,7 @@ This endpoint does not need any parameter.
 
 # **updateFundingAutorepay**
 ```swift
-    open class func updateFundingAutorepay(completion: @escaping (_ data: UpdateFundingAutorepayResponse?, _ error: Error?) -> Void)
+    open class func updateFundingAutorepay(updateFundingAutorepayRequest: UpdateFundingAutorepayRequest, completion: @escaping (_ data: UpdateFundingAutorepayResponse?, _ error: Error?) -> Void)
 ```
 
 Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
@@ -1350,9 +1447,10 @@ Set the share of each Crossly payout applied to what you owe: a whole percent fr
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateFundingAutorepayRequest = UpdateFundingAutorepayRequest(pct: 123) // UpdateFundingAutorepayRequest | 
 
 // Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
-FundingAPI.updateFundingAutorepay() { (response, error) in
+FundingAPI.updateFundingAutorepay(updateFundingAutorepayRequest: updateFundingAutorepayRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1365,7 +1463,10 @@ FundingAPI.updateFundingAutorepay() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateFundingAutorepayRequest** | **UpdateFundingAutorepayRequest** |  | 
 
 ### Return type
 
@@ -1377,14 +1478,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateFundingControl**
 ```swift
-    open class func updateFundingControl(completion: @escaping (_ data: UpdateFundingControlResponse?, _ error: Error?) -> Void)
+    open class func updateFundingControl(updateFundingControlRequest: UpdateFundingControlRequest, completion: @escaping (_ data: UpdateFundingControlResponse?, _ error: Error?) -> Void)
 ```
 
 Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
@@ -1394,9 +1495,10 @@ Change your funding spend controls. Enforced at every spend: wholesale checkout,
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updateFundingControlRequest = UpdateFundingControlRequest(allowedUses: [UpdateFundingControlRequestAllowedUsesItem()], allowedCounterpartyIds: ["allowedCounterpartyIds_example"], blockedCounterpartyIds: ["blockedCounterpartyIds_example"], approvalThresholdCents: 123, twoPersonRule: false) // UpdateFundingControlRequest | 
 
 // Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
-FundingAPI.updateFundingControl() { (response, error) in
+FundingAPI.updateFundingControl(updateFundingControlRequest: updateFundingControlRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1409,7 +1511,10 @@ FundingAPI.updateFundingControl() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateFundingControlRequest** | **UpdateFundingControlRequest** |  | 
 
 ### Return type
 
@@ -1421,14 +1526,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateFundingMember**
 ```swift
-    open class func updateFundingMember(memberUserId: String, completion: @escaping (_ data: UpdateFundingMemberResponse?, _ error: Error?) -> Void)
+    open class func updateFundingMember(memberUserId: String, updateFundingMemberRequest: UpdateFundingMemberRequest, completion: @escaping (_ data: UpdateFundingMemberResponse?, _ error: Error?) -> Void)
 ```
 
 Set a team member’s funding limit (per draw or per month).
@@ -1439,9 +1544,10 @@ Set a team member’s funding limit (per draw or per month).
 import Crossly
 
 let memberUserId = "memberUserId_example" // String | 
+let updateFundingMemberRequest = UpdateFundingMemberRequest(limitCents: 123, period: "period_example") // UpdateFundingMemberRequest | 
 
 // Set a team member’s funding limit (per draw or per month).
-FundingAPI.updateFundingMember(memberUserId: memberUserId) { (response, error) in
+FundingAPI.updateFundingMember(memberUserId: memberUserId, updateFundingMemberRequest: updateFundingMemberRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1458,6 +1564,7 @@ FundingAPI.updateFundingMember(memberUserId: memberUserId) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **memberUserId** | **String** |  | 
+ **updateFundingMemberRequest** | **UpdateFundingMemberRequest** |  | 
 
 ### Return type
 
@@ -1469,7 +1576,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

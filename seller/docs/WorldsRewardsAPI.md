@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceRewardDefinition**
 ```swift
-    open class func createWorldExperienceRewardDefinition(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceRewardDefinitionResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceRewardDefinition(experienceId: String, createWorldExperienceRewardDefinitionRequest: CreateWorldExperienceRewardDefinitionRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceRewardDefinitionResponse?, _ error: Error?) -> Void)
 ```
 
 Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
@@ -79,9 +79,10 @@ Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceRewardDefinitionRequest = CreateWorldExperienceRewardDefinitionRequest(key: "key_example", kind: "kind_example", name: "name_example", description: "description_example", imageUrl: "imageUrl_example", cosmeticId: "cosmeticId_example", amount: 123, perPlayerDaily: 123, active: false) // CreateWorldExperienceRewardDefinitionRequest |  (optional)
 
 // Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
-WorldsRewardsAPI.createWorldExperienceRewardDefinition(experienceId: experienceId) { (response, error) in
+WorldsRewardsAPI.createWorldExperienceRewardDefinition(experienceId: experienceId, createWorldExperienceRewardDefinitionRequest: createWorldExperienceRewardDefinitionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -98,6 +99,7 @@ WorldsRewardsAPI.createWorldExperienceRewardDefinition(experienceId: experienceI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceRewardDefinitionRequest** | **CreateWorldExperienceRewardDefinitionRequest** |  | [optional] 
 
 ### Return type
 
@@ -109,14 +111,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceRewardDeposit**
 ```swift
-    open class func createWorldExperienceRewardDeposit(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceRewardDepositResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceRewardDeposit(experienceId: String, createWorldExperienceRewardDepositRequest: CreateWorldExperienceRewardDepositRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceRewardDepositResponse?, _ error: Error?) -> Void)
 ```
 
 Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
@@ -127,9 +129,10 @@ Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only;
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceRewardDepositRequest = CreateWorldExperienceRewardDepositRequest(amountCents: 123, idempotencyKey: "idempotencyKey_example") // CreateWorldExperienceRewardDepositRequest |  (optional)
 
 // Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
-WorldsRewardsAPI.createWorldExperienceRewardDeposit(experienceId: experienceId) { (response, error) in
+WorldsRewardsAPI.createWorldExperienceRewardDeposit(experienceId: experienceId, createWorldExperienceRewardDepositRequest: createWorldExperienceRewardDepositRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -146,6 +149,7 @@ WorldsRewardsAPI.createWorldExperienceRewardDeposit(experienceId: experienceId) 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceRewardDepositRequest** | **CreateWorldExperienceRewardDepositRequest** |  | [optional] 
 
 ### Return type
 
@@ -157,14 +161,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceRewardTopup**
 ```swift
-    open class func createWorldExperienceRewardTopup(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceRewardTopupResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceRewardTopup(experienceId: String, createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceRewardTopupResponse?, _ error: Error?) -> Void)
 ```
 
 Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
@@ -175,9 +179,10 @@ Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createFundingDrawQuoteRequest = CreateFundingDrawQuoteRequest(amountCents: 123) // CreateFundingDrawQuoteRequest |  (optional)
 
 // Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
-WorldsRewardsAPI.createWorldExperienceRewardTopup(experienceId: experienceId) { (response, error) in
+WorldsRewardsAPI.createWorldExperienceRewardTopup(experienceId: experienceId, createFundingDrawQuoteRequest: createFundingDrawQuoteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -194,6 +199,7 @@ WorldsRewardsAPI.createWorldExperienceRewardTopup(experienceId: experienceId) { 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createFundingDrawQuoteRequest** | **CreateFundingDrawQuoteRequest** |  | [optional] 
 
 ### Return type
 
@@ -205,7 +211,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -356,7 +362,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceRewardGrants**
 ```swift
-    open class func listWorldExperienceRewardGrants(experienceId: String, completion: @escaping (_ data: ListWorldExperienceRewardGrantsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceRewardGrants(experienceId: String, cursor: String? = nil, limit: Double? = nil, sub: String? = nil, completion: @escaping (_ data: ListWorldExperienceRewardGrantsResponse?, _ error: Error?) -> Void)
 ```
 
 Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub= for one player.
@@ -367,9 +373,12 @@ Every grant, newest first: reward, player sub, amount, cost, status. Cursor-page
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let sub = "sub_example" // String |  (optional)
 
 // Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub= for one player.
-WorldsRewardsAPI.listWorldExperienceRewardGrants(experienceId: experienceId) { (response, error) in
+WorldsRewardsAPI.listWorldExperienceRewardGrants(experienceId: experienceId, cursor: cursor, limit: limit, sub: sub) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -386,6 +395,9 @@ WorldsRewardsAPI.listWorldExperienceRewardGrants(experienceId: experienceId) { (
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **sub** | **String** |  | [optional] 
 
 ### Return type
 
@@ -404,7 +416,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceRewardLedger**
 ```swift
-    open class func listWorldExperienceRewardLedger(experienceId: String, completion: @escaping (_ data: ListWorldExperienceRewardLedgerResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceRewardLedger(experienceId: String, cursor: String? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWorldExperienceRewardLedgerResponse?, _ error: Error?) -> Void)
 ```
 
 The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
@@ -415,9 +427,11 @@ The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let cursor = "cursor_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
 
 // The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
-WorldsRewardsAPI.listWorldExperienceRewardLedger(experienceId: experienceId) { (response, error) in
+WorldsRewardsAPI.listWorldExperienceRewardLedger(experienceId: experienceId, cursor: cursor, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -434,6 +448,8 @@ WorldsRewardsAPI.listWorldExperienceRewardLedger(experienceId: experienceId) { (
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **cursor** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -500,7 +516,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperienceRewardDefinition**
 ```swift
-    open class func updateWorldExperienceRewardDefinition(experienceId: String, rewardId: String, completion: @escaping (_ data: CreateWorldExperienceRewardDefinitionResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceRewardDefinition(experienceId: String, rewardId: String, updateWorldExperienceRewardDefinitionRequest: UpdateWorldExperienceRewardDefinitionRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceRewardDefinitionResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
@@ -512,9 +528,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let rewardId = "rewardId_example" // String | 
+let updateWorldExperienceRewardDefinitionRequest = UpdateWorldExperienceRewardDefinitionRequest(key: "key_example", kind: "kind_example", name: "name_example", description: "description_example", imageUrl: "imageUrl_example", cosmeticId: "cosmeticId_example", amount: 123, perPlayerDaily: 123, active: false) // UpdateWorldExperienceRewardDefinitionRequest |  (optional)
 
 // Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
-WorldsRewardsAPI.updateWorldExperienceRewardDefinition(experienceId: experienceId, rewardId: rewardId) { (response, error) in
+WorldsRewardsAPI.updateWorldExperienceRewardDefinition(experienceId: experienceId, rewardId: rewardId, updateWorldExperienceRewardDefinitionRequest: updateWorldExperienceRewardDefinitionRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -532,6 +549,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **rewardId** | **String** |  | 
+ **updateWorldExperienceRewardDefinitionRequest** | **UpdateWorldExperienceRewardDefinitionRequest** |  | [optional] 
 
 ### Return type
 
@@ -543,14 +561,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceRewardPool**
 ```swift
-    open class func updateWorldExperienceRewardPool(experienceId: String, completion: @escaping (_ data: UpdateWorldExperienceRewardPoolResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceRewardPool(experienceId: String, updateWorldExperienceRewardPoolRequest: UpdateWorldExperienceRewardPoolRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceRewardPoolResponse?, _ error: Error?) -> Void)
 ```
 
 Set the pool's daily caps: total value per day, value and grant count per player per day.
@@ -561,9 +579,10 @@ Set the pool's daily caps: total value per day, value and grant count per player
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceRewardPoolRequest = UpdateWorldExperienceRewardPoolRequest(dailyCapCents: 123, playerDailyCents: 123, playerDailyGrants: 123) // UpdateWorldExperienceRewardPoolRequest |  (optional)
 
 // Set the pool's daily caps: total value per day, value and grant count per player per day.
-WorldsRewardsAPI.updateWorldExperienceRewardPool(experienceId: experienceId) { (response, error) in
+WorldsRewardsAPI.updateWorldExperienceRewardPool(experienceId: experienceId, updateWorldExperienceRewardPoolRequest: updateWorldExperienceRewardPoolRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -580,6 +599,7 @@ WorldsRewardsAPI.updateWorldExperienceRewardPool(experienceId: experienceId) { (
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceRewardPoolRequest** | **UpdateWorldExperienceRewardPoolRequest** |  | [optional] 
 
 ### Return type
 
@@ -591,7 +611,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

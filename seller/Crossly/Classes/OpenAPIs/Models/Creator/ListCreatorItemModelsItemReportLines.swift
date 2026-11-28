@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListCreatorItemModelsItemReportLines: Codable, JSONEncodable, Hashable {
 
     public enum Tier: String, Codable, CaseIterable {
+        case desktop = "desktop"
         case phone = "phone"
         case any = "any"
-        case desktop = "desktop"
     }
     public enum Unit: String, Codable, CaseIterable {
         case count = "count"

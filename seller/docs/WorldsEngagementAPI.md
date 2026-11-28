@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 # **createWorldExperienceExperienceEvent**
 ```swift
-    open class func createWorldExperienceExperienceEvent(experienceId: String, completion: @escaping (_ data: WorldExperienceExperienceEventResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceExperienceEvent(experienceId: String, createWorldExperienceExperienceEventRequest: CreateWorldExperienceExperienceEventRequest? = nil, completion: @escaping (_ data: WorldExperienceExperienceEventResponse?, _ error: Error?) -> Void)
 ```
 
 Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
@@ -35,9 +35,10 @@ Schedule an Experience Event shown on the game's card: title, description, start
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceExperienceEventRequest = CreateWorldExperienceExperienceEventRequest(title: "title_example", description: "description_example", startsAt: "startsAt_example", endsAt: "endsAt_example", thumbnailUrl: "thumbnailUrl_example", placeId: "placeId_example", liveEventId: "liveEventId_example") // CreateWorldExperienceExperienceEventRequest |  (optional)
 
 // Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
-WorldsEngagementAPI.createWorldExperienceExperienceEvent(experienceId: experienceId) { (response, error) in
+WorldsEngagementAPI.createWorldExperienceExperienceEvent(experienceId: experienceId, createWorldExperienceExperienceEventRequest: createWorldExperienceExperienceEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -54,6 +55,7 @@ WorldsEngagementAPI.createWorldExperienceExperienceEvent(experienceId: experienc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceExperienceEventRequest** | **CreateWorldExperienceExperienceEventRequest** |  | [optional] 
 
 ### Return type
 
@@ -65,7 +67,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -122,7 +124,7 @@ Name | Type | Description  | Notes
 
 # **createWorldExperienceExperienceEventRsvp**
 ```swift
-    open class func createWorldExperienceExperienceEventRsvp(experienceId: String, eventId: String, completion: @escaping (_ data: WorldExperienceExperienceEventResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceExperienceEventRsvp(experienceId: String, eventId: String, createWorldExperienceExperienceEventRsvpRequest: CreateWorldExperienceExperienceEventRsvpRequest? = nil, completion: @escaping (_ data: WorldExperienceExperienceEventResponse?, _ error: Error?) -> Void)
 ```
 
 RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
@@ -134,9 +136,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let eventId = "eventId_example" // String | 
+let createWorldExperienceExperienceEventRsvpRequest = CreateWorldExperienceExperienceEventRsvpRequest(going: false, remind: false, timeZone: "timeZone_example") // CreateWorldExperienceExperienceEventRsvpRequest |  (optional)
 
 // RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
-WorldsEngagementAPI.createWorldExperienceExperienceEventRsvp(experienceId: experienceId, eventId: eventId) { (response, error) in
+WorldsEngagementAPI.createWorldExperienceExperienceEventRsvp(experienceId: experienceId, eventId: eventId, createWorldExperienceExperienceEventRsvpRequest: createWorldExperienceExperienceEventRsvpRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -154,6 +157,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **eventId** | **String** |  | 
+ **createWorldExperienceExperienceEventRsvpRequest** | **CreateWorldExperienceExperienceEventRsvpRequest** |  | [optional] 
 
 ### Return type
 
@@ -165,14 +169,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceNotification**
 ```swift
-    open class func createWorldExperienceNotification(experienceId: String, completion: @escaping (_ data: CreateWorldExperienceNotificationResponse?, _ error: Error?) -> Void)
+    open class func createWorldExperienceNotification(experienceId: String, createWorldExperienceNotificationRequest: CreateWorldExperienceNotificationRequest? = nil, completion: @escaping (_ data: CreateWorldExperienceNotificationResponse?, _ error: Error?) -> Void)
 ```
 
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
@@ -183,9 +187,10 @@ Send an approved template to one player (sub) or up to 100 (subs). Only players 
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let createWorldExperienceNotificationRequest = CreateWorldExperienceNotificationRequest(templateKey: "templateKey_example", sub: "sub_example", subs: ["subs_example"], vars: "TODO") // CreateWorldExperienceNotificationRequest |  (optional)
 
 // Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
-WorldsEngagementAPI.createWorldExperienceNotification(experienceId: experienceId) { (response, error) in
+WorldsEngagementAPI.createWorldExperienceNotification(experienceId: experienceId, createWorldExperienceNotificationRequest: createWorldExperienceNotificationRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -202,6 +207,7 @@ WorldsEngagementAPI.createWorldExperienceNotification(experienceId: experienceId
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **createWorldExperienceNotificationRequest** | **CreateWorldExperienceNotificationRequest** |  | [optional] 
 
 ### Return type
 
@@ -213,7 +219,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -318,7 +324,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperienceNotificationReport**
 ```swift
-    open class func getWorldExperienceNotificationReport(experienceId: String, completion: @escaping (_ data: GetWorldExperienceNotificationReportResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperienceNotificationReport(experienceId: String, days: Double? = nil, completion: @escaping (_ data: GetWorldExperienceNotificationReportResponse?, _ error: Error?) -> Void)
 ```
 
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
@@ -329,9 +335,10 @@ Sends over the last N days (default 7, max 90): delivered, suppressed by reason,
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let days = 987 // Double |  (optional)
 
 // Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
-WorldsEngagementAPI.getWorldExperienceNotificationReport(experienceId: experienceId) { (response, error) in
+WorldsEngagementAPI.getWorldExperienceNotificationReport(experienceId: experienceId, days: days) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -348,6 +355,7 @@ WorldsEngagementAPI.getWorldExperienceNotificationReport(experienceId: experienc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **days** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -366,7 +374,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceEventUpcoming**
 ```swift
-    open class func listWorldExperienceEventUpcoming(completion: @escaping (_ data: ListWorldExperienceEventUpcomingResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceEventUpcoming(limit: Double? = nil, completion: @escaping (_ data: ListWorldExperienceEventUpcomingResponse?, _ error: Error?) -> Void)
 ```
 
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
@@ -376,9 +384,10 @@ Events across public experiences in the next 7 days (and live now), soonest firs
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let limit = 987 // Double |  (optional)
 
 // Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
-WorldsEngagementAPI.listWorldExperienceEventUpcoming() { (response, error) in
+WorldsEngagementAPI.listWorldExperienceEventUpcoming(limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -391,7 +400,10 @@ WorldsEngagementAPI.listWorldExperienceEventUpcoming() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **Double** |  | [optional] 
 
 ### Return type
 
@@ -642,7 +654,7 @@ This endpoint does not need any parameter.
 
 # **updateWorldExperienceExperienceEvent**
 ```swift
-    open class func updateWorldExperienceExperienceEvent(experienceId: String, eventId: String, completion: @escaping (_ data: WorldExperienceExperienceEventResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceExperienceEvent(experienceId: String, eventId: String, updateWorldExperienceExperienceEventRequest: UpdateWorldExperienceExperienceEventRequest? = nil, completion: @escaping (_ data: WorldExperienceExperienceEventResponse?, _ error: Error?) -> Void)
 ```
 
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
@@ -654,9 +666,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let eventId = "eventId_example" // String | 
+let updateWorldExperienceExperienceEventRequest = UpdateWorldExperienceExperienceEventRequest(title: "title_example", description: "description_example", startsAt: "startsAt_example", endsAt: "endsAt_example", thumbnailUrl: "thumbnailUrl_example", placeId: "placeId_example", liveEventId: "liveEventId_example") // UpdateWorldExperienceExperienceEventRequest |  (optional)
 
 // Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
-WorldsEngagementAPI.updateWorldExperienceExperienceEvent(experienceId: experienceId, eventId: eventId) { (response, error) in
+WorldsEngagementAPI.updateWorldExperienceExperienceEvent(experienceId: experienceId, eventId: eventId, updateWorldExperienceExperienceEventRequest: updateWorldExperienceExperienceEventRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -674,6 +687,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **eventId** | **String** |  | 
+ **updateWorldExperienceExperienceEventRequest** | **UpdateWorldExperienceExperienceEventRequest** |  | [optional] 
 
 ### Return type
 
@@ -685,14 +699,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceNotificationOptIn**
 ```swift
-    open class func updateWorldExperienceNotificationOptIn(experienceId: String, completion: @escaping (_ data: GetWorldExperienceNotificationOptInResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceNotificationOptIn(experienceId: String, updateWorldExperienceNotificationOptInRequest: UpdateWorldExperienceNotificationOptInRequest? = nil, completion: @escaping (_ data: GetWorldExperienceNotificationOptInResponse?, _ error: Error?) -> Void)
 ```
 
 Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
@@ -703,9 +717,10 @@ Turn this experience's notifications on or off for you. timeZone (IANA) keeps th
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
+let updateWorldExperienceNotificationOptInRequest = UpdateWorldExperienceNotificationOptInRequest(optedIn: false, source: "source_example", timeZone: "timeZone_example") // UpdateWorldExperienceNotificationOptInRequest |  (optional)
 
 // Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
-WorldsEngagementAPI.updateWorldExperienceNotificationOptIn(experienceId: experienceId) { (response, error) in
+WorldsEngagementAPI.updateWorldExperienceNotificationOptIn(experienceId: experienceId, updateWorldExperienceNotificationOptInRequest: updateWorldExperienceNotificationOptInRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -722,6 +737,7 @@ WorldsEngagementAPI.updateWorldExperienceNotificationOptIn(experienceId: experie
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
+ **updateWorldExperienceNotificationOptInRequest** | **UpdateWorldExperienceNotificationOptInRequest** |  | [optional] 
 
 ### Return type
 
@@ -733,14 +749,14 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceNotificationTemplate**
 ```swift
-    open class func updateWorldExperienceNotificationTemplate(experienceId: String, key: String, completion: @escaping (_ data: UpdateWorldExperienceNotificationTemplateResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceNotificationTemplate(experienceId: String, key: String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceNotificationTemplateResponse?, _ error: Error?) -> Void)
 ```
 
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
@@ -752,9 +768,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let key = "key_example" // String | 
+let createGroupBuyMessageRequest = CreateGroupBuyMessageRequest(title: "title_example", body: "body_example") // CreateGroupBuyMessageRequest |  (optional)
 
 // Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
-WorldsEngagementAPI.updateWorldExperienceNotificationTemplate(experienceId: experienceId, key: key) { (response, error) in
+WorldsEngagementAPI.updateWorldExperienceNotificationTemplate(experienceId: experienceId, key: key, createGroupBuyMessageRequest: createGroupBuyMessageRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -772,6 +789,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **key** | **String** |  | 
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest** |  | [optional] 
 
 ### Return type
 
@@ -783,7 +801,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

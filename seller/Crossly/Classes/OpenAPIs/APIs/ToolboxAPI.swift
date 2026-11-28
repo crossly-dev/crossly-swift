@@ -15,12 +15,13 @@ open class ToolboxAPI {
     /**
      Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
      
+     - parameter createToolboxAssetRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createToolboxAsset(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createToolboxAssetWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createToolboxAsset(createToolboxAssetRequest: CreateToolboxAssetRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createToolboxAssetWithRequestBuilder(createToolboxAssetRequest: createToolboxAssetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class ToolboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createToolboxAssetRequest: (body)  (optional)
      - returns: RequestBuilder<ToolboxAssetResponse> 
      */
-    open class func createToolboxAssetWithRequestBuilder() -> RequestBuilder<ToolboxAssetResponse> {
+    open class func createToolboxAssetWithRequestBuilder(createToolboxAssetRequest: CreateToolboxAssetRequest? = nil) -> RequestBuilder<ToolboxAssetResponse> {
         let localVariablePath = "/v1/toolbox/assets"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createToolboxAssetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -158,12 +160,13 @@ open class ToolboxAPI {
      Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
      
      - parameter assetId: (path)  
+     - parameter createToolboxAssetUseRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createToolboxAssetUse(assetId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateToolboxAssetUseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createToolboxAssetUseWithRequestBuilder(assetId: assetId).execute(apiResponseQueue) { result in
+    open class func createToolboxAssetUse(assetId: String, createToolboxAssetUseRequest: CreateToolboxAssetUseRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateToolboxAssetUseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createToolboxAssetUseWithRequestBuilder(assetId: assetId, createToolboxAssetUseRequest: createToolboxAssetUseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -180,15 +183,16 @@ open class ToolboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter assetId: (path)  
+     - parameter createToolboxAssetUseRequest: (body)  (optional)
      - returns: RequestBuilder<CreateToolboxAssetUseResponse> 
      */
-    open class func createToolboxAssetUseWithRequestBuilder(assetId: String) -> RequestBuilder<CreateToolboxAssetUseResponse> {
+    open class func createToolboxAssetUseWithRequestBuilder(assetId: String, createToolboxAssetUseRequest: CreateToolboxAssetUseRequest? = nil) -> RequestBuilder<CreateToolboxAssetUseResponse> {
         var localVariablePath = "/v1/toolbox/assets/{assetId}/use"
         let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
         let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createToolboxAssetUseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -207,12 +211,13 @@ open class ToolboxAPI {
      A new version (reviewed); the live one keeps serving until it is approved.
      
      - parameter assetId: (path)  
+     - parameter createToolboxAssetVersionRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createToolboxAssetVersion(assetId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createToolboxAssetVersionWithRequestBuilder(assetId: assetId).execute(apiResponseQueue) { result in
+    open class func createToolboxAssetVersion(assetId: String, createToolboxAssetVersionRequest: CreateToolboxAssetVersionRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createToolboxAssetVersionWithRequestBuilder(assetId: assetId, createToolboxAssetVersionRequest: createToolboxAssetVersionRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -229,15 +234,16 @@ open class ToolboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter assetId: (path)  
+     - parameter createToolboxAssetVersionRequest: (body)  (optional)
      - returns: RequestBuilder<ToolboxAssetResponse> 
      */
-    open class func createToolboxAssetVersionWithRequestBuilder(assetId: String) -> RequestBuilder<ToolboxAssetResponse> {
+    open class func createToolboxAssetVersionWithRequestBuilder(assetId: String, createToolboxAssetVersionRequest: CreateToolboxAssetVersionRequest? = nil) -> RequestBuilder<ToolboxAssetResponse> {
         var localVariablePath = "/v1/toolbox/assets/{assetId}/versions"
         let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
         let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createToolboxAssetVersionRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -256,12 +262,13 @@ open class ToolboxAPI {
      Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
      
      - parameter purchaseId: (path)  
+     - parameter reasonRequest2: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createToolboxPurchaseRefund(purchaseId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMeReceiptRefundResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createToolboxPurchaseRefundWithRequestBuilder(purchaseId: purchaseId).execute(apiResponseQueue) { result in
+    open class func createToolboxPurchaseRefund(purchaseId: String, reasonRequest2: ReasonRequest2? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldMeReceiptRefundResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createToolboxPurchaseRefundWithRequestBuilder(purchaseId: purchaseId, reasonRequest2: reasonRequest2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -278,15 +285,16 @@ open class ToolboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter purchaseId: (path)  
+     - parameter reasonRequest2: (body)  (optional)
      - returns: RequestBuilder<CreateWorldMeReceiptRefundResponse> 
      */
-    open class func createToolboxPurchaseRefundWithRequestBuilder(purchaseId: String) -> RequestBuilder<CreateWorldMeReceiptRefundResponse> {
+    open class func createToolboxPurchaseRefundWithRequestBuilder(purchaseId: String, reasonRequest2: ReasonRequest2? = nil) -> RequestBuilder<CreateWorldMeReceiptRefundResponse> {
         var localVariablePath = "/v1/toolbox/purchases/{purchaseId}/refund"
         let purchaseIdPreEscape = "\(APIHelper.mapValueToPathItem(purchaseId))"
         let purchaseIdPostEscape = purchaseIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{purchaseId}", with: purchaseIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reasonRequest2)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -498,14 +506,53 @@ open class ToolboxAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_listToolboxAssets: String, CaseIterable {
+        case package = "package"
+        case image = "image"
+        case model = "model"
+        case script = "script"
+        case sound = "sound"
+        case animation = "animation"
+        case plugin = "plugin"
+    }
+
+    /**
+     * enum for parameter price
+     */
+    public enum Price_listToolboxAssets: String, CaseIterable {
+        case free = "free"
+        case all = "all"
+        case paid = "paid"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listToolboxAssets: String, CaseIterable {
+        case price = "price"
+        case new = "new"
+        case topRated = "top_rated"
+        case popular = "popular"
+    }
+
+    /**
      Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
      
+     - parameter q: (query)  (optional)
+     - parameter kind: (query)  (optional)
+     - parameter price: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter minRating: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listToolboxAssets(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListToolboxAssetsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listToolboxAssetsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listToolboxAssets(q: String? = nil, kind: Kind_listToolboxAssets? = nil, price: Price_listToolboxAssets? = nil, sort: Sort_listToolboxAssets? = nil, minRating: Double? = nil, cursor: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListToolboxAssetsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listToolboxAssetsWithRequestBuilder(q: q, kind: kind, price: price, sort: sort, minRating: minRating, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -521,14 +568,30 @@ open class ToolboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter kind: (query)  (optional)
+     - parameter price: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter minRating: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListToolboxAssetsResponse> 
      */
-    open class func listToolboxAssetsWithRequestBuilder() -> RequestBuilder<ListToolboxAssetsResponse> {
+    open class func listToolboxAssetsWithRequestBuilder(q: String? = nil, kind: Kind_listToolboxAssets? = nil, price: Price_listToolboxAssets? = nil, sort: Sort_listToolboxAssets? = nil, minRating: Double? = nil, cursor: String? = nil, limit: Double? = nil) -> RequestBuilder<ListToolboxAssetsResponse> {
         let localVariablePath = "/v1/toolbox/assets"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "kind": kind?.encodeToJSON(),
+            "price": price?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "minRating": minRating?.encodeToJSON(),
+            "cursor": cursor?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -632,12 +695,14 @@ open class ToolboxAPI {
     /**
      Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
      
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listToolboxSales(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListToolboxSalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listToolboxSalesWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listToolboxSales(cursor: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListToolboxSalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listToolboxSalesWithRequestBuilder(cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -653,14 +718,20 @@ open class ToolboxAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter cursor: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListToolboxSalesResponse> 
      */
-    open class func listToolboxSalesWithRequestBuilder() -> RequestBuilder<ListToolboxSalesResponse> {
+    open class func listToolboxSalesWithRequestBuilder(cursor: String? = nil, limit: Double? = nil) -> RequestBuilder<ListToolboxSalesResponse> {
         let localVariablePath = "/v1/toolbox/sales"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "cursor": cursor?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -677,12 +748,13 @@ open class ToolboxAPI {
      Edit name, description, tags, thumbnail or price.
      
      - parameter assetId: (path)  
+     - parameter updateToolboxAssetRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateToolboxAsset(assetId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateToolboxAssetWithRequestBuilder(assetId: assetId).execute(apiResponseQueue) { result in
+    open class func updateToolboxAsset(assetId: String, updateToolboxAssetRequest: UpdateToolboxAssetRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ToolboxAssetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateToolboxAssetWithRequestBuilder(assetId: assetId, updateToolboxAssetRequest: updateToolboxAssetRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -699,15 +771,16 @@ open class ToolboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter assetId: (path)  
+     - parameter updateToolboxAssetRequest: (body)  (optional)
      - returns: RequestBuilder<ToolboxAssetResponse> 
      */
-    open class func updateToolboxAssetWithRequestBuilder(assetId: String) -> RequestBuilder<ToolboxAssetResponse> {
+    open class func updateToolboxAssetWithRequestBuilder(assetId: String, updateToolboxAssetRequest: UpdateToolboxAssetRequest? = nil) -> RequestBuilder<ToolboxAssetResponse> {
         var localVariablePath = "/v1/toolbox/assets/{assetId}"
         let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
         let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateToolboxAssetRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -726,12 +799,13 @@ open class ToolboxAPI {
      Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
      
      - parameter assetId: (path)  
+     - parameter updateToolboxAssetRatingMineRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateToolboxAssetRatingMine(assetId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateToolboxAssetRatingMineResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateToolboxAssetRatingMineWithRequestBuilder(assetId: assetId).execute(apiResponseQueue) { result in
+    open class func updateToolboxAssetRatingMine(assetId: String, updateToolboxAssetRatingMineRequest: UpdateToolboxAssetRatingMineRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateToolboxAssetRatingMineResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateToolboxAssetRatingMineWithRequestBuilder(assetId: assetId, updateToolboxAssetRatingMineRequest: updateToolboxAssetRatingMineRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -748,15 +822,16 @@ open class ToolboxAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter assetId: (path)  
+     - parameter updateToolboxAssetRatingMineRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateToolboxAssetRatingMineResponse> 
      */
-    open class func updateToolboxAssetRatingMineWithRequestBuilder(assetId: String) -> RequestBuilder<UpdateToolboxAssetRatingMineResponse> {
+    open class func updateToolboxAssetRatingMineWithRequestBuilder(assetId: String, updateToolboxAssetRatingMineRequest: UpdateToolboxAssetRatingMineRequest? = nil) -> RequestBuilder<UpdateToolboxAssetRatingMineResponse> {
         var localVariablePath = "/v1/toolbox/assets/{assetId}/ratings/mine"
         let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
         let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateToolboxAssetRatingMineRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

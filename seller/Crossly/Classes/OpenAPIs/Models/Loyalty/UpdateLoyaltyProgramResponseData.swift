@@ -28,11 +28,14 @@ public struct UpdateLoyaltyProgramResponseData: Codable, JSONEncodable, Hashable
     public var downgrade: String
     public var graceDays: Double
     public var paidMembership: GetLoyaltyProgramResponseDataPaidMembership
+    public var earnRules: GetLoyaltyProgramResponseDataEarnRules
+    /** E3: the rewards shelf (edited on its own page, saved by ./rewards.ts). */
+    public var rewards: [GetLoyaltyProgramResponseDataRewards]
     public var evaluatedAt: String?
     public var memberCount: Double
     public var tiers: [GetLoyaltyProgramResponseDataTiers]
 
-    public init(id: String, name: String, description: String? = nil, active: Bool, qualification: Qualification, window: String, pointsPerDollar: Double, joinMode: String, downgrade: String, graceDays: Double, paidMembership: GetLoyaltyProgramResponseDataPaidMembership, evaluatedAt: String? = nil, memberCount: Double, tiers: [GetLoyaltyProgramResponseDataTiers]) {
+    public init(id: String, name: String, description: String? = nil, active: Bool, qualification: Qualification, window: String, pointsPerDollar: Double, joinMode: String, downgrade: String, graceDays: Double, paidMembership: GetLoyaltyProgramResponseDataPaidMembership, earnRules: GetLoyaltyProgramResponseDataEarnRules, rewards: [GetLoyaltyProgramResponseDataRewards], evaluatedAt: String? = nil, memberCount: Double, tiers: [GetLoyaltyProgramResponseDataTiers]) {
         self.id = id
         self.name = name
         self.description = description
@@ -44,6 +47,8 @@ public struct UpdateLoyaltyProgramResponseData: Codable, JSONEncodable, Hashable
         self.downgrade = downgrade
         self.graceDays = graceDays
         self.paidMembership = paidMembership
+        self.earnRules = earnRules
+        self.rewards = rewards
         self.evaluatedAt = evaluatedAt
         self.memberCount = memberCount
         self.tiers = tiers
@@ -61,6 +66,8 @@ public struct UpdateLoyaltyProgramResponseData: Codable, JSONEncodable, Hashable
         case downgrade
         case graceDays
         case paidMembership
+        case earnRules
+        case rewards
         case evaluatedAt
         case memberCount
         case tiers
@@ -81,6 +88,8 @@ public struct UpdateLoyaltyProgramResponseData: Codable, JSONEncodable, Hashable
         try container.encode(downgrade, forKey: .downgrade)
         try container.encode(graceDays, forKey: .graceDays)
         try container.encode(paidMembership, forKey: .paidMembership)
+        try container.encode(earnRules, forKey: .earnRules)
+        try container.encode(rewards, forKey: .rewards)
         try container.encodeIfPresent(evaluatedAt, forKey: .evaluatedAt)
         try container.encode(memberCount, forKey: .memberCount)
         try container.encode(tiers, forKey: .tiers)

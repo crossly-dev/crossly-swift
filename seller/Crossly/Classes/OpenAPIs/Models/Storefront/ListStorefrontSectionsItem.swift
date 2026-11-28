@@ -16,23 +16,23 @@ public struct ListStorefrontSectionsItem: Codable, JSONEncodable, Hashable {
     public var createdAt: Date
     public var updatedAt: Date
     public var userId: String
-    public var title: String
     public var storefrontId: String?
+    public var kind: String
+    public var title: String
     public var visible: Bool
     public var position: Double
-    public var kind: String
     public var listingIds: [String]
 
-    public init(id: String, createdAt: Date, updatedAt: Date, userId: String, title: String, storefrontId: String? = nil, visible: Bool, position: Double, kind: String, listingIds: [String]) {
+    public init(id: String, createdAt: Date, updatedAt: Date, userId: String, storefrontId: String? = nil, kind: String, title: String, visible: Bool, position: Double, listingIds: [String]) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.userId = userId
-        self.title = title
         self.storefrontId = storefrontId
+        self.kind = kind
+        self.title = title
         self.visible = visible
         self.position = position
-        self.kind = kind
         self.listingIds = listingIds
     }
 
@@ -41,11 +41,11 @@ public struct ListStorefrontSectionsItem: Codable, JSONEncodable, Hashable {
         case createdAt
         case updatedAt
         case userId
-        case title
         case storefrontId
+        case kind
+        case title
         case visible
         case position
-        case kind
         case listingIds
     }
 
@@ -57,11 +57,11 @@ public struct ListStorefrontSectionsItem: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(userId, forKey: .userId)
-        try container.encode(title, forKey: .title)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encode(kind, forKey: .kind)
+        try container.encode(title, forKey: .title)
         try container.encode(visible, forKey: .visible)
         try container.encode(position, forKey: .position)
-        try container.encode(kind, forKey: .kind)
         try container.encode(listingIds, forKey: .listingIds)
     }
 }

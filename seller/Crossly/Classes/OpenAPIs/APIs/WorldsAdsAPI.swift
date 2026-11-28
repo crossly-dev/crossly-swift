@@ -16,12 +16,13 @@ open class WorldsAdsAPI {
      The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
      
      - parameter experienceId: (path)  
+     - parameter slots: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperienceAd(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperienceAdResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperienceAdWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func getWorldExperienceAd(experienceId: String, slots: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperienceAdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperienceAdWithRequestBuilder(experienceId: experienceId, slots: slots).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -38,9 +39,10 @@ open class WorldsAdsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter slots: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperienceAdResponse> 
      */
-    open class func getWorldExperienceAdWithRequestBuilder(experienceId: String) -> RequestBuilder<GetWorldExperienceAdResponse> {
+    open class func getWorldExperienceAdWithRequestBuilder(experienceId: String, slots: Double? = nil) -> RequestBuilder<GetWorldExperienceAdResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/ads"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -48,7 +50,10 @@ open class WorldsAdsAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "slots": slots?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -65,12 +70,13 @@ open class WorldsAdsAPI {
      In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
      
      - parameter experienceId: (path)  
+     - parameter days: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getWorldExperienceAdReport(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperienceAdReportResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getWorldExperienceAdReportWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func getWorldExperienceAdReport(experienceId: String, days: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperienceAdReportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getWorldExperienceAdReportWithRequestBuilder(experienceId: experienceId, days: days).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -87,9 +93,10 @@ open class WorldsAdsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter days: (query)  (optional)
      - returns: RequestBuilder<GetWorldExperienceAdReportResponse> 
      */
-    open class func getWorldExperienceAdReportWithRequestBuilder(experienceId: String) -> RequestBuilder<GetWorldExperienceAdReportResponse> {
+    open class func getWorldExperienceAdReportWithRequestBuilder(experienceId: String, days: Double? = nil) -> RequestBuilder<GetWorldExperienceAdReportResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/ads/report"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -97,7 +104,10 @@ open class WorldsAdsAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "days": days?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -163,12 +173,13 @@ open class WorldsAdsAPI {
      Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
      
      - parameter experienceId: (path)  
+     - parameter enabledRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceAdSetting(experienceId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperienceAdSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceAdSettingWithRequestBuilder(experienceId: experienceId).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceAdSetting(experienceId: String, enabledRequest: EnabledRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetWorldExperienceAdSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceAdSettingWithRequestBuilder(experienceId: experienceId, enabledRequest: enabledRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -185,15 +196,16 @@ open class WorldsAdsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
+     - parameter enabledRequest: (body)  (optional)
      - returns: RequestBuilder<GetWorldExperienceAdSettingResponse> 
      */
-    open class func updateWorldExperienceAdSettingWithRequestBuilder(experienceId: String) -> RequestBuilder<GetWorldExperienceAdSettingResponse> {
+    open class func updateWorldExperienceAdSettingWithRequestBuilder(experienceId: String, enabledRequest: EnabledRequest? = nil) -> RequestBuilder<GetWorldExperienceAdSettingResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/ad-settings"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: enabledRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

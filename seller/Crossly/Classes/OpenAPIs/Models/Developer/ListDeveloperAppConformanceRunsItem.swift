@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListDeveloperAppConformanceRunsItem: Codable, JSONEncodable, Hashable {
 
     public enum Phase: String, Codable, CaseIterable {
-        case failed = "failed"
         case expired = "expired"
+        case failed = "failed"
         case report = "report"
         case waiting = "waiting"
         case policy = "policy"

@@ -204,7 +204,7 @@ Name | Type | Description  | Notes
 
 # **updateSourceSync**
 ```swift
-    open class func updateSourceSync(platform: Platform_updateSourceSync, completion: @escaping (_ data: ListSourceSyncItem?, _ error: Error?) -> Void)
+    open class func updateSourceSync(platform: Platform_updateSourceSync, updateSourceSyncRequest: UpdateSourceSyncRequest? = nil, completion: @escaping (_ data: ListSourceSyncItem?, _ error: Error?) -> Void)
 ```
 
 Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
@@ -215,9 +215,10 @@ Update a store's source-sync settings: on/off, source-owned fields, deletion han
 import Crossly
 
 let platform = "platform_example" // String | 
+let updateSourceSyncRequest = UpdateSourceSyncRequest(enabled: false, sourceOwnedFields: [UpdateSourceSyncRequestSourceOwnedFieldsItem()], importNewProducts: false, onSourceDelete: "onSourceDelete_example", autoExportEnabled: false, autoExportPlatforms: ["autoExportPlatforms_example"]) // UpdateSourceSyncRequest |  (optional)
 
 // Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
-SourceSyncAPI.updateSourceSync(platform: platform) { (response, error) in
+SourceSyncAPI.updateSourceSync(platform: platform, updateSourceSyncRequest: updateSourceSyncRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -234,6 +235,7 @@ SourceSyncAPI.updateSourceSync(platform: platform) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String** |  | 
+ **updateSourceSyncRequest** | **UpdateSourceSyncRequest** |  | [optional] 
 
 ### Return type
 
@@ -245,7 +247,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

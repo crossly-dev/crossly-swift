@@ -15,11 +15,12 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
     public var symbol: String?
     public var name: String?
     public var description: String?
-    public var category: String?
     public var slug: String?
+    public var category: String?
     public var imageUrl: String?
     public var verified: Bool
     public var hiddenAt: Date?
+    public var discord: String?
     public var refreshedAt: Date
     public var externalUrl: String?
     public var chain: String
@@ -30,7 +31,6 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
     public var firstSeenAt: Date
     public var bannerUrl: String?
     public var twitter: String?
-    public var discord: String?
     public var deployedBlock: Double?
     public var collectors: Double
     public var indexedAt: Date?
@@ -43,15 +43,16 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
     public var hiddenReason: String?
     public var hiddenCategory: String?
 
-    public init(symbol: String? = nil, name: String? = nil, description: String? = nil, category: String? = nil, slug: String? = nil, imageUrl: String? = nil, verified: Bool, hiddenAt: Date? = nil, refreshedAt: Date, externalUrl: String? = nil, chain: String, contract: String, tokenType: String? = nil, totalSupply: String? = nil, featuredRank: Double? = nil, firstSeenAt: Date, bannerUrl: String? = nil, twitter: String? = nil, discord: String? = nil, deployedBlock: Double? = nil, collectors: Double, indexedAt: Date? = nil, indexedCount: Double? = nil, imageSource: String? = nil, bannerSource: String? = nil, imageThumbUrl: String? = nil, bannerThumbUrl: String? = nil, rehostCheckedAt: Date? = nil, hiddenReason: String? = nil, hiddenCategory: String? = nil) {
+    public init(symbol: String? = nil, name: String? = nil, description: String? = nil, slug: String? = nil, category: String? = nil, imageUrl: String? = nil, verified: Bool, hiddenAt: Date? = nil, discord: String? = nil, refreshedAt: Date, externalUrl: String? = nil, chain: String, contract: String, tokenType: String? = nil, totalSupply: String? = nil, featuredRank: Double? = nil, firstSeenAt: Date, bannerUrl: String? = nil, twitter: String? = nil, deployedBlock: Double? = nil, collectors: Double, indexedAt: Date? = nil, indexedCount: Double? = nil, imageSource: String? = nil, bannerSource: String? = nil, imageThumbUrl: String? = nil, bannerThumbUrl: String? = nil, rehostCheckedAt: Date? = nil, hiddenReason: String? = nil, hiddenCategory: String? = nil) {
         self.symbol = symbol
         self.name = name
         self.description = description
-        self.category = category
         self.slug = slug
+        self.category = category
         self.imageUrl = imageUrl
         self.verified = verified
         self.hiddenAt = hiddenAt
+        self.discord = discord
         self.refreshedAt = refreshedAt
         self.externalUrl = externalUrl
         self.chain = chain
@@ -62,7 +63,6 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
         self.firstSeenAt = firstSeenAt
         self.bannerUrl = bannerUrl
         self.twitter = twitter
-        self.discord = discord
         self.deployedBlock = deployedBlock
         self.collectors = collectors
         self.indexedAt = indexedAt
@@ -80,11 +80,12 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
         case symbol
         case name
         case description
-        case category
         case slug
+        case category
         case imageUrl
         case verified
         case hiddenAt
+        case discord
         case refreshedAt
         case externalUrl
         case chain
@@ -95,7 +96,6 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
         case firstSeenAt
         case bannerUrl
         case twitter
-        case discord
         case deployedBlock
         case collectors
         case indexedAt
@@ -116,11 +116,12 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(symbol, forKey: .symbol)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
-        try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(slug, forKey: .slug)
+        try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
         try container.encode(verified, forKey: .verified)
         try container.encodeIfPresent(hiddenAt, forKey: .hiddenAt)
+        try container.encodeIfPresent(discord, forKey: .discord)
         try container.encode(refreshedAt, forKey: .refreshedAt)
         try container.encodeIfPresent(externalUrl, forKey: .externalUrl)
         try container.encode(chain, forKey: .chain)
@@ -131,7 +132,6 @@ public struct GetWeb3CollectionResponseCollection: Codable, JSONEncodable, Hasha
         try container.encode(firstSeenAt, forKey: .firstSeenAt)
         try container.encodeIfPresent(bannerUrl, forKey: .bannerUrl)
         try container.encodeIfPresent(twitter, forKey: .twitter)
-        try container.encodeIfPresent(discord, forKey: .discord)
         try container.encodeIfPresent(deployedBlock, forKey: .deployedBlock)
         try container.encode(collectors, forKey: .collectors)
         try container.encodeIfPresent(indexedAt, forKey: .indexedAt)

@@ -62,7 +62,7 @@ open class AppsAPI {
     }
 
     /**
-     Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+     Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -81,7 +81,7 @@ open class AppsAPI {
     }
 
     /**
-     Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+     Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
      - GET /v1/apps/{id}/earnings
      - BASIC:
        - type: http

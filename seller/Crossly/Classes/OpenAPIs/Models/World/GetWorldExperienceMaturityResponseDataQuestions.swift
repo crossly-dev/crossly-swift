@@ -13,12 +13,12 @@ import AnyCodable
 public struct GetWorldExperienceMaturityResponseDataQuestions: Codable, JSONEncodable, Hashable {
 
     public enum Key: String, Codable, CaseIterable {
+        case language = "language"
         case purchases = "purchases"
         case violence = "violence"
         case blood = "blood"
         case fear = "fear"
         case crudehumour = "crudeHumour"
-        case language = "language"
         case romance = "romance"
         case nudity = "nudity"
         case substances = "substances"

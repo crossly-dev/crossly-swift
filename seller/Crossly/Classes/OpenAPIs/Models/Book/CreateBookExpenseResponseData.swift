@@ -28,13 +28,20 @@ public struct CreateBookExpenseResponseData: Codable, JSONEncodable, Hashable {
     public var recurring: Recurring?
     public var recurringUntil: String?
     public var source: String
+    /** The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows. */
+    public var sourceRef: String?
+    /** Where it came from in words (\"Crossly ads\", \"Entered by you\"). */
+    public var sourceLabel: String
+    /** Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge. */
+    public var crossly: Bool
+    public var possibleDuplicateOf: CreateBookExpenseResponseDataPossibleDuplicateOf?
     public var createdAt: String?
     public var updatedAt: String?
     /** In a listed window: how many times it occurs there and what that totals. */
     public var occurrences: Double?
     public var amountInRangeCents: Double?
 
-    public init(id: String, date: String, amountCents: Double, category: String, categoryLabel: String, scheduleCLine: String, vendor: String? = nil, description: String? = nil, receiptUrl: String? = nil, recurring: Recurring? = nil, recurringUntil: String? = nil, source: String, createdAt: String? = nil, updatedAt: String? = nil, occurrences: Double? = nil, amountInRangeCents: Double? = nil) {
+    public init(id: String, date: String, amountCents: Double, category: String, categoryLabel: String, scheduleCLine: String, vendor: String? = nil, description: String? = nil, receiptUrl: String? = nil, recurring: Recurring? = nil, recurringUntil: String? = nil, source: String, sourceRef: String? = nil, sourceLabel: String, crossly: Bool, possibleDuplicateOf: CreateBookExpenseResponseDataPossibleDuplicateOf? = nil, createdAt: String? = nil, updatedAt: String? = nil, occurrences: Double? = nil, amountInRangeCents: Double? = nil) {
         self.id = id
         self.date = date
         self.amountCents = amountCents
@@ -47,6 +54,10 @@ public struct CreateBookExpenseResponseData: Codable, JSONEncodable, Hashable {
         self.recurring = recurring
         self.recurringUntil = recurringUntil
         self.source = source
+        self.sourceRef = sourceRef
+        self.sourceLabel = sourceLabel
+        self.crossly = crossly
+        self.possibleDuplicateOf = possibleDuplicateOf
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.occurrences = occurrences
@@ -66,6 +77,10 @@ public struct CreateBookExpenseResponseData: Codable, JSONEncodable, Hashable {
         case recurring
         case recurringUntil
         case source
+        case sourceRef
+        case sourceLabel
+        case crossly
+        case possibleDuplicateOf
         case createdAt
         case updatedAt
         case occurrences
@@ -88,6 +103,10 @@ public struct CreateBookExpenseResponseData: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(recurring, forKey: .recurring)
         try container.encodeIfPresent(recurringUntil, forKey: .recurringUntil)
         try container.encode(source, forKey: .source)
+        try container.encodeIfPresent(sourceRef, forKey: .sourceRef)
+        try container.encode(sourceLabel, forKey: .sourceLabel)
+        try container.encode(crossly, forKey: .crossly)
+        try container.encodeIfPresent(possibleDuplicateOf, forKey: .possibleDuplicateOf)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(occurrences, forKey: .occurrences)

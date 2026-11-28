@@ -17,11 +17,11 @@ public struct GetBrandingBrandResponseData: Codable, JSONEncodable, Hashable {
     public var logoUrl: String?
     public var bannerUrl: String?
     public var story: String?
-    public var links: [ListAppsItemDocsLinks]
+    public var links: [LabelUrl]
     /** The verified badge: set by Crossly staff in the admin portal. */
     public var verifiedAt: String?
 
-    public init(brandName: String, brandSlug: String? = nil, logoUrl: String? = nil, bannerUrl: String? = nil, story: String? = nil, links: [ListAppsItemDocsLinks], verifiedAt: String? = nil) {
+    public init(brandName: String, brandSlug: String? = nil, logoUrl: String? = nil, bannerUrl: String? = nil, story: String? = nil, links: [LabelUrl], verifiedAt: String? = nil) {
         self.brandName = brandName
         self.brandSlug = brandSlug
         self.logoUrl = logoUrl

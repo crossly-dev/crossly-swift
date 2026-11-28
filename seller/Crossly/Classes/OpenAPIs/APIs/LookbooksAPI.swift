@@ -15,12 +15,13 @@ open class LookbooksAPI {
     /**
      Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
      
+     - parameter createLookbookRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createLookbook(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLookbookResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createLookbookWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createLookbook(createLookbookRequest: CreateLookbookRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLookbookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLookbookWithRequestBuilder(createLookbookRequest: createLookbookRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class LookbooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createLookbookRequest: (body)  (optional)
      - returns: RequestBuilder<CreateLookbookResponse> 
      */
-    open class func createLookbookWithRequestBuilder() -> RequestBuilder<CreateLookbookResponse> {
+    open class func createLookbookWithRequestBuilder(createLookbookRequest: CreateLookbookRequest? = nil) -> RequestBuilder<CreateLookbookResponse> {
         let localVariablePath = "/v1/lookbooks"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLookbookRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -59,12 +61,13 @@ open class LookbooksAPI {
     /**
      Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
      
+     - parameter createLookbookCampaignRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createLookbookCampaign(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LookbookCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createLookbookCampaignWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createLookbookCampaign(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LookbookCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLookbookCampaignWithRequestBuilder(createLookbookCampaignRequest: createLookbookCampaignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -80,12 +83,13 @@ open class LookbooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createLookbookCampaignRequest: (body)  (optional)
      - returns: RequestBuilder<LookbookCampaignResponse> 
      */
-    open class func createLookbookCampaignWithRequestBuilder() -> RequestBuilder<LookbookCampaignResponse> {
+    open class func createLookbookCampaignWithRequestBuilder(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = nil) -> RequestBuilder<LookbookCampaignResponse> {
         let localVariablePath = "/v1/lookbook-campaigns"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLookbookCampaignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -152,12 +156,13 @@ open class LookbooksAPI {
     /**
      Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
      
+     - parameter createLookbookCampaignRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createLookbookCampaignPreview(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLookbookCampaignPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createLookbookCampaignPreviewWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createLookbookCampaignPreview(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLookbookCampaignPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLookbookCampaignPreviewWithRequestBuilder(createLookbookCampaignRequest: createLookbookCampaignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -173,12 +178,13 @@ open class LookbooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createLookbookCampaignRequest: (body)  (optional)
      - returns: RequestBuilder<CreateLookbookCampaignPreviewResponse> 
      */
-    open class func createLookbookCampaignPreviewWithRequestBuilder() -> RequestBuilder<CreateLookbookCampaignPreviewResponse> {
+    open class func createLookbookCampaignPreviewWithRequestBuilder(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = nil) -> RequestBuilder<CreateLookbookCampaignPreviewResponse> {
         let localVariablePath = "/v1/lookbook-campaigns/preview"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLookbookCampaignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -197,12 +203,13 @@ open class LookbooksAPI {
      Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
      
      - parameter id: (path)  
+     - parameter createLookbookShareLinkRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createLookbookShareLink(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLookbookShareLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createLookbookShareLinkWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createLookbookShareLink(id: String, createLookbookShareLinkRequest: CreateLookbookShareLinkRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLookbookShareLinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLookbookShareLinkWithRequestBuilder(id: id, createLookbookShareLinkRequest: createLookbookShareLinkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -219,15 +226,16 @@ open class LookbooksAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createLookbookShareLinkRequest: (body)  (optional)
      - returns: RequestBuilder<CreateLookbookShareLinkResponse> 
      */
-    open class func createLookbookShareLinkWithRequestBuilder(id: String) -> RequestBuilder<CreateLookbookShareLinkResponse> {
+    open class func createLookbookShareLinkWithRequestBuilder(id: String, createLookbookShareLinkRequest: CreateLookbookShareLinkRequest? = nil) -> RequestBuilder<CreateLookbookShareLinkResponse> {
         var localVariablePath = "/v1/lookbooks/{id}/share-links"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLookbookShareLinkRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -245,12 +253,13 @@ open class LookbooksAPI {
     /**
      Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
      
+     - parameter createPrintMailJobRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createPrintMailJob(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePrintMailJobResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createPrintMailJobWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createPrintMailJob(createPrintMailJobRequest: CreatePrintMailJobRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePrintMailJobResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPrintMailJobWithRequestBuilder(createPrintMailJobRequest: createPrintMailJobRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -266,12 +275,13 @@ open class LookbooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createPrintMailJobRequest: (body)  (optional)
      - returns: RequestBuilder<CreatePrintMailJobResponse> 
      */
-    open class func createPrintMailJobWithRequestBuilder() -> RequestBuilder<CreatePrintMailJobResponse> {
+    open class func createPrintMailJobWithRequestBuilder(createPrintMailJobRequest: CreatePrintMailJobRequest? = nil) -> RequestBuilder<CreatePrintMailJobResponse> {
         let localVariablePath = "/v1/print-mail/jobs"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPrintMailJobRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -290,12 +300,13 @@ open class LookbooksAPI {
      Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
      
      - parameter id: (path)  
+     - parameter createPrintMailJobConfirmRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createPrintMailJobConfirm(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePrintMailJobConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createPrintMailJobConfirmWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createPrintMailJobConfirm(id: String, createPrintMailJobConfirmRequest: CreatePrintMailJobConfirmRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePrintMailJobConfirmResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPrintMailJobConfirmWithRequestBuilder(id: id, createPrintMailJobConfirmRequest: createPrintMailJobConfirmRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -312,15 +323,16 @@ open class LookbooksAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createPrintMailJobConfirmRequest: (body)  (optional)
      - returns: RequestBuilder<CreatePrintMailJobConfirmResponse> 
      */
-    open class func createPrintMailJobConfirmWithRequestBuilder(id: String) -> RequestBuilder<CreatePrintMailJobConfirmResponse> {
+    open class func createPrintMailJobConfirmWithRequestBuilder(id: String, createPrintMailJobConfirmRequest: CreatePrintMailJobConfirmRequest? = nil) -> RequestBuilder<CreatePrintMailJobConfirmResponse> {
         var localVariablePath = "/v1/print-mail/jobs/{id}/confirm"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPrintMailJobConfirmRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -478,15 +490,28 @@ open class LookbooksAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_listLookbookCampaignRecipients: String, CaseIterable {
+        case skipped = "skipped"
+        case sent = "sent"
+        case failed = "failed"
+        case queued = "queued"
+    }
+
+    /**
      Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
      
      - parameter id: (path)  
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listLookbookCampaignRecipients(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listLookbookCampaignRecipientsWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func listLookbookCampaignRecipients(id: String, status: Status_listLookbookCampaignRecipients? = nil, page: Double? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLookbookCampaignRecipientsWithRequestBuilder(id: id, status: status, page: page, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -503,9 +528,12 @@ open class LookbooksAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListLookbookCampaignRecipientsResponse> 
      */
-    open class func listLookbookCampaignRecipientsWithRequestBuilder(id: String) -> RequestBuilder<ListLookbookCampaignRecipientsResponse> {
+    open class func listLookbookCampaignRecipientsWithRequestBuilder(id: String, status: Status_listLookbookCampaignRecipients? = nil, page: Double? = nil, limit: Double? = nil) -> RequestBuilder<ListLookbookCampaignRecipientsResponse> {
         var localVariablePath = "/v1/lookbook-campaigns/{id}/recipients"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -513,7 +541,12 @@ open class LookbooksAPI {
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -529,12 +562,13 @@ open class LookbooksAPI {
     /**
      Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
      
+     - parameter collectionId: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listLookbookCampaigns(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLookbookCampaignsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listLookbookCampaignsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listLookbookCampaigns(collectionId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLookbookCampaignsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLookbookCampaignsWithRequestBuilder(collectionId: collectionId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -550,14 +584,18 @@ open class LookbooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter collectionId: (query)  (optional)
      - returns: RequestBuilder<ListLookbookCampaignsResponse> 
      */
-    open class func listLookbookCampaignsWithRequestBuilder() -> RequestBuilder<ListLookbookCampaignsResponse> {
+    open class func listLookbookCampaignsWithRequestBuilder(collectionId: String? = nil) -> RequestBuilder<ListLookbookCampaignsResponse> {
         let localVariablePath = "/v1/lookbook-campaigns"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "collectionId": collectionId?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -659,15 +697,67 @@ open class LookbooksAPI {
     }
 
     /**
-     Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
+     Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
      
      - parameter id: (path)  
+     - parameter updateEmailProviderUsRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateLookbookDesign(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateLookbookDesignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateLookbookDesignWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateEmailProviderUs(id: UUID, updateEmailProviderUsRequest: UpdateEmailProviderUsRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateEmailProviderUsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateEmailProviderUsWithRequestBuilder(id: id, updateEmailProviderUsRequest: updateEmailProviderUsRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+     - PUT /v1/email-providers/{id}/uses
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateEmailProviderUsRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateEmailProviderUsResponse> 
+     */
+    open class func updateEmailProviderUsWithRequestBuilder(id: UUID, updateEmailProviderUsRequest: UpdateEmailProviderUsRequest? = nil) -> RequestBuilder<UpdateEmailProviderUsResponse> {
+        var localVariablePath = "/v1/email-providers/{id}/uses"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateEmailProviderUsRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateEmailProviderUsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
+     
+     - parameter id: (path)  
+     - parameter updateLookbookDesignRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLookbookDesign(id: String, updateLookbookDesignRequest: UpdateLookbookDesignRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateLookbookDesignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLookbookDesignWithRequestBuilder(id: id, updateLookbookDesignRequest: updateLookbookDesignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -684,15 +774,16 @@ open class LookbooksAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateLookbookDesignRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateLookbookDesignResponse> 
      */
-    open class func updateLookbookDesignWithRequestBuilder(id: String) -> RequestBuilder<UpdateLookbookDesignResponse> {
+    open class func updateLookbookDesignWithRequestBuilder(id: String, updateLookbookDesignRequest: UpdateLookbookDesignRequest? = nil) -> RequestBuilder<UpdateLookbookDesignResponse> {
         var localVariablePath = "/v1/lookbooks/{id}/design"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLookbookDesignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

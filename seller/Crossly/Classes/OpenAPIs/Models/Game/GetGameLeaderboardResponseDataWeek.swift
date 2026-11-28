@@ -18,8 +18,8 @@ public struct GetGameLeaderboardResponseDataWeek: Codable, JSONEncodable, Hashab
         case speedTrade = "speed_trade"
     }
     public enum Period: String, Codable, CaseIterable {
-        case week = "week"
         case all = "all"
+        case week = "week"
     }
     public var game: Game
     public var period: Period

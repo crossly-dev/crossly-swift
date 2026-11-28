@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetBuyerVaultMarketPredictionLeaderboardResponse: Codable, JSONEncodable, Hashable {
 
     public enum Period: String, Codable, CaseIterable {
+        case all = "all"
         case week = "week"
         case month = "month"
-        case all = "all"
     }
     public enum Metric: String, Codable, CaseIterable {
         case pnl = "pnl"

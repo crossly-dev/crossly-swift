@@ -13,14 +13,15 @@ import AnyCodable
 open class ProductFeedsAPI {
 
     /**
-     Create a hosted product feed for a channel. Returns its secret URL.
+     Create a hosted product feed in the store for a channel. Returns its secret URL.
      
+     - parameter createProductFeedRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductFeed(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductFeedWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createProductFeed(createProductFeedRequest: CreateProductFeedRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductFeedWithRequestBuilder(createProductFeedRequest: createProductFeedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -31,15 +32,116 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Create a hosted product feed for a channel. Returns its secret URL.
+     Create a hosted product feed in the store for a channel. Returns its secret URL.
      - POST /v1/product-feeds
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createProductFeedRequest: (body)  
      - returns: RequestBuilder<ListProductFeedsItem> 
      */
-    open class func createProductFeedWithRequestBuilder() -> RequestBuilder<ListProductFeedsItem> {
+    open class func createProductFeedWithRequestBuilder(createProductFeedRequest: CreateProductFeedRequest) -> RequestBuilder<ListProductFeedsItem> {
         let localVariablePath = "/v1/product-feeds"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductFeedRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListProductFeedsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Copy the feed’s settings to other stores as new feeds, each with its own URL.
+     
+     - parameter id: (path)  
+     - parameter createProductFeedCopyRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createProductFeedCopy(id: UUID, createProductFeedCopyRequest: CreateProductFeedCopyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateProductFeedCopyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductFeedCopyWithRequestBuilder(id: id, createProductFeedCopyRequest: createProductFeedCopyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Copy the feed’s settings to other stores as new feeds, each with its own URL.
+     - POST /v1/product-feeds/{id}/copy
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createProductFeedCopyRequest: (body)  
+     - returns: RequestBuilder<CreateProductFeedCopyResponse> 
+     */
+    open class func createProductFeedCopyWithRequestBuilder(id: UUID, createProductFeedCopyRequest: CreateProductFeedCopyRequest) -> RequestBuilder<CreateProductFeedCopyResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/copy"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductFeedCopyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateProductFeedCopyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Drop a scheduled feed’s stored copy so the next fetch builds it fresh.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createProductFeedRefresh(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductFeedRefreshWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Drop a scheduled feed’s stored copy so the next fetch builds it fresh.
+     - POST /v1/product-feeds/{id}/refresh
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<ListProductFeedsItem> 
+     */
+    open class func createProductFeedRefreshWithRequestBuilder(id: UUID) -> RequestBuilder<ListProductFeedsItem> {
+        var localVariablePath = "/v1/product-feeds/{id}/refresh"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -57,15 +159,15 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Rotate the feed token. The old URL stops answering immediately; paste the new one into the channel.
+     End a rotation’s grace window now: the previous URL stops answering.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createProductFeedRotate(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return createProductFeedRotateWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createProductFeedRevokePrevious(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductFeedRevokePreviousWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -76,21 +178,72 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Rotate the feed token. The old URL stops answering immediately; paste the new one into the channel.
-     - POST /v1/product-feeds/{id}/rotate
+     End a rotation’s grace window now: the previous URL stops answering.
+     - POST /v1/product-feeds/{id}/revoke-previous
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
      - returns: RequestBuilder<ListProductFeedsItem> 
      */
-    open class func createProductFeedRotateWithRequestBuilder(id: UUID) -> RequestBuilder<ListProductFeedsItem> {
-        var localVariablePath = "/v1/product-feeds/{id}/rotate"
+    open class func createProductFeedRevokePreviousWithRequestBuilder(id: UUID) -> RequestBuilder<ListProductFeedsItem> {
+        var localVariablePath = "/v1/product-feeds/{id}/revoke-previous"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListProductFeedsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Give the feed a new secret URL. The old URL keeps answering for graceHours (default: the feed’s setting; 0 = stops at once).
+     
+     - parameter id: (path)  
+     - parameter createProductFeedRotateRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createProductFeedRotate(id: UUID, createProductFeedRotateRequest: CreateProductFeedRotateRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createProductFeedRotateWithRequestBuilder(id: id, createProductFeedRotateRequest: createProductFeedRotateRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Give the feed a new secret URL. The old URL keeps answering for graceHours (default: the feed’s setting; 0 = stops at once).
+     - POST /v1/product-feeds/{id}/rotate
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createProductFeedRotateRequest: (body)  (optional)
+     - returns: RequestBuilder<ListProductFeedsItem> 
+     */
+    open class func createProductFeedRotateWithRequestBuilder(id: UUID, createProductFeedRotateRequest: CreateProductFeedRotateRequest? = nil) -> RequestBuilder<ListProductFeedsItem> {
+        var localVariablePath = "/v1/product-feeds/{id}/rotate"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createProductFeedRotateRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -155,7 +308,358 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Validate a feed: per-item errors (held back) and warnings (sent, limited reach), plus sample rendered items.
+     Remove one listing’s override from this feed.
+     
+     - parameter id: (path)  
+     - parameter listingId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteProductFeedItem(id: UUID, listingId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteProductFeedItemWithRequestBuilder(id: id, listingId: listingId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Remove one listing’s override from this feed.
+     - DELETE /v1/product-feeds/{id}/items/{listingId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter listingId: (path)  
+     - returns: RequestBuilder<OkResponse> 
+     */
+    open class func deleteProductFeedItemWithRequestBuilder(id: UUID, listingId: UUID) -> RequestBuilder<OkResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/items/{listingId}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let listingIdPreEscape = "\(APIHelper.mapValueToPathItem(listingId))"
+        let listingIdPostEscape = listingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{listingId}", with: listingIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One feed: its settings, URLs, store and domain, and when it was last fetched and by whom.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getProductFeed(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetProductFeedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getProductFeedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One feed: its settings, URLs, store and domain, and when it was last fetched and by whom.
+     - GET /v1/product-feeds/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetProductFeedResponse> 
+     */
+    open class func getProductFeedWithRequestBuilder(id: UUID) -> RequestBuilder<GetProductFeedResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetProductFeedResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Who fetched the feed and when (90 days): the channel, status, served from copy or live, item count, size.
+     
+     - parameter id: (path)  
+     - parameter before: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getProductFeedFetch(id: UUID, before: Date? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetProductFeedFetchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getProductFeedFetchWithRequestBuilder(id: id, before: before, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Who fetched the feed and when (90 days): the channel, status, served from copy or live, item count, size.
+     - GET /v1/product-feeds/{id}/fetches
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter before: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<GetProductFeedFetchResponse> 
+     */
+    open class func getProductFeedFetchWithRequestBuilder(id: UUID, before: Date? = nil, limit: Int? = nil) -> RequestBuilder<GetProductFeedFetchResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/fetches"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "before": before?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetProductFeedFetchResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter severity
+     */
+    public enum Severity_getProductFeedIssue: String, CaseIterable {
+        case error = "error"
+        case warning = "warning"
+    }
+
+    /**
+     The feed’s flagged items one page at a time, by issue code and severity. Pass nextCursor back as after.
+     
+     - parameter id: (path)  
+     - parameter code: (query)  (optional)
+     - parameter severity: (query)  (optional)
+     - parameter after: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getProductFeedIssue(id: UUID, code: String? = nil, severity: Severity_getProductFeedIssue? = nil, after: UUID? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetProductFeedIssueResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getProductFeedIssueWithRequestBuilder(id: id, code: code, severity: severity, after: after, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The feed’s flagged items one page at a time, by issue code and severity. Pass nextCursor back as after.
+     - GET /v1/product-feeds/{id}/issues
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter code: (query)  (optional)
+     - parameter severity: (query)  (optional)
+     - parameter after: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<GetProductFeedIssueResponse> 
+     */
+    open class func getProductFeedIssueWithRequestBuilder(id: UUID, code: String? = nil, severity: Severity_getProductFeedIssue? = nil, after: UUID? = nil, limit: Int? = nil) -> RequestBuilder<GetProductFeedIssueResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/issues"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "code": code?.encodeToJSON(),
+            "severity": severity?.encodeToJSON(),
+            "after": after?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetProductFeedIssueResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The feed’s per-item overrides (title, GTIN, category, custom labels… for this feed only).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getProductFeedItem(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetProductFeedItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getProductFeedItemWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The feed’s per-item overrides (title, GTIN, category, custom labels… for this feed only).
+     - GET /v1/product-feeds/{id}/items
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetProductFeedItemResponse> 
+     */
+    open class func getProductFeedItemWithRequestBuilder(id: UUID) -> RequestBuilder<GetProductFeedItemResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/items"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetProductFeedItemResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_getProductFeedPreview: String, CaseIterable {
+        case xml = "xml"
+        case tsv = "tsv"
+        case csv = "csv"
+        case atom = "atom"
+        case json = "json"
+    }
+
+    /**
+     A page of the feed exactly as the channel reads it: every column per item, and the raw document text.
+     
+     - parameter id: (path)  
+     - parameter format: (query)  (optional)
+     - parameter after: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getProductFeedPreview(id: UUID, format: Format_getProductFeedPreview? = nil, after: UUID? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetProductFeedPreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getProductFeedPreviewWithRequestBuilder(id: id, format: format, after: after, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A page of the feed exactly as the channel reads it: every column per item, and the raw document text.
+     - GET /v1/product-feeds/{id}/preview
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter format: (query)  (optional)
+     - parameter after: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<GetProductFeedPreviewResponse> 
+     */
+    open class func getProductFeedPreviewWithRequestBuilder(id: UUID, format: Format_getProductFeedPreview? = nil, after: UUID? = nil, limit: Int? = nil) -> RequestBuilder<GetProductFeedPreviewResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/preview"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "format": format?.encodeToJSON(),
+            "after": after?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetProductFeedPreviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Validate a feed: counts per issue, items with errors (held back) and warnings (sent, limited reach), sample items, store domain and currency.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -174,7 +678,7 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Validate a feed: per-item errors (held back) and warnings (sent, limited reach), plus sample rendered items.
+     Validate a feed: counts per issue, items with errors (held back) and warnings (sent, limited reach), sample items, store domain and currency.
      - GET /v1/product-feeds/{id}/report
      - BASIC:
        - type: http
@@ -204,7 +708,7 @@ open class ProductFeedsAPI {
     }
 
     /**
-     List your hosted product feeds (Google Merchant Center, Meta catalogue, TikTok catalog) with their URLs and last-fetch stats.
+     List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -222,7 +726,7 @@ open class ProductFeedsAPI {
     }
 
     /**
-     List your hosted product feeds (Google Merchant Center, Meta catalogue, TikTok catalog) with their URLs and last-fetch stats.
+     List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
      - GET /v1/product-feeds
      - BASIC:
        - type: http
@@ -248,15 +752,16 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Edit a feed: name, default format, enabled, listing filters, output settings.
+     Edit a feed: name, format, on/paused, which listings (filters), field mapping, currency and region, images, UTM, refresh schedule.
      
      - parameter id: (path)  
+     - parameter updateProductFeedRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateProductFeed(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateProductFeedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateProductFeed(id: UUID, updateProductFeedRequest: UpdateProductFeedRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListProductFeedsItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateProductFeedWithRequestBuilder(id: id, updateProductFeedRequest: updateProductFeedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -267,21 +772,22 @@ open class ProductFeedsAPI {
     }
 
     /**
-     Edit a feed: name, default format, enabled, listing filters, output settings.
+     Edit a feed: name, format, on/paused, which listings (filters), field mapping, currency and region, images, UTM, refresh schedule.
      - PATCH /v1/product-feeds/{id}
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateProductFeedRequest: (body)  
      - returns: RequestBuilder<ListProductFeedsItem> 
      */
-    open class func updateProductFeedWithRequestBuilder(id: UUID) -> RequestBuilder<ListProductFeedsItem> {
+    open class func updateProductFeedWithRequestBuilder(id: UUID, updateProductFeedRequest: UpdateProductFeedRequest) -> RequestBuilder<ListProductFeedsItem> {
         var localVariablePath = "/v1/product-feeds/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateProductFeedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -294,5 +800,61 @@ open class ProductFeedsAPI {
         let localVariableRequestBuilder: RequestBuilder<ListProductFeedsItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set one listing’s override in this feed (the listing itself is unchanged). All fields empty removes it.
+     
+     - parameter id: (path)  
+     - parameter listingId: (path)  
+     - parameter updateProductFeedItemRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateProductFeedItem(id: UUID, listingId: UUID, updateProductFeedItemRequest: UpdateProductFeedItemRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateProductFeedItemResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateProductFeedItemWithRequestBuilder(id: id, listingId: listingId, updateProductFeedItemRequest: updateProductFeedItemRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set one listing’s override in this feed (the listing itself is unchanged). All fields empty removes it.
+     - PUT /v1/product-feeds/{id}/items/{listingId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter listingId: (path)  
+     - parameter updateProductFeedItemRequest: (body)  
+     - returns: RequestBuilder<UpdateProductFeedItemResponse> 
+     */
+    open class func updateProductFeedItemWithRequestBuilder(id: UUID, listingId: UUID, updateProductFeedItemRequest: UpdateProductFeedItemRequest) -> RequestBuilder<UpdateProductFeedItemResponse> {
+        var localVariablePath = "/v1/product-feeds/{id}/items/{listingId}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let listingIdPreEscape = "\(APIHelper.mapValueToPathItem(listingId))"
+        let listingIdPostEscape = listingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{listingId}", with: listingIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateProductFeedItemRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateProductFeedItemResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

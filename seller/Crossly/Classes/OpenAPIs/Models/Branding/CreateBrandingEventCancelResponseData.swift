@@ -17,12 +17,12 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
     public var updatedAt: Date
     public var description: String?
     public var status: String
-    public var title: String
     public var slug: String
     public var storefrontId: String?
+    public var kind: String
+    public var title: String
     public var endsAt: Date?
     public var cancelledAt: Date?
-    public var kind: String
     public var config: [String: AnyCodable]
     public var sellerUserId: String
     public var coverImageUrl: String?
@@ -50,18 +50,18 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
     public var worldRef: CreateBrandingEventCancelResponseDataWorldRef?
     public var remindersSent: [Double]
 
-    public init(id: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: String, title: String, slug: String, storefrontId: String? = nil, endsAt: Date? = nil, cancelledAt: Date? = nil, kind: String, config: [String: AnyCodable], sellerUserId: String, coverImageUrl: String? = nil, viewCount: Double, startsAt: Date, liveStreamId: String? = nil, timezone: String? = nil, listingIds: [String], notifiedAt: Date? = nil, discountCodeId: String? = nil, cancelReason: String? = nil, seriesId: String? = nil, capacity: Double? = nil, locationType: String, locationText: String? = nil, locationUrl: String? = nil, rsvpEnabled: Bool, featureOnStorefront: Bool, notifyFollowers: Bool, recurrence: [String: AnyCodable]? = nil, cohostUserIds: [String], ticketingEnabled: Bool, checkInEnabled: Bool, worldConfig: [String: AnyCodable]? = nil, worldRef: CreateBrandingEventCancelResponseDataWorldRef? = nil, remindersSent: [Double]) {
+    public init(id: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: String, slug: String, storefrontId: String? = nil, kind: String, title: String, endsAt: Date? = nil, cancelledAt: Date? = nil, config: [String: AnyCodable], sellerUserId: String, coverImageUrl: String? = nil, viewCount: Double, startsAt: Date, liveStreamId: String? = nil, timezone: String? = nil, listingIds: [String], notifiedAt: Date? = nil, discountCodeId: String? = nil, cancelReason: String? = nil, seriesId: String? = nil, capacity: Double? = nil, locationType: String, locationText: String? = nil, locationUrl: String? = nil, rsvpEnabled: Bool, featureOnStorefront: Bool, notifyFollowers: Bool, recurrence: [String: AnyCodable]? = nil, cohostUserIds: [String], ticketingEnabled: Bool, checkInEnabled: Bool, worldConfig: [String: AnyCodable]? = nil, worldRef: CreateBrandingEventCancelResponseDataWorldRef? = nil, remindersSent: [Double]) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
         self.status = status
-        self.title = title
         self.slug = slug
         self.storefrontId = storefrontId
+        self.kind = kind
+        self.title = title
         self.endsAt = endsAt
         self.cancelledAt = cancelledAt
-        self.kind = kind
         self.config = config
         self.sellerUserId = sellerUserId
         self.coverImageUrl = coverImageUrl
@@ -96,12 +96,12 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
         case updatedAt
         case description
         case status
-        case title
         case slug
         case storefrontId
+        case kind
+        case title
         case endsAt
         case cancelledAt
-        case kind
         case config
         case sellerUserId
         case coverImageUrl
@@ -139,12 +139,12 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encode(status, forKey: .status)
-        try container.encode(title, forKey: .title)
         try container.encode(slug, forKey: .slug)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
+        try container.encode(kind, forKey: .kind)
+        try container.encode(title, forKey: .title)
         try container.encodeIfPresent(endsAt, forKey: .endsAt)
         try container.encodeIfPresent(cancelledAt, forKey: .cancelledAt)
-        try container.encode(kind, forKey: .kind)
         try container.encode(config, forKey: .config)
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encodeIfPresent(coverImageUrl, forKey: .coverImageUrl)

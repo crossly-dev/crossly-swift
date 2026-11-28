@@ -22,11 +22,12 @@ public struct GetBuyerCatalogListingRentalResponseData: Codable, JSONEncodable, 
     public var requireApproval: Bool
     public var available: Bool
     public var returnPolicy: String?
+    public var policy: GetBuyerCatalogListingRentalResponseDataPolicy?
     public var booked: [GetBuyerCatalogListingRentalResponseDataBooked]
     public var options: GetBuyerCatalogListingRentalResponseDataOptions
     public var unitsFree: [String: AnyCodable]
 
-    public init(dailyCents: Double, weeklyCents: Double? = nil, depositCents: Double? = nil, minDays: Double, maxDays: Double, bufferDays: Double, rentOnly: Bool, requireApproval: Bool, available: Bool, returnPolicy: String? = nil, booked: [GetBuyerCatalogListingRentalResponseDataBooked], options: GetBuyerCatalogListingRentalResponseDataOptions, unitsFree: [String: AnyCodable]) {
+    public init(dailyCents: Double, weeklyCents: Double? = nil, depositCents: Double? = nil, minDays: Double, maxDays: Double, bufferDays: Double, rentOnly: Bool, requireApproval: Bool, available: Bool, returnPolicy: String? = nil, policy: GetBuyerCatalogListingRentalResponseDataPolicy? = nil, booked: [GetBuyerCatalogListingRentalResponseDataBooked], options: GetBuyerCatalogListingRentalResponseDataOptions, unitsFree: [String: AnyCodable]) {
         self.dailyCents = dailyCents
         self.weeklyCents = weeklyCents
         self.depositCents = depositCents
@@ -37,6 +38,7 @@ public struct GetBuyerCatalogListingRentalResponseData: Codable, JSONEncodable, 
         self.requireApproval = requireApproval
         self.available = available
         self.returnPolicy = returnPolicy
+        self.policy = policy
         self.booked = booked
         self.options = options
         self.unitsFree = unitsFree
@@ -53,6 +55,7 @@ public struct GetBuyerCatalogListingRentalResponseData: Codable, JSONEncodable, 
         case requireApproval
         case available
         case returnPolicy
+        case policy
         case booked
         case options
         case unitsFree
@@ -72,6 +75,7 @@ public struct GetBuyerCatalogListingRentalResponseData: Codable, JSONEncodable, 
         try container.encode(requireApproval, forKey: .requireApproval)
         try container.encode(available, forKey: .available)
         try container.encodeIfPresent(returnPolicy, forKey: .returnPolicy)
+        try container.encodeIfPresent(policy, forKey: .policy)
         try container.encode(booked, forKey: .booked)
         try container.encode(options, forKey: .options)
         try container.encode(unitsFree, forKey: .unitsFree)

@@ -15,41 +15,41 @@ public struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote: Codable, J
     public var number: String?
     public var id: String
     public var createdAt: Date
-    public var invoiceId: String
-    public var buyerUserId: String
-    public var reason: String?
     public var kind: String
-    public var amountCents: Double
-    public var sellerUserId: String
+    public var invoiceId: String
     public var note: String?
     public var createdByUserId: String?
+    public var buyerUserId: String
+    public var reason: String?
+    public var amountCents: Double
+    public var sellerUserId: String
 
-    public init(number: String? = nil, id: String, createdAt: Date, invoiceId: String, buyerUserId: String, reason: String? = nil, kind: String, amountCents: Double, sellerUserId: String, note: String? = nil, createdByUserId: String? = nil) {
+    public init(number: String? = nil, id: String, createdAt: Date, kind: String, invoiceId: String, note: String? = nil, createdByUserId: String? = nil, buyerUserId: String, reason: String? = nil, amountCents: Double, sellerUserId: String) {
         self.number = number
         self.id = id
         self.createdAt = createdAt
-        self.invoiceId = invoiceId
-        self.buyerUserId = buyerUserId
-        self.reason = reason
         self.kind = kind
-        self.amountCents = amountCents
-        self.sellerUserId = sellerUserId
+        self.invoiceId = invoiceId
         self.note = note
         self.createdByUserId = createdByUserId
+        self.buyerUserId = buyerUserId
+        self.reason = reason
+        self.amountCents = amountCents
+        self.sellerUserId = sellerUserId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case number
         case id
         case createdAt
-        case invoiceId
-        case buyerUserId
-        case reason
         case kind
-        case amountCents
-        case sellerUserId
+        case invoiceId
         case note
         case createdByUserId
+        case buyerUserId
+        case reason
+        case amountCents
+        case sellerUserId
     }
 
     // Encodable protocol methods
@@ -59,14 +59,14 @@ public struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote: Codable, J
         try container.encodeIfPresent(number, forKey: .number)
         try container.encode(id, forKey: .id)
         try container.encode(createdAt, forKey: .createdAt)
-        try container.encode(invoiceId, forKey: .invoiceId)
-        try container.encode(buyerUserId, forKey: .buyerUserId)
-        try container.encodeIfPresent(reason, forKey: .reason)
         try container.encode(kind, forKey: .kind)
-        try container.encode(amountCents, forKey: .amountCents)
-        try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encode(invoiceId, forKey: .invoiceId)
         try container.encodeIfPresent(note, forKey: .note)
         try container.encodeIfPresent(createdByUserId, forKey: .createdByUserId)
+        try container.encode(buyerUserId, forKey: .buyerUserId)
+        try container.encodeIfPresent(reason, forKey: .reason)
+        try container.encode(amountCents, forKey: .amountCents)
+        try container.encode(sellerUserId, forKey: .sellerUserId)
     }
 }
 

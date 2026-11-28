@@ -12,6 +12,11 @@ import AnyCodable
 
 public struct GetConnectionHealthResponseAccounts: Codable, JSONEncodable, Hashable {
 
+    public enum AccountStatus: String, Codable, CaseIterable {
+        case active = "active"
+        case archived = "archived"
+        case needsReauth = "needs_reauth"
+    }
     public enum State: String, Codable, CaseIterable {
         case unknown = "unknown"
         case unmonitored = "unmonitored"
@@ -25,15 +30,15 @@ public struct GetConnectionHealthResponseAccounts: Codable, JSONEncodable, Hasha
         case noCookies = "no_cookies"
     }
     public enum Severity: String, Codable, CaseIterable {
-        case info = "info"
         case unknown = "unknown"
+        case info = "info"
+        case ok = "ok"
         case error = "error"
         case warn = "warn"
-        case ok = "ok"
     }
     public enum Audience: String, Codable, CaseIterable {
-        case seller = "seller"
         case crossly = "crossly"
+        case seller = "seller"
         case nobody = "nobody"
     }
     public var platformName: String
@@ -41,6 +46,8 @@ public struct GetConnectionHealthResponseAccounts: Codable, JSONEncodable, Hasha
     public var accountSlot: Double?
     public var label: String?
     public var platformUsername: String?
+    /** The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'. */
+    public var accountStatus: AccountStatus?
     /** Plain-English \"what is true\" + \"what to do\". Never empty. */
     public var summary: String
     public var action: String
@@ -54,12 +61,13 @@ public struct GetConnectionHealthResponseAccounts: Codable, JSONEncodable, Hasha
     /** Secondary observations that do not change the verdict but change the debugging. Always safe to show; never the only thing shown. */
     public var notes: [String]
 
-    public init(platformName: String, accountId: String? = nil, accountSlot: Double? = nil, label: String? = nil, platformUsername: String? = nil, summary: String, action: String, liveness: GetConnectionHealthResponseAccountsLiveness, browser: GetConnectionHealthResponseAccountsBrowser? = nil, platform: String, state: State, severity: Severity, audience: Audience, anchors: GetConnectionHealthResponseAccountsAnchors? = nil, notes: [String]) {
+    public init(platformName: String, accountId: String? = nil, accountSlot: Double? = nil, label: String? = nil, platformUsername: String? = nil, accountStatus: AccountStatus? = nil, summary: String, action: String, liveness: GetConnectionHealthResponseAccountsLiveness, browser: GetConnectionHealthResponseAccountsBrowser? = nil, platform: String, state: State, severity: Severity, audience: Audience, anchors: GetConnectionHealthResponseAccountsAnchors? = nil, notes: [String]) {
         self.platformName = platformName
         self.accountId = accountId
         self.accountSlot = accountSlot
         self.label = label
         self.platformUsername = platformUsername
+        self.accountStatus = accountStatus
         self.summary = summary
         self.action = action
         self.liveness = liveness
@@ -78,6 +86,7 @@ public struct GetConnectionHealthResponseAccounts: Codable, JSONEncodable, Hasha
         case accountSlot
         case label
         case platformUsername
+        case accountStatus
         case summary
         case action
         case liveness
@@ -99,6 +108,7 @@ public struct GetConnectionHealthResponseAccounts: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(accountSlot, forKey: .accountSlot)
         try container.encodeIfPresent(label, forKey: .label)
         try container.encodeIfPresent(platformUsername, forKey: .platformUsername)
+        try container.encodeIfPresent(accountStatus, forKey: .accountStatus)
         try container.encode(summary, forKey: .summary)
         try container.encode(action, forKey: .action)
         try container.encode(liveness, forKey: .liveness)
