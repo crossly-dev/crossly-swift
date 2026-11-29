@@ -59,6 +59,7 @@ Method | HTTP request | Description
 [**getEventAnalytic**](ListingsAPI.md#geteventanalytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents).
 [**getListing**](ListingsAPI.md#getlisting) | **GET** /v1/listings/{id} | Get one listing with its platform rows.
 [**getListingFacet**](ListingsAPI.md#getlistingfacet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**getListingReadiness**](ListingsAPI.md#getlistingreadiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
 [**getListingSkuExist**](ListingsAPI.md#getlistingskuexist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items.
 [**getLiveStreamRecap**](ListingsAPI.md#getlivestreamrecap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL.
 [**getPassport**](ListingsAPI.md#getpassport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading.
@@ -2745,6 +2746,56 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetListingFacetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getListingReadiness**
+```swift
+    open class func getListingReadiness(id: UUID, platforms: String? = nil, completion: @escaping (_ data: GetListingReadinessResponse?, _ error: Error?) -> Void)
+```
+
+Check whether a listing has everything each marketplace requires before publishing.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let platforms = "platforms_example" // String | Comma-separated platform ids. (optional)
+
+// Check whether a listing has everything each marketplace requires before publishing.
+ListingsAPI.getListingReadiness(id: id, platforms: platforms) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **platforms** | **String** | Comma-separated platform ids. | [optional] 
+
+### Return type
+
+**GetListingReadinessResponse**
 
 ### Authorization
 

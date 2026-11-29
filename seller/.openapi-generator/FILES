@@ -2841,6 +2841,8 @@ Crossly/Classes/OpenAPIs/Models/GetListingManagementResponseData.swift
 Crossly/Classes/OpenAPIs/Models/GetListingOfferFloorResponse.swift
 Crossly/Classes/OpenAPIs/Models/GetListingPlatformRecloneResponse.swift
 Crossly/Classes/OpenAPIs/Models/GetListingPlatformRecloneResponseData.swift
+Crossly/Classes/OpenAPIs/Models/GetListingReadinessResponse.swift
+Crossly/Classes/OpenAPIs/Models/GetListingReadinessResponsePlatforms.swift
 Crossly/Classes/OpenAPIs/Models/GetListingResponse.swift
 Crossly/Classes/OpenAPIs/Models/GetListingResponsePlatformListings.swift
 Crossly/Classes/OpenAPIs/Models/GetListingResponsePlatformListingsUnmatchedSale.swift

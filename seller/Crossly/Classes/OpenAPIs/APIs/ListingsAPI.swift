@@ -2640,6 +2640,60 @@ open class ListingsAPI {
     }
 
     /**
+     Check whether a listing has everything each marketplace requires before publishing.
+     
+     - parameter id: (path)  
+     - parameter platforms: (query) Comma-separated platform ids. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingReadiness(id: UUID, platforms: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingReadinessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingReadinessWithRequestBuilder(id: id, platforms: platforms).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Check whether a listing has everything each marketplace requires before publishing.
+     - GET /v1/listings/{id}/readiness
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter platforms: (query) Comma-separated platform ids. (optional)
+     - returns: RequestBuilder<GetListingReadinessResponse> 
+     */
+    open class func getListingReadinessWithRequestBuilder(id: UUID, platforms: String? = nil) -> RequestBuilder<GetListingReadinessResponse> {
+        var localVariablePath = "/v1/listings/{id}/readiness"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "platforms": platforms?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingReadinessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Check whether a SKU is already used by one of this user's items.
      
      - parameter sku: (query)  
