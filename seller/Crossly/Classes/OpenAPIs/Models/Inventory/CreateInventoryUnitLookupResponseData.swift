@@ -12,25 +12,55 @@ import AnyCodable
 
 public struct CreateInventoryUnitLookupResponseData: Codable, JSONEncodable, Hashable {
 
+    public enum MatchedBy: String, Codable, CaseIterable {
+        case passport = "passport"
+        case serial = "serial"
+    }
+    public var unitId: String?
+    public var inventoryItemId: String?
+    public var orderId: String?
+    public var status: String?
+    public var matchedBy: MatchedBy?
+    /** The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none. */
+    public var serial: String?
+    /** The unit's live passport code, when it has one. */
+    public var passportCode: String?
     public var found: Bool
-    public var reason: String
 
-    public init(found: Bool, reason: String) {
+    public init(unitId: String? = nil, inventoryItemId: String? = nil, orderId: String? = nil, status: String? = nil, matchedBy: MatchedBy? = nil, serial: String? = nil, passportCode: String? = nil, found: Bool) {
+        self.unitId = unitId
+        self.inventoryItemId = inventoryItemId
+        self.orderId = orderId
+        self.status = status
+        self.matchedBy = matchedBy
+        self.serial = serial
+        self.passportCode = passportCode
         self.found = found
-        self.reason = reason
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case unitId
+        case inventoryItemId
+        case orderId
+        case status
+        case matchedBy
+        case serial
+        case passportCode
         case found
-        case reason
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(unitId, forKey: .unitId)
+        try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
+        try container.encodeIfPresent(orderId, forKey: .orderId)
+        try container.encodeIfPresent(status, forKey: .status)
+        try container.encodeIfPresent(matchedBy, forKey: .matchedBy)
+        try container.encodeIfPresent(serial, forKey: .serial)
+        try container.encodeIfPresent(passportCode, forKey: .passportCode)
         try container.encode(found, forKey: .found)
-        try container.encode(reason, forKey: .reason)
     }
 }
 

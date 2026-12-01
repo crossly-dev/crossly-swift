@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateListingPlatformTakeOverResponseInFlightCommands: Codable, JSONEncodable, Hashable {
 
     public enum ModelType: String, Codable, CaseIterable {
+        case relist = "relist"
         case delist = "delist"
         case update = "update"
-        case relist = "relist"
     }
     public var commandId: String
     public var type: ModelType

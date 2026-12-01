@@ -251,6 +251,140 @@ open class ListingsAPI {
     }
 
     /**
+     Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingBulkAttachShow(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkAttachShowResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkAttachShowWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+     - POST /v1/listings/bulk-attach-show
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateListingBulkAttachShowResponse> 
+     */
+    open class func createListingBulkAttachShowWithRequestBuilder() -> RequestBuilder<CreateListingBulkAttachShowResponse> {
+        let localVariablePath = "/v1/listings/bulk-attach-show"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkAttachShowResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingBulkAutomation(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkAutomationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkAutomationWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+     - POST /v1/listings/bulk-automation
+     - Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Starts one workflow run per kind of step (listed in `runs`, visible in the seller's Automation run history); the automation guardrails and plan limits apply to every step.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateListingBulkAutomationResponse> 
+     */
+    open class func createListingBulkAutomationWithRequestBuilder() -> RequestBuilder<CreateListingBulkAutomationResponse> {
+        let localVariablePath = "/v1/listings/bulk-automation"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkAutomationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingBulkAutomationPreview(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAiExtractReceiptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkAutomationPreviewWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+     - POST /v1/listings/bulk-automation/preview
+     - Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Changes nothing.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateAiExtractReceiptResponse> 
+     */
+    open class func createListingBulkAutomationPreviewWithRequestBuilder() -> RequestBuilder<CreateAiExtractReceiptResponse> {
+        let localVariablePath = "/v1/listings/bulk-automation/preview"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAiExtractReceiptResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Check listing status on platforms
      
      - parameter createListingBulkDeleteRequest: (body)  
@@ -299,13 +433,13 @@ open class ListingsAPI {
     /**
      Bulk crosspost (no delist phase)
      
-     - parameter createListingBulkRelistRequest: (body)  
+     - parameter createListingBulkCrosspostRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingBulkCrosspost(createListingBulkRelistRequest: CreateListingBulkRelistRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkDeleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingBulkCrosspostWithRequestBuilder(createListingBulkRelistRequest: createListingBulkRelistRequest).execute(apiResponseQueue) { result in
+    open class func createListingBulkCrosspost(createListingBulkCrosspostRequest: CreateListingBulkCrosspostRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkCrosspostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkCrosspostWithRequestBuilder(createListingBulkCrosspostRequest: createListingBulkCrosspostRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -321,13 +455,13 @@ open class ListingsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter createListingBulkRelistRequest: (body)  
-     - returns: RequestBuilder<CreateListingBulkDeleteResponse> 
+     - parameter createListingBulkCrosspostRequest: (body)  
+     - returns: RequestBuilder<CreateListingBulkCrosspostResponse> 
      */
-    open class func createListingBulkCrosspostWithRequestBuilder(createListingBulkRelistRequest: CreateListingBulkRelistRequest) -> RequestBuilder<CreateListingBulkDeleteResponse> {
+    open class func createListingBulkCrosspostWithRequestBuilder(createListingBulkCrosspostRequest: CreateListingBulkCrosspostRequest) -> RequestBuilder<CreateListingBulkCrosspostResponse> {
         let localVariablePath = "/v1/listings/bulk-crosspost"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingBulkRelistRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingBulkCrosspostRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -337,7 +471,53 @@ open class ListingsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkDeleteResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkCrosspostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Preflight a bulk crosspost: which marketplaces can take the selection
+     
+     - parameter createListingBulkCrosspostPreflightRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingBulkCrosspostPreflight(createListingBulkCrosspostPreflightRequest: CreateListingBulkCrosspostPreflightRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkCrosspostPreflightResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkCrosspostPreflightWithRequestBuilder(createListingBulkCrosspostPreflightRequest: createListingBulkCrosspostPreflightRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Preflight a bulk crosspost: which marketplaces can take the selection
+     - POST /v1/listings/bulk-crosspost/preflight
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingBulkCrosspostPreflightRequest: (body)  
+     - returns: RequestBuilder<CreateListingBulkCrosspostPreflightResponse> 
+     */
+    open class func createListingBulkCrosspostPreflightWithRequestBuilder(createListingBulkCrosspostPreflightRequest: CreateListingBulkCrosspostPreflightRequest) -> RequestBuilder<CreateListingBulkCrosspostPreflightResponse> {
+        let localVariablePath = "/v1/listings/bulk-crosspost/preflight"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingBulkCrosspostPreflightRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkCrosspostPreflightResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -481,6 +661,52 @@ open class ListingsAPI {
     }
 
     /**
+     One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+     
+     - parameter createListingBulkDuplicateRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingBulkDuplicate(createListingBulkDuplicateRequest: CreateListingBulkDuplicateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkDuplicateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkDuplicateWithRequestBuilder(createListingBulkDuplicateRequest: createListingBulkDuplicateRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+     - POST /v1/listings/bulk-duplicate
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingBulkDuplicateRequest: (body)  
+     - returns: RequestBuilder<CreateListingBulkDuplicateResponse> 
+     */
+    open class func createListingBulkDuplicateWithRequestBuilder(createListingBulkDuplicateRequest: CreateListingBulkDuplicateRequest) -> RequestBuilder<CreateListingBulkDuplicateResponse> {
+        let localVariablePath = "/v1/listings/bulk-duplicate"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingBulkDuplicateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkDuplicateResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Permanently delete listings (live ones need allowLive)
      
      - parameter createListingBulkDeleteRequest: (body)  
@@ -619,6 +845,52 @@ open class ListingsAPI {
     }
 
     /**
+     Preview a bulk listing field update
+     
+     - parameter createListingBulkUpdatePreviewRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingBulkUpdatePreview(createListingBulkUpdatePreviewRequest: CreateListingBulkUpdatePreviewRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkUpdatePreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingBulkUpdatePreviewWithRequestBuilder(createListingBulkUpdatePreviewRequest: createListingBulkUpdatePreviewRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Preview a bulk listing field update
+     - POST /v1/listings/bulk-update/preview
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingBulkUpdatePreviewRequest: (body)  
+     - returns: RequestBuilder<CreateListingBulkUpdatePreviewResponse> 
+     */
+    open class func createListingBulkUpdatePreviewWithRequestBuilder(createListingBulkUpdatePreviewRequest: CreateListingBulkUpdatePreviewRequest) -> RequestBuilder<CreateListingBulkUpdatePreviewResponse> {
+        let localVariablePath = "/v1/listings/bulk-update/preview"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingBulkUpdatePreviewRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkUpdatePreviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Fetch hydrated listings by ID
      
      - parameter createListingByIdRequest: (body)  
@@ -660,6 +932,56 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateListingByIdResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Undo a change set.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingChangeSetRevert(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingChangeSetRevertResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingChangeSetRevertWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Undo a change set.
+     - POST /v1/listings/change-sets/{id}/revert
+     - Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns `changeSetId` (the undo, itself undoable), `reverted`, `skipped` ([{ listingId, field }]) and `bulkJobId`. 409 `change_set_already_reverted` when it was undone already; 400 `change_set_nothing_to_revert` when every field was edited again since, `change_set_revert_too_large` over 100 listings for fields other than title / description / price.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateListingChangeSetRevertResponse> 
+     */
+    open class func createListingChangeSetRevertWithRequestBuilder(id: String) -> RequestBuilder<CreateListingChangeSetRevertResponse> {
+        var localVariablePath = "/v1/listings/change-sets/{id}/revert"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingChangeSetRevertResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -757,6 +1079,194 @@ open class ListingsAPI {
     }
 
     /**
+     Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingCsvExport(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: String?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingCsvExportWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+     - POST /v1/listings/csv/export
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<String> 
+     */
+    open class func createListingCsvExportWithRequestBuilder() -> RequestBuilder<String> {
+        let localVariablePath = "/v1/listings/csv/export"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<String>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+     
+     - parameter createListingCsvImportCommitRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingCsvImportCommit(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingCsvImportCommitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingCsvImportCommitWithRequestBuilder(createListingCsvImportCommitRequest: createListingCsvImportCommitRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+     - POST /v1/listings/csv/import/commit
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingCsvImportCommitRequest: (body)  
+     - returns: RequestBuilder<CreateListingCsvImportCommitResponse> 
+     */
+    open class func createListingCsvImportCommitWithRequestBuilder(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) -> RequestBuilder<CreateListingCsvImportCommitResponse> {
+        let localVariablePath = "/v1/listings/csv/import/commit"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingCsvImportCommitRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingCsvImportCommitResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+     
+     - parameter createListingCsvImportCommitRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingCsvImportValidate(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingCsvImportValidateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingCsvImportValidateWithRequestBuilder(createListingCsvImportCommitRequest: createListingCsvImportCommitRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+     - POST /v1/listings/csv/import/validate
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingCsvImportCommitRequest: (body)  
+     - returns: RequestBuilder<CreateListingCsvImportValidateResponse> 
+     */
+    open class func createListingCsvImportValidateWithRequestBuilder(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) -> RequestBuilder<CreateListingCsvImportValidateResponse> {
+        let localVariablePath = "/v1/listings/csv/import/validate"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingCsvImportCommitRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingCsvImportValidateResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Retry a sale's failed delist on one marketplace.
+     
+     - parameter id: (path)  
+     - parameter createListingDelistOutcomeRetryRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingDelistOutcomeRetry(id: UUID, createListingDelistOutcomeRetryRequest: CreateListingDelistOutcomeRetryRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingDelistOutcomeRetryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingDelistOutcomeRetryWithRequestBuilder(id: id, createListingDelistOutcomeRetryRequest: createListingDelistOutcomeRetryRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Retry a sale's failed delist on one marketplace.
+     - POST /v1/listings/delist-outcomes/{id}/retry
+     - Returns { saleId, platform, code, message }: `pending` when the delist was sent again, `already_delisted` when the listing is no longer live there. 404 `not_found` without that outcome; 409 `conflict` when it did not fail.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createListingDelistOutcomeRetryRequest: (body)  
+     - returns: RequestBuilder<CreateListingDelistOutcomeRetryResponse> 
+     */
+    open class func createListingDelistOutcomeRetryWithRequestBuilder(id: UUID, createListingDelistOutcomeRetryRequest: CreateListingDelistOutcomeRetryRequest) -> RequestBuilder<CreateListingDelistOutcomeRetryResponse> {
+        var localVariablePath = "/v1/listings/delist-outcomes/{id}/retry"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingDelistOutcomeRetryRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingDelistOutcomeRetryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
      
      - parameter id: (path)  
@@ -813,6 +1323,57 @@ open class ListingsAPI {
     }
 
     /**
+     Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+     
+     - parameter id: (path)  
+     - parameter createListingDuplicateRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingDuplicate(id: UUID, createListingDuplicateRequest: CreateListingDuplicateRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingDuplicateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingDuplicateWithRequestBuilder(id: id, createListingDuplicateRequest: createListingDuplicateRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+     - POST /v1/listings/{id}/duplicate
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createListingDuplicateRequest: (body)  
+     - returns: RequestBuilder<CreateListingDuplicateResponse> 
+     */
+    open class func createListingDuplicateWithRequestBuilder(id: UUID, createListingDuplicateRequest: CreateListingDuplicateRequest) -> RequestBuilder<CreateListingDuplicateResponse> {
+        var localVariablePath = "/v1/listings/{id}/duplicate"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingDuplicateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingDuplicateResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Attach a real platform listing to this listing by pasting its live URL.
      
      - parameter id: (path)  
@@ -859,6 +1420,108 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateListingImportByUrlResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Dismiss a listing issue for 7 or 30 days, or for good.
+     
+     - parameter key: (path) The issue key (from GET /api/v1/listings/issues). 
+     - parameter createListingIssueDismissRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingIssueDismiss(key: String, createListingIssueDismissRequest: CreateListingIssueDismissRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingIssueDismissResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingIssueDismissWithRequestBuilder(key: key, createListingIssueDismissRequest: createListingIssueDismissRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Dismiss a listing issue for 7 or 30 days, or for good.
+     - POST /v1/listings/issues/{key}/dismiss
+     - Returns { key, until } (until null = for good). The issue leaves the queue while it lasts.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter key: (path) The issue key (from GET /api/v1/listings/issues). 
+     - parameter createListingIssueDismissRequest: (body)  
+     - returns: RequestBuilder<CreateListingIssueDismissResponse> 
+     */
+    open class func createListingIssueDismissWithRequestBuilder(key: String, createListingIssueDismissRequest: CreateListingIssueDismissRequest) -> RequestBuilder<CreateListingIssueDismissResponse> {
+        var localVariablePath = "/v1/listings/issues/{key}/dismiss"
+        let keyPreEscape = "\(APIHelper.mapValueToPathItem(key))"
+        let keyPostEscape = keyPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{key}", with: keyPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingIssueDismissRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingIssueDismissResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Run a listing issue's one-click fix.
+     
+     - parameter key: (path) The issue key (from GET /api/v1/listings/issues). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingIssueFix(key: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingIssueFixResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingIssueFixWithRequestBuilder(key: key).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Run a listing issue's one-click fix.
+     - POST /v1/listings/issues/{key}/fix
+     - delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status `queued` (sent to the marketplace), `done` or `cleared` (nothing left to fix). 400 `manual_fix` for add_sku.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter key: (path) The issue key (from GET /api/v1/listings/issues). 
+     - returns: RequestBuilder<CreateListingIssueFixResponse> 
+     */
+    open class func createListingIssueFixWithRequestBuilder(key: String) -> RequestBuilder<CreateListingIssueFixResponse> {
+        var localVariablePath = "/v1/listings/issues/{key}/fix"
+        let keyPreEscape = "\(APIHelper.mapValueToPathItem(key))"
+        let keyPostEscape = keyPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{key}", with: keyPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingIssueFixResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -915,6 +1578,53 @@ open class ListingsAPI {
     }
 
     /**
+     Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+     
+     - parameter createListingMarketplaceFitRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingMarketplaceFit(createListingMarketplaceFitRequest: CreateListingMarketplaceFitRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingMarketplaceFitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingMarketplaceFitWithRequestBuilder(createListingMarketplaceFitRequest: createListingMarketplaceFitRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+     - POST /v1/listings/marketplace-fit
+     - Pass `listingIds` (up to 200), or describe the item with `categoryId` (master category), `brand` and `price` (major units); `platforms` narrows the marketplaces (default: every one you are connected to). Each row: `listPriceCents` (per-platform override, else your price rules), `feeCents` and `feeSource` (schedule | history | flat), `estNetCents`, your `medianDaysToSell` and 30-day `sellThrough` there over the last 365 days for that category/brand, `sampleSize`, `estimated` (the segment had fewer than 5 sales there, so your overall figures were used), `score`, `recommended` (top 3) and a plain-words `reason`. Best first. A listingIds set with none of yours is a 404.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingMarketplaceFitRequest: (body)  
+     - returns: RequestBuilder<CreateListingMarketplaceFitResponse> 
+     */
+    open class func createListingMarketplaceFitWithRequestBuilder(createListingMarketplaceFitRequest: CreateListingMarketplaceFitRequest) -> RequestBuilder<CreateListingMarketplaceFitResponse> {
+        let localVariablePath = "/v1/listings/marketplace-fit"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingMarketplaceFitRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingMarketplaceFitResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Merge the same item listed on different marketplaces into one listing; all stay live.
      
      - parameter createListingMergeRequest: (body)  
@@ -956,6 +1666,549 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateListingMergeResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+     
+     - parameter createListingPhotoCleanupRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingPhotoCleanup(createListingPhotoCleanupRequest: CreateListingPhotoCleanupRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPhotoCleanupResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingPhotoCleanupWithRequestBuilder(createListingPhotoCleanupRequest: createListingPhotoCleanupRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+     - POST /v1/listings/photos/cleanup
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingPhotoCleanupRequest: (body)  
+     - returns: RequestBuilder<CreateListingPhotoCleanupResponse> 
+     */
+    open class func createListingPhotoCleanupWithRequestBuilder(createListingPhotoCleanupRequest: CreateListingPhotoCleanupRequest) -> RequestBuilder<CreateListingPhotoCleanupResponse> {
+        let localVariablePath = "/v1/listings/photos/cleanup"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingPhotoCleanupRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingPhotoCleanupResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+     
+     - parameter variantId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingPhotoVariantRevert(variantId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPhotoVariantRevertResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingPhotoVariantRevertWithRequestBuilder(variantId: variantId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+     - POST /v1/listings/photos/variants/{variantId}/revert
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter variantId: (path)  
+     - returns: RequestBuilder<CreateListingPhotoVariantRevertResponse> 
+     */
+    open class func createListingPhotoVariantRevertWithRequestBuilder(variantId: UUID) -> RequestBuilder<CreateListingPhotoVariantRevertResponse> {
+        var localVariablePath = "/v1/listings/photos/variants/{variantId}/revert"
+        let variantIdPreEscape = "\(APIHelper.mapValueToPathItem(variantId))"
+        let variantIdPostEscape = variantIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{variantId}", with: variantIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingPhotoVariantRevertResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Propose listing changes for review.
+     
+     - parameter createListingProposalRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingProposal(createListingProposalRequest: CreateListingProposalRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListingProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingProposalWithRequestBuilder(createListingProposalRequest: createListingProposalRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Propose listing changes for review.
+     - POST /v1/listings/proposals
+     - Exactly one of: `{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }` (the AI writes each listing in the background: 202 with `status: generating`, poll GET /:id), `{ items: [{ listingId, field, after }] }` (fields: title, description, price, condition, brand, size, colors, tags) or `{ rows }` (a bulk-update rows body with \"set\" ops only). Values equal to the listing's are dropped; ones the store's automation guardrails stop are `blocked` with a `reason`. 400 `ai_key_required` without a usable AI key, `proposal_not_stageable` for an op that is not a \"set\".
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingProposalRequest: (body)  (optional)
+     - returns: RequestBuilder<ListingProposalResponse> 
+     */
+    open class func createListingProposalWithRequestBuilder(createListingProposalRequest: CreateListingProposalRequest? = nil) -> RequestBuilder<ListingProposalResponse> {
+        let localVariablePath = "/v1/listings/proposals"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingProposalRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListingProposalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Approve proposed changes.
+     
+     - parameter id: (path)  
+     - parameter createListingProposalApplyRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingProposalApply(id: String, createListingProposalApplyRequest: CreateListingProposalApplyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingProposalApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingProposalApplyWithRequestBuilder(id: id, createListingProposalApplyRequest: createListingProposalApplyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Approve proposed changes.
+     - POST /v1/listings/proposals/{id}/apply
+     - Writes the chosen pending items (`itemIds`, or `all: true`) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is `blocked` instead. Returns `proposal`, `applied`, `blocked`, `failed` and `changeSetId` (undo it with POST /v1/listings/change-sets/:id/revert). 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createListingProposalApplyRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateListingProposalApplyResponse> 
+     */
+    open class func createListingProposalApplyWithRequestBuilder(id: String, createListingProposalApplyRequest: CreateListingProposalApplyRequest? = nil) -> RequestBuilder<CreateListingProposalApplyResponse> {
+        var localVariablePath = "/v1/listings/proposals/{id}/apply"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingProposalApplyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingProposalApplyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Rewrite proposed changes with a new instruction.
+     
+     - parameter id: (path)  
+     - parameter createListingProposalRegenerateRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingProposalRegenerate(id: String, createListingProposalRegenerateRequest: CreateListingProposalRegenerateRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListingProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingProposalRegenerateWithRequestBuilder(id: id, createListingProposalRegenerateRequest: createListingProposalRegenerateRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Rewrite proposed changes with a new instruction.
+     - POST /v1/listings/proposals/{id}/regenerate
+     - The AI writes the chosen pending items (`itemIds`; none = every pending one, at most 25 listings) again following `instructions`. Each counts as one AI enhancement. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createListingProposalRegenerateRequest: (body)  (optional)
+     - returns: RequestBuilder<ListingProposalResponse> 
+     */
+    open class func createListingProposalRegenerateWithRequestBuilder(id: String, createListingProposalRegenerateRequest: CreateListingProposalRegenerateRequest? = nil) -> RequestBuilder<ListingProposalResponse> {
+        var localVariablePath = "/v1/listings/proposals/{id}/regenerate"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingProposalRegenerateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListingProposalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Reject proposed changes.
+     
+     - parameter id: (path)  
+     - parameter createInventoryCsvExportRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingProposalReject(id: String, createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListingProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingProposalRejectWithRequestBuilder(id: id, createInventoryCsvExportRequest: createInventoryCsvExportRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Reject proposed changes.
+     - POST /v1/listings/proposals/{id}/reject
+     - Rejects the chosen pending items (`itemIds`; none = every pending item). Nothing is written. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createInventoryCsvExportRequest: (body)  (optional)
+     - returns: RequestBuilder<ListingProposalResponse> 
+     */
+    open class func createListingProposalRejectWithRequestBuilder(id: String, createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = nil) -> RequestBuilder<ListingProposalResponse> {
+        var localVariablePath = "/v1/listings/proposals/{id}/reject"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInventoryCsvExportRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListingProposalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Discard a failed publish task.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingPublishTaskDiscard(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPublishTaskDiscardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingPublishTaskDiscardWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Discard a failed publish task.
+     - POST /v1/listings/publish-tasks/{id}/discard
+     - Moves a failed task to `done` as `discarded`; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateListingPublishTaskDiscardResponse> 
+     */
+    open class func createListingPublishTaskDiscardWithRequestBuilder(id: String) -> RequestBuilder<CreateListingPublishTaskDiscardResponse> {
+        var localVariablePath = "/v1/listings/publish-tasks/{id}/discard"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingPublishTaskDiscardResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Retry failed publish tasks.
+     
+     - parameter createListingPublishTaskRetryRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingPublishTaskRetry(createListingPublishTaskRetryRequest: CreateListingPublishTaskRetryRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingPublishTaskRetryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingPublishTaskRetryWithRequestBuilder(createListingPublishTaskRetryRequest: createListingPublishTaskRetryRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Retry failed publish tasks.
+     - POST /v1/listings/publish-tasks/retry
+     - Body `{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }`. Returns `{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }`: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingPublishTaskRetryRequest: (body)  
+     - returns: RequestBuilder<CreateListingPublishTaskRetryResponse> 
+     */
+    open class func createListingPublishTaskRetryWithRequestBuilder(createListingPublishTaskRetryRequest: CreateListingPublishTaskRetryRequest) -> RequestBuilder<CreateListingPublishTaskRetryResponse> {
+        let localVariablePath = "/v1/listings/publish-tasks/retry"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingPublishTaskRetryRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingPublishTaskRetryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Restore a listing to an earlier version.
+     
+     - parameter id: (path)  
+     - parameter revisionId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingRevisionRestore(id: String, revisionId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingChangeSetRevertResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingRevisionRestoreWithRequestBuilder(id: id, revisionId: revisionId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Restore a listing to an earlier version.
+     - POST /v1/listings/{id}/revisions/{revisionId}/restore
+     - Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 `revision_nothing_to_restore` when the listing already matches.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter revisionId: (path)  
+     - returns: RequestBuilder<CreateListingChangeSetRevertResponse> 
+     */
+    open class func createListingRevisionRestoreWithRequestBuilder(id: String, revisionId: String) -> RequestBuilder<CreateListingChangeSetRevertResponse> {
+        var localVariablePath = "/v1/listings/{id}/revisions/{revisionId}/restore"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let revisionIdPreEscape = "\(APIHelper.mapValueToPathItem(revisionId))"
+        let revisionIdPostEscape = revisionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{revisionId}", with: revisionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingChangeSetRevertResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+     
+     - parameter createListingScheduleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingSchedule(createListingScheduleRequest: CreateListingScheduleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingScheduleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingScheduleWithRequestBuilder(createListingScheduleRequest: createListingScheduleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+     - POST /v1/listings/schedule
+     - `verb` publish (default), delist or relist. mode `at`: every listing at `at`. mode `drip`: `perDay` a day from `startAt`, or spread across `times` (\"HH:MM\" in `tz`) each day. publish: `platforms` = where to publish (omitted = keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (`confirmOverFreeQuota`). delist / relist: `platforms` omitted = every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingScheduleRequest: (body)  
+     - returns: RequestBuilder<CreateListingScheduleResponse> 
+     */
+    open class func createListingScheduleWithRequestBuilder(createListingScheduleRequest: CreateListingScheduleRequest) -> RequestBuilder<CreateListingScheduleResponse> {
+        let localVariablePath = "/v1/listings/schedule"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingScheduleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingScheduleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+     
+     - parameter createListingSearchParseRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingSearchParse(createListingSearchParseRequest: CreateListingSearchParseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingSearchParseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingSearchParseWithRequestBuilder(createListingSearchParseRequest: createListingSearchParseRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+     - POST /v1/listings/search/parse
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createListingSearchParseRequest: (body)  
+     - returns: RequestBuilder<CreateListingSearchParseResponse> 
+     */
+    open class func createListingSearchParseWithRequestBuilder(createListingSearchParseRequest: CreateListingSearchParseRequest) -> RequestBuilder<CreateListingSearchParseResponse> {
+        let localVariablePath = "/v1/listings/search/parse"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingSearchParseRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingSearchParseResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1053,7 +2306,244 @@ open class ListingsAPI {
     }
 
     /**
-     Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+     Take a listing off the scheduled queue.
+     
+     - parameter id: (path)  
+     - parameter createListingUnscheduleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingUnschedule(id: UUID, createListingUnscheduleRequest: CreateListingUnscheduleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingUnscheduleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingUnscheduleWithRequestBuilder(id: id, createListingUnscheduleRequest: createListingUnscheduleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Take a listing off the scheduled queue.
+     - POST /v1/listings/{id}/unschedule
+     - Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. `verb` or `actionId` clears only that booking. Returns { listingId, cleared, message }.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createListingUnscheduleRequest: (body)  
+     - returns: RequestBuilder<CreateListingUnscheduleResponse> 
+     */
+    open class func createListingUnscheduleWithRequestBuilder(id: UUID, createListingUnscheduleRequest: CreateListingUnscheduleRequest) -> RequestBuilder<CreateListingUnscheduleResponse> {
+        var localVariablePath = "/v1/listings/{id}/unschedule"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingUnscheduleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingUnscheduleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Check a listing's words against the store's word alerts.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingWordCheck(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingWordCheckResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingWordCheckWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Check a listing's words against the store's word alerts.
+     - POST /v1/listings/word-check
+     - Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted = only the rules that apply everywhere, reported as \"all\"), overrides? ({ <platform>: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns `blocked` (marketplaces a block hit stops) and `results` [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateListingWordCheckResponse> 
+     */
+    open class func createListingWordCheckWithRequestBuilder() -> RequestBuilder<CreateListingWordCheckResponse> {
+        let localVariablePath = "/v1/listings/word-check"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingWordCheckResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Add a word alert to the store.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createListingWordRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingWordRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingWordRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Add a word alert to the store.
+     - POST /v1/listing-word-rules
+     - Body: { platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateListingWordRuleResponse> 
+     */
+    open class func createListingWordRuleWithRequestBuilder() -> RequestBuilder<CreateListingWordRuleResponse> {
+        let localVariablePath = "/v1/listing-word-rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingWordRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+     
+     - parameter createLiveDestinationRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createLiveDestination(createLiveDestinationRequest: CreateLiveDestinationRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LiveDestinationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLiveDestinationWithRequestBuilder(createLiveDestinationRequest: createLiveDestinationRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+     - POST /v1/live/destinations
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createLiveDestinationRequest: (body)  (optional)
+     - returns: RequestBuilder<LiveDestinationResponse> 
+     */
+    open class func createLiveDestinationWithRequestBuilder(createLiveDestinationRequest: CreateLiveDestinationRequest? = nil) -> RequestBuilder<LiveDestinationResponse> {
+        let localVariablePath = "/v1/live/destinations"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLiveDestinationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LiveDestinationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createLiveDestinationTest(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LiveDestinationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLiveDestinationTestWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+     - POST /v1/live/destinations/{id}/test
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<LiveDestinationResponse> 
+     */
+    open class func createLiveDestinationTestWithRequestBuilder(id: String) -> RequestBuilder<LiveDestinationResponse> {
+        var localVariablePath = "/v1/live/destinations/{id}/test"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LiveDestinationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
      
      - parameter createLiveStreamRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1072,7 +2562,7 @@ open class ListingsAPI {
     }
 
     /**
-     Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+     Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
      - POST /v1/live-streams
      - BASIC:
        - type: http
@@ -1094,6 +2584,57 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<LiveStreamResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+     
+     - parameter id: (path)  
+     - parameter createLiveStreamClipRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createLiveStreamClip(id: String, createLiveStreamClipRequest: CreateLiveStreamClipRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLiveStreamClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLiveStreamClipWithRequestBuilder(id: id, createLiveStreamClipRequest: createLiveStreamClipRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+     - POST /v1/live-streams/{id}/clips
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createLiveStreamClipRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateLiveStreamClipResponse> 
+     */
+    open class func createLiveStreamClipWithRequestBuilder(id: String, createLiveStreamClipRequest: CreateLiveStreamClipRequest? = nil) -> RequestBuilder<CreateLiveStreamClipResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/clips"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLiveStreamClipRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateLiveStreamClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1241,6 +2782,52 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<LiveStreamResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+     
+     - parameter createLiveStreamNextLineupRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createLiveStreamNextLineup(createLiveStreamNextLineupRequest: CreateLiveStreamNextLineupRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateLiveStreamNextLineupResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLiveStreamNextLineupWithRequestBuilder(createLiveStreamNextLineupRequest: createLiveStreamNextLineupRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+     - POST /v1/live-streams/next/lineup
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createLiveStreamNextLineupRequest: (body)  
+     - returns: RequestBuilder<CreateLiveStreamNextLineupResponse> 
+     */
+    open class func createLiveStreamNextLineupWithRequestBuilder(createLiveStreamNextLineupRequest: CreateLiveStreamNextLineupRequest) -> RequestBuilder<CreateLiveStreamNextLineupResponse> {
+        let localVariablePath = "/v1/live-streams/next/lineup"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLiveStreamNextLineupRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateLiveStreamNextLineupResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1773,7 +3360,7 @@ open class ListingsAPI {
     }
 
     /**
-     Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+     Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
      
      - parameter createStoryRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1792,7 +3379,7 @@ open class ListingsAPI {
     }
 
     /**
-     Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+     Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
      - POST /v1/stories
      - BASIC:
        - type: http
@@ -2253,6 +3840,154 @@ open class ListingsAPI {
     }
 
     /**
+     Remove a word alert.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteListingWordRule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteListingWordRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteListingWordRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Remove a word alert.
+     - DELETE /v1/listing-word-rules/{id}
+     - Removes the store's own rule (`deleted: true`). For a built-in it removes the store's changes, so Crossly's version applies again (`deleted: false`, `rule`).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteListingWordRuleResponse> 
+     */
+    open class func deleteListingWordRuleWithRequestBuilder(id: String) -> RequestBuilder<DeleteListingWordRuleResponse> {
+        var localVariablePath = "/v1/listing-word-rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteListingWordRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Take a clip down.
+     
+     - parameter clipId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteLiveClip(clipId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteLiveClipWithRequestBuilder(clipId: clipId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Take a clip down.
+     - DELETE /v1/live-clips/{clipId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter clipId: (path)  
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
+     */
+    open class func deleteLiveClipWithRequestBuilder(clipId: String) -> RequestBuilder<DeleteLiveClipResponse> {
+        var localVariablePath = "/v1/live-clips/{clipId}"
+        let clipIdPreEscape = "\(APIHelper.mapValueToPathItem(clipId))"
+        let clipIdPostEscape = clipIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{clipId}", with: clipIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Remove a simulcast destination. Refused while a live show is sending to it.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteLiveDestination(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteStoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteLiveDestinationWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Remove a simulcast destination. Refused while a live show is sending to it.
+     - DELETE /v1/live/destinations/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteStoryResponse> 
+     */
+    open class func deleteLiveDestinationWithRequestBuilder(id: String) -> RequestBuilder<DeleteStoryResponse> {
+        var localVariablePath = "/v1/live/destinations/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteStoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Unpin the launch from your live show. Returns `{ ok }`.
      
      - parameter id: (path)  
@@ -2309,7 +4044,7 @@ open class ListingsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteRentalOffer(platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteRentalOffer(platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteRentalOfferWithRequestBuilder(platformListingId: platformListingId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -2327,9 +4062,9 @@ open class ListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter platformListingId: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteRentalOfferWithRequestBuilder(platformListingId: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteRentalOfferWithRequestBuilder(platformListingId: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/rentals/offers/{platformListingId}"
         let platformListingIdPreEscape = "\(APIHelper.mapValueToPathItem(platformListingId))"
         let platformListingIdPostEscape = platformListingIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2345,7 +4080,7 @@ open class ListingsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2407,7 +4142,7 @@ open class ListingsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteVariationGroup(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteVariationGroup(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteVariationGroupWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -2425,9 +4160,9 @@ open class ListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteVariationGroupWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteVariationGroupWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/variation-groups/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2443,7 +4178,7 @@ open class ListingsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2596,6 +4331,145 @@ open class ListingsAPI {
     }
 
     /**
+     Get a change set with its revisions.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingChangeSet(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingChangeSetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingChangeSetWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get a change set with its revisions.
+     - GET /v1/listings/change-sets/{id}
+     - The change set and up to 200 of its revisions, each with its field `diff` ({ field: { from, to } }).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetListingChangeSetResponse> 
+     */
+    open class func getListingChangeSetWithRequestBuilder(id: String) -> RequestBuilder<GetListingChangeSetResponse> {
+        var localVariablePath = "/v1/listings/change-sets/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingChangeSetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingCsvColumn(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingCsvColumnResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingCsvColumnWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+     - GET /v1/listings/csv/columns
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetListingCsvColumnResponse> 
+     */
+    open class func getListingCsvColumnWithRequestBuilder() -> RequestBuilder<GetListingCsvColumnResponse> {
+        let localVariablePath = "/v1/listings/csv/columns"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingCsvColumnResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get the store's listing defaults.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingDefault(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingDefaultResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingDefaultWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get the store's listing defaults.
+     - GET /v1/listing-defaults
+     - `ai` ({ tone: neutral | friendly | professional | humorous, length: standard | concise, `fillOptionalFields`, `instructions` { title, description, condition }, `templates` [{ id, name, prompt }] }), `descriptionFooter` (appended to every published description), `marketplaceFooters` (a marketplace's own footer, instead of the store's), `defaultMarketplaces` (where a new listing starts; [] = every listable one), `photoFit` (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent = as uploaded), `staleAfterDays`, `requireSku` and `version`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetListingDefaultResponse> 
+     */
+    open class func getListingDefaultWithRequestBuilder() -> RequestBuilder<GetListingDefaultResponse> {
+        let localVariablePath = "/v1/listing-defaults"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingDefaultResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Distinct brands + categories across listings + inventory.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -2635,6 +4509,105 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetListingFacetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+     
+     - parameter jobId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingPhotoCleanup(jobId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingPhotoCleanupResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingPhotoCleanupWithRequestBuilder(jobId: jobId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+     - GET /v1/listings/photos/cleanup/{jobId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter jobId: (path)  
+     - returns: RequestBuilder<GetListingPhotoCleanupResponse> 
+     */
+    open class func getListingPhotoCleanupWithRequestBuilder(jobId: UUID) -> RequestBuilder<GetListingPhotoCleanupResponse> {
+        var localVariablePath = "/v1/listings/photos/cleanup/{jobId}"
+        let jobIdPreEscape = "\(APIHelper.mapValueToPathItem(jobId))"
+        let jobIdPostEscape = jobIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{jobId}", with: jobIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingPhotoCleanupResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get a proposal with its items.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingProposal(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListingProposalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingProposalWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get a proposal with its items.
+     - GET /v1/listings/proposals/{id}
+     - Every item: the listing, the `field`, `before` (its value when proposed) and `after` (the proposed value), `status` and, when blocked or failed, the `reason`. Poll it while `status` is `generating`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<ListingProposalResponse> 
+     */
+    open class func getListingProposalWithRequestBuilder(id: String) -> RequestBuilder<ListingProposalResponse> {
+        var localVariablePath = "/v1/listings/proposals/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListingProposalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2738,6 +4711,379 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetListingSkuExistResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List the store's word alerts.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getListingWordRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetListingWordRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getListingWordRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List the store's word alerts.
+     - GET /v1/listing-word-rules
+     - `rules`: [{ id, platform (a marketplace id or \"all\"), pattern, match (word | regex), fields ([] = title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly's built-ins come first with id `default:<key>`; a block-severity hit stops that marketplace's publish.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetListingWordRuleResponse> 
+     */
+    open class func getListingWordRuleWithRequestBuilder() -> RequestBuilder<GetListingWordRuleResponse> {
+        let localVariablePath = "/v1/listing-word-rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetListingWordRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveDestination(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveDestinationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveDestinationWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+     - GET /v1/live/destinations
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetLiveDestinationResponse> 
+     */
+    open class func getLiveDestinationWithRequestBuilder() -> RequestBuilder<GetLiveDestinationResponse> {
+        let localVariablePath = "/v1/live/destinations"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveDestinationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+     - GET /v1/live-settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetLiveSettingResponse> 
+     */
+    open class func getLiveSettingWithRequestBuilder() -> RequestBuilder<GetLiveSettingResponse> {
+        let localVariablePath = "/v1/live-settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+     
+     - parameter include: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveShowUpcoming(include: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveShowUpcomingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveShowUpcomingWithRequestBuilder(include: include).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+     - GET /v1/live/shows/upcoming
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter include: (query)  (optional)
+     - returns: RequestBuilder<GetLiveShowUpcomingResponse> 
+     */
+    open class func getLiveShowUpcomingWithRequestBuilder(include: String? = nil) -> RequestBuilder<GetLiveShowUpcomingResponse> {
+        let localVariablePath = "/v1/live/shows/upcoming"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "include": include?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveShowUpcomingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveStreamAnalytic(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamAnalyticResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveStreamAnalyticWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+     - GET /v1/live-streams/{id}/analytics
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetLiveStreamAnalyticResponse> 
+     */
+    open class func getLiveStreamAnalyticWithRequestBuilder(id: String) -> RequestBuilder<GetLiveStreamAnalyticResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/analytics"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamAnalyticResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveStreamDestination(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamDestinationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveStreamDestinationWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+     - GET /v1/live-streams/{id}/destinations
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetLiveStreamDestinationResponse> 
+     */
+    open class func getLiveStreamDestinationWithRequestBuilder(id: String) -> RequestBuilder<GetLiveStreamDestinationResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/destinations"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamDestinationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveStreamPromote(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamPromoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveStreamPromoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+     - GET /v1/live-streams/{id}/promote
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetLiveStreamPromoteResponse> 
+     */
+    open class func getLiveStreamPromoteWithRequestBuilder(id: String) -> RequestBuilder<GetLiveStreamPromoteResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/promote"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamPromoteResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLiveStreamPromoteSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamPromoteSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLiveStreamPromoteSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+     - GET /v1/live-streams/promote-settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetLiveStreamPromoteSettingResponse> 
+     */
+    open class func getLiveStreamPromoteSettingWithRequestBuilder() -> RequestBuilder<GetLiveStreamPromoteSettingResponse> {
+        let localVariablePath = "/v1/live-streams/promote-settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamPromoteSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -3290,6 +5636,111 @@ open class ListingsAPI {
     }
 
     /**
+     One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStoryAnalytic(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStoryAnalyticResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStoryAnalyticWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+     - GET /v1/stories/{id}/analytics
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetStoryAnalyticResponse> 
+     */
+    open class func getStoryAnalyticWithRequestBuilder(id: String) -> RequestBuilder<GetStoryAnalyticResponse> {
+        var localVariablePath = "/v1/stories/{id}/analytics"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStoryAnalyticResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+     
+     - parameter from: (query) Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
+     - parameter to: (query) End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
+     - parameter kinds: (query) Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listCalendar(from: String? = nil, to: String? = nil, kinds: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCalendarResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCalendarWithRequestBuilder(from: from, to: to, kinds: kinds).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+     - GET /v1/calendar
+     - Soonest first. Each entry: `kind`, `source` (the exact feature, e.g. brand_drop or auction), `title`, `startsAt` / `endsAt` (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), `href` (the dashboard page that manages it) and `conflict` with `conflicts[]` ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. `meta.partial` is true when a source could not be read.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter from: (query) Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
+     - parameter to: (query) End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
+     - parameter kinds: (query) Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+     - returns: RequestBuilder<ListCalendarResponse> 
+     */
+    open class func listCalendarWithRequestBuilder(from: String? = nil, to: String? = nil, kinds: String? = nil) -> RequestBuilder<ListCalendarResponse> {
+        let localVariablePath = "/v1/calendar"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "kinds": kinds?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListCalendarResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Who RSVPd: display name, avatar, going or interested, and when. No contact details.
      
      - parameter id: (path)  
@@ -3432,6 +5883,150 @@ open class ListingsAPI {
     }
 
     /**
+     * enum for parameter source
+     */
+    public enum Source_listListingChangeSets: String, CaseIterable {
+        case api = "api"
+        case workflow = "workflow"
+        case mcp = "mcp"
+        case grid = "grid"
+        case editor = "editor"
+        case bulkEdit = "bulk_edit"
+        case aiImprove = "ai_improve"
+        case repricer = "repricer"
+        case restore = "restore"
+        case revert = "revert"
+    }
+
+    /**
+     List change sets (edits that can be undone).
+     
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter source: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingChangeSets(limit: Double? = nil, before: String? = nil, source: Source_listListingChangeSets? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingChangeSetsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingChangeSetsWithRequestBuilder(limit: limit, before: before, source: source).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List change sets (edits that can be undone).
+     - GET /v1/listings/change-sets
+     - Every action that changed listings: `source` (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), `rowCount` listings, the `fields` it touched, who made it (`actor.kind`: user, member, workflow, ai, api, mcp, system), `revertedAt` once undone and a `sample` of its listings. Filter with `source`. Kept 90 days. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter source: (query)  (optional)
+     - returns: RequestBuilder<ListListingChangeSetsResponse> 
+     */
+    open class func listListingChangeSetsWithRequestBuilder(limit: Double? = nil, before: String? = nil, source: Source_listListingChangeSets? = nil) -> RequestBuilder<ListListingChangeSetsResponse> {
+        let localVariablePath = "/v1/listings/change-sets"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+            "before": before?.encodeToJSON(),
+            "source": source?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingChangeSetsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listListingDelistOutcomes: String, CaseIterable {
+        case all = "all"
+        case failed = "failed"
+        case pending = "pending"
+        case done = "done"
+    }
+
+    /**
+     List delist outcomes: per sale, what happened on every other marketplace.
+     
+     - parameter from: (query) Only sales from this time on (ISO date or date-time). (optional)
+     - parameter status: (query)  (optional)
+     - parameter listingId: (query) Only this listing&#39;s sales. (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingDelistOutcomes(from: String? = nil, status: Status_listListingDelistOutcomes? = nil, listingId: UUID? = nil, page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingDelistOutcomesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingDelistOutcomesWithRequestBuilder(from: from, status: status, listingId: listingId, page: page, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List delist outcomes: per sale, what happened on every other marketplace.
+     - GET /v1/listings/delist-outcomes
+     - Sales newest first, the last 60 days by default (`from` reaches further, up to 90). Each row: `saleId`, `listingId`, `listingTitle`, `soldOn`, `detectedAt`, `qtySold`, `qtyRemaining` and `outcomes[]` ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. `status` narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter from: (query) Only sales from this time on (ISO date or date-time). (optional)
+     - parameter status: (query)  (optional)
+     - parameter listingId: (query) Only this listing&#39;s sales. (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListListingDelistOutcomesResponse> 
+     */
+    open class func listListingDelistOutcomesWithRequestBuilder(from: String? = nil, status: Status_listListingDelistOutcomes? = nil, listingId: UUID? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListListingDelistOutcomesResponse> {
+        let localVariablePath = "/v1/listings/delist-outcomes"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "from": from?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "listingId": listingId?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingDelistOutcomesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List detected marketplace-drift discrepancies for a listing.
      
      - parameter id: (path)  
@@ -3520,6 +6115,353 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListListingIdsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter type
+     */
+    public enum ModelType_listListingIssues: String, CaseIterable {
+        case all = "all"
+        case soldButLive = "sold_but_live"
+        case partiallyDelisted = "partially_delisted"
+        case qtyMismatch = "qty_mismatch"
+        case priceDrift = "price_drift"
+        case missingSku = "missing_sku"
+        case publishFailed = "publish_failed"
+        case staleSync = "stale_sync"
+        case unlinkedLive = "unlinked_live"
+    }
+
+    /**
+     List listing issues: what needs attention across the inventory, each with a one-click fix.
+     
+     - parameter type: (query)  (optional)
+     - parameter listingId: (query) Only this listing&#39;s issues. (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingIssues(type: ModelType_listListingIssues? = nil, listingId: UUID? = nil, page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingIssuesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingIssuesWithRequestBuilder(type: type, listingId: listingId, page: page, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List listing issues: what needs attention across the inventory, each with a one-click fix.
+     - GET /v1/listings/issues
+     - Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter type: (query)  (optional)
+     - parameter listingId: (query) Only this listing&#39;s issues. (optional)
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListListingIssuesResponse> 
+     */
+    open class func listListingIssuesWithRequestBuilder(type: ModelType_listListingIssues? = nil, listingId: UUID? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListListingIssuesResponse> {
+        let localVariablePath = "/v1/listings/issues"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "type": type?.encodeToJSON(),
+            "listingId": listingId?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingIssuesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listListingProposals: String, CaseIterable {
+        case all = "all"
+        case _open = "open"
+        case closed = "closed"
+    }
+
+    /**
+     * enum for parameter source
+     */
+    public enum Source_listListingProposals: String, CaseIterable {
+        case api = "api"
+        case manual = "manual"
+        case workflow = "workflow"
+        case mcp = "mcp"
+        case aiBulk = "ai_bulk"
+    }
+
+    /**
+     List proposed listing changes.
+     
+     - parameter status: (query)  (optional)
+     - parameter source: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingProposals(status: Status_listListingProposals? = nil, source: Source_listListingProposals? = nil, limit: Double? = nil, before: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingProposalsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingProposalsWithRequestBuilder(status: status, source: source, limit: limit, before: before).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List proposed listing changes.
+     - GET /v1/listings/proposals
+     - Proposals waiting for review or already reviewed: `source` (ai_bulk, mcp, workflow, manual, api), `status` (generating, open, closed, failed), item `counts` by status (pending, applied, rejected, blocked, failed) and `listingCount`. Filter with `status` (open, closed, all) and `source`. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter source: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - returns: RequestBuilder<ListListingProposalsResponse> 
+     */
+    open class func listListingProposalsWithRequestBuilder(status: Status_listListingProposals? = nil, source: Source_listListingProposals? = nil, limit: Double? = nil, before: String? = nil) -> RequestBuilder<ListListingProposalsResponse> {
+        let localVariablePath = "/v1/listings/proposals"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "source": source?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "before": before?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingProposalsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter state
+     */
+    public enum State_listListingPublishTasks: String, CaseIterable {
+        case active = "active"
+        case failed = "failed"
+        case done = "done"
+    }
+
+    /**
+     List publish tasks (the Publishing queue).
+     
+     - parameter state: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter platform: (query)  (optional)
+     - parameter listingId: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingPublishTasks(state: State_listListingPublishTasks? = nil, limit: Double? = nil, cursor: String? = nil, platform: String? = nil, listingId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingPublishTasksResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingPublishTasksWithRequestBuilder(state: state, limit: limit, cursor: cursor, platform: platform, listingId: listingId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List publish tasks (the Publishing queue).
+     - GET /v1/listings/publish-tasks
+     - One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. `state`: `active` (default), `failed` or `done`. Optional `platform`, `listingId`. Keyset paging: pass `meta.nextCursor` back as `cursor`. `meta.counts` holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter state: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter platform: (query)  (optional)
+     - parameter listingId: (query)  (optional)
+     - returns: RequestBuilder<ListListingPublishTasksResponse> 
+     */
+    open class func listListingPublishTasksWithRequestBuilder(state: State_listListingPublishTasks? = nil, limit: Double? = nil, cursor: String? = nil, platform: String? = nil, listingId: String? = nil) -> RequestBuilder<ListListingPublishTasksResponse> {
+        let localVariablePath = "/v1/listings/publish-tasks"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "state": state?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "cursor": cursor?.encodeToJSON(),
+            "platform": platform?.encodeToJSON(),
+            "listingId": listingId?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingPublishTasksResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List a listing's revisions.
+     
+     - parameter id: (path)  
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingRevisions(id: String, limit: Double? = nil, before: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingRevisionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingRevisionsWithRequestBuilder(id: id, limit: limit, before: before).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List a listing's revisions.
+     - GET /v1/listings/{id}/revisions
+     - Each revision: `diff` ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (`changeSetId`, `source`, `label`), who made it (`actor`) and `revertedAt` when that change set was undone. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - returns: RequestBuilder<ListListingRevisionsResponse> 
+     */
+    open class func listListingRevisionsWithRequestBuilder(id: String, limit: Double? = nil, before: String? = nil) -> RequestBuilder<ListListingRevisionsResponse> {
+        var localVariablePath = "/v1/listings/{id}/revisions"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+            "before": before?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingRevisionsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter verb
+     */
+    public enum Verb_listListingScheduled: String, CaseIterable {
+        case publish = "publish"
+        case delist = "delist"
+        case relist = "relist"
+    }
+
+    /**
+     List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+     
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter verb: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listListingScheduled(from: Date? = nil, to: Date? = nil, verb: Verb_listListingScheduled? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingScheduledResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingScheduledWithRequestBuilder(from: from, to: to, verb: verb).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+     - GET /v1/listings/scheduled
+     - Each entry: `key`, `listingId`, `title`, `imageUrl`, `listingStatus`, `verb` (publish, delist or relist), `platforms` (null = every marketplace the listing is live on when it fires), `runAt` and `actionId` (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. `meta` holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter verb: (query)  (optional)
+     - returns: RequestBuilder<ListListingScheduledResponse> 
+     */
+    open class func listListingScheduledWithRequestBuilder(from: Date? = nil, to: Date? = nil, verb: Verb_listListingScheduled? = nil) -> RequestBuilder<ListListingScheduledResponse> {
+        let localVariablePath = "/v1/listings/scheduled"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "verb": verb?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListListingScheduledResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -3634,6 +6576,29 @@ open class ListingsAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_listListings: String, CaseIterable {
+        case createdAt = "created_at"
+        case updatedAt = "updated_at"
+        case price = "price"
+        case health = "health"
+        case daysListed = "days_listed"
+        case lastPriceChange = "last_price_change"
+        case likes = "likes"
+        case watchers = "watchers"
+        case views = "views"
+    }
+
+    /**
+     * enum for parameter sortOrder
+     */
+    public enum SortOrder_listListings: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
      List active platform listings.
      
      - parameter page: (query)  (optional, default to 1)
@@ -3646,12 +6611,18 @@ open class ListingsAPI {
      - parameter tag: (query) Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. (optional)
      - parameter stillLive: (query) Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
      - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+     - parameter sortBy: (query) Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). (optional)
+     - parameter sortOrder: (query) Default desc. (optional)
+     - parameter listedDaysMin: (query) Listed at least this many days. (optional)
+     - parameter listedDaysMax: (query) Listed at most this many days. (optional)
+     - parameter noPriceChangeDays: (query) The price has not changed for at least this many days. (optional)
+     - parameter engagementMin: (query) At least this many likes + watchers across the listing&#39;s marketplaces. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listListings(page: Int? = nil, limit: Int? = nil, platform: String? = nil, status: String? = nil, sku: String? = nil, updatedSince: Date? = nil, kind: Kind_listListings? = nil, tag: [String]? = nil, stillLive: Bool? = nil, assignee: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listListingsWithRequestBuilder(page: page, limit: limit, platform: platform, status: status, sku: sku, updatedSince: updatedSince, kind: kind, tag: tag, stillLive: stillLive, assignee: assignee).execute(apiResponseQueue) { result in
+    open class func listListings(page: Int? = nil, limit: Int? = nil, platform: String? = nil, status: String? = nil, sku: String? = nil, updatedSince: Date? = nil, kind: Kind_listListings? = nil, tag: [String]? = nil, stillLive: Bool? = nil, assignee: String? = nil, sortBy: SortBy_listListings? = nil, sortOrder: SortOrder_listListings? = nil, listedDaysMin: Int? = nil, listedDaysMax: Int? = nil, noPriceChangeDays: Int? = nil, engagementMin: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listListingsWithRequestBuilder(page: page, limit: limit, platform: platform, status: status, sku: sku, updatedSince: updatedSince, kind: kind, tag: tag, stillLive: stillLive, assignee: assignee, sortBy: sortBy, sortOrder: sortOrder, listedDaysMin: listedDaysMin, listedDaysMax: listedDaysMax, noPriceChangeDays: noPriceChangeDays, engagementMin: engagementMin).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3678,9 +6649,15 @@ open class ListingsAPI {
      - parameter tag: (query) Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. (optional)
      - parameter stillLive: (query) Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
      - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+     - parameter sortBy: (query) Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). (optional)
+     - parameter sortOrder: (query) Default desc. (optional)
+     - parameter listedDaysMin: (query) Listed at least this many days. (optional)
+     - parameter listedDaysMax: (query) Listed at most this many days. (optional)
+     - parameter noPriceChangeDays: (query) The price has not changed for at least this many days. (optional)
+     - parameter engagementMin: (query) At least this many likes + watchers across the listing&#39;s marketplaces. (optional)
      - returns: RequestBuilder<ListListingsResponse> 
      */
-    open class func listListingsWithRequestBuilder(page: Int? = nil, limit: Int? = nil, platform: String? = nil, status: String? = nil, sku: String? = nil, updatedSince: Date? = nil, kind: Kind_listListings? = nil, tag: [String]? = nil, stillLive: Bool? = nil, assignee: String? = nil) -> RequestBuilder<ListListingsResponse> {
+    open class func listListingsWithRequestBuilder(page: Int? = nil, limit: Int? = nil, platform: String? = nil, status: String? = nil, sku: String? = nil, updatedSince: Date? = nil, kind: Kind_listListings? = nil, tag: [String]? = nil, stillLive: Bool? = nil, assignee: String? = nil, sortBy: SortBy_listListings? = nil, sortOrder: SortOrder_listListings? = nil, listedDaysMin: Int? = nil, listedDaysMax: Int? = nil, noPriceChangeDays: Int? = nil, engagementMin: Int? = nil) -> RequestBuilder<ListListingsResponse> {
         let localVariablePath = "/v1/listings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -3697,6 +6674,12 @@ open class ListingsAPI {
             "tag": tag?.encodeToJSON(),
             "stillLive": stillLive?.encodeToJSON(),
             "assignee": assignee?.encodeToJSON(),
+            "sortBy": sortBy?.encodeToJSON(),
+            "sortOrder": sortOrder?.encodeToJSON(),
+            "listedDaysMin": listedDaysMin?.encodeToJSON(),
+            "listedDaysMax": listedDaysMax?.encodeToJSON(),
+            "noPriceChangeDays": noPriceChangeDays?.encodeToJSON(),
+            "engagementMin": engagementMin?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -3706,6 +6689,55 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListListingsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listLiveStreamClips(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLiveStreamClipsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLiveStreamClipsWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+     - GET /v1/live-streams/{id}/clips
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<ListLiveStreamClipsResponse> 
+     */
+    open class func listLiveStreamClipsWithRequestBuilder(id: String) -> RequestBuilder<ListLiveStreamClipsResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/clips"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListLiveStreamClipsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -4093,6 +7125,50 @@ open class ListingsAPI {
     }
 
     /**
+     Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStoryAuto(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStoryAutoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStoryAutoWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+     - GET /v1/stories/auto
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListStoryAutoResponse> 
+     */
+    open class func listStoryAutoWithRequestBuilder() -> RequestBuilder<ListStoryAutoResponse> {
+        let localVariablePath = "/v1/stories/auto"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListStoryAutoResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Edit an event. Omitted fields are unchanged; null clears.
      
      - parameter id: (path)  
@@ -4193,12 +7269,13 @@ open class ListingsAPI {
      Edit a listing and fan out update jobs to existing platform listings.
      
      - parameter id: (path)  
+     - parameter updateListingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateListing(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateListingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateListing(id: UUID, updateListingRequest: UpdateListingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateListingWithRequestBuilder(id: id, updateListingRequest: updateListingRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -4216,15 +7293,16 @@ open class ListingsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateListingRequest: (body)  
      - returns: RequestBuilder<UpdateListingResponse> 
      */
-    open class func updateListingWithRequestBuilder(id: UUID) -> RequestBuilder<UpdateListingResponse> {
+    open class func updateListingWithRequestBuilder(id: UUID, updateListingRequest: UpdateListingRequest) -> RequestBuilder<UpdateListingResponse> {
         var localVariablePath = "/v1/listings/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateListingRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -4333,6 +7411,50 @@ open class ListingsAPI {
     }
 
     /**
+     Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateListingCsvPreset(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateListingCsvPresetResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateListingCsvPresetWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+     - PUT /v1/listings/csv/presets
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<UpdateListingCsvPresetResponse> 
+     */
+    open class func updateListingCsvPresetWithRequestBuilder() -> RequestBuilder<UpdateListingCsvPresetResponse> {
+        let localVariablePath = "/v1/listings/csv/presets"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateListingCsvPresetResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
      
      - parameter id: (path)  
@@ -4379,6 +7501,51 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<UpdateListingCustomResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Update the store's listing defaults.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateListingDefault(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateListingDefaultResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateListingDefaultWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Update the store's listing defaults.
+     - PUT /v1/listing-defaults
+     - Only the fields sent change. `ai` merges one level deep (`{ ai: { tone: \"friendly\" } }` keeps the rest); `ai.templates` (at most 10, each { id?, name, prompt }; a template without an id gets one), `marketplaceFooters`, `defaultMarketplaces` and `photoFit` (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send `expectedVersion` to refuse a save over a newer one (409). Returns the listing defaults.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<UpdateListingDefaultResponse> 
+     */
+    open class func updateListingDefaultWithRequestBuilder() -> RequestBuilder<UpdateListingDefaultResponse> {
+        let localVariablePath = "/v1/listing-defaults"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateListingDefaultResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -4440,6 +7607,153 @@ open class ListingsAPI {
     }
 
     /**
+     Change a word alert.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateListingWordRule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingWordRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateListingWordRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a word alert.
+     - PATCH /v1/listing-word-rules/{id}
+     - Only the fields sent change ({ platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }). A built-in (`default:<key>`) takes only `enabled` and `severity`. Returns the rule.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateListingWordRuleResponse> 
+     */
+    open class func updateListingWordRuleWithRequestBuilder(id: String) -> RequestBuilder<CreateListingWordRuleResponse> {
+        var localVariablePath = "/v1/listing-word-rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateListingWordRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+     
+     - parameter id: (path)  
+     - parameter updateLiveDestinationRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLiveDestination(id: String, updateLiveDestinationRequest: UpdateLiveDestinationRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LiveDestinationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLiveDestinationWithRequestBuilder(id: id, updateLiveDestinationRequest: updateLiveDestinationRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+     - PATCH /v1/live/destinations/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateLiveDestinationRequest: (body)  (optional)
+     - returns: RequestBuilder<LiveDestinationResponse> 
+     */
+    open class func updateLiveDestinationWithRequestBuilder(id: String, updateLiveDestinationRequest: UpdateLiveDestinationRequest? = nil) -> RequestBuilder<LiveDestinationResponse> {
+        var localVariablePath = "/v1/live/destinations/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveDestinationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LiveDestinationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+     
+     - parameter updateLiveSettingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLiveSetting(updateLiveSettingRequest: UpdateLiveSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLiveSettingWithRequestBuilder(updateLiveSettingRequest: updateLiveSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+     - PUT /v1/live-settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateLiveSettingRequest: (body)  (optional)
+     - returns: RequestBuilder<GetLiveSettingResponse> 
+     */
+    open class func updateLiveSettingWithRequestBuilder(updateLiveSettingRequest: UpdateLiveSettingRequest? = nil) -> RequestBuilder<GetLiveSettingResponse> {
+        let localVariablePath = "/v1/live-settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
      
      - parameter id: (path)  
@@ -4491,7 +7805,58 @@ open class ListingsAPI {
     }
 
     /**
-     Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+     Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+     
+     - parameter id: (path)  
+     - parameter updateLiveStreamDestinationRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLiveStreamDestination(id: String, updateLiveStreamDestinationRequest: UpdateLiveStreamDestinationRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamDestinationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLiveStreamDestinationWithRequestBuilder(id: id, updateLiveStreamDestinationRequest: updateLiveStreamDestinationRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+     - PUT /v1/live-streams/{id}/destinations
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateLiveStreamDestinationRequest: (body)  (optional)
+     - returns: RequestBuilder<GetLiveStreamDestinationResponse> 
+     */
+    open class func updateLiveStreamDestinationWithRequestBuilder(id: String, updateLiveStreamDestinationRequest: UpdateLiveStreamDestinationRequest? = nil) -> RequestBuilder<GetLiveStreamDestinationResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/destinations"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamDestinationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamDestinationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
      
      - parameter id: (path)  
      - parameter updateLiveStreamLineupRequest: (body)  
@@ -4511,7 +7876,7 @@ open class ListingsAPI {
     }
 
     /**
-     Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+     Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
      - PUT /v1/live-streams/{id}/lineup
      - BASIC:
        - type: http
@@ -4537,6 +7902,103 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<UpdateLiveStreamLineupResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+     
+     - parameter id: (path)  
+     - parameter updateLiveStreamPromoteRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLiveStreamPromote(id: String, updateLiveStreamPromoteRequest: UpdateLiveStreamPromoteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamPromoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLiveStreamPromoteWithRequestBuilder(id: id, updateLiveStreamPromoteRequest: updateLiveStreamPromoteRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+     - PUT /v1/live-streams/{id}/promote
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateLiveStreamPromoteRequest: (body)  (optional)
+     - returns: RequestBuilder<GetLiveStreamPromoteResponse> 
+     */
+    open class func updateLiveStreamPromoteWithRequestBuilder(id: String, updateLiveStreamPromoteRequest: UpdateLiveStreamPromoteRequest? = nil) -> RequestBuilder<GetLiveStreamPromoteResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/promote"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamPromoteRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamPromoteResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+     
+     - parameter updateLiveStreamPromoteSettingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLiveStreamPromoteSetting(updateLiveStreamPromoteSettingRequest: UpdateLiveStreamPromoteSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLiveStreamPromoteSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLiveStreamPromoteSettingWithRequestBuilder(updateLiveStreamPromoteSettingRequest: updateLiveStreamPromoteSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+     - PUT /v1/live-streams/promote-settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateLiveStreamPromoteSettingRequest: (body)  (optional)
+     - returns: RequestBuilder<GetLiveStreamPromoteSettingResponse> 
+     */
+    open class func updateLiveStreamPromoteSettingWithRequestBuilder(updateLiveStreamPromoteSettingRequest: UpdateLiveStreamPromoteSettingRequest? = nil) -> RequestBuilder<GetLiveStreamPromoteSettingResponse> {
+        let localVariablePath = "/v1/live-streams/promote-settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamPromoteSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLiveStreamPromoteSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -4782,6 +8244,57 @@ open class ListingsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetRentalSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+     
+     - parameter kind: (path)  
+     - parameter enabledRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateStoryAuto(kind: String, enabledRequest: EnabledRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateStoryAutoResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStoryAutoWithRequestBuilder(kind: kind, enabledRequest: enabledRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+     - PUT /v1/stories/auto/{kind}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter kind: (path)  
+     - parameter enabledRequest: (body)  
+     - returns: RequestBuilder<UpdateStoryAutoResponse> 
+     */
+    open class func updateStoryAutoWithRequestBuilder(kind: String, enabledRequest: EnabledRequest) -> RequestBuilder<UpdateStoryAutoResponse> {
+        var localVariablePath = "/v1/stories/auto/{kind}"
+        let kindPreEscape = "\(APIHelper.mapValueToPathItem(kind))"
+        let kindPostEscape = kindPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{kind}", with: kindPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: enabledRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateStoryAutoResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

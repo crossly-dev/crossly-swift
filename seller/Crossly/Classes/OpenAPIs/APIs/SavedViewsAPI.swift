@@ -13,7 +13,7 @@ import AnyCodable
 open class SavedViewsAPI {
 
     /**
-     Create a saved view preset.
+     Create a saved view in the store (private or shared, optionally pinned).
      
      - parameter createSavedViewRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -32,7 +32,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     Create a saved view preset.
+     Create a saved view in the store (private or shared, optionally pinned).
      - POST /v1/saved-views
      - BASIC:
        - type: http
@@ -59,7 +59,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     Delete a saved view preset.
+     Delete a saved view.
      
      - parameter id: (path)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -78,7 +78,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     Delete a saved view preset.
+     Delete a saved view.
      - DELETE /v1/saved-views/{id}
      - BASIC:
        - type: http
@@ -108,7 +108,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     List the seller's saved view presets.
+     List the seller's saved views in the store (private ones of the caller + the store's shared ones).
      
      - parameter resource: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -127,7 +127,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     List the seller's saved view presets.
+     List the seller's saved views in the store (private ones of the caller + the store's shared ones).
      - GET /v1/saved-views
      - BASIC:
        - type: http
@@ -157,7 +157,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     Update a saved view preset.
+     Update a saved view, or set it as your default.
      
      - parameter id: (path)  
      - parameter updateSavedViewRequest: (body)  
@@ -177,7 +177,7 @@ open class SavedViewsAPI {
     }
 
     /**
-     Update a saved view preset.
+     Update a saved view, or set it as your default.
      - PATCH /v1/saved-views/{id}
      - BASIC:
        - type: http

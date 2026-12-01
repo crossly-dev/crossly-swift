@@ -18,9 +18,9 @@ public struct CreateTradeBlockEvolutionRecipeResponseRecipe: Codable, JSONEncoda
     public var createdAt: Date
     public var updatedAt: Date
     public var note: String?
+    public var merchantId: String
     public var version: Double
     public var reviewedAt: Date?
-    public var merchantId: String
     public var creatorSubjectId: String
     public var outputCosmeticId: String
     public var inputAVariantId: String
@@ -31,16 +31,16 @@ public struct CreateTradeBlockEvolutionRecipeResponseRecipe: Codable, JSONEncoda
     public var inputBGradeKey: String?
     public var frozenAt: Date?
 
-    public init(id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, note: String? = nil, version: Double, reviewedAt: Date? = nil, merchantId: String, creatorSubjectId: String, outputCosmeticId: String, inputAVariantId: String, inputACondition: String? = nil, inputAGradeKey: String? = nil, inputBVariantId: String? = nil, inputBCondition: String? = nil, inputBGradeKey: String? = nil, frozenAt: Date? = nil) {
+    public init(id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, note: String? = nil, merchantId: String, version: Double, reviewedAt: Date? = nil, creatorSubjectId: String, outputCosmeticId: String, inputAVariantId: String, inputACondition: String? = nil, inputAGradeKey: String? = nil, inputBVariantId: String? = nil, inputBCondition: String? = nil, inputBGradeKey: String? = nil, frozenAt: Date? = nil) {
         self.id = id
         self.name = name
         self.active = active
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.note = note
+        self.merchantId = merchantId
         self.version = version
         self.reviewedAt = reviewedAt
-        self.merchantId = merchantId
         self.creatorSubjectId = creatorSubjectId
         self.outputCosmeticId = outputCosmeticId
         self.inputAVariantId = inputAVariantId
@@ -59,9 +59,9 @@ public struct CreateTradeBlockEvolutionRecipeResponseRecipe: Codable, JSONEncoda
         case createdAt
         case updatedAt
         case note
+        case merchantId
         case version
         case reviewedAt
-        case merchantId
         case creatorSubjectId
         case outputCosmeticId
         case inputAVariantId
@@ -83,9 +83,9 @@ public struct CreateTradeBlockEvolutionRecipeResponseRecipe: Codable, JSONEncoda
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(note, forKey: .note)
+        try container.encode(merchantId, forKey: .merchantId)
         try container.encode(version, forKey: .version)
         try container.encodeIfPresent(reviewedAt, forKey: .reviewedAt)
-        try container.encode(merchantId, forKey: .merchantId)
         try container.encode(creatorSubjectId, forKey: .creatorSubjectId)
         try container.encode(outputCosmeticId, forKey: .outputCosmeticId)
         try container.encode(inputAVariantId, forKey: .inputAVariantId)

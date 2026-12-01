@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateWorldStaffPostingRequestRecurrence: Codable, JSONEncodable, Hashable {
 
     public enum Freq: String, Codable, CaseIterable {
-        case _none = "none"
         case weekly = "weekly"
+        case _none = "none"
     }
     public var freq: Freq
     public var days: [Double]?

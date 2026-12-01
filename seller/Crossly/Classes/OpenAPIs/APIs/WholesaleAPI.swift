@@ -1051,7 +1051,7 @@ open class WholesaleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWholesaleBuyerTerm(buyerUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteWholesaleBuyerTerm(buyerUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteWholesaleBuyerTermWithRequestBuilder(buyerUserId: buyerUserId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1069,9 +1069,9 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter buyerUserId: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteWholesaleBuyerTermWithRequestBuilder(buyerUserId: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteWholesaleBuyerTermWithRequestBuilder(buyerUserId: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/wholesale/buyers/{buyerUserId}/terms"
         let buyerUserIdPreEscape = "\(APIHelper.mapValueToPathItem(buyerUserId))"
         let buyerUserIdPostEscape = buyerUserIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1087,7 +1087,7 @@ open class WholesaleAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1100,7 +1100,7 @@ open class WholesaleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWholesaleCatalog(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteWholesaleCatalog(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteWholesaleCatalogWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1118,9 +1118,9 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteWholesaleCatalogWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteWholesaleCatalogWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1136,7 +1136,7 @@ open class WholesaleAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1204,7 +1204,7 @@ open class WholesaleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWholesaleCatalogItem(id: String, platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteWholesaleCatalogItem(id: String, platformListingId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteWholesaleCatalogItemWithRequestBuilder(id: id, platformListingId: platformListingId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1223,9 +1223,9 @@ open class WholesaleAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter platformListingId: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteWholesaleCatalogItemWithRequestBuilder(id: String, platformListingId: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteWholesaleCatalogItemWithRequestBuilder(id: String, platformListingId: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items/{platformListingId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1244,7 +1244,7 @@ open class WholesaleAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1257,7 +1257,7 @@ open class WholesaleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWholesaleGroup(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteWholesaleGroup(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteWholesaleGroupWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1275,9 +1275,9 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteWholesaleGroupWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteWholesaleGroupWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/wholesale/groups/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1293,7 +1293,7 @@ open class WholesaleAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1307,7 +1307,7 @@ open class WholesaleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteWholesaleGroupMember(id: String, buyerUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteWholesaleGroupMember(id: String, buyerUserId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteWholesaleGroupMemberWithRequestBuilder(id: id, buyerUserId: buyerUserId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1326,9 +1326,9 @@ open class WholesaleAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter buyerUserId: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteWholesaleGroupMemberWithRequestBuilder(id: String, buyerUserId: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteWholesaleGroupMemberWithRequestBuilder(id: String, buyerUserId: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/wholesale/groups/{id}/members/{buyerUserId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1347,7 +1347,7 @@ open class WholesaleAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2127,9 +2127,9 @@ open class WholesaleAPI {
         case _open = "open"
         case void = "void"
         case paid = "paid"
+        case writtenOff = "written_off"
         case overdue = "overdue"
         case unpaid = "unpaid"
-        case writtenOff = "written_off"
     }
 
     /**
@@ -2545,7 +2545,7 @@ open class WholesaleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: id, platformListingId: platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest: updateWholesaleCatalogItemByPlatformListingIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -2565,9 +2565,9 @@ open class WholesaleAPI {
      - parameter id: (path)  
      - parameter platformListingId: (path)  
      - parameter updateWholesaleCatalogItemByPlatformListingIdRequest: (body)  (optional)
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func updateWholesaleCatalogItemByPlatformListingIdWithRequestBuilder(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items/{platformListingId}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2586,7 +2586,7 @@ open class WholesaleAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2595,13 +2595,13 @@ open class WholesaleAPI {
      Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
      
      - parameter id: (path)  
-     - parameter updateLiveStreamLineupRequest: (body)  (optional)
+     - parameter createSponsoredAdBoostRemoveRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWholesaleCatalogItemOrder(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWholesaleCatalogItemOrderWithRequestBuilder(id: id, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest).execute(apiResponseQueue) { result in
+    open class func updateWholesaleCatalogItemOrder(id: String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWholesaleCatalogItemOrderWithRequestBuilder(id: id, createSponsoredAdBoostRemoveRequest: createSponsoredAdBoostRemoveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -2618,16 +2618,16 @@ open class WholesaleAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - parameter updateLiveStreamLineupRequest: (body)  (optional)
+     - parameter createSponsoredAdBoostRemoveRequest: (body)  (optional)
      - returns: RequestBuilder<ListWholesaleCatalogItemsResponse> 
      */
-    open class func updateWholesaleCatalogItemOrderWithRequestBuilder(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest? = nil) -> RequestBuilder<ListWholesaleCatalogItemsResponse> {
+    open class func updateWholesaleCatalogItemOrderWithRequestBuilder(id: String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest? = nil) -> RequestBuilder<ListWholesaleCatalogItemsResponse> {
         var localVariablePath = "/v1/wholesale/catalogs/{id}/items/order"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamLineupRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSponsoredAdBoostRemoveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

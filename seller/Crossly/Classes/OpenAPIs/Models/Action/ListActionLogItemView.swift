@@ -15,22 +15,22 @@ public struct ListActionLogItemView: Codable, JSONEncodable, Hashable {
 
     public enum Area: String, Codable, CaseIterable {
         case settings = "settings"
-        case _internal = "internal"
         case listings = "listings"
+        case automations = "automations"
+        case billing = "billing"
+        case business = "business"
+        case _internal = "internal"
         case inventory = "inventory"
         case orders = "orders"
         case shipping = "shipping"
         case messages = "messages"
-        case automations = "automations"
         case connections = "connections"
-        case billing = "billing"
         case account = "account"
         case emails = "emails"
         case shopping = "shopping"
         case trading = "trading"
         case worlds = "worlds"
         case wallet = "wallet"
-        case business = "business"
     }
     public enum Status: String, Codable, CaseIterable {
         case partial = "partial"

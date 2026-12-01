@@ -914,4 +914,50 @@ open class AccountAPI {
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
+
+    /**
+     Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+     
+     - parameter updateAccountNotificationPreference2Request: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAccountNotificationPreference2(updateAccountNotificationPreference2Request: UpdateAccountNotificationPreference2Request, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAccountNotificationPreferenceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAccountNotificationPreference2WithRequestBuilder(updateAccountNotificationPreference2Request: updateAccountNotificationPreference2Request).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+     - PATCH /v1/account/notification-preferences
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateAccountNotificationPreference2Request: (body)  
+     - returns: RequestBuilder<GetAccountNotificationPreferenceResponse> 
+     */
+    open class func updateAccountNotificationPreference2WithRequestBuilder(updateAccountNotificationPreference2Request: UpdateAccountNotificationPreference2Request) -> RequestBuilder<GetAccountNotificationPreferenceResponse> {
+        let localVariablePath = "/v1/account/notification-preferences"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAccountNotificationPreference2Request)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAccountNotificationPreferenceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
 }

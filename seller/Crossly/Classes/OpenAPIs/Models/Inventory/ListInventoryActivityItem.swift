@@ -16,21 +16,29 @@ public struct ListInventoryActivityItem: Codable, JSONEncodable, Hashable {
     public var createdAt: Date
     public var userId: String
     public var platform: String?
+    public var actorUserId: String?
     public var inventoryItemId: String?
     public var orderId: String?
+    public var costCents: Double?
+    public var note: String?
+    public var reason: String?
     public var type: String
     public var delta: Double?
     public var quantityBefore: Double?
     public var quantityAfter: Double?
     public var saleId: String?
 
-    public init(id: String, createdAt: Date, userId: String, platform: String? = nil, inventoryItemId: String? = nil, orderId: String? = nil, type: String, delta: Double? = nil, quantityBefore: Double? = nil, quantityAfter: Double? = nil, saleId: String? = nil) {
+    public init(id: String, createdAt: Date, userId: String, platform: String? = nil, actorUserId: String? = nil, inventoryItemId: String? = nil, orderId: String? = nil, costCents: Double? = nil, note: String? = nil, reason: String? = nil, type: String, delta: Double? = nil, quantityBefore: Double? = nil, quantityAfter: Double? = nil, saleId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
         self.platform = platform
+        self.actorUserId = actorUserId
         self.inventoryItemId = inventoryItemId
         self.orderId = orderId
+        self.costCents = costCents
+        self.note = note
+        self.reason = reason
         self.type = type
         self.delta = delta
         self.quantityBefore = quantityBefore
@@ -43,8 +51,12 @@ public struct ListInventoryActivityItem: Codable, JSONEncodable, Hashable {
         case createdAt
         case userId
         case platform
+        case actorUserId
         case inventoryItemId
         case orderId
+        case costCents
+        case note
+        case reason
         case type
         case delta
         case quantityBefore
@@ -60,8 +72,12 @@ public struct ListInventoryActivityItem: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(userId, forKey: .userId)
         try container.encodeIfPresent(platform, forKey: .platform)
+        try container.encodeIfPresent(actorUserId, forKey: .actorUserId)
         try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
         try container.encodeIfPresent(orderId, forKey: .orderId)
+        try container.encodeIfPresent(costCents, forKey: .costCents)
+        try container.encodeIfPresent(note, forKey: .note)
+        try container.encodeIfPresent(reason, forKey: .reason)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(delta, forKey: .delta)
         try container.encodeIfPresent(quantityBefore, forKey: .quantityBefore)

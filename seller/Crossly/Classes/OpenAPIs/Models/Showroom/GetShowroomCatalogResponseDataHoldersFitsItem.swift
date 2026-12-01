@@ -12,9 +12,9 @@ import AnyCodable
 
 public enum GetShowroomCatalogResponseDataHoldersFitsItem: String, Codable, CaseIterable {
     case table = "table"
-    case _case = "case"
-    case wall = "wall"
-    case shelf = "shelf"
-    case rack = "rack"
     case bin = "bin"
+    case _case = "case"
+    case shelf = "shelf"
+    case wall = "wall"
+    case rack = "rack"
 }

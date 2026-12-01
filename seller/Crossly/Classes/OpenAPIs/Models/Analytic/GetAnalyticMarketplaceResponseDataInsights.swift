@@ -43,6 +43,11 @@ public struct GetAnalyticMarketplaceResponseDataInsights: Codable, JSONEncodable
         case offers = "offers"
         case offeracceptrate = "offerAcceptRate"
         case avgofferpctofask = "avgOfferPctOfAsk"
+        case offerssent = "offersSent"
+        case offerconvertrate = "offerConvertRate"
+        case offergrosssales = "offerGrossSales"
+        case offernetprofit = "offerNetProfit"
+        case offerdiscountgiven = "offerDiscountGiven"
         case views = "views"
         case favorites = "favorites"
         case favoriterate = "favoriteRate"
@@ -58,14 +63,16 @@ public struct GetAnalyticMarketplaceResponseDataInsights: Codable, JSONEncodable
     public var body: String
     public var metricId: MetricId?
     public var action: GetAnalyticMarketplaceResponseDataInsightsAction?
+    public var subject: GetAnalyticMarketplaceResponseDataInsightsSubject?
 
-    public init(id: String, severity: Severity, title: String, body: String, metricId: MetricId? = nil, action: GetAnalyticMarketplaceResponseDataInsightsAction? = nil) {
+    public init(id: String, severity: Severity, title: String, body: String, metricId: MetricId? = nil, action: GetAnalyticMarketplaceResponseDataInsightsAction? = nil, subject: GetAnalyticMarketplaceResponseDataInsightsSubject? = nil) {
         self.id = id
         self.severity = severity
         self.title = title
         self.body = body
         self.metricId = metricId
         self.action = action
+        self.subject = subject
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -75,6 +82,7 @@ public struct GetAnalyticMarketplaceResponseDataInsights: Codable, JSONEncodable
         case body
         case metricId
         case action
+        case subject
     }
 
     // Encodable protocol methods
@@ -87,6 +95,7 @@ public struct GetAnalyticMarketplaceResponseDataInsights: Codable, JSONEncodable
         try container.encode(body, forKey: .body)
         try container.encodeIfPresent(metricId, forKey: .metricId)
         try container.encodeIfPresent(action, forKey: .action)
+        try container.encodeIfPresent(subject, forKey: .subject)
     }
 }
 

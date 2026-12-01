@@ -20,22 +20,22 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
     public var slug: String
     public var storefrontId: String?
     public var kind: String
+    public var capacity: Double?
     public var title: String
     public var endsAt: Date?
     public var cancelledAt: Date?
-    public var config: [String: AnyCodable]
     public var sellerUserId: String
+    public var seriesId: String?
+    public var config: [String: AnyCodable]
     public var coverImageUrl: String?
     public var viewCount: Double
     public var startsAt: Date
+    public var listingIds: [String]
     public var liveStreamId: String?
     public var timezone: String?
-    public var listingIds: [String]
     public var notifiedAt: Date?
     public var discountCodeId: String?
     public var cancelReason: String?
-    public var seriesId: String?
-    public var capacity: Double?
     public var locationType: String
     public var locationText: String?
     public var locationUrl: String?
@@ -50,7 +50,7 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
     public var worldRef: CreateBrandingEventCancelResponseDataWorldRef?
     public var remindersSent: [Double]
 
-    public init(id: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: String, slug: String, storefrontId: String? = nil, kind: String, title: String, endsAt: Date? = nil, cancelledAt: Date? = nil, config: [String: AnyCodable], sellerUserId: String, coverImageUrl: String? = nil, viewCount: Double, startsAt: Date, liveStreamId: String? = nil, timezone: String? = nil, listingIds: [String], notifiedAt: Date? = nil, discountCodeId: String? = nil, cancelReason: String? = nil, seriesId: String? = nil, capacity: Double? = nil, locationType: String, locationText: String? = nil, locationUrl: String? = nil, rsvpEnabled: Bool, featureOnStorefront: Bool, notifyFollowers: Bool, recurrence: [String: AnyCodable]? = nil, cohostUserIds: [String], ticketingEnabled: Bool, checkInEnabled: Bool, worldConfig: [String: AnyCodable]? = nil, worldRef: CreateBrandingEventCancelResponseDataWorldRef? = nil, remindersSent: [Double]) {
+    public init(id: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: String, slug: String, storefrontId: String? = nil, kind: String, capacity: Double? = nil, title: String, endsAt: Date? = nil, cancelledAt: Date? = nil, sellerUserId: String, seriesId: String? = nil, config: [String: AnyCodable], coverImageUrl: String? = nil, viewCount: Double, startsAt: Date, listingIds: [String], liveStreamId: String? = nil, timezone: String? = nil, notifiedAt: Date? = nil, discountCodeId: String? = nil, cancelReason: String? = nil, locationType: String, locationText: String? = nil, locationUrl: String? = nil, rsvpEnabled: Bool, featureOnStorefront: Bool, notifyFollowers: Bool, recurrence: [String: AnyCodable]? = nil, cohostUserIds: [String], ticketingEnabled: Bool, checkInEnabled: Bool, worldConfig: [String: AnyCodable]? = nil, worldRef: CreateBrandingEventCancelResponseDataWorldRef? = nil, remindersSent: [Double]) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -59,22 +59,22 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
         self.slug = slug
         self.storefrontId = storefrontId
         self.kind = kind
+        self.capacity = capacity
         self.title = title
         self.endsAt = endsAt
         self.cancelledAt = cancelledAt
-        self.config = config
         self.sellerUserId = sellerUserId
+        self.seriesId = seriesId
+        self.config = config
         self.coverImageUrl = coverImageUrl
         self.viewCount = viewCount
         self.startsAt = startsAt
+        self.listingIds = listingIds
         self.liveStreamId = liveStreamId
         self.timezone = timezone
-        self.listingIds = listingIds
         self.notifiedAt = notifiedAt
         self.discountCodeId = discountCodeId
         self.cancelReason = cancelReason
-        self.seriesId = seriesId
-        self.capacity = capacity
         self.locationType = locationType
         self.locationText = locationText
         self.locationUrl = locationUrl
@@ -99,22 +99,22 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
         case slug
         case storefrontId
         case kind
+        case capacity
         case title
         case endsAt
         case cancelledAt
-        case config
         case sellerUserId
+        case seriesId
+        case config
         case coverImageUrl
         case viewCount
         case startsAt
+        case listingIds
         case liveStreamId
         case timezone
-        case listingIds
         case notifiedAt
         case discountCodeId
         case cancelReason
-        case seriesId
-        case capacity
         case locationType
         case locationText
         case locationUrl
@@ -142,22 +142,22 @@ public struct CreateBrandingEventCancelResponseData: Codable, JSONEncodable, Has
         try container.encode(slug, forKey: .slug)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(kind, forKey: .kind)
+        try container.encodeIfPresent(capacity, forKey: .capacity)
         try container.encode(title, forKey: .title)
         try container.encodeIfPresent(endsAt, forKey: .endsAt)
         try container.encodeIfPresent(cancelledAt, forKey: .cancelledAt)
-        try container.encode(config, forKey: .config)
         try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encodeIfPresent(seriesId, forKey: .seriesId)
+        try container.encode(config, forKey: .config)
         try container.encodeIfPresent(coverImageUrl, forKey: .coverImageUrl)
         try container.encode(viewCount, forKey: .viewCount)
         try container.encode(startsAt, forKey: .startsAt)
+        try container.encode(listingIds, forKey: .listingIds)
         try container.encodeIfPresent(liveStreamId, forKey: .liveStreamId)
         try container.encodeIfPresent(timezone, forKey: .timezone)
-        try container.encode(listingIds, forKey: .listingIds)
         try container.encodeIfPresent(notifiedAt, forKey: .notifiedAt)
         try container.encodeIfPresent(discountCodeId, forKey: .discountCodeId)
         try container.encodeIfPresent(cancelReason, forKey: .cancelReason)
-        try container.encodeIfPresent(seriesId, forKey: .seriesId)
-        try container.encodeIfPresent(capacity, forKey: .capacity)
         try container.encode(locationType, forKey: .locationType)
         try container.encodeIfPresent(locationText, forKey: .locationText)
         try container.encodeIfPresent(locationUrl, forKey: .locationUrl)

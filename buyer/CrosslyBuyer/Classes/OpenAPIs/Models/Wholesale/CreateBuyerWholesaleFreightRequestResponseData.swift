@@ -17,23 +17,23 @@ public struct CreateBuyerWholesaleFreightRequestResponseData: Codable, JSONEncod
     public var updatedAt: Date
     public var status: String
     public var note: String?
-    public var buyerUserId: String
     public var sellerUserId: String
     public var lines: [CreateBuyerWholesaleFreightRequestResponseDataLines]
+    public var buyerUserId: String
     public var shipTo: [String: AnyCodable]?
     public var sellerNote: String?
     public var quotedCents: Double?
     public var weightLbs: Double?
 
-    public init(id: String, createdAt: Date, updatedAt: Date, status: String, note: String? = nil, buyerUserId: String, sellerUserId: String, lines: [CreateBuyerWholesaleFreightRequestResponseDataLines], shipTo: [String: AnyCodable]? = nil, sellerNote: String? = nil, quotedCents: Double? = nil, weightLbs: Double? = nil) {
+    public init(id: String, createdAt: Date, updatedAt: Date, status: String, note: String? = nil, sellerUserId: String, lines: [CreateBuyerWholesaleFreightRequestResponseDataLines], buyerUserId: String, shipTo: [String: AnyCodable]? = nil, sellerNote: String? = nil, quotedCents: Double? = nil, weightLbs: Double? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
         self.note = note
-        self.buyerUserId = buyerUserId
         self.sellerUserId = sellerUserId
         self.lines = lines
+        self.buyerUserId = buyerUserId
         self.shipTo = shipTo
         self.sellerNote = sellerNote
         self.quotedCents = quotedCents
@@ -46,9 +46,9 @@ public struct CreateBuyerWholesaleFreightRequestResponseData: Codable, JSONEncod
         case updatedAt
         case status
         case note
-        case buyerUserId
         case sellerUserId
         case lines
+        case buyerUserId
         case shipTo
         case sellerNote
         case quotedCents
@@ -64,9 +64,9 @@ public struct CreateBuyerWholesaleFreightRequestResponseData: Codable, JSONEncod
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(note, forKey: .note)
-        try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encode(lines, forKey: .lines)
+        try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encodeIfPresent(shipTo, forKey: .shipTo)
         try container.encodeIfPresent(sellerNote, forKey: .sellerNote)
         try container.encodeIfPresent(quotedCents, forKey: .quotedCents)

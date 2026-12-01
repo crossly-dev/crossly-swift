@@ -38,8 +38,10 @@ public struct GetAnalyticPerformanceResponseDataRows: Codable, JSONEncodable, Ha
     public var detailsPending: Bool
     public var lastActivityAt: String?
     public var healthScore: Double
+    /** P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere. */
+    public var sellProbability: Double?
 
-    public init(listingId: String, inventoryItemIds: [String], title: String, imageUrl: String? = nil, brand: String? = nil, categoryMain: String? = nil, condition: String? = nil, size: String? = nil, status: String, priceCents: Double? = nil, firstListedAt: String? = nil, daysListed: Double? = nil, channels: [[String: AnyCodable]], views: Double? = nil, favorites: Double? = nil, offers: Double, conversations: Double, unitsSold: Double, netSalesCents: Double, netProfitCents: Double? = nil, marginRate: Double? = nil, daysToSell: Double? = nil, costKnown: Bool, detailsPending: Bool, lastActivityAt: String? = nil, healthScore: Double) {
+    public init(listingId: String, inventoryItemIds: [String], title: String, imageUrl: String? = nil, brand: String? = nil, categoryMain: String? = nil, condition: String? = nil, size: String? = nil, status: String, priceCents: Double? = nil, firstListedAt: String? = nil, daysListed: Double? = nil, channels: [[String: AnyCodable]], views: Double? = nil, favorites: Double? = nil, offers: Double, conversations: Double, unitsSold: Double, netSalesCents: Double, netProfitCents: Double? = nil, marginRate: Double? = nil, daysToSell: Double? = nil, costKnown: Bool, detailsPending: Bool, lastActivityAt: String? = nil, healthScore: Double, sellProbability: Double? = nil) {
         self.listingId = listingId
         self.inventoryItemIds = inventoryItemIds
         self.title = title
@@ -66,6 +68,7 @@ public struct GetAnalyticPerformanceResponseDataRows: Codable, JSONEncodable, Ha
         self.detailsPending = detailsPending
         self.lastActivityAt = lastActivityAt
         self.healthScore = healthScore
+        self.sellProbability = sellProbability
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -95,6 +98,7 @@ public struct GetAnalyticPerformanceResponseDataRows: Codable, JSONEncodable, Ha
         case detailsPending
         case lastActivityAt
         case healthScore
+        case sellProbability
     }
 
     // Encodable protocol methods
@@ -127,6 +131,7 @@ public struct GetAnalyticPerformanceResponseDataRows: Codable, JSONEncodable, Ha
         try container.encode(detailsPending, forKey: .detailsPending)
         try container.encodeIfPresent(lastActivityAt, forKey: .lastActivityAt)
         try container.encode(healthScore, forKey: .healthScore)
+        try container.encodeIfPresent(sellProbability, forKey: .sellProbability)
     }
 }
 

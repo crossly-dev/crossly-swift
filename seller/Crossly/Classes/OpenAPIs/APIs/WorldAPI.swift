@@ -1839,7 +1839,7 @@ open class WorldAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionPaid(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createWorldConventionPaid(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createWorldConventionPaidWithRequestBuilder(id: id, createWorldConventionPaidRequest: createWorldConventionPaidRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1858,9 +1858,9 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter createWorldConventionPaidRequest: (body)  (optional)
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func createWorldConventionPaidWithRequestBuilder(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func createWorldConventionPaidWithRequestBuilder(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/paid"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1876,7 +1876,7 @@ open class WorldAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1992,7 +1992,7 @@ open class WorldAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldConventionWithdraw(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createWorldConventionWithdraw(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createWorldConventionWithdrawWithRequestBuilder(id: id, createWorldConventionWithdrawRequest: createWorldConventionWithdrawRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -2011,9 +2011,9 @@ open class WorldAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter createWorldConventionWithdrawRequest: (body)  (optional)
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func createWorldConventionWithdrawWithRequestBuilder(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func createWorldConventionWithdrawWithRequestBuilder(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/world/conventions/{id}/withdraw"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2029,7 +2029,7 @@ open class WorldAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -13137,9 +13137,9 @@ open class WorldAPI {
      * enum for parameter traffic
      */
     public enum Traffic_listWorldMarket: String, CaseIterable {
-        case quiet = "quiet"
-        case steady = "steady"
         case busy = "busy"
+        case steady = "steady"
+        case quiet = "quiet"
     }
 
     /**

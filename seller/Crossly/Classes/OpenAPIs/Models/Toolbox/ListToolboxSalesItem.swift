@@ -22,14 +22,14 @@ public struct ListToolboxSalesItem: Codable, JSONEncodable, Hashable {
         case paying = "paying"
     }
     public var purchaseId: String
-    public var asset: IdName
+    public var asset: ListIntegrationQuickbookTaxCodesItem
     public var grossCents: Double
     public var netCents: Double
     public var authorCents: Double
     public var status: Status
     public var paidAt: String?
 
-    public init(purchaseId: String, asset: IdName, grossCents: Double, netCents: Double, authorCents: Double, status: Status, paidAt: String? = nil) {
+    public init(purchaseId: String, asset: ListIntegrationQuickbookTaxCodesItem, grossCents: Double, netCents: Double, authorCents: Double, status: Status, paidAt: String? = nil) {
         self.purchaseId = purchaseId
         self.asset = asset
         self.grossCents = grossCents

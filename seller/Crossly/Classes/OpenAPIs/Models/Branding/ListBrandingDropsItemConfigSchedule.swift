@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListBrandingDropsItemConfigSchedule: Codable, JSONEncodable, Hashable {
 
     public enum Leftovers: String, Codable, CaseIterable {
-        case close = "close"
         case relist = "relist"
+        case close = "close"
         case waitlistNext = "waitlist_next"
     }
     public var timezone: String

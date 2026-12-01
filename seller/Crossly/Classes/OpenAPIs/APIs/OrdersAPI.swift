@@ -113,6 +113,52 @@ open class OrdersAPI {
     }
 
     /**
+     Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+     
+     - parameter createOrderBulkCancelRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderBulkCancel(createOrderBulkCancelRequest: CreateOrderBulkCancelRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderBulkCancelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderBulkCancelWithRequestBuilder(createOrderBulkCancelRequest: createOrderBulkCancelRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+     - POST /v1/orders/bulk-cancel
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createOrderBulkCancelRequest: (body)  
+     - returns: RequestBuilder<CreateOrderBulkCancelResponse> 
+     */
+    open class func createOrderBulkCancelWithRequestBuilder(createOrderBulkCancelRequest: CreateOrderBulkCancelRequest) -> RequestBuilder<CreateOrderBulkCancelResponse> {
+        let localVariablePath = "/v1/orders/bulk-cancel"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderBulkCancelRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateOrderBulkCancelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Bulk soft- or hard-delete orders by id.
      
      - parameter createOrderBulkDeleteRequest: (body)  
@@ -200,6 +246,98 @@ open class OrdersAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<String>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+     
+     - parameter createOrderBulkExportRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderBulkMarkCompleted(createOrderBulkExportRequest: CreateOrderBulkExportRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderBulkMarkCompletedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderBulkMarkCompletedWithRequestBuilder(createOrderBulkExportRequest: createOrderBulkExportRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+     - POST /v1/orders/bulk-mark-completed
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createOrderBulkExportRequest: (body)  
+     - returns: RequestBuilder<CreateOrderBulkMarkCompletedResponse> 
+     */
+    open class func createOrderBulkMarkCompletedWithRequestBuilder(createOrderBulkExportRequest: CreateOrderBulkExportRequest) -> RequestBuilder<CreateOrderBulkMarkCompletedResponse> {
+        let localVariablePath = "/v1/orders/bulk-mark-completed"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderBulkExportRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateOrderBulkMarkCompletedResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+     
+     - parameter createOrderBulkExportRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderBulkMarkDelivered(createOrderBulkExportRequest: CreateOrderBulkExportRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderBulkMarkCompletedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderBulkMarkDeliveredWithRequestBuilder(createOrderBulkExportRequest: createOrderBulkExportRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+     - POST /v1/orders/bulk-mark-delivered
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createOrderBulkExportRequest: (body)  
+     - returns: RequestBuilder<CreateOrderBulkMarkCompletedResponse> 
+     */
+    open class func createOrderBulkMarkDeliveredWithRequestBuilder(createOrderBulkExportRequest: CreateOrderBulkExportRequest) -> RequestBuilder<CreateOrderBulkMarkCompletedResponse> {
+        let localVariablePath = "/v1/orders/bulk-mark-delivered"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderBulkExportRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateOrderBulkMarkCompletedResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -297,6 +435,52 @@ open class OrdersAPI {
     }
 
     /**
+     Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+     
+     - parameter createOrderBulkMessageRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderBulkMessage(createOrderBulkMessageRequest: CreateOrderBulkMessageRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderBulkMessageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderBulkMessageWithRequestBuilder(createOrderBulkMessageRequest: createOrderBulkMessageRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+     - POST /v1/orders/bulk-message
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createOrderBulkMessageRequest: (body)  
+     - returns: RequestBuilder<CreateOrderBulkMessageResponse> 
+     */
+    open class func createOrderBulkMessageWithRequestBuilder(createOrderBulkMessageRequest: CreateOrderBulkMessageRequest) -> RequestBuilder<CreateOrderBulkMessageResponse> {
+        let localVariablePath = "/v1/orders/bulk-message"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderBulkMessageRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateOrderBulkMessageResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Bulk packing slips PDF.
      
      - parameter createOrderBulkExportRequest: (body)  
@@ -328,6 +512,52 @@ open class OrdersAPI {
         let localVariablePath = "/v1/orders/bulk-packing-slips"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderBulkExportRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<URL>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+     
+     - parameter createOrderBulkReprintLabelRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest: CreateOrderBulkReprintLabelRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: URL?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderBulkReprintLabelWithRequestBuilder(createOrderBulkReprintLabelRequest: createOrderBulkReprintLabelRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+     - POST /v1/orders/bulk-reprint-labels
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createOrderBulkReprintLabelRequest: (body)  
+     - returns: RequestBuilder<URL> 
+     */
+    open class func createOrderBulkReprintLabelWithRequestBuilder(createOrderBulkReprintLabelRequest: CreateOrderBulkReprintLabelRequest) -> RequestBuilder<URL> {
+        let localVariablePath = "/v1/orders/bulk-reprint-labels"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderBulkReprintLabelRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -389,6 +619,57 @@ open class OrdersAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateOrderCancelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+     
+     - parameter id: (path)  
+     - parameter createOrderCancelRequestRespondRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderCancelRequestRespond(id: UUID, createOrderCancelRequestRespondRequest: CreateOrderCancelRequestRespondRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderCancelRequestRespondResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderCancelRequestRespondWithRequestBuilder(id: id, createOrderCancelRequestRespondRequest: createOrderCancelRequestRespondRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+     - POST /v1/orders/{id}/cancel-request/respond
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createOrderCancelRequestRespondRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateOrderCancelRequestRespondResponse> 
+     */
+    open class func createOrderCancelRequestRespondWithRequestBuilder(id: UUID, createOrderCancelRequestRespondRequest: CreateOrderCancelRequestRespondRequest? = nil) -> RequestBuilder<CreateOrderCancelRequestRespondResponse> {
+        var localVariablePath = "/v1/orders/{id}/cancel-request/respond"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderCancelRequestRespondRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateOrderCancelRequestRespondResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -849,7 +1130,7 @@ open class OrdersAPI {
     }
 
     /**
-     Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+     Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
      
      - parameter id: (path)  
      - parameter createOrderPackScanRequest: (body)  (optional)
@@ -869,7 +1150,7 @@ open class OrdersAPI {
     }
 
     /**
-     Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+     Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
      - POST /v1/orders/{id}/pack-scan
      - BASIC:
        - type: http
@@ -1313,6 +1594,7 @@ open class OrdersAPI {
     /**
      Crossly Shipping rate quote for an order.
      - POST /v1/orders/{id}/rates
+     - Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
@@ -1543,6 +1825,57 @@ open class OrdersAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateOrderScanFormResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+     
+     - parameter key: (path) The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+     - parameter createOrderShipGroupLabelRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createOrderShipGroupLabel(key: String, createOrderShipGroupLabelRequest: CreateOrderShipGroupLabelRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateOrderShipGroupLabelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createOrderShipGroupLabelWithRequestBuilder(key: key, createOrderShipGroupLabelRequest: createOrderShipGroupLabelRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+     - POST /v1/orders/ship-groups/{key}/label
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter key: (path) The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+     - parameter createOrderShipGroupLabelRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateOrderShipGroupLabelResponse> 
+     */
+    open class func createOrderShipGroupLabelWithRequestBuilder(key: String, createOrderShipGroupLabelRequest: CreateOrderShipGroupLabelRequest? = nil) -> RequestBuilder<CreateOrderShipGroupLabelResponse> {
+        var localVariablePath = "/v1/orders/ship-groups/{key}/label"
+        let keyPreEscape = "\(APIHelper.mapValueToPathItem(key))"
+        let keyPostEscape = keyPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{key}", with: keyPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createOrderShipGroupLabelRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateOrderShipGroupLabelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2504,6 +2837,55 @@ open class OrdersAPI {
     }
 
     /**
+     The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getOrderCancelRequest(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetOrderCancelRequestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getOrderCancelRequestWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+     - GET /v1/orders/{id}/cancel-request
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetOrderCancelRequestResponse> 
+     */
+    open class func getOrderCancelRequestWithRequestBuilder(id: UUID) -> RequestBuilder<GetOrderCancelRequestResponse> {
+        var localVariablePath = "/v1/orders/{id}/cancel-request"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetOrderCancelRequestResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Tab badge counts by status.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -3281,6 +3663,55 @@ open class OrdersAPI {
     }
 
     /**
+     One ship-together group. 404 once a member shipped or was cancelled.
+     
+     - parameter key: (path) The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getOrderShipGroup(key: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetOrderShipGroupResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getOrderShipGroupWithRequestBuilder(key: key).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One ship-together group. 404 once a member shipped or was cancelled.
+     - GET /v1/orders/ship-groups/{key}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter key: (path) The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+     - returns: RequestBuilder<GetOrderShipGroupResponse> 
+     */
+    open class func getOrderShipGroupWithRequestBuilder(key: String) -> RequestBuilder<GetOrderShipGroupResponse> {
+        var localVariablePath = "/v1/orders/ship-groups/{key}"
+        let keyPreEscape = "\(APIHelper.mapValueToPathItem(key))"
+        let keyPostEscape = keyPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{key}", with: keyPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetOrderShipGroupResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List the parcels an order shipped in.
      
      - parameter id: (path)  
@@ -3326,6 +3757,56 @@ open class OrdersAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetOrderShipmentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Insurance, signature and customs starting values for a Crossly Shipping label.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getOrderShippingProtection(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetOrderShippingProtectionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getOrderShippingProtectionWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Insurance, signature and customs starting values for a Crossly Shipping label.
+     - GET /v1/orders/{id}/shipping-protection
+     - The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetOrderShippingProtectionResponse> 
+     */
+    open class func getOrderShippingProtectionWithRequestBuilder(id: UUID) -> RequestBuilder<GetOrderShippingProtectionResponse> {
+        var localVariablePath = "/v1/orders/{id}/shipping-protection"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetOrderShippingProtectionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -3735,6 +4216,99 @@ open class OrdersAPI {
     }
 
     /**
+     A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listLiveStreamVaultFulfilment(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLiveStreamVaultFulfilmentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLiveStreamVaultFulfilmentWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+     - GET /v1/live-streams/{id}/vault-fulfilment
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<ListLiveStreamVaultFulfilmentResponse> 
+     */
+    open class func listLiveStreamVaultFulfilmentWithRequestBuilder(id: String) -> RequestBuilder<ListLiveStreamVaultFulfilmentResponse> {
+        var localVariablePath = "/v1/live-streams/{id}/vault-fulfilment"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListLiveStreamVaultFulfilmentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Buyer cancel requests still waiting on you, newest first.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listOrderCancelRequests(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListOrderCancelRequestsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listOrderCancelRequestsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Buyer cancel requests still waiting on you, newest first.
+     - GET /v1/orders/cancel-requests
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListOrderCancelRequestsResponse> 
+     */
+    open class func listOrderCancelRequestsWithRequestBuilder() -> RequestBuilder<ListOrderCancelRequestsResponse> {
+        let localVariablePath = "/v1/orders/cancel-requests"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListOrderCancelRequestsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -3911,6 +4485,50 @@ open class OrdersAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListOrderScanFormsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listOrderShipGroups(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListOrderShipGroupsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listOrderShipGroupsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+     - GET /v1/orders/ship-groups
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListOrderShipGroupsResponse> 
+     */
+    open class func listOrderShipGroupsWithRequestBuilder() -> RequestBuilder<ListOrderShipGroupsResponse> {
+        let localVariablePath = "/v1/orders/ship-groups"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListOrderShipGroupsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

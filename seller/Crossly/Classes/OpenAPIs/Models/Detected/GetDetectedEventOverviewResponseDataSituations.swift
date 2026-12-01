@@ -13,10 +13,10 @@ import AnyCodable
 public struct GetDetectedEventOverviewResponseDataSituations: Codable, JSONEncodable, Hashable {
 
     public enum Topic: String, Codable, CaseIterable {
+        case sales = "sales"
         case listings = "listings"
         case orders = "orders"
         case account = "account"
-        case sales = "sales"
         case buyers = "buyers"
     }
     public var key: String

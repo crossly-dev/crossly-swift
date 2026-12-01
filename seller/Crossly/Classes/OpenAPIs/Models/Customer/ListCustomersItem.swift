@@ -18,9 +18,9 @@ public struct ListCustomersItem: Codable, JSONEncodable, Hashable {
     public var totalSpent: Double
     public var avatarUrl: String?
     public var displayName: String?
-    public var bestRating: ListCustomersItemBestRating?
+    public var bestRating: GetCustomerResolveResponseBestRating?
 
-    public init(normalizedHandle: String, platforms: [String], totalOrders: Double, totalSpent: Double, avatarUrl: String? = nil, displayName: String? = nil, bestRating: ListCustomersItemBestRating? = nil) {
+    public init(normalizedHandle: String, platforms: [String], totalOrders: Double, totalSpent: Double, avatarUrl: String? = nil, displayName: String? = nil, bestRating: GetCustomerResolveResponseBestRating? = nil) {
         self.normalizedHandle = normalizedHandle
         self.platforms = platforms
         self.totalOrders = totalOrders

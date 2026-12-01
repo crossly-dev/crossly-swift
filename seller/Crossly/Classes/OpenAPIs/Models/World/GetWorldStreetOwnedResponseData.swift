@@ -22,7 +22,7 @@ public struct GetWorldStreetOwnedResponseData: Codable, JSONEncodable, Hashable 
     public var id: String
     public var slug: String
     public var name: String
-    public var store: IdName2?
+    public var store: IdName?
     public var admission: String
     public var theme: Theme?
     public var themes: [GetWorldStreetOwnedResponseDataThemes]
@@ -33,7 +33,7 @@ public struct GetWorldStreetOwnedResponseData: Codable, JSONEncodable, Hashable 
     public var fund: GetWorldStreetOwnedResponseDataFund
     public var listing: ListingIdPriceCents?
 
-    public init(street: ListSpatialStreetMineItem, id: String, slug: String, name: String, store: IdName2? = nil, admission: String, theme: Theme? = nil, themes: [GetWorldStreetOwnedResponseDataThemes], tenants: [GetWorldStreetOwnedResponseDataTenantsItem], applications: [GetSpatialStreetAdmissionResponseDataToDecide], upkeep: GetWorldStreetOwnedResponseDataUpkeep, look: ListWorldDecorStreetsItem, fund: GetWorldStreetOwnedResponseDataFund, listing: ListingIdPriceCents? = nil) {
+    public init(street: ListSpatialStreetMineItem, id: String, slug: String, name: String, store: IdName? = nil, admission: String, theme: Theme? = nil, themes: [GetWorldStreetOwnedResponseDataThemes], tenants: [GetWorldStreetOwnedResponseDataTenantsItem], applications: [GetSpatialStreetAdmissionResponseDataToDecide], upkeep: GetWorldStreetOwnedResponseDataUpkeep, look: ListWorldDecorStreetsItem, fund: GetWorldStreetOwnedResponseDataFund, listing: ListingIdPriceCents? = nil) {
         self.street = street
         self.id = id
         self.slug = slug

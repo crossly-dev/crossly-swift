@@ -15,8 +15,8 @@ public struct ListStorefrontSiteVersionsItem: Codable, JSONEncodable, Hashable {
     public enum Reason: String, Codable, CaseIterable {
         case template = "template"
         case publish = "publish"
-        case autosave = "autosave"
         case restore = "restore"
+        case autosave = "autosave"
     }
     public var id: String
     public var createdAt: String

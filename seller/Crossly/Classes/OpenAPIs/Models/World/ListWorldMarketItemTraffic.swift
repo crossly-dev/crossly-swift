@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListWorldMarketItemTraffic: Codable, JSONEncodable, Hashable {
 
     public enum Band: String, Codable, CaseIterable {
-        case quiet = "quiet"
-        case steady = "steady"
         case busy = "busy"
+        case steady = "steady"
+        case quiet = "quiet"
     }
     public var visitors: Double
     public var band: Band

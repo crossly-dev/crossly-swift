@@ -26,8 +26,10 @@ public struct ListDiscountCodesItemRulesRequirements: Codable, JSONEncodable, Ha
     public var loyaltyTierMinId: String?
     public var verifiedTradeBuyer: Bool
     public var channel: Channel
+    /** A store segment id (Hub → Marketing → Audiences): only people in that segment may use the code. */
+    public var segmentId: String?
 
-    public init(minSubtotalCents: Double, minItemCount: Double, firstOrderOnly: Bool, returningOnly: Bool, mustFollowStore: Bool, loyaltyTierMinId: String? = nil, verifiedTradeBuyer: Bool, channel: Channel) {
+    public init(minSubtotalCents: Double, minItemCount: Double, firstOrderOnly: Bool, returningOnly: Bool, mustFollowStore: Bool, loyaltyTierMinId: String? = nil, verifiedTradeBuyer: Bool, channel: Channel, segmentId: String? = nil) {
         self.minSubtotalCents = minSubtotalCents
         self.minItemCount = minItemCount
         self.firstOrderOnly = firstOrderOnly
@@ -36,6 +38,7 @@ public struct ListDiscountCodesItemRulesRequirements: Codable, JSONEncodable, Ha
         self.loyaltyTierMinId = loyaltyTierMinId
         self.verifiedTradeBuyer = verifiedTradeBuyer
         self.channel = channel
+        self.segmentId = segmentId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -47,6 +50,7 @@ public struct ListDiscountCodesItemRulesRequirements: Codable, JSONEncodable, Ha
         case loyaltyTierMinId
         case verifiedTradeBuyer
         case channel
+        case segmentId
     }
 
     // Encodable protocol methods
@@ -61,6 +65,7 @@ public struct ListDiscountCodesItemRulesRequirements: Codable, JSONEncodable, Ha
         try container.encodeIfPresent(loyaltyTierMinId, forKey: .loyaltyTierMinId)
         try container.encode(verifiedTradeBuyer, forKey: .verifiedTradeBuyer)
         try container.encode(channel, forKey: .channel)
+        try container.encodeIfPresent(segmentId, forKey: .segmentId)
     }
 }
 

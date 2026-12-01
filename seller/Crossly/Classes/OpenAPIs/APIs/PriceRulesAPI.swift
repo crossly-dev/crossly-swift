@@ -157,12 +157,13 @@ open class PriceRulesAPI {
     /**
      Create or replace the price rule for a platform (and optional account / category).
      
+     - parameter updatePriceRuleRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updatePriceRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPriceRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updatePriceRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updatePriceRule(updatePriceRuleRequest: UpdatePriceRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPriceRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePriceRuleWithRequestBuilder(updatePriceRuleRequest: updatePriceRuleRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -178,12 +179,13 @@ open class PriceRulesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updatePriceRuleRequest: (body)  
      - returns: RequestBuilder<ListPriceRulesItem> 
      */
-    open class func updatePriceRuleWithRequestBuilder() -> RequestBuilder<ListPriceRulesItem> {
+    open class func updatePriceRuleWithRequestBuilder(updatePriceRuleRequest: UpdatePriceRuleRequest) -> RequestBuilder<ListPriceRulesItem> {
         let localVariablePath = "/v1/price-rules"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updatePriceRuleRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -202,12 +204,13 @@ open class PriceRulesAPI {
      Update a price rule.
      
      - parameter id: (path)  
+     - parameter updatePriceRuleByIdRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updatePriceRuleById(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPriceRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
-        return updatePriceRuleByIdWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updatePriceRuleById(id: UUID, updatePriceRuleByIdRequest: UpdatePriceRuleByIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPriceRulesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePriceRuleByIdWithRequestBuilder(id: id, updatePriceRuleByIdRequest: updatePriceRuleByIdRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -224,15 +227,16 @@ open class PriceRulesAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updatePriceRuleByIdRequest: (body)  
      - returns: RequestBuilder<ListPriceRulesItem> 
      */
-    open class func updatePriceRuleByIdWithRequestBuilder(id: UUID) -> RequestBuilder<ListPriceRulesItem> {
+    open class func updatePriceRuleByIdWithRequestBuilder(id: UUID, updatePriceRuleByIdRequest: UpdatePriceRuleByIdRequest) -> RequestBuilder<ListPriceRulesItem> {
         var localVariablePath = "/v1/price-rules/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updatePriceRuleByIdRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

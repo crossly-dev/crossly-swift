@@ -18,14 +18,19 @@ public struct CreateLiveStreamRequest: Codable, JSONEncodable, Hashable {
     public var coverImageUrl: String?
     public var category: String?
     public var platformListingIds: [String]?
+    /** Which of those ship from your Crossly vault (each listing's item needs a unit you sent in). */
+    public var fromVault: [CreateLiveStreamRequestFromVault]?
+    public var promote: UpdateLiveStreamPromoteRequest?
 
-    public init(title: String, scheduledAt: String, description: String? = nil, coverImageUrl: String? = nil, category: String? = nil, platformListingIds: [String]? = nil) {
+    public init(title: String, scheduledAt: String, description: String? = nil, coverImageUrl: String? = nil, category: String? = nil, platformListingIds: [String]? = nil, fromVault: [CreateLiveStreamRequestFromVault]? = nil, promote: UpdateLiveStreamPromoteRequest? = nil) {
         self.title = title
         self.scheduledAt = scheduledAt
         self.description = description
         self.coverImageUrl = coverImageUrl
         self.category = category
         self.platformListingIds = platformListingIds
+        self.fromVault = fromVault
+        self.promote = promote
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +40,8 @@ public struct CreateLiveStreamRequest: Codable, JSONEncodable, Hashable {
         case coverImageUrl
         case category
         case platformListingIds
+        case fromVault
+        case promote
     }
 
     // Encodable protocol methods
@@ -47,6 +54,8 @@ public struct CreateLiveStreamRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(coverImageUrl, forKey: .coverImageUrl)
         try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(platformListingIds, forKey: .platformListingIds)
+        try container.encodeIfPresent(fromVault, forKey: .fromVault)
+        try container.encodeIfPresent(promote, forKey: .promote)
     }
 }
 

@@ -40,13 +40,13 @@ public struct GetEventPolicyResponseDataRules: Codable, JSONEncodable, Hashable 
     public enum Action: String, Codable, CaseIterable {
         case record = "record"
         case ignore = "ignore"
+        case notify = "notify"
         case review = "review"
         case markEnded = "mark_ended"
-        case notify = "notify"
+        case _import = "import"
         case recordAndDelist = "record_and_delist"
         case importAndRecord = "import_and_record"
         case markEndedAndDelist = "mark_ended_and_delist"
-        case _import = "import"
         case apply = "apply"
         case applyAndRestock = "apply_and_restock"
     }

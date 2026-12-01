@@ -19,8 +19,8 @@ public struct UpdateBulkBatchRequestOptions: Codable, JSONEncodable, Hashable {
         case pairs = "pairs"
     }
     public enum MagicMode: String, Codable, CaseIterable {
-        case auto = "auto"
         case off = "off"
+        case auto = "auto"
         case reviewAll = "review_all"
     }
     public var rows: Double?

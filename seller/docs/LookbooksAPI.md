@@ -504,7 +504,7 @@ This endpoint does not need any parameter.
 
 # **listLookbookCampaignRecipients**
 ```swift
-    open class func listLookbookCampaignRecipients(id: String, status: Status_listLookbookCampaignRecipients? = nil, page: Double? = nil, limit: Double? = nil, completion: @escaping (_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)
+    open class func listLookbookCampaignRecipients(id: String, page: Double? = nil, limit: Double? = nil, status: Status_listLookbookCampaignRecipients? = nil, completion: @escaping (_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)
 ```
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
@@ -515,12 +515,12 @@ Per-recipient results for a campaign: status (queued, sent, failed, skipped + re
 import Crossly
 
 let id = "id_example" // String | 
-let status = "status_example" // String |  (optional)
 let page = 987 // Double |  (optional)
 let limit = 987 // Double |  (optional)
+let status = "status_example" // String |  (optional)
 
 // Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
-LookbooksAPI.listLookbookCampaignRecipients(id: id, status: status, page: page, limit: limit) { (response, error) in
+LookbooksAPI.listLookbookCampaignRecipients(id: id, page: page, limit: limit, status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -537,9 +537,9 @@ LookbooksAPI.listLookbookCampaignRecipients(id: id, status: status, page: page, 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
- **status** | **String** |  | [optional] 
  **page** | **Double** |  | [optional] 
  **limit** | **Double** |  | [optional] 
+ **status** | **String** |  | [optional] 
 
 ### Return type
 

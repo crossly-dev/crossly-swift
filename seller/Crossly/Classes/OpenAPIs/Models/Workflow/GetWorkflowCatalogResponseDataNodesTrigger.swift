@@ -16,10 +16,10 @@ public struct GetWorkflowCatalogResponseDataNodesTrigger: Codable, JSONEncodable
     public enum Source: String, Codable, CaseIterable {
         case schedule = "schedule"
         case manual = "manual"
-        case event = "event"
-        case webhook = "webhook"
-        case scan = "scan"
         case workflow = "workflow"
+        case event = "event"
+        case scan = "scan"
+        case webhook = "webhook"
     }
     /** event   → fired by a domain event (fireTrigger / workflow trigger fanout) schedule→ cron / interval / daily / weekly window scan    → the scheduler finds entities that newly qualify (listing age, no views, unshipped after…), one item each manual  → \"Run\" in the editor, \"Run workflow\" on selected listings/orders, or the API webhook → an inbound HTTPS call to the workflow's webhook URL workflow→ called by another workflow's flow.execute_workflow node, or a workflow-error trigger */
     public var source: Source

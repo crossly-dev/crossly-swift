@@ -14,6 +14,7 @@ public struct GetAnalyticSegmentResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Dim: String, Codable, CaseIterable {
         case brand = "brand"
+        case label = "label"
         case category = "category"
         case source = "source"
         case condition = "condition"
@@ -22,6 +23,8 @@ public struct GetAnalyticSegmentResponseData: Codable, JSONEncodable, Hashable {
         case subcategory = "subcategory"
         case priceband = "priceBand"
         case ageband = "ageBand"
+        case tag = "tag"
+        case buyerRegion = "buyer_region"
     }
     public var period: GetAnalyticInventoryResponseDataPeriod
     public var dim: Dim

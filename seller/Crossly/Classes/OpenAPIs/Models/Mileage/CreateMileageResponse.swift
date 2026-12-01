@@ -13,6 +13,7 @@ import AnyCodable
 public struct CreateMileageResponse: Codable, JSONEncodable, Hashable {
 
     public var miles: Double
+    public var legMiles: Double
     public var date: String
     public var id: String
     public var createdAt: Date
@@ -21,9 +22,17 @@ public struct CreateMileageResponse: Codable, JSONEncodable, Hashable {
     public var purpose: String
     public var startLocation: String?
     public var endLocation: String?
+    public var clientEntryId: String?
+    public var roundTrip: Bool
+    public var fromPlaceId: String?
+    public var toPlaceId: String?
+    public var sourcingLogRef: String?
+    public var seriesId: String?
+    public var occurrences: Double
 
-    public init(miles: Double, date: String, id: String, createdAt: Date, userId: String, notes: String? = nil, purpose: String, startLocation: String? = nil, endLocation: String? = nil) {
+    public init(miles: Double, legMiles: Double, date: String, id: String, createdAt: Date, userId: String, notes: String? = nil, purpose: String, startLocation: String? = nil, endLocation: String? = nil, clientEntryId: String? = nil, roundTrip: Bool, fromPlaceId: String? = nil, toPlaceId: String? = nil, sourcingLogRef: String? = nil, seriesId: String? = nil, occurrences: Double) {
         self.miles = miles
+        self.legMiles = legMiles
         self.date = date
         self.id = id
         self.createdAt = createdAt
@@ -32,10 +41,18 @@ public struct CreateMileageResponse: Codable, JSONEncodable, Hashable {
         self.purpose = purpose
         self.startLocation = startLocation
         self.endLocation = endLocation
+        self.clientEntryId = clientEntryId
+        self.roundTrip = roundTrip
+        self.fromPlaceId = fromPlaceId
+        self.toPlaceId = toPlaceId
+        self.sourcingLogRef = sourcingLogRef
+        self.seriesId = seriesId
+        self.occurrences = occurrences
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case miles
+        case legMiles
         case date
         case id
         case createdAt
@@ -44,6 +61,13 @@ public struct CreateMileageResponse: Codable, JSONEncodable, Hashable {
         case purpose
         case startLocation
         case endLocation
+        case clientEntryId
+        case roundTrip
+        case fromPlaceId
+        case toPlaceId
+        case sourcingLogRef
+        case seriesId
+        case occurrences
     }
 
     // Encodable protocol methods
@@ -51,6 +75,7 @@ public struct CreateMileageResponse: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(miles, forKey: .miles)
+        try container.encode(legMiles, forKey: .legMiles)
         try container.encode(date, forKey: .date)
         try container.encode(id, forKey: .id)
         try container.encode(createdAt, forKey: .createdAt)
@@ -59,6 +84,13 @@ public struct CreateMileageResponse: Codable, JSONEncodable, Hashable {
         try container.encode(purpose, forKey: .purpose)
         try container.encodeIfPresent(startLocation, forKey: .startLocation)
         try container.encodeIfPresent(endLocation, forKey: .endLocation)
+        try container.encodeIfPresent(clientEntryId, forKey: .clientEntryId)
+        try container.encode(roundTrip, forKey: .roundTrip)
+        try container.encodeIfPresent(fromPlaceId, forKey: .fromPlaceId)
+        try container.encodeIfPresent(toPlaceId, forKey: .toPlaceId)
+        try container.encodeIfPresent(sourcingLogRef, forKey: .sourcingLogRef)
+        try container.encodeIfPresent(seriesId, forKey: .seriesId)
+        try container.encode(occurrences, forKey: .occurrences)
     }
 }
 

@@ -16,17 +16,20 @@ public struct GetInboxCountResponse: Codable, JSONEncodable, Hashable {
     public var needsReply: GetInboxCountResponseNeedsReply
     /** Live offers (open, not past their deadline). */
     public var openOffers: Double
+    public var triage: GetInboxCountResponseTriage
 
-    public init(unread: GetInboxCountResponseUnread, needsReply: GetInboxCountResponseNeedsReply, openOffers: Double) {
+    public init(unread: GetInboxCountResponseUnread, needsReply: GetInboxCountResponseNeedsReply, openOffers: Double, triage: GetInboxCountResponseTriage) {
         self.unread = unread
         self.needsReply = needsReply
         self.openOffers = openOffers
+        self.triage = triage
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case unread
         case needsReply
         case openOffers
+        case triage
     }
 
     // Encodable protocol methods
@@ -36,6 +39,7 @@ public struct GetInboxCountResponse: Codable, JSONEncodable, Hashable {
         try container.encode(unread, forKey: .unread)
         try container.encode(needsReply, forKey: .needsReply)
         try container.encode(openOffers, forKey: .openOffers)
+        try container.encode(triage, forKey: .triage)
     }
 }
 

@@ -757,6 +757,8 @@ CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerSizeMemoryPromptsItem.swift
 CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerSizeMemoryPromptsResponse.swift
 CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerSizeMemorySizesItem.swift
 CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerSizeMemorySizesResponse.swift
+CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerStoreCreditItem.swift
+CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerStoreCreditResponse.swift
 CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerStoreListingsItem.swift
 CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerStoreListingsResponse.swift
 CrosslyBuyer/Classes/OpenAPIs/Models/ListBuyerSubscriptionsItem.swift

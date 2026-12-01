@@ -42,26 +42,26 @@ public struct ListEventPolicyDecisionsItem: Codable, JSONEncodable, Hashable {
     public enum Action: String, Codable, CaseIterable {
         case record = "record"
         case ignore = "ignore"
+        case notify = "notify"
         case review = "review"
         case markEnded = "mark_ended"
-        case notify = "notify"
+        case _import = "import"
         case recordAndDelist = "record_and_delist"
         case importAndRecord = "import_and_record"
         case markEndedAndDelist = "mark_ended_and_delist"
-        case _import = "import"
         case apply = "apply"
         case applyAndRestock = "apply_and_restock"
     }
     public enum RequestedAction: String, Codable, CaseIterable {
         case record = "record"
         case ignore = "ignore"
+        case notify = "notify"
         case review = "review"
         case markEnded = "mark_ended"
-        case notify = "notify"
+        case _import = "import"
         case recordAndDelist = "record_and_delist"
         case importAndRecord = "import_and_record"
         case markEndedAndDelist = "mark_ended_and_delist"
-        case _import = "import"
         case apply = "apply"
         case applyAndRestock = "apply_and_restock"
     }
@@ -74,8 +74,8 @@ public struct ListEventPolicyDecisionsItem: Codable, JSONEncodable, Hashable {
     public enum Outcome: String, Codable, CaseIterable {
         case skipped = "skipped"
         case failed = "failed"
-        case review = "review"
         case done = "done"
+        case review = "review"
     }
     public var id: String
     public var source: Source

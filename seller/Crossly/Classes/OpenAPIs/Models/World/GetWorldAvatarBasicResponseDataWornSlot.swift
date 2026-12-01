@@ -20,6 +20,14 @@ public struct GetWorldAvatarBasicResponseDataWornSlot: Codable, JSONEncodable, H
         case feet = "avatar_feet"
         case back = "avatar_back"
     }
+    public enum Bottom: String, Codable, CaseIterable {
+        case head = "avatar_head"
+        case body = "avatar_body"
+        case outer = "avatar_outer"
+        case legs = "avatar_legs"
+        case feet = "avatar_feet"
+        case back = "avatar_back"
+    }
     public enum Shoes: String, Codable, CaseIterable {
         case head = "avatar_head"
         case body = "avatar_body"
@@ -36,14 +44,6 @@ public struct GetWorldAvatarBasicResponseDataWornSlot: Codable, JSONEncodable, H
         case feet = "avatar_feet"
         case back = "avatar_back"
     }
-    public enum Bottom: String, Codable, CaseIterable {
-        case head = "avatar_head"
-        case body = "avatar_body"
-        case outer = "avatar_outer"
-        case legs = "avatar_legs"
-        case feet = "avatar_feet"
-        case back = "avatar_back"
-    }
     public enum Hat: String, Codable, CaseIterable {
         case head = "avatar_head"
         case body = "avatar_body"
@@ -53,24 +53,24 @@ public struct GetWorldAvatarBasicResponseDataWornSlot: Codable, JSONEncodable, H
         case back = "avatar_back"
     }
     public var top: Top
+    public var bottom: Bottom
     public var shoes: Shoes
     public var outer: Outer
-    public var bottom: Bottom
     public var hat: Hat
 
-    public init(top: Top, shoes: Shoes, outer: Outer, bottom: Bottom, hat: Hat) {
+    public init(top: Top, bottom: Bottom, shoes: Shoes, outer: Outer, hat: Hat) {
         self.top = top
+        self.bottom = bottom
         self.shoes = shoes
         self.outer = outer
-        self.bottom = bottom
         self.hat = hat
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case top
+        case bottom
         case shoes
         case outer
-        case bottom
         case hat
     }
 
@@ -79,9 +79,9 @@ public struct GetWorldAvatarBasicResponseDataWornSlot: Codable, JSONEncodable, H
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(top, forKey: .top)
+        try container.encode(bottom, forKey: .bottom)
         try container.encode(shoes, forKey: .shoes)
         try container.encode(outer, forKey: .outer)
-        try container.encode(bottom, forKey: .bottom)
         try container.encode(hat, forKey: .hat)
     }
 }

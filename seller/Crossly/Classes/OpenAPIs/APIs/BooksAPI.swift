@@ -15,12 +15,13 @@ open class BooksAPI {
     /**
      Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
      
+     - parameter createBookExpenseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createBookExpense(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookExpenseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createBookExpenseWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createBookExpense(createBookExpenseRequest: CreateBookExpenseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookExpenseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBookExpenseWithRequestBuilder(createBookExpenseRequest: createBookExpenseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,10 +37,55 @@ open class BooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createBookExpenseRequest: (body)  
      - returns: RequestBuilder<CreateBookExpenseResponse> 
      */
-    open class func createBookExpenseWithRequestBuilder() -> RequestBuilder<CreateBookExpenseResponse> {
+    open class func createBookExpenseWithRequestBuilder(createBookExpenseRequest: CreateBookExpenseRequest) -> RequestBuilder<CreateBookExpenseResponse> {
         let localVariablePath = "/v1/books/expenses"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createBookExpenseRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateBookExpenseResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Import expenses from CSV text (`csv`; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createBookExpenseImport(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookExpenseImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBookExpenseImportWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Import expenses from CSV text (`csv`; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+     - POST /v1/books/expenses/import
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateBookExpenseImportResponse> 
+     */
+    open class func createBookExpenseImportWithRequestBuilder() -> RequestBuilder<CreateBookExpenseImportResponse> {
+        let localVariablePath = "/v1/books/expenses/import"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -51,7 +97,105 @@ open class BooksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateBookExpenseResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateBookExpenseImportResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+     
+     - parameter id: (path) The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createBookReceiptInboxReceiptAccept(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookReceiptInboxReceiptAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBookReceiptInboxReceiptAcceptWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+     - POST /v1/books/receipt-inbox/receipts/{id}/accept
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path) The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+     - returns: RequestBuilder<CreateBookReceiptInboxReceiptAcceptResponse> 
+     */
+    open class func createBookReceiptInboxReceiptAcceptWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBookReceiptInboxReceiptAcceptResponse> {
+        var localVariablePath = "/v1/books/receipt-inbox/receipts/{id}/accept"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateBookReceiptInboxReceiptAcceptResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Dismiss a pending receipt: it never reaches the books.
+     
+     - parameter id: (path) The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createBookReceiptInboxReceiptDismiss(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookReceiptInboxReceiptDismissResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createBookReceiptInboxReceiptDismissWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Dismiss a pending receipt: it never reaches the books.
+     - POST /v1/books/receipt-inbox/receipts/{id}/dismiss
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path) The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+     - returns: RequestBuilder<CreateBookReceiptInboxReceiptDismissResponse> 
+     */
+    open class func createBookReceiptInboxReceiptDismissWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBookReceiptInboxReceiptDismissResponse> {
+        var localVariablePath = "/v1/books/receipt-inbox/receipts/{id}/dismiss"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateBookReceiptInboxReceiptDismissResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -319,6 +463,158 @@ open class BooksAPI {
     }
 
     /**
+     Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBookNexus(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookNexusResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBookNexusWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+     - GET /v1/books/nexus
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetBookNexusResponse> 
+     */
+    open class func getBookNexusWithRequestBuilder() -> RequestBuilder<GetBookNexusResponse> {
+        let localVariablePath = "/v1/books/nexus"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBookNexusResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your receipt inbox: the receipts+<token>@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBookReceiptInbox(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookReceiptInboxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBookReceiptInboxWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your receipt inbox: the receipts+<token>@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+     - GET /v1/books/receipt-inbox
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetBookReceiptInboxResponse> 
+     */
+    open class func getBookReceiptInboxWithRequestBuilder() -> RequestBuilder<GetBookReceiptInboxResponse> {
+        let localVariablePath = "/v1/books/receipt-inbox"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBookReceiptInboxResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_getBookReceiptInboxReceipt: String, CaseIterable {
+        case pending = "pending"
+        case accepted = "accepted"
+        case dismissed = "dismissed"
+    }
+
+    /**
+     Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+     
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter size: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBookReceiptInboxReceipt(status: Status_getBookReceiptInboxReceipt? = nil, page: Int? = nil, size: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookReceiptInboxReceiptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBookReceiptInboxReceiptWithRequestBuilder(status: status, page: page, size: size).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+     - GET /v1/books/receipt-inbox/receipts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter size: (query)  (optional)
+     - returns: RequestBuilder<GetBookReceiptInboxReceiptResponse> 
+     */
+    open class func getBookReceiptInboxReceiptWithRequestBuilder(status: Status_getBookReceiptInboxReceipt? = nil, page: Int? = nil, size: Int? = nil) -> RequestBuilder<GetBookReceiptInboxReceiptResponse> {
+        let localVariablePath = "/v1/books/receipt-inbox/receipts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "size": size?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBookReceiptInboxReceiptResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -467,12 +763,13 @@ open class BooksAPI {
     /**
      Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year's reconciliation, as GET /v1/books/1099k does.
      
+     - parameter updateBook1099kRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBook1099k(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBook1099kResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBook1099kWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBook1099k(updateBook1099kRequest: UpdateBook1099kRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBook1099kResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBook1099kWithRequestBuilder(updateBook1099kRequest: updateBook1099kRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -488,12 +785,13 @@ open class BooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateBook1099kRequest: (body)  
      - returns: RequestBuilder<GetBook1099kResponse> 
      */
-    open class func updateBook1099kWithRequestBuilder() -> RequestBuilder<GetBook1099kResponse> {
+    open class func updateBook1099kWithRequestBuilder(updateBook1099kRequest: UpdateBook1099kRequest) -> RequestBuilder<GetBook1099kResponse> {
         let localVariablePath = "/v1/books/1099k"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBook1099kRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -512,12 +810,13 @@ open class BooksAPI {
      Change a logged expense.
      
      - parameter id: (path) The expense id. 
+     - parameter updateBookExpenseRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBookExpense(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookExpenseResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBookExpenseWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateBookExpense(id: UUID, updateBookExpenseRequest: UpdateBookExpenseRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateBookExpenseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBookExpenseWithRequestBuilder(id: id, updateBookExpenseRequest: updateBookExpenseRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -534,15 +833,16 @@ open class BooksAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path) The expense id. 
+     - parameter updateBookExpenseRequest: (body)  
      - returns: RequestBuilder<CreateBookExpenseResponse> 
      */
-    open class func updateBookExpenseWithRequestBuilder(id: UUID) -> RequestBuilder<CreateBookExpenseResponse> {
+    open class func updateBookExpenseWithRequestBuilder(id: UUID, updateBookExpenseRequest: UpdateBookExpenseRequest) -> RequestBuilder<CreateBookExpenseResponse> {
         var localVariablePath = "/v1/books/expenses/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBookExpenseRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -560,12 +860,13 @@ open class BooksAPI {
     /**
      Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
      
+     - parameter updateBookTaxProfileRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateBookTaxProfile(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookTaxProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateBookTaxProfileWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func updateBookTaxProfile(updateBookTaxProfileRequest: UpdateBookTaxProfileRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBookTaxProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBookTaxProfileWithRequestBuilder(updateBookTaxProfileRequest: updateBookTaxProfileRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -581,12 +882,13 @@ open class BooksAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter updateBookTaxProfileRequest: (body)  
      - returns: RequestBuilder<GetBookTaxProfileResponse> 
      */
-    open class func updateBookTaxProfileWithRequestBuilder() -> RequestBuilder<GetBookTaxProfileResponse> {
+    open class func updateBookTaxProfileWithRequestBuilder(updateBookTaxProfileRequest: UpdateBookTaxProfileRequest) -> RequestBuilder<GetBookTaxProfileResponse> {
         let localVariablePath = "/v1/books/tax-profile"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBookTaxProfileRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

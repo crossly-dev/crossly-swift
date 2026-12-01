@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListWorldExperienceRewardLedgerItem: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case deposit = "deposit"
         case refund = "refund"
+        case deposit = "deposit"
         case grant = "grant"
     }
     public var id: String

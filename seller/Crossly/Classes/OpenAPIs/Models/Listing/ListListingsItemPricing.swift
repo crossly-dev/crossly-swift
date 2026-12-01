@@ -14,15 +14,19 @@ public struct ListListingsItemPricing: Codable, JSONEncodable, Hashable {
 
     public var avgAsking: ListListingsItemPricingAvgAsking?
     public var avgSale: ListListingsItemPricingAvgAsking?
+    /** The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages. */
+    public var byPlatform: [ListListingsItemPricingByPlatform]?
 
-    public init(avgAsking: ListListingsItemPricingAvgAsking? = nil, avgSale: ListListingsItemPricingAvgAsking? = nil) {
+    public init(avgAsking: ListListingsItemPricingAvgAsking? = nil, avgSale: ListListingsItemPricingAvgAsking? = nil, byPlatform: [ListListingsItemPricingByPlatform]? = nil) {
         self.avgAsking = avgAsking
         self.avgSale = avgSale
+        self.byPlatform = byPlatform
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case avgAsking
         case avgSale
+        case byPlatform
     }
 
     // Encodable protocol methods
@@ -31,6 +35,7 @@ public struct ListListingsItemPricing: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(avgAsking, forKey: .avgAsking)
         try container.encodeIfPresent(avgSale, forKey: .avgSale)
+        try container.encodeIfPresent(byPlatform, forKey: .byPlatform)
     }
 }
 

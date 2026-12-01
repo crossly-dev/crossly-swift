@@ -27,8 +27,10 @@ public struct GetStorefrontProfileResponseDataProfile: Codable, JSONEncodable, H
     public var allItems: GetStorefrontProfileResponseDataProfileAllItems
     /** Whether \"Visit our website\" links to the site (only when the site is published). */
     public var linkWebsite: Bool
+    /** Load the published website's pixels (and its cookie banner) on this Crossly Shop page too. Off by default. */
+    public var useSiteTracking: Bool
 
-    public init(version: Double, bannerImageUrl: String? = nil, logoImageUrl: String? = nil, tagline: String, bio: String, accent: String, announcement: GetStorefrontProfileResponseDataProfileAnnouncement, shelves: [GetStorefrontProfileResponseDataProfileShelves], blocks: [GetStorefrontProfileResponseDataProfileBlocks], allItems: GetStorefrontProfileResponseDataProfileAllItems, linkWebsite: Bool) {
+    public init(version: Double, bannerImageUrl: String? = nil, logoImageUrl: String? = nil, tagline: String, bio: String, accent: String, announcement: GetStorefrontProfileResponseDataProfileAnnouncement, shelves: [GetStorefrontProfileResponseDataProfileShelves], blocks: [GetStorefrontProfileResponseDataProfileBlocks], allItems: GetStorefrontProfileResponseDataProfileAllItems, linkWebsite: Bool, useSiteTracking: Bool) {
         self.version = version
         self.bannerImageUrl = bannerImageUrl
         self.logoImageUrl = logoImageUrl
@@ -40,6 +42,7 @@ public struct GetStorefrontProfileResponseDataProfile: Codable, JSONEncodable, H
         self.blocks = blocks
         self.allItems = allItems
         self.linkWebsite = linkWebsite
+        self.useSiteTracking = useSiteTracking
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -54,6 +57,7 @@ public struct GetStorefrontProfileResponseDataProfile: Codable, JSONEncodable, H
         case blocks
         case allItems
         case linkWebsite
+        case useSiteTracking
     }
 
     // Encodable protocol methods
@@ -71,6 +75,7 @@ public struct GetStorefrontProfileResponseDataProfile: Codable, JSONEncodable, H
         try container.encode(blocks, forKey: .blocks)
         try container.encode(allItems, forKey: .allItems)
         try container.encode(linkWebsite, forKey: .linkWebsite)
+        try container.encode(useSiteTracking, forKey: .useSiteTracking)
     }
 }
 

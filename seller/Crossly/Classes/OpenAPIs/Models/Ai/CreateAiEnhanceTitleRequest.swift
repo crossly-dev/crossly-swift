@@ -15,17 +15,20 @@ public struct CreateAiEnhanceTitleRequest: Codable, JSONEncodable, Hashable {
     public var title: String
     public var brand: String?
     public var category: String?
+    public var templateId: String?
 
-    public init(title: String, brand: String? = nil, category: String? = nil) {
+    public init(title: String, brand: String? = nil, category: String? = nil, templateId: String? = nil) {
         self.title = title
         self.brand = brand
         self.category = category
+        self.templateId = templateId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case title
         case brand
         case category
+        case templateId
     }
 
     // Encodable protocol methods
@@ -35,6 +38,7 @@ public struct CreateAiEnhanceTitleRequest: Codable, JSONEncodable, Hashable {
         try container.encode(title, forKey: .title)
         try container.encodeIfPresent(brand, forKey: .brand)
         try container.encodeIfPresent(category, forKey: .category)
+        try container.encodeIfPresent(templateId, forKey: .templateId)
     }
 }
 

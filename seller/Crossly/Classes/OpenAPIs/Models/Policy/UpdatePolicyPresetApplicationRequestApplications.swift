@@ -14,8 +14,8 @@ public struct UpdatePolicyPresetApplicationRequestApplications: Codable, JSONEnc
 
     public enum Mode: String, Codable, CaseIterable {
         case push = "push"
-        case marketplace = "marketplace"
         case off = "off"
+        case marketplace = "marketplace"
     }
     public var platform: String
     /** push = \"Use this policy\"; marketplace = \"Use the marketplace's own setting\"; off = pricing not applied. */

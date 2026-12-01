@@ -14,10 +14,10 @@ public struct ListWholesaleSetupStepsItem: Codable, JSONEncodable, Hashable {
 
     public enum Id: String, Codable, CaseIterable {
         case live = "live"
+        case visibility = "visibility"
         case catalog = "catalog"
         case returns = "returns"
         case profile = "profile"
-        case visibility = "visibility"
         case payment = "payment"
         case shipsFrom = "ships_from"
     }

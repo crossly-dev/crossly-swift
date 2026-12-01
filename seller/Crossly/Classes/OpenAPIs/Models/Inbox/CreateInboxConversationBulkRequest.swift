@@ -16,18 +16,30 @@ public struct CreateInboxConversationBulkRequest: Codable, JSONEncodable, Hashab
         case delete = "delete"
         case markRead = "mark_read"
         case markUnread = "mark_unread"
+        case assign = "assign"
+        case unassign = "unassign"
+        case snooze = "snooze"
+        case unsnooze = "unsnooze"
     }
     public var conversationIds: [String]
     public var action: Action
+    /** assign: the owner or an active teammate. */
+    public var assigneeUserId: String?
+    /** snooze: until when. */
+    public var snoozedUntil: String?
 
-    public init(conversationIds: [String], action: Action) {
+    public init(conversationIds: [String], action: Action, assigneeUserId: String? = nil, snoozedUntil: String? = nil) {
         self.conversationIds = conversationIds
         self.action = action
+        self.assigneeUserId = assigneeUserId
+        self.snoozedUntil = snoozedUntil
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case conversationIds
         case action
+        case assigneeUserId
+        case snoozedUntil
     }
 
     // Encodable protocol methods
@@ -36,6 +48,8 @@ public struct CreateInboxConversationBulkRequest: Codable, JSONEncodable, Hashab
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(conversationIds, forKey: .conversationIds)
         try container.encode(action, forKey: .action)
+        try container.encodeIfPresent(assigneeUserId, forKey: .assigneeUserId)
+        try container.encodeIfPresent(snoozedUntil, forKey: .snoozedUntil)
     }
 }
 

@@ -18,14 +18,17 @@ public struct ListTeamInvitesItemStores: Codable, JSONEncodable, Hashable {
     public var permissions: [String]
     public var limits: TeamMemberStoreResponseDataAccessLimits
     public var summary: String
+    /** The saved team role this store's access will follow (null = custom), kept when the invite is sent again. */
+    public var roleId: String?
 
-    public init(storefrontId: String? = nil, key: String, storeName: String, permissions: [String], limits: TeamMemberStoreResponseDataAccessLimits, summary: String) {
+    public init(storefrontId: String? = nil, key: String, storeName: String, permissions: [String], limits: TeamMemberStoreResponseDataAccessLimits, summary: String, roleId: String? = nil) {
         self.storefrontId = storefrontId
         self.key = key
         self.storeName = storeName
         self.permissions = permissions
         self.limits = limits
         self.summary = summary
+        self.roleId = roleId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +38,7 @@ public struct ListTeamInvitesItemStores: Codable, JSONEncodable, Hashable {
         case permissions
         case limits
         case summary
+        case roleId
     }
 
     // Encodable protocol methods
@@ -47,6 +51,7 @@ public struct ListTeamInvitesItemStores: Codable, JSONEncodable, Hashable {
         try container.encode(permissions, forKey: .permissions)
         try container.encode(limits, forKey: .limits)
         try container.encode(summary, forKey: .summary)
+        try container.encodeIfPresent(roleId, forKey: .roleId)
     }
 }
 

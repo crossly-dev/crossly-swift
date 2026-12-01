@@ -23,12 +23,12 @@ public struct ListListingAdPlatformsItem: Codable, JSONEncodable, Hashable {
     /** `native` = Crossly's own engine (/api/sponsored-ads), never the dispatcher. */
     public var track: Track
     public var programs: [ListListingAdPlatformsItemPrograms]
-    public var verbs: ListListingAdPlatformsItemVerbs
+    public var verbs: GetMarketplaceAdCampaignResponseDataVerbs
     /** Where the seller manages it on the marketplace itself, shown beside \"coming soon\". */
     public var uxPath: String?
     public var note: String?
 
-    public init(platform: String, connected: Bool, supported: Bool, track: Track, programs: [ListListingAdPlatformsItemPrograms], verbs: ListListingAdPlatformsItemVerbs, uxPath: String? = nil, note: String? = nil) {
+    public init(platform: String, connected: Bool, supported: Bool, track: Track, programs: [ListListingAdPlatformsItemPrograms], verbs: GetMarketplaceAdCampaignResponseDataVerbs, uxPath: String? = nil, note: String? = nil) {
         self.platform = platform
         self.connected = connected
         self.supported = supported

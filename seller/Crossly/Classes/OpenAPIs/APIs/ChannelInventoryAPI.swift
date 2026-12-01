@@ -118,6 +118,50 @@ open class ChannelInventoryAPI {
     }
 
     /**
+     Get the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getChannelAccountDefault(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetChannelAccountDefaultResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getChannelAccountDefaultWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+     - GET /v1/channel-accounts/defaults
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetChannelAccountDefaultResponse> 
+     */
+    open class func getChannelAccountDefaultWithRequestBuilder() -> RequestBuilder<GetChannelAccountDefaultResponse> {
+        let localVariablePath = "/v1/channel-accounts/defaults"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetChannelAccountDefaultResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Get one platform account's inventory and restock settings in the store.
      
      - parameter accountId: (path)  
@@ -313,7 +357,53 @@ open class ChannelInventoryAPI {
     }
 
     /**
-     Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+     Set the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+     
+     - parameter updateChannelAccountDefaultRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateChannelAccountDefault(updateChannelAccountDefaultRequest: UpdateChannelAccountDefaultRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetChannelAccountDefaultResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateChannelAccountDefaultWithRequestBuilder(updateChannelAccountDefaultRequest: updateChannelAccountDefaultRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+     - PUT /v1/channel-accounts/defaults
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateChannelAccountDefaultRequest: (body)  
+     - returns: RequestBuilder<GetChannelAccountDefaultResponse> 
+     */
+    open class func updateChannelAccountDefaultWithRequestBuilder(updateChannelAccountDefaultRequest: UpdateChannelAccountDefaultRequest) -> RequestBuilder<GetChannelAccountDefaultResponse> {
+        let localVariablePath = "/v1/channel-accounts/defaults"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateChannelAccountDefaultRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetChannelAccountDefaultResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null = the store default) in the store (merge write).
      
      - parameter accountId: (path)  
      - parameter updateChannelInventoryRequest: (body)  
@@ -333,7 +423,7 @@ open class ChannelInventoryAPI {
     }
 
     /**
-     Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+     Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null = the store default) in the store (merge write).
      - PUT /v1/channel-accounts/{accountId}/settings
      - BASIC:
        - type: http

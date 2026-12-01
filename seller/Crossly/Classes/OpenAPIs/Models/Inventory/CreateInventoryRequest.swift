@@ -45,8 +45,13 @@ public struct CreateInventoryRequest: Codable, JSONEncodable, Hashable {
     /** What one unit costs you, in cents (the supplier's price): net profit's cost of goods. */
     public var costBasisCents: Double?
     public var supplier: CreateInventoryRequestSupplier?
+    /** Reorder point (\"Reorder at\"): due a restock once available stock is at or below it; on.inventory.low_stock fires once per crossing. Par level (\"Restock to\"): the suggested order is par minus available. null clears. */
+    public var reorderPoint: Double?
+    public var parLevel: Double?
+    /** Who the seller reorders from (free text; not `supplier`, the dropship source). */
+    public var preferredSupplier: String?
 
-    public init(defaultTitle: String, originalPrice: AnyCodable? = nil, brand: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, condition: String? = nil, color: [String]? = nil, category: CreateInventoryRequestCategory? = nil, tags: [String]? = nil, labels: [String]? = nil, sku: String? = nil, quantity: Double? = nil, images: [String]? = nil, videoUrl: String? = nil, notes: String? = nil, warehouseLocation: String? = nil, storageBin: String? = nil, storageNote: String? = nil, weightLb: Double? = nil, weightOz: Double? = nil, dimensionLIn: Double? = nil, dimensionWIn: Double? = nil, dimensionHIn: Double? = nil, costBasisCents: Double? = nil, supplier: CreateInventoryRequestSupplier? = nil) {
+    public init(defaultTitle: String, originalPrice: AnyCodable? = nil, brand: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, condition: String? = nil, color: [String]? = nil, category: CreateInventoryRequestCategory? = nil, tags: [String]? = nil, labels: [String]? = nil, sku: String? = nil, quantity: Double? = nil, images: [String]? = nil, videoUrl: String? = nil, notes: String? = nil, warehouseLocation: String? = nil, storageBin: String? = nil, storageNote: String? = nil, weightLb: Double? = nil, weightOz: Double? = nil, dimensionLIn: Double? = nil, dimensionWIn: Double? = nil, dimensionHIn: Double? = nil, costBasisCents: Double? = nil, supplier: CreateInventoryRequestSupplier? = nil, reorderPoint: Double? = nil, parLevel: Double? = nil, preferredSupplier: String? = nil) {
         self.defaultTitle = defaultTitle
         self.originalPrice = originalPrice
         self.brand = brand
@@ -78,6 +83,9 @@ public struct CreateInventoryRequest: Codable, JSONEncodable, Hashable {
         self.dimensionHIn = dimensionHIn
         self.costBasisCents = costBasisCents
         self.supplier = supplier
+        self.reorderPoint = reorderPoint
+        self.parLevel = parLevel
+        self.preferredSupplier = preferredSupplier
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -112,6 +120,9 @@ public struct CreateInventoryRequest: Codable, JSONEncodable, Hashable {
         case dimensionHIn
         case costBasisCents
         case supplier
+        case reorderPoint
+        case parLevel
+        case preferredSupplier
     }
 
     // Encodable protocol methods
@@ -149,6 +160,9 @@ public struct CreateInventoryRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(dimensionHIn, forKey: .dimensionHIn)
         try container.encodeIfPresent(costBasisCents, forKey: .costBasisCents)
         try container.encodeIfPresent(supplier, forKey: .supplier)
+        try container.encodeIfPresent(reorderPoint, forKey: .reorderPoint)
+        try container.encodeIfPresent(parLevel, forKey: .parLevel)
+        try container.encodeIfPresent(preferredSupplier, forKey: .preferredSupplier)
     }
 }
 

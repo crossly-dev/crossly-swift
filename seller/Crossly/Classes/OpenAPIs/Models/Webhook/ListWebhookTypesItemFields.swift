@@ -25,13 +25,16 @@ public struct ListWebhookTypesItemFields: Codable, JSONEncodable, Hashable {
     public var secret: Bool?
     public var _required: Bool
     public var placeholder: String?
+    /** One line under the field: where to find the value. */
+    public var hint: String?
 
-    public init(key: Key, label: String, secret: Bool? = nil, _required: Bool, placeholder: String? = nil) {
+    public init(key: Key, label: String, secret: Bool? = nil, _required: Bool, placeholder: String? = nil, hint: String? = nil) {
         self.key = key
         self.label = label
         self.secret = secret
         self._required = _required
         self.placeholder = placeholder
+        self.hint = hint
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -40,6 +43,7 @@ public struct ListWebhookTypesItemFields: Codable, JSONEncodable, Hashable {
         case secret
         case _required = "required"
         case placeholder
+        case hint
     }
 
     // Encodable protocol methods
@@ -51,6 +55,7 @@ public struct ListWebhookTypesItemFields: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(secret, forKey: .secret)
         try container.encode(_required, forKey: ._required)
         try container.encodeIfPresent(placeholder, forKey: .placeholder)
+        try container.encodeIfPresent(hint, forKey: .hint)
     }
 }
 

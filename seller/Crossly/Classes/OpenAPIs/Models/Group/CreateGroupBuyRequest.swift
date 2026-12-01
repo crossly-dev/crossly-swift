@@ -12,23 +12,81 @@ import AnyCodable
 
 public struct CreateGroupBuyRequest: Codable, JSONEncodable, Hashable {
 
+    public enum PaymentMode: String, Codable, CaseIterable {
+        case authorize = "authorize"
+        case payRefund = "pay_refund"
+    }
+    public enum GoalMiss: String, Codable, CaseIterable {
+        case cancel = "cancel"
+        case proceed = "proceed"
+        case extendOnce = "extend_once"
+    }
+    public enum Visibility: String, Codable, CaseIterable {
+        case link = "link"
+        case _public = "public"
+        case followers = "followers"
+        case loyaltyTier = "loyalty_tier"
+    }
     public var listingSlug: String
-    public var tiers: [CreateGroupBuyRequestTiers]
-    public var minBuyers: Double
-    public var days: Double
+    public var tiers: [MinQtyPriceCents]
+    public var title: String?
+    public var description: String?
+    /** The headline goal (units). Default: the top tier's quantity. */
+    public var goalQty: Double?
+    /** Fewer units committed than this at the deadline → the goal-miss policy runs. */
+    public var minQtyToProceed: Double?
+    public var perBuyerMax: Double?
+    /** ISO deadline; or `days` from now. */
+    public var endsAt: String?
+    public var days: Double?
+    public var paymentMode: PaymentMode?
+    public var goalMiss: GoalMiss?
+    /** Days added once by `extend_once`. */
+    public var extendDays: Double?
+    public var visibility: Visibility?
+    public var visibilityTierId: String?
+    public var placement: CreateGroupBuyRequestPlacement?
+    public var shareCopy: String?
+    public var shareImageUrl: String?
 
-    public init(listingSlug: String, tiers: [CreateGroupBuyRequestTiers], minBuyers: Double, days: Double) {
+    public init(listingSlug: String, tiers: [MinQtyPriceCents], title: String? = nil, description: String? = nil, goalQty: Double? = nil, minQtyToProceed: Double? = nil, perBuyerMax: Double? = nil, endsAt: String? = nil, days: Double? = nil, paymentMode: PaymentMode? = nil, goalMiss: GoalMiss? = nil, extendDays: Double? = nil, visibility: Visibility? = nil, visibilityTierId: String? = nil, placement: CreateGroupBuyRequestPlacement? = nil, shareCopy: String? = nil, shareImageUrl: String? = nil) {
         self.listingSlug = listingSlug
         self.tiers = tiers
-        self.minBuyers = minBuyers
+        self.title = title
+        self.description = description
+        self.goalQty = goalQty
+        self.minQtyToProceed = minQtyToProceed
+        self.perBuyerMax = perBuyerMax
+        self.endsAt = endsAt
         self.days = days
+        self.paymentMode = paymentMode
+        self.goalMiss = goalMiss
+        self.extendDays = extendDays
+        self.visibility = visibility
+        self.visibilityTierId = visibilityTierId
+        self.placement = placement
+        self.shareCopy = shareCopy
+        self.shareImageUrl = shareImageUrl
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case listingSlug
         case tiers
-        case minBuyers
+        case title
+        case description
+        case goalQty
+        case minQtyToProceed
+        case perBuyerMax
+        case endsAt
         case days
+        case paymentMode
+        case goalMiss
+        case extendDays
+        case visibility
+        case visibilityTierId
+        case placement
+        case shareCopy
+        case shareImageUrl
     }
 
     // Encodable protocol methods
@@ -37,8 +95,21 @@ public struct CreateGroupBuyRequest: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(listingSlug, forKey: .listingSlug)
         try container.encode(tiers, forKey: .tiers)
-        try container.encode(minBuyers, forKey: .minBuyers)
-        try container.encode(days, forKey: .days)
+        try container.encodeIfPresent(title, forKey: .title)
+        try container.encodeIfPresent(description, forKey: .description)
+        try container.encodeIfPresent(goalQty, forKey: .goalQty)
+        try container.encodeIfPresent(minQtyToProceed, forKey: .minQtyToProceed)
+        try container.encodeIfPresent(perBuyerMax, forKey: .perBuyerMax)
+        try container.encodeIfPresent(endsAt, forKey: .endsAt)
+        try container.encodeIfPresent(days, forKey: .days)
+        try container.encodeIfPresent(paymentMode, forKey: .paymentMode)
+        try container.encodeIfPresent(goalMiss, forKey: .goalMiss)
+        try container.encodeIfPresent(extendDays, forKey: .extendDays)
+        try container.encodeIfPresent(visibility, forKey: .visibility)
+        try container.encodeIfPresent(visibilityTierId, forKey: .visibilityTierId)
+        try container.encodeIfPresent(placement, forKey: .placement)
+        try container.encodeIfPresent(shareCopy, forKey: .shareCopy)
+        try container.encodeIfPresent(shareImageUrl, forKey: .shareImageUrl)
     }
 }
 

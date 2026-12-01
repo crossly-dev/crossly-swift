@@ -15,8 +15,8 @@ public struct GetWeb3CollectionInsightResponseTransfers: Codable, JSONEncodable,
     public enum Kind: String, Codable, CaseIterable {
         case sale = "sale"
         case listing = "listing"
-        case mint = "mint"
         case transfer = "transfer"
+        case mint = "mint"
         case burn = "burn"
     }
     public var kind: Kind

@@ -12,14 +12,25 @@ import AnyCodable
 
 public struct CreateOrderRateRequest: Codable, JSONEncodable, Hashable {
 
+    public enum Signature: String, Codable, CaseIterable {
+        case _none = "none"
+        case standard = "standard"
+        case adult = "adult"
+    }
     public var weightOz: Double
+    public var insurance: CreateOrderRateRequestInsurance?
+    public var signature: Signature?
+    public var customs: CreateOrderRateRequestCustoms?
     public var presetId: String?
     public var lengthIn: Double?
     public var widthIn: Double?
     public var heightIn: Double?
 
-    public init(weightOz: Double, presetId: String? = nil, lengthIn: Double? = nil, widthIn: Double? = nil, heightIn: Double? = nil) {
+    public init(weightOz: Double, insurance: CreateOrderRateRequestInsurance? = nil, signature: Signature? = nil, customs: CreateOrderRateRequestCustoms? = nil, presetId: String? = nil, lengthIn: Double? = nil, widthIn: Double? = nil, heightIn: Double? = nil) {
         self.weightOz = weightOz
+        self.insurance = insurance
+        self.signature = signature
+        self.customs = customs
         self.presetId = presetId
         self.lengthIn = lengthIn
         self.widthIn = widthIn
@@ -28,6 +39,9 @@ public struct CreateOrderRateRequest: Codable, JSONEncodable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case weightOz
+        case insurance
+        case signature
+        case customs
         case presetId
         case lengthIn
         case widthIn
@@ -39,6 +53,9 @@ public struct CreateOrderRateRequest: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(weightOz, forKey: .weightOz)
+        try container.encodeIfPresent(insurance, forKey: .insurance)
+        try container.encodeIfPresent(signature, forKey: .signature)
+        try container.encodeIfPresent(customs, forKey: .customs)
         try container.encodeIfPresent(presetId, forKey: .presetId)
         try container.encodeIfPresent(lengthIn, forKey: .lengthIn)
         try container.encodeIfPresent(widthIn, forKey: .widthIn)

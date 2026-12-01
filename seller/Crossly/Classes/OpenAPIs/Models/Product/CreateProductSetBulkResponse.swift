@@ -15,9 +15,9 @@ public struct CreateProductSetBulkResponse: Codable, JSONEncodable, Hashable {
     public var bulkJobId: String?
     public var listingCount: Double
     public var message: String
-    public var refused: CreateProductSetBulkResponseRefused?
+    public var refused: CreateListingBulkCrosspostResponseRefused?
 
-    public init(bulkJobId: String? = nil, listingCount: Double, message: String, refused: CreateProductSetBulkResponseRefused? = nil) {
+    public init(bulkJobId: String? = nil, listingCount: Double, message: String, refused: CreateListingBulkCrosspostResponseRefused? = nil) {
         self.bulkJobId = bulkJobId
         self.listingCount = listingCount
         self.message = message

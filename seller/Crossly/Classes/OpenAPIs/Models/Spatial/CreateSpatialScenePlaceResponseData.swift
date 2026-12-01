@@ -16,19 +16,19 @@ public struct CreateSpatialScenePlaceResponseData: Codable, JSONEncodable, Hasha
     public var createdAt: Date
     public var updatedAt: Date
     public var inventoryItemId: String
-    public var nodeId: String
     public var pinned: Bool
+    public var nodeId: String
     public var sceneId: String
     public var inventoryUnitId: String?
     public var slotIndex: Double
 
-    public init(id: String, createdAt: Date, updatedAt: Date, inventoryItemId: String, nodeId: String, pinned: Bool, sceneId: String, inventoryUnitId: String? = nil, slotIndex: Double) {
+    public init(id: String, createdAt: Date, updatedAt: Date, inventoryItemId: String, pinned: Bool, nodeId: String, sceneId: String, inventoryUnitId: String? = nil, slotIndex: Double) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.inventoryItemId = inventoryItemId
-        self.nodeId = nodeId
         self.pinned = pinned
+        self.nodeId = nodeId
         self.sceneId = sceneId
         self.inventoryUnitId = inventoryUnitId
         self.slotIndex = slotIndex
@@ -39,8 +39,8 @@ public struct CreateSpatialScenePlaceResponseData: Codable, JSONEncodable, Hasha
         case createdAt
         case updatedAt
         case inventoryItemId
-        case nodeId
         case pinned
+        case nodeId
         case sceneId
         case inventoryUnitId
         case slotIndex
@@ -54,8 +54,8 @@ public struct CreateSpatialScenePlaceResponseData: Codable, JSONEncodable, Hasha
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(inventoryItemId, forKey: .inventoryItemId)
-        try container.encode(nodeId, forKey: .nodeId)
         try container.encode(pinned, forKey: .pinned)
+        try container.encode(nodeId, forKey: .nodeId)
         try container.encode(sceneId, forKey: .sceneId)
         try container.encodeIfPresent(inventoryUnitId, forKey: .inventoryUnitId)
         try container.encode(slotIndex, forKey: .slotIndex)

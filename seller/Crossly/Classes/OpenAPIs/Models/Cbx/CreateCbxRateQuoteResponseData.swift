@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateCbxRateQuoteResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Source: String, Codable, CaseIterable {
+        case boost = "boost"
         case tier = "tier"
         case base = "base"
-        case boost = "boost"
     }
     public var rateBps: Double
     public var cents: Double

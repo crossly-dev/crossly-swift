@@ -14,8 +14,8 @@ public struct GetBuyerEventResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Phase: String, Codable, CaseIterable {
         case live = "live"
-        case ended = "ended"
         case upcoming = "upcoming"
+        case ended = "ended"
     }
     public var id: String
     public var slug: String

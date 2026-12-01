@@ -12,22 +12,37 @@ import AnyCodable
 
 public struct UpdateReturnRequest: Codable, JSONEncodable, Hashable {
 
+    public enum ReasonCode: String, Codable, CaseIterable {
+        case other = "other"
+        case changedMind = "changed_mind"
+        case notAsDescribed = "not_as_described"
+        case wrongSize = "wrong_size"
+        case damagedInTransit = "damaged_in_transit"
+        case counterfeitClaim = "counterfeit_claim"
+    }
     public enum Status: String, Codable, CaseIterable {
         case cancelled = "cancelled"
         case requested = "requested"
         case received = "received"
+        case damaged = "damaged"
         case inspected = "inspected"
         case inTransit = "in_transit"
         case restocked = "restocked"
-        case damaged = "damaged"
         case resold = "resold"
     }
+    public var reasonCode: ReasonCode?
+    /** Cents the seller keeps from the refund. null clears it. */
+    public var restockingFeeCents: Double?
+    public var refundOnReceipt: Bool?
     public var status: Status?
     public var reason: String?
     public var notes: String?
     public var restockedToInventoryItemId: String?
 
-    public init(status: Status? = nil, reason: String? = nil, notes: String? = nil, restockedToInventoryItemId: String? = nil) {
+    public init(reasonCode: ReasonCode? = nil, restockingFeeCents: Double? = nil, refundOnReceipt: Bool? = nil, status: Status? = nil, reason: String? = nil, notes: String? = nil, restockedToInventoryItemId: String? = nil) {
+        self.reasonCode = reasonCode
+        self.restockingFeeCents = restockingFeeCents
+        self.refundOnReceipt = refundOnReceipt
         self.status = status
         self.reason = reason
         self.notes = notes
@@ -35,6 +50,9 @@ public struct UpdateReturnRequest: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case reasonCode
+        case restockingFeeCents
+        case refundOnReceipt
         case status
         case reason
         case notes
@@ -45,6 +63,9 @@ public struct UpdateReturnRequest: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(reasonCode, forKey: .reasonCode)
+        try container.encodeIfPresent(restockingFeeCents, forKey: .restockingFeeCents)
+        try container.encodeIfPresent(refundOnReceipt, forKey: .refundOnReceipt)
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(notes, forKey: .notes)

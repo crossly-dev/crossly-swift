@@ -22,7 +22,7 @@ public struct CreateDiscountCodeRequestRules: Codable, JSONEncodable, Hashable {
     public var spendTiers: [CreateDiscountCodeRequestRulesSpendTiers]?
     public var fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet?
     public var requirements: CreateDiscountCodeRequestRulesRequirements?
-    public var appliesTo: CreateAutomaticDiscountRequestAppliesTo?
+    public var appliesTo: CreatePromoRuleRequestConditionsEligible?
     public var exclusions: CreateAutomaticDiscountRequestExclusions?
     public var limits: CreateDiscountCodeRequestRulesLimits?
     public var schedule: CreateDiscountCodeRequestRulesSchedule?
@@ -31,7 +31,7 @@ public struct CreateDiscountCodeRequestRules: Codable, JSONEncodable, Hashable {
     public var channels: [CreateDiscountCodeRequestRulesChannelsItem]?
     public var display: CreateDiscountCodeRequestRulesDisplay?
 
-    public init(value: CreateDiscountCodeRequestRulesValue? = nil, bxgy: CreateDiscountCodeRequestRulesBxgy? = nil, spendTiers: [CreateDiscountCodeRequestRulesSpendTiers]? = nil, fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet? = nil, requirements: CreateDiscountCodeRequestRulesRequirements? = nil, appliesTo: CreateAutomaticDiscountRequestAppliesTo? = nil, exclusions: CreateAutomaticDiscountRequestExclusions? = nil, limits: CreateDiscountCodeRequestRulesLimits? = nil, schedule: CreateDiscountCodeRequestRulesSchedule? = nil, stacking: CreateAutomaticDiscountRequestStacking? = nil, delivery: Delivery? = nil, channels: [CreateDiscountCodeRequestRulesChannelsItem]? = nil, display: CreateDiscountCodeRequestRulesDisplay? = nil) {
+    public init(value: CreateDiscountCodeRequestRulesValue? = nil, bxgy: CreateDiscountCodeRequestRulesBxgy? = nil, spendTiers: [CreateDiscountCodeRequestRulesSpendTiers]? = nil, fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet? = nil, requirements: CreateDiscountCodeRequestRulesRequirements? = nil, appliesTo: CreatePromoRuleRequestConditionsEligible? = nil, exclusions: CreateAutomaticDiscountRequestExclusions? = nil, limits: CreateDiscountCodeRequestRulesLimits? = nil, schedule: CreateDiscountCodeRequestRulesSchedule? = nil, stacking: CreateAutomaticDiscountRequestStacking? = nil, delivery: Delivery? = nil, channels: [CreateDiscountCodeRequestRulesChannelsItem]? = nil, display: CreateDiscountCodeRequestRulesDisplay? = nil) {
         self.value = value
         self.bxgy = bxgy
         self.spendTiers = spendTiers

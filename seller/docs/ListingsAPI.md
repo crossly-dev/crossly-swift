@@ -9,27 +9,60 @@ Method | HTTP request | Description
 [**createEventPublish**](ListingsAPI.md#createeventpublish) | **POST** /v1/events/{id}/publish | Publish an event: its page goes live, and with notifyFollowers your followers are told once.
 [**createListing**](ListingsAPI.md#createlisting) | **POST** /v1/listings | Create a listing and fan out crosspost jobs across platforms.
 [**createListingBulk**](ListingsAPI.md#createlistingbulk) | **POST** /v1/listings/bulk | Create up to 50 listings in one call, with a result per item.
+[**createListingBulkAttachShow**](ListingsAPI.md#createlistingbulkattachshow) | **POST** /v1/listings/bulk-attach-show | Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+[**createListingBulkAutomation**](ListingsAPI.md#createlistingbulkautomation) | **POST** /v1/listings/bulk-automation | Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+[**createListingBulkAutomationPreview**](ListingsAPI.md#createlistingbulkautomationpreview) | **POST** /v1/listings/bulk-automation/preview | Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
 [**createListingBulkCheckStatus**](ListingsAPI.md#createlistingbulkcheckstatus) | **POST** /v1/listings/bulk-check-status | Check listing status on platforms
 [**createListingBulkCrosspost**](ListingsAPI.md#createlistingbulkcrosspost) | **POST** /v1/listings/bulk-crosspost | Bulk crosspost (no delist phase)
+[**createListingBulkCrosspostPreflight**](ListingsAPI.md#createlistingbulkcrosspostpreflight) | **POST** /v1/listings/bulk-crosspost/preflight | Preflight a bulk crosspost: which marketplaces can take the selection
 [**createListingBulkDelete**](ListingsAPI.md#createlistingbulkdelete) | **POST** /v1/listings/bulk-delete | Bulk archive + delist
 [**createListingBulkDelist**](ListingsAPI.md#createlistingbulkdelist) | **POST** /v1/listings/bulk-delist | Bulk delist from platforms
 [**createListingBulkDelistPreview**](ListingsAPI.md#createlistingbulkdelistpreview) | **POST** /v1/listings/bulk-delist-preview | Preview which marketplaces a delist would touch
+[**createListingBulkDuplicate**](ListingsAPI.md#createlistingbulkduplicate) | **POST** /v1/listings/bulk-duplicate | One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
 [**createListingBulkHardDelete**](ListingsAPI.md#createlistingbulkharddelete) | **POST** /v1/listings/bulk-hard-delete | Permanently delete listings (live ones need allowLive)
 [**createListingBulkRelist**](ListingsAPI.md#createlistingbulkrelist) | **POST** /v1/listings/bulk-relist | Bulk relist across platforms
 [**createListingBulkUpdate**](ListingsAPI.md#createlistingbulkupdate) | **POST** /v1/listings/bulk-update | Bulk update listing fields
+[**createListingBulkUpdatePreview**](ListingsAPI.md#createlistingbulkupdatepreview) | **POST** /v1/listings/bulk-update/preview | Preview a bulk listing field update
 [**createListingById**](ListingsAPI.md#createlistingbyid) | **POST** /v1/listings/by-ids | Fetch hydrated listings by ID
+[**createListingChangeSetRevert**](ListingsAPI.md#createlistingchangesetrevert) | **POST** /v1/listings/change-sets/{id}/revert | Undo a change set.
 [**createListingCheckDuplicate**](ListingsAPI.md#createlistingcheckduplicate) | **POST** /v1/listings/check-duplicates | Check whether the seller already owns something matching this title/photo, and what to do about it.
 [**createListingCombine**](ListingsAPI.md#createlistingcombine) | **POST** /v1/listings/combine | Combine duplicate listings into one: sums their stock, delists and archives the rest.
+[**createListingCsvExport**](ListingsAPI.md#createlistingcsvexport) | **POST** /v1/listings/csv/export | Export listings as CSV: the listings list query as &#x60;filter&#x60;, or &#x60;listingIds&#x60;, with &#x60;columns&#x60; [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+[**createListingCsvImportCommit**](ListingsAPI.md#createlistingcsvimportcommit) | **POST** /v1/listings/csv/import/commit | Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+[**createListingCsvImportValidate**](ListingsAPI.md#createlistingcsvimportvalidate) | **POST** /v1/listings/csv/import/validate | Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+[**createListingDelistOutcomeRetry**](ListingsAPI.md#createlistingdelistoutcomeretry) | **POST** /v1/listings/delist-outcomes/{id}/retry | Retry a sale&#39;s failed delist on one marketplace.
 [**createListingDiscrepancyResolve**](ListingsAPI.md#createlistingdiscrepancyresolve) | **POST** /v1/listings/{id}/discrepancies/{discrepancyId}/resolve | Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
+[**createListingDuplicate**](ListingsAPI.md#createlistingduplicate) | **POST** /v1/listings/{id}/duplicate | Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
 [**createListingImportByUrl**](ListingsAPI.md#createlistingimportbyurl) | **POST** /v1/listings/{id}/import-by-url | Attach a real platform listing to this listing by pasting its live URL.
+[**createListingIssueDismiss**](ListingsAPI.md#createlistingissuedismiss) | **POST** /v1/listings/issues/{key}/dismiss | Dismiss a listing issue for 7 or 30 days, or for good.
+[**createListingIssueFix**](ListingsAPI.md#createlistingissuefix) | **POST** /v1/listings/issues/{key}/fix | Run a listing issue&#39;s one-click fix.
 [**createListingMagicFill**](ListingsAPI.md#createlistingmagicfill) | **POST** /v1/listings/{id}/magic-fill | Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
+[**createListingMarketplaceFit**](ListingsAPI.md#createlistingmarketplacefit) | **POST** /v1/listings/marketplace-fit | Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
 [**createListingMerge**](ListingsAPI.md#createlistingmerge) | **POST** /v1/listings/merge | Merge the same item listed on different marketplaces into one listing; all stay live.
+[**createListingPhotoCleanup**](ListingsAPI.md#createlistingphotocleanup) | **POST** /v1/listings/photos/cleanup | Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan&#39;s monthly photo edits (failed photos are free). Returns a jobId to poll.
+[**createListingPhotoVariantRevert**](ListingsAPI.md#createlistingphotovariantrevert) | **POST** /v1/listings/photos/variants/{variantId}/revert | Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+[**createListingProposal**](ListingsAPI.md#createlistingproposal) | **POST** /v1/listings/proposals | Propose listing changes for review.
+[**createListingProposalApply**](ListingsAPI.md#createlistingproposalapply) | **POST** /v1/listings/proposals/{id}/apply | Approve proposed changes.
+[**createListingProposalRegenerate**](ListingsAPI.md#createlistingproposalregenerate) | **POST** /v1/listings/proposals/{id}/regenerate | Rewrite proposed changes with a new instruction.
+[**createListingProposalReject**](ListingsAPI.md#createlistingproposalreject) | **POST** /v1/listings/proposals/{id}/reject | Reject proposed changes.
+[**createListingPublishTaskDiscard**](ListingsAPI.md#createlistingpublishtaskdiscard) | **POST** /v1/listings/publish-tasks/{id}/discard | Discard a failed publish task.
+[**createListingPublishTaskRetry**](ListingsAPI.md#createlistingpublishtaskretry) | **POST** /v1/listings/publish-tasks/retry | Retry failed publish tasks.
+[**createListingRevisionRestore**](ListingsAPI.md#createlistingrevisionrestore) | **POST** /v1/listings/{id}/revisions/{revisionId}/restore | Restore a listing to an earlier version.
+[**createListingSchedule**](ListingsAPI.md#createlistingschedule) | **POST** /v1/listings/schedule | Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+[**createListingSearchParse**](ListingsAPI.md#createlistingsearchparse) | **POST** /v1/listings/search/parse | Turn a request in words (\&quot;sold Nike over $50 this month\&quot;) into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in &#x60;dropped&#x60;.
 [**createListingTagBulk**](ListingsAPI.md#createlistingtagbulk) | **POST** /v1/listings/tags/bulk | Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). &#x60;dryRun&#x60; reports what would change.
 [**createListingTagRename**](ListingsAPI.md#createlistingtagrename) | **POST** /v1/listings/tags/rename | Rename a tag on every listing; merges into &#x60;to&#x60; when it already exists.
-[**createLiveStream**](ListingsAPI.md#createlivestream) | **POST** /v1/live-streams | Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+[**createListingUnschedule**](ListingsAPI.md#createlistingunschedule) | **POST** /v1/listings/{id}/unschedule | Take a listing off the scheduled queue.
+[**createListingWordCheck**](ListingsAPI.md#createlistingwordcheck) | **POST** /v1/listings/word-check | Check a listing&#39;s words against the store&#39;s word alerts.
+[**createListingWordRule**](ListingsAPI.md#createlistingwordrule) | **POST** /v1/listing-word-rules | Add a word alert to the store.
+[**createLiveDestination**](ListingsAPI.md#createlivedestination) | **POST** /v1/live/destinations | Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+[**createLiveDestinationTest**](ListingsAPI.md#createlivedestinationtest) | **POST** /v1/live/destinations/{id}/test | Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+[**createLiveStream**](ListingsAPI.md#createlivestream) | **POST** /v1/live-streams | Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); &#x60;fromVault&#x60; names those that ship from your Crossly vault.
+[**createLiveStreamClip**](ListingsAPI.md#createlivestreamclip) | **POST** /v1/live-streams/{id}/clips | Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
 [**createLiveStreamConnection**](ListingsAPI.md#createlivestreamconnection) | **POST** /v1/live-streams/{id}/connection | The show’s video connection, minted on first call and identical after: RTMP(S) server + stream key, SRT URL, WHIP URL for browser publishing (null where the ingest has none) and the HLS playback URL. configured&#x3D;false (with a reason) when the deployment has no streaming provider.
 [**createLiveStreamConnectionRotate**](ListingsAPI.md#createlivestreamconnectionrotate) | **POST** /v1/live-streams/{id}/connection/rotate | Replace the show’s stream key (e.g. after it was shown on screen). Refused while the show is live.
 [**createLiveStreamEnd**](ListingsAPI.md#createlivestreamend) | **POST** /v1/live-streams/{id}/end | End the show. Idempotent.
+[**createLiveStreamNextLineup**](ListingsAPI.md#createlivestreamnextlineup) | **POST** /v1/live-streams/next/lineup | Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
 [**createLiveStreamPinLaunch**](ListingsAPI.md#createlivestreampinlaunch) | **POST** /v1/live-streams/{id}/pin-launch | Pin one of your live NFT launches on your live show; viewers mint it from the stream. Returns &#x60;{ ok }&#x60;.
 [**createLiveStreamStart**](ListingsAPI.md#createlivestreamstart) | **POST** /v1/live-streams/{id}/start | Go live: the show’s status becomes live and followers are notified once. Idempotent while live; refused once ended.
 [**createPassport**](ListingsAPI.md#createpassport) | **POST** /v1/passports | Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
@@ -41,7 +74,7 @@ Method | HTTP request | Description
 [**createPassportTag**](ListingsAPI.md#createpassporttag) | **POST** /v1/passports/{id}/tag | Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
 [**createRentalBulkRentable**](ListingsAPI.md#createrentalbulkrentable) | **POST** /v1/rentals/bulk-rentable | Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
 [**createShopLimitRequest**](ListingsAPI.md#createshoplimitrequest) | **POST** /v1/shop-limits/requests | Ask for a higher Crossly Shop selling limit.
-[**createStory**](ListingsAPI.md#createstory) | **POST** /v1/stories | Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+[**createStory**](ListingsAPI.md#createstory) | **POST** /v1/stories | Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
 [**createVariationGroup**](ListingsAPI.md#createvariationgroup) | **POST** /v1/variation-groups | Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\&quot;buy any 3\&quot;).
 [**createVariationGroupGenerate**](ListingsAPI.md#createvariationgroupgenerate) | **POST** /v1/variation-groups/generate | Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
 [**createVariationGroupGenerateMatrix**](ListingsAPI.md#createvariationgroupgeneratematrix) | **POST** /v1/variation-groups/generate-matrix | Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
@@ -51,6 +84,9 @@ Method | HTTP request | Description
 [**deleteEvent**](ListingsAPI.md#deleteevent) | **DELETE** /v1/events/{id} | Delete a draft, or cancel a published event (its page then says it was called off).
 [**deleteListing**](ListingsAPI.md#deletelisting) | **DELETE** /v1/listings/{id} | Delist a listing (optionally narrowed to specific platforms via ?platforms&#x3D;).
 [**deleteListingTag**](ListingsAPI.md#deletelistingtag) | **DELETE** /v1/listings/tags/{tag} | Remove a tag (any case) from every listing.
+[**deleteListingWordRule**](ListingsAPI.md#deletelistingwordrule) | **DELETE** /v1/listing-word-rules/{id} | Remove a word alert.
+[**deleteLiveClip**](ListingsAPI.md#deleteliveclip) | **DELETE** /v1/live-clips/{clipId} | Take a clip down.
+[**deleteLiveDestination**](ListingsAPI.md#deletelivedestination) | **DELETE** /v1/live/destinations/{id} | Remove a simulcast destination. Refused while a live show is sending to it.
 [**deleteLiveStreamPinLaunch**](ListingsAPI.md#deletelivestreampinlaunch) | **DELETE** /v1/live-streams/{id}/pin-launch | Unpin the launch from your live show. Returns &#x60;{ ok }&#x60;.
 [**deleteRentalOffer**](ListingsAPI.md#deleterentaloffer) | **DELETE** /v1/rentals/offers/{platformListingId} | Stop offering a listing for rent (existing bookings stand).
 [**deleteStory**](ListingsAPI.md#deletestory) | **DELETE** /v1/stories/{id} | Take one story slide down before it expires.
@@ -58,9 +94,22 @@ Method | HTTP request | Description
 [**getEvent**](ListingsAPI.md#getevent) | **GET** /v1/events/{id} | One of your events.
 [**getEventAnalytic**](ListingsAPI.md#geteventanalytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents).
 [**getListing**](ListingsAPI.md#getlisting) | **GET** /v1/listings/{id} | Get one listing with its platform rows.
+[**getListingChangeSet**](ListingsAPI.md#getlistingchangeset) | **GET** /v1/listings/change-sets/{id} | Get a change set with its revisions.
+[**getListingCsvColumn**](ListingsAPI.md#getlistingcsvcolumn) | **GET** /v1/listings/csv/columns | The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+[**getListingDefault**](ListingsAPI.md#getlistingdefault) | **GET** /v1/listing-defaults | Get the store&#39;s listing defaults.
 [**getListingFacet**](ListingsAPI.md#getlistingfacet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**getListingPhotoCleanup**](ListingsAPI.md#getlistingphotocleanup) | **GET** /v1/listings/photos/cleanup/{jobId} | A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+[**getListingProposal**](ListingsAPI.md#getlistingproposal) | **GET** /v1/listings/proposals/{id} | Get a proposal with its items.
 [**getListingReadiness**](ListingsAPI.md#getlistingreadiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
 [**getListingSkuExist**](ListingsAPI.md#getlistingskuexist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items.
+[**getListingWordRule**](ListingsAPI.md#getlistingwordrule) | **GET** /v1/listing-word-rules | List the store&#39;s word alerts.
+[**getLiveDestination**](ListingsAPI.md#getlivedestination) | **GET** /v1/live/destinations | The store&#39;s simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported&#x3D;false when this deployment&#39;s video provider cannot re-broadcast.
+[**getLiveSetting**](ListingsAPI.md#getlivesetting) | **GET** /v1/live-settings | The store&#39;s live-show defaults: the control room&#39;s preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool&#39;s starting entry rule (follow | comment + keyword | tip) and winner count.
+[**getLiveShowUpcoming**](ListingsAPI.md#getliveshowupcoming) | **GET** /v1/live/shows/upcoming | Your shows that can still take listings (scheduled or live), soonest first. include&#x3D;whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+[**getLiveStreamAnalytic**](ListingsAPI.md#getlivestreamanalytic) | **GET** /v1/live-streams/{id}/analytics | A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+[**getLiveStreamDestination**](ListingsAPI.md#getlivestreamdestination) | **GET** /v1/live-streams/{id}/destinations | Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly&#39;s chat and checkout.
+[**getLiveStreamPromote**](ListingsAPI.md#getlivestreampromote) | **GET** /v1/live-streams/{id}/promote | A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+[**getLiveStreamPromoteSetting**](ListingsAPI.md#getlivestreampromotesetting) | **GET** /v1/live-streams/promote-settings | Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
 [**getLiveStreamRecap**](ListingsAPI.md#getlivestreamrecap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL.
 [**getPassport**](ListingsAPI.md#getpassport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading.
 [**getPassportDraft**](ListingsAPI.md#getpassportdraft) | **GET** /v1/passports/drafts/{id} | A passport draft and its passports (photos, serial, tag and label state of each).
@@ -72,14 +121,24 @@ Method | HTTP request | Description
 [**getShopLimit**](ListingsAPI.md#getshoplimit) | **GET** /v1/shop-limits | Your Crossly Shop selling limit: live listings and listed value, used of limit, per store, and the next step.
 [**getStockxCatalog**](ListingsAPI.md#getstockxcatalog) | **GET** /v1/stockx/catalog | Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
 [**getStockxCatalogVariantMarketData**](ListingsAPI.md#getstockxcatalogvariantmarketdata) | **GET** /v1/stockx/catalog/{productId}/variants/{variantId}/market-data | Lowest ask, highest bid and suggested prices for one StockX size.
+[**getStoryAnalytic**](ListingsAPI.md#getstoryanalytic) | **GET** /v1/stories/{id}/analytics | One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+[**listCalendar**](ListingsAPI.md#listcalendar) | **GET** /v1/calendar | Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
 [**listEventAttendees**](ListingsAPI.md#listeventattendees) | **GET** /v1/events/{id}/attendees | Who RSVPd: display name, avatar, going or interested, and when. No contact details.
 [**listEvents**](ListingsAPI.md#listevents) | **GET** /v1/events | Your events (launches, sales, live shows, drops, meetups, pop-ups, workshops, parties): schedule, status, phase, and going/interested counts.
 [**listListingAiDetections**](ListingsAPI.md#listlistingaidetections) | **GET** /v1/listings/{id}/ai-detections | Crossly&#39;s AI-image detections for a listing&#39;s photos.
+[**listListingChangeSets**](ListingsAPI.md#listlistingchangesets) | **GET** /v1/listings/change-sets | List change sets (edits that can be undone).
+[**listListingDelistOutcomes**](ListingsAPI.md#listlistingdelistoutcomes) | **GET** /v1/listings/delist-outcomes | List delist outcomes: per sale, what happened on every other marketplace.
 [**listListingDiscrepancies**](ListingsAPI.md#listlistingdiscrepancies) | **GET** /v1/listings/{id}/discrepancies | List detected marketplace-drift discrepancies for a listing.
 [**listListingIds**](ListingsAPI.md#listlistingids) | **GET** /v1/listings/ids | Filter listings → return matching id list (no pagination).
+[**listListingIssues**](ListingsAPI.md#listlistingissues) | **GET** /v1/listings/issues | List listing issues: what needs attention across the inventory, each with a one-click fix.
+[**listListingProposals**](ListingsAPI.md#listlistingproposals) | **GET** /v1/listings/proposals | List proposed listing changes.
+[**listListingPublishTasks**](ListingsAPI.md#listlistingpublishtasks) | **GET** /v1/listings/publish-tasks | List publish tasks (the Publishing queue).
+[**listListingRevisions**](ListingsAPI.md#listlistingrevisions) | **GET** /v1/listings/{id}/revisions | List a listing&#39;s revisions.
+[**listListingScheduled**](ListingsAPI.md#listlistingscheduled) | **GET** /v1/listings/scheduled | List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
 [**listListingTagSuggest**](ListingsAPI.md#listlistingtagsuggest) | **GET** /v1/listings/tags/suggest | Deterministic tag suggestions for one listing (brand, category, size, condition, colors, style tags, era words in the title); &#x60;known&#x60; &#x3D; you already use the tag.
 [**listListingTags**](ListingsAPI.md#listlistingtags) | **GET** /v1/listings/tags | Your listing tags with how many listings carry each, most used first (case-insensitive; &#x60;q&#x60; filters).
 [**listListings**](ListingsAPI.md#listlistings) | **GET** /v1/listings | List active platform listings.
+[**listLiveStreamClips**](ListingsAPI.md#listlivestreamclips) | **GET** /v1/live-streams/{id}/clips | The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
 [**listLiveStreams**](ListingsAPI.md#listlivestreams) | **GET** /v1/live-streams | Your live shows, newest scheduled first: status, cover, category, connection method and peak viewers.
 [**listPassportEvents**](ListingsAPI.md#listpassportevents) | **GET** /v1/passports/{id}/events | A passport’s event history, newest first (never a buyer or a price).
 [**listPassportPrintTargets**](ListingsAPI.md#listpassportprinttargets) | **GET** /v1/passports/print-targets | Your printer agents (online, printers, default) and the passport label templates each can print.
@@ -87,20 +146,30 @@ Method | HTTP request | Description
 [**listRentalOffers**](ListingsAPI.md#listrentaloffers) | **GET** /v1/rentals/offers | What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text.
 [**listStockxCatalogVariants**](ListingsAPI.md#liststockxcatalogvariants) | **GET** /v1/stockx/catalog/{productId}/variants | List the sizes (variants) of a StockX catalog product.
 [**listStories**](ListingsAPI.md#liststories) | **GET** /v1/stories | Your active story slides (newest run first, each run in play order), with their overlays: text, listing stickers, @mentions, links, emoji and drawing.
+[**listStoryAuto**](ListingsAPI.md#liststoryauto) | **GET** /v1/stories/auto | Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
 [**updateEvent**](ListingsAPI.md#updateevent) | **PATCH** /v1/events/{id} | Edit an event. Omitted fields are unchanged; null clears.
 [**updateHotspot**](ListingsAPI.md#updatehotspot) | **PUT** /v1/hotspots | Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
 [**updateListing**](ListingsAPI.md#updatelisting) | **PATCH** /v1/listings/{id} | Edit a listing and fan out update jobs to existing platform listings.
 [**updateListingAssignee**](ListingsAPI.md#updatelistingassignee) | **PATCH** /v1/listings/assignee | Assign many listings to a teammate, round robin across several, or unassign them (null).
 [**updateListingAssigneeById**](ListingsAPI.md#updatelistingassigneebyid) | **PATCH** /v1/listings/{id}/assignee | Assign one listing to a teammate, or unassign it (null).
+[**updateListingCsvPreset**](ListingsAPI.md#updatelistingcsvpreset) | **PUT** /v1/listings/csv/presets | Replace the store&#39;s saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
 [**updateListingCustom**](ListingsAPI.md#updatelistingcustom) | **PUT** /v1/listings/{id}/customs | Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
+[**updateListingDefault**](ListingsAPI.md#updatelistingdefault) | **PUT** /v1/listing-defaults | Update the store&#39;s listing defaults.
 [**updateListingPlatformListing**](ListingsAPI.md#updatelistingplatformlisting) | **PATCH** /v1/listings/{id}/platform-listings/{plId} | Set one marketplace copy&#39;s price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy&#39;s own currency.
+[**updateListingWordRule**](ListingsAPI.md#updatelistingwordrule) | **PATCH** /v1/listing-word-rules/{id} | Change a word alert.
+[**updateLiveDestination**](ListingsAPI.md#updatelivedestination) | **PATCH** /v1/live/destinations/{id} | Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+[**updateLiveSetting**](ListingsAPI.md#updatelivesetting) | **PUT** /v1/live-settings | Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
 [**updateLiveStream**](ListingsAPI.md#updatelivestream) | **PATCH** /v1/live-streams/{id} | Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
-[**updateLiveStreamLineup**](ListingsAPI.md#updatelivestreamlineup) | **PUT** /v1/live-streams/{id}/lineup | Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+[**updateLiveStreamDestination**](ListingsAPI.md#updatelivestreamdestination) | **PUT** /v1/live-streams/{id}/destinations | Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+[**updateLiveStreamLineup**](ListingsAPI.md#updatelivestreamlineup) | **PUT** /v1/live-streams/{id}/lineup | Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. &#x60;fromVault&#x60; names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted &#x3D; every item keeps its source): when one sells the vault ships it, you never pack it.
+[**updateLiveStreamPromote**](ListingsAPI.md#updatelivestreampromote) | **PUT** /v1/live-streams/{id}/promote | Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+[**updateLiveStreamPromoteSetting**](ListingsAPI.md#updatelivestreampromotesetting) | **PUT** /v1/live-streams/promote-settings | Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
 [**updatePassport**](ListingsAPI.md#updatepassport) | **PATCH** /v1/passports/{id} | Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
 [**updatePassportDraft**](ListingsAPI.md#updatepassportdraft) | **PATCH** /v1/passports/drafts/{id} | Move a draft to a step, pick its label template, add items or remove draft passports.
 [**updatePricingSetting**](ListingsAPI.md#updatepricingsetting) | **PUT** /v1/pricing/settings | Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
 [**updateRentalOffer**](ListingsAPI.md#updaterentaloffer) | **PUT** /v1/rentals/offers/{platformListingId} | Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
 [**updateRentalSetting**](ListingsAPI.md#updaterentalsetting) | **PUT** /v1/rentals/settings | Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back).
+[**updateStoryAuto**](ListingsAPI.md#updatestoryauto) | **PUT** /v1/stories/auto/{kind} | Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
 [**updateVariationGroup**](ListingsAPI.md#updatevariationgroup) | **PATCH** /v1/variation-groups/{id} | Retitle a group, rename its axis, or change a group&#39;s purchase rule (written into every member&#39;s description).
 
 
@@ -348,6 +417,142 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createListingBulkAttachShow**
+```swift
+    open class func createListingBulkAttachShow(completion: @escaping (_ data: CreateListingBulkAttachShowResponse?, _ error: Error?) -> Void)
+```
+
+Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+ListingsAPI.createListingBulkAttachShow() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingBulkAttachShowResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingBulkAutomation**
+```swift
+    open class func createListingBulkAutomation(completion: @escaping (_ data: CreateListingBulkAutomationResponse?, _ error: Error?) -> Void)
+```
+
+Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+
+Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Starts one workflow run per kind of step (listed in `runs`, visible in the seller's Automation run history); the automation guardrails and plan limits apply to every step.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+ListingsAPI.createListingBulkAutomation() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingBulkAutomationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingBulkAutomationPreview**
+```swift
+    open class func createListingBulkAutomationPreview(completion: @escaping (_ data: CreateAiExtractReceiptResponse?, _ error: Error?) -> Void)
+```
+
+Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+
+Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Changes nothing.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+ListingsAPI.createListingBulkAutomationPreview() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateAiExtractReceiptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createListingBulkCheckStatus**
 ```swift
     open class func createListingBulkCheckStatus(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest, completion: @escaping (_ data: CreateListingBulkDeleteResponse?, _ error: Error?) -> Void)
@@ -398,7 +603,7 @@ Name | Type | Description  | Notes
 
 # **createListingBulkCrosspost**
 ```swift
-    open class func createListingBulkCrosspost(createListingBulkRelistRequest: CreateListingBulkRelistRequest, completion: @escaping (_ data: CreateListingBulkDeleteResponse?, _ error: Error?) -> Void)
+    open class func createListingBulkCrosspost(createListingBulkCrosspostRequest: CreateListingBulkCrosspostRequest, completion: @escaping (_ data: CreateListingBulkCrosspostResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk crosspost (no delist phase)
@@ -408,10 +613,10 @@ Bulk crosspost (no delist phase)
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createListingBulkRelistRequest = CreateListingBulkRelistRequest(listingIds: ["listingIds_example"], platforms: ["platforms_example"], confirmOverFreeQuota: false, filters: CreateListingBulkDeleteRequestFilters(listedMoreThanDays: 123, noSaleDays: 123, priceMin: 123, priceMax: 123, viewsLessThan: 123, favoritesLessThan: 123, quantityAvailableLessThanOrEqual: 123, listedOnLessThan: 123, listedOnAtLeast: 123, brandContains: "brandContains_example", hasAnyLabels: ["hasAnyLabels_example"], hasNoneLabels: ["hasNoneLabels_example"], condition: "condition_example")) // CreateListingBulkRelistRequest | 
+let createListingBulkCrosspostRequest = CreateListingBulkCrosspostRequest(listingIds: ["listingIds_example"], platforms: ["platforms_example"], confirmOverFreeQuota: false, filters: CreateListingBulkDeleteRequestFilters(listedMoreThanDays: 123, noSaleDays: 123, priceMin: 123, priceMax: 123, viewsLessThan: 123, favoritesLessThan: 123, quantityAvailableLessThanOrEqual: 123, listedOnLessThan: 123, listedOnAtLeast: 123, brandContains: "brandContains_example", hasAnyLabels: ["hasAnyLabels_example"], hasNoneLabels: ["hasNoneLabels_example"], condition: "condition_example"), textMode: "textMode_example", policyPresetId: "policyPresetId_example", drip: CreateListingBulkCrosspostRequestDrip(perDay: 123, startAt: "startAt_example", tz: "tz_example", times: ["times_example"]), skipListed: false) // CreateListingBulkCrosspostRequest | 
 
 // Bulk crosspost (no delist phase)
-ListingsAPI.createListingBulkCrosspost(createListingBulkRelistRequest: createListingBulkRelistRequest) { (response, error) in
+ListingsAPI.createListingBulkCrosspost(createListingBulkCrosspostRequest: createListingBulkCrosspostRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -427,11 +632,59 @@ ListingsAPI.createListingBulkCrosspost(createListingBulkRelistRequest: createLis
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingBulkRelistRequest** | **CreateListingBulkRelistRequest** |  | 
+ **createListingBulkCrosspostRequest** | **CreateListingBulkCrosspostRequest** |  | 
 
 ### Return type
 
-**CreateListingBulkDeleteResponse**
+**CreateListingBulkCrosspostResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingBulkCrosspostPreflight**
+```swift
+    open class func createListingBulkCrosspostPreflight(createListingBulkCrosspostPreflightRequest: CreateListingBulkCrosspostPreflightRequest, completion: @escaping (_ data: CreateListingBulkCrosspostPreflightResponse?, _ error: Error?) -> Void)
+```
+
+Preflight a bulk crosspost: which marketplaces can take the selection
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingBulkCrosspostPreflightRequest = CreateListingBulkCrosspostPreflightRequest(listingIds: ["listingIds_example"], filters: CreateListingBulkDeleteRequestFilters(listedMoreThanDays: 123, noSaleDays: 123, priceMin: 123, priceMax: 123, viewsLessThan: 123, favoritesLessThan: 123, quantityAvailableLessThanOrEqual: 123, listedOnLessThan: 123, listedOnAtLeast: 123, brandContains: "brandContains_example", hasAnyLabels: ["hasAnyLabels_example"], hasNoneLabels: ["hasNoneLabels_example"], condition: "condition_example"), platforms: ["platforms_example"]) // CreateListingBulkCrosspostPreflightRequest | 
+
+// Preflight a bulk crosspost: which marketplaces can take the selection
+ListingsAPI.createListingBulkCrosspostPreflight(createListingBulkCrosspostPreflightRequest: createListingBulkCrosspostPreflightRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingBulkCrosspostPreflightRequest** | **CreateListingBulkCrosspostPreflightRequest** |  | 
+
+### Return type
+
+**CreateListingBulkCrosspostPreflightResponse**
 
 ### Authorization
 
@@ -588,6 +841,54 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createListingBulkDuplicate**
+```swift
+    open class func createListingBulkDuplicate(createListingBulkDuplicateRequest: CreateListingBulkDuplicateRequest, completion: @escaping (_ data: CreateListingBulkDuplicateResponse?, _ error: Error?) -> Void)
+```
+
+One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingBulkDuplicateRequest = CreateListingBulkDuplicateRequest(ids: [123], keepPhotos: false, keepPlatformOverrides: false, resetSku: false, inventory: "inventory_example") // CreateListingBulkDuplicateRequest | 
+
+// One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+ListingsAPI.createListingBulkDuplicate(createListingBulkDuplicateRequest: createListingBulkDuplicateRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingBulkDuplicateRequest** | **CreateListingBulkDuplicateRequest** |  | 
+
+### Return type
+
+**CreateListingBulkDuplicateResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createListingBulkHardDelete**
 ```swift
     open class func createListingBulkHardDelete(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest, completion: @escaping (_ data: CreateListingBulkHardDeleteResponse?, _ error: Error?) -> Void)
@@ -696,7 +997,7 @@ Bulk update listing fields
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createListingBulkUpdateRequest = CreateListingBulkUpdateRequest(listingIds: ["listingIds_example"], updates: CreateListingBulkUpdateRequestUpdates(title: CreateListingBulkUpdateRequestUpdatesTitle(action: "action_example", value: "value_example", find: "find_example", replace: "replace_example"), description: nil, price: CreateListingBulkUpdateRequestUpdatesPrice(action: "action_example", value: 123, rounding: "rounding_example")), allowLive: false, dryRun: false, filters: CreateListingBulkDeleteRequestFilters(listedMoreThanDays: 123, noSaleDays: 123, priceMin: 123, priceMax: 123, viewsLessThan: 123, favoritesLessThan: 123, quantityAvailableLessThanOrEqual: 123, listedOnLessThan: 123, listedOnAtLeast: 123, brandContains: "brandContains_example", hasAnyLabels: ["hasAnyLabels_example"], hasNoneLabels: ["hasNoneLabels_example"], condition: "condition_example")) // CreateListingBulkUpdateRequest | 
+let createListingBulkUpdateRequest = CreateListingBulkUpdateRequest(rows: [CreateListingBulkUpdateRequestRows(id: "id_example", fields: CreateListingBulkUpdateRequestRowsFields(title: "TODO", description: "TODO", price: "TODO", condition: "TODO", brand: "TODO", size: "TODO", colors: "TODO", categoryId: "TODO", tags: "TODO", quantity: "TODO", cogs: "TODO", sku: "TODO", policyPresetId: "TODO", package: "TODO", acceptOffers: "TODO", offerFloor: "TODO", platformPrice: "TODO", descriptionFooter: "TODO"))]) // CreateListingBulkUpdateRequest | 
 
 // Bulk update listing fields
 ListingsAPI.createListingBulkUpdate(createListingBulkUpdateRequest: createListingBulkUpdateRequest) { (response, error) in
@@ -732,6 +1033,54 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createListingBulkUpdatePreview**
+```swift
+    open class func createListingBulkUpdatePreview(createListingBulkUpdatePreviewRequest: CreateListingBulkUpdatePreviewRequest, completion: @escaping (_ data: CreateListingBulkUpdatePreviewResponse?, _ error: Error?) -> Void)
+```
+
+Preview a bulk listing field update
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingBulkUpdatePreviewRequest = CreateListingBulkUpdatePreviewRequest(listingIds: ["listingIds_example"], updates: CreateListingBulkUpdatePreviewRequestUpdates(title: CreateListingBulkUpdatePreviewRequestUpdatesTitle(action: "action_example", value: "value_example", find: "find_example", replace: "replace_example"), description: nil, price: CreateListingBulkUpdatePreviewRequestUpdatesPrice(action: "action_example", value: 123, rounding: "rounding_example"), condition: CreateListingBulkUpdatePreviewRequestUpdatesCondition(_set: "_set_example"), brand: CreateListingBulkUpdatePreviewRequestUpdatesBrand(_set: "_set_example"), size: nil, colors: CreateListingBulkUpdatePreviewRequestUpdatesColors(_set: ["_set_example"]), categoryId: CreateListingBulkUpdatePreviewRequestUpdatesCategoryId(_set: "TODO", platform: "platform_example"), tags: CreateListingBulkUpdatePreviewRequestUpdatesTags(add: ["add_example"], remove: ["remove_example"], _set: ["_set_example"]), quantity: CreateListingBulkUpdatePreviewRequestUpdatesQuantity(_set: 123, adjust: 123), cogs: CreateListingBulkUpdatePreviewRequestUpdatesCogs(_set: 123), sku: CreateListingBulkUpdatePreviewRequestUpdatesSku(_set: "_set_example", fromPreset: "fromPreset_example"), policyPresetId: CreateListingBulkUpdatePreviewRequestUpdatesPolicyPresetId(_set: "_set_example", clear: "clear_example"), package: CreateListingBulkUpdatePreviewRequestUpdatesPackage(weightLb: 123, weightOz: 123, lengthIn: 123, widthIn: 123, heightIn: 123), acceptOffers: CreateListingBulkUpdatePreviewRequestUpdatesAcceptOffers(_set: false), offerFloor: CreateListingBulkUpdatePreviewRequestUpdatesOfferFloor(_set: 123, percentOfPrice: 123), platformPrice: CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice(platform: "platform_example", op: "op_example", value: 123, rounding: "rounding_example"), descriptionFooter: CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter(append: "append_example", remove: "remove_example")), allowLive: false, dryRun: false, filters: CreateListingBulkDeleteRequestFilters(listedMoreThanDays: 123, noSaleDays: 123, priceMin: 123, priceMax: 123, viewsLessThan: 123, favoritesLessThan: 123, quantityAvailableLessThanOrEqual: 123, listedOnLessThan: 123, listedOnAtLeast: 123, brandContains: "brandContains_example", hasAnyLabels: ["hasAnyLabels_example"], hasNoneLabels: ["hasNoneLabels_example"], condition: "condition_example")) // CreateListingBulkUpdatePreviewRequest | 
+
+// Preview a bulk listing field update
+ListingsAPI.createListingBulkUpdatePreview(createListingBulkUpdatePreviewRequest: createListingBulkUpdatePreviewRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingBulkUpdatePreviewRequest** | **CreateListingBulkUpdatePreviewRequest** |  | 
+
+### Return type
+
+**CreateListingBulkUpdatePreviewResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createListingById**
 ```swift
     open class func createListingById(createListingByIdRequest: CreateListingByIdRequest, completion: @escaping (_ data: CreateListingByIdResponse?, _ error: Error?) -> Void)
@@ -744,7 +1093,7 @@ Fetch hydrated listings by ID
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest | 
+let createListingByIdRequest = CreateListingByIdRequest(ids: [123]) // CreateListingByIdRequest | 
 
 // Fetch hydrated listings by ID
 ListingsAPI.createListingById(createListingByIdRequest: createListingByIdRequest) { (response, error) in
@@ -776,6 +1125,56 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingChangeSetRevert**
+```swift
+    open class func createListingChangeSetRevert(id: String, completion: @escaping (_ data: CreateListingChangeSetRevertResponse?, _ error: Error?) -> Void)
+```
+
+Undo a change set.
+
+Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns `changeSetId` (the undo, itself undoable), `reverted`, `skipped` ([{ listingId, field }]) and `bulkJobId`. 409 `change_set_already_reverted` when it was undone already; 400 `change_set_nothing_to_revert` when every field was edited again since, `change_set_revert_too_large` over 100 listings for fields other than title / description / price.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Undo a change set.
+ListingsAPI.createListingChangeSetRevert(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreateListingChangeSetRevertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -876,6 +1275,198 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createListingCsvExport**
+```swift
+    open class func createListingCsvExport(completion: @escaping (_ data: String?, _ error: Error?) -> Void)
+```
+
+Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+ListingsAPI.createListingCsvExport() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**String**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/csv, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingCsvImportCommit**
+```swift
+    open class func createListingCsvImportCommit(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest, completion: @escaping (_ data: CreateListingCsvImportCommitResponse?, _ error: Error?) -> Void)
+```
+
+Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingCsvImportCommitRequest = CreateListingCsvImportCommitRequest(csv: "csv_example", mapping: "TODO") // CreateListingCsvImportCommitRequest | 
+
+// Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+ListingsAPI.createListingCsvImportCommit(createListingCsvImportCommitRequest: createListingCsvImportCommitRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingCsvImportCommitRequest** | **CreateListingCsvImportCommitRequest** |  | 
+
+### Return type
+
+**CreateListingCsvImportCommitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingCsvImportValidate**
+```swift
+    open class func createListingCsvImportValidate(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest, completion: @escaping (_ data: CreateListingCsvImportValidateResponse?, _ error: Error?) -> Void)
+```
+
+Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingCsvImportCommitRequest = CreateListingCsvImportCommitRequest(csv: "csv_example", mapping: "TODO") // CreateListingCsvImportCommitRequest | 
+
+// Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+ListingsAPI.createListingCsvImportValidate(createListingCsvImportCommitRequest: createListingCsvImportCommitRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingCsvImportCommitRequest** | **CreateListingCsvImportCommitRequest** |  | 
+
+### Return type
+
+**CreateListingCsvImportValidateResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingDelistOutcomeRetry**
+```swift
+    open class func createListingDelistOutcomeRetry(id: UUID, createListingDelistOutcomeRetryRequest: CreateListingDelistOutcomeRetryRequest, completion: @escaping (_ data: CreateListingDelistOutcomeRetryResponse?, _ error: Error?) -> Void)
+```
+
+Retry a sale's failed delist on one marketplace.
+
+Returns { saleId, platform, code, message }: `pending` when the delist was sent again, `already_delisted` when the listing is no longer live there. 404 `not_found` without that outcome; 409 `conflict` when it did not fail.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let createListingDelistOutcomeRetryRequest = CreateListingDelistOutcomeRetryRequest(platform: "platform_example", accountSlot: 123) // CreateListingDelistOutcomeRetryRequest | 
+
+// Retry a sale's failed delist on one marketplace.
+ListingsAPI.createListingDelistOutcomeRetry(id: id, createListingDelistOutcomeRetryRequest: createListingDelistOutcomeRetryRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createListingDelistOutcomeRetryRequest** | **CreateListingDelistOutcomeRetryRequest** |  | 
+
+### Return type
+
+**CreateListingDelistOutcomeRetryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createListingDiscrepancyResolve**
 ```swift
     open class func createListingDiscrepancyResolve(id: UUID, discrepancyId: UUID, createListingDiscrepancyResolveRequest: CreateListingDiscrepancyResolveRequest, completion: @escaping (_ data: CreateListingDiscrepancyResolveResponse?, _ error: Error?) -> Void)
@@ -916,6 +1507,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateListingDiscrepancyResolveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingDuplicate**
+```swift
+    open class func createListingDuplicate(id: UUID, createListingDuplicateRequest: CreateListingDuplicateRequest, completion: @escaping (_ data: CreateListingDuplicateResponse?, _ error: Error?) -> Void)
+```
+
+Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let createListingDuplicateRequest = CreateListingDuplicateRequest(count: 123, keepPhotos: false, keepPlatformOverrides: false, resetSku: false, inventory: "inventory_example") // CreateListingDuplicateRequest | 
+
+// Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+ListingsAPI.createListingDuplicate(id: id, createListingDuplicateRequest: createListingDuplicateRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createListingDuplicateRequest** | **CreateListingDuplicateRequest** |  | 
+
+### Return type
+
+**CreateListingDuplicateResponse**
 
 ### Authorization
 
@@ -978,6 +1619,108 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createListingIssueDismiss**
+```swift
+    open class func createListingIssueDismiss(key: String, createListingIssueDismissRequest: CreateListingIssueDismissRequest, completion: @escaping (_ data: CreateListingIssueDismissResponse?, _ error: Error?) -> Void)
+```
+
+Dismiss a listing issue for 7 or 30 days, or for good.
+
+Returns { key, until } (until null = for good). The issue leaves the queue while it lasts.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let key = "key_example" // String | The issue key (from GET /api/v1/listings/issues).
+let createListingIssueDismissRequest = CreateListingIssueDismissRequest(days: "TODO") // CreateListingIssueDismissRequest | 
+
+// Dismiss a listing issue for 7 or 30 days, or for good.
+ListingsAPI.createListingIssueDismiss(key: key, createListingIssueDismissRequest: createListingIssueDismissRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **String** | The issue key (from GET /api/v1/listings/issues). | 
+ **createListingIssueDismissRequest** | **CreateListingIssueDismissRequest** |  | 
+
+### Return type
+
+**CreateListingIssueDismissResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingIssueFix**
+```swift
+    open class func createListingIssueFix(key: String, completion: @escaping (_ data: CreateListingIssueFixResponse?, _ error: Error?) -> Void)
+```
+
+Run a listing issue's one-click fix.
+
+delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status `queued` (sent to the marketplace), `done` or `cleared` (nothing left to fix). 400 `manual_fix` for add_sku.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let key = "key_example" // String | The issue key (from GET /api/v1/listings/issues).
+
+// Run a listing issue's one-click fix.
+ListingsAPI.createListingIssueFix(key: key) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **String** | The issue key (from GET /api/v1/listings/issues). | 
+
+### Return type
+
+**CreateListingIssueFixResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createListingMagicFill**
 ```swift
     open class func createListingMagicFill(id: UUID, createListingMagicFillRequest: CreateListingMagicFillRequest, completion: @escaping (_ data: CreateListingMagicFillResponse?, _ error: Error?) -> Void)
@@ -1028,6 +1771,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createListingMarketplaceFit**
+```swift
+    open class func createListingMarketplaceFit(createListingMarketplaceFitRequest: CreateListingMarketplaceFitRequest, completion: @escaping (_ data: CreateListingMarketplaceFitResponse?, _ error: Error?) -> Void)
+```
+
+Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+
+Pass `listingIds` (up to 200), or describe the item with `categoryId` (master category), `brand` and `price` (major units); `platforms` narrows the marketplaces (default: every one you are connected to). Each row: `listPriceCents` (per-platform override, else your price rules), `feeCents` and `feeSource` (schedule | history | flat), `estNetCents`, your `medianDaysToSell` and 30-day `sellThrough` there over the last 365 days for that category/brand, `sampleSize`, `estimated` (the segment had fewer than 5 sales there, so your overall figures were used), `score`, `recommended` (top 3) and a plain-words `reason`. Best first. A listingIds set with none of yours is a 404.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingMarketplaceFitRequest = CreateListingMarketplaceFitRequest(listingIds: ["listingIds_example"], categoryId: "categoryId_example", brand: "brand_example", price: 123, platforms: ["platforms_example"]) // CreateListingMarketplaceFitRequest | 
+
+// Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+ListingsAPI.createListingMarketplaceFit(createListingMarketplaceFitRequest: createListingMarketplaceFitRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingMarketplaceFitRequest** | **CreateListingMarketplaceFitRequest** |  | 
+
+### Return type
+
+**CreateListingMarketplaceFitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createListingMerge**
 ```swift
     open class func createListingMerge(createListingMergeRequest: CreateListingMergeRequest, completion: @escaping (_ data: CreateListingMergeResponse?, _ error: Error?) -> Void)
@@ -1064,6 +1857,558 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateListingMergeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingPhotoCleanup**
+```swift
+    open class func createListingPhotoCleanup(createListingPhotoCleanupRequest: CreateListingPhotoCleanupRequest, completion: @escaping (_ data: CreateListingPhotoCleanupResponse?, _ error: Error?) -> Void)
+```
+
+Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingPhotoCleanupRequest = CreateListingPhotoCleanupRequest(listingIds: [123], bulkBatchId: 123, batchItemIds: [123], ops: ["ops_example"], photoScope: "photoScope_example", pushToMarketplaces: false) // CreateListingPhotoCleanupRequest | 
+
+// Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+ListingsAPI.createListingPhotoCleanup(createListingPhotoCleanupRequest: createListingPhotoCleanupRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingPhotoCleanupRequest** | **CreateListingPhotoCleanupRequest** |  | 
+
+### Return type
+
+**CreateListingPhotoCleanupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingPhotoVariantRevert**
+```swift
+    open class func createListingPhotoVariantRevert(variantId: UUID, completion: @escaping (_ data: CreateListingPhotoVariantRevertResponse?, _ error: Error?) -> Void)
+```
+
+Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let variantId = 987 // UUID | 
+
+// Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+ListingsAPI.createListingPhotoVariantRevert(variantId: variantId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variantId** | **UUID** |  | 
+
+### Return type
+
+**CreateListingPhotoVariantRevertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingProposal**
+```swift
+    open class func createListingProposal(createListingProposalRequest: CreateListingProposalRequest? = nil, completion: @escaping (_ data: ListingProposalResponse?, _ error: Error?) -> Void)
+```
+
+Propose listing changes for review.
+
+Exactly one of: `{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }` (the AI writes each listing in the background: 202 with `status: generating`, poll GET /:id), `{ items: [{ listingId, field, after }] }` (fields: title, description, price, condition, brand, size, colors, tags) or `{ rows }` (a bulk-update rows body with \"set\" ops only). Values equal to the listing's are dropped; ones the store's automation guardrails stop are `blocked` with a `reason`. 400 `ai_key_required` without a usable AI key, `proposal_not_stageable` for an op that is not a \"set\".
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingProposalRequest = CreateListingProposalRequest(listingIds: ["listingIds_example"], generate: CreateListingProposalRequestGenerate(fields: [CreateListingProposalRequestGenerateFieldsItem()], instructions: "instructions_example"), items: [CreateListingProposalRequestItems(listingId: "listingId_example", field: "field_example", after: "TODO")], rows: [CreateListingProposalRequestRows(id: "id_example", fields: "TODO")], label: "label_example") // CreateListingProposalRequest |  (optional)
+
+// Propose listing changes for review.
+ListingsAPI.createListingProposal(createListingProposalRequest: createListingProposalRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingProposalRequest** | **CreateListingProposalRequest** |  | [optional] 
+
+### Return type
+
+**ListingProposalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingProposalApply**
+```swift
+    open class func createListingProposalApply(id: String, createListingProposalApplyRequest: CreateListingProposalApplyRequest? = nil, completion: @escaping (_ data: CreateListingProposalApplyResponse?, _ error: Error?) -> Void)
+```
+
+Approve proposed changes.
+
+Writes the chosen pending items (`itemIds`, or `all: true`) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is `blocked` instead. Returns `proposal`, `applied`, `blocked`, `failed` and `changeSetId` (undo it with POST /v1/listings/change-sets/:id/revert). 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let createListingProposalApplyRequest = CreateListingProposalApplyRequest(itemIds: ["itemIds_example"], all: false) // CreateListingProposalApplyRequest |  (optional)
+
+// Approve proposed changes.
+ListingsAPI.createListingProposalApply(id: id, createListingProposalApplyRequest: createListingProposalApplyRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createListingProposalApplyRequest** | **CreateListingProposalApplyRequest** |  | [optional] 
+
+### Return type
+
+**CreateListingProposalApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingProposalRegenerate**
+```swift
+    open class func createListingProposalRegenerate(id: String, createListingProposalRegenerateRequest: CreateListingProposalRegenerateRequest? = nil, completion: @escaping (_ data: ListingProposalResponse?, _ error: Error?) -> Void)
+```
+
+Rewrite proposed changes with a new instruction.
+
+The AI writes the chosen pending items (`itemIds`; none = every pending one, at most 25 listings) again following `instructions`. Each counts as one AI enhancement. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let createListingProposalRegenerateRequest = CreateListingProposalRegenerateRequest(instructions: "instructions_example", itemIds: ["itemIds_example"]) // CreateListingProposalRegenerateRequest |  (optional)
+
+// Rewrite proposed changes with a new instruction.
+ListingsAPI.createListingProposalRegenerate(id: id, createListingProposalRegenerateRequest: createListingProposalRegenerateRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createListingProposalRegenerateRequest** | **CreateListingProposalRegenerateRequest** |  | [optional] 
+
+### Return type
+
+**ListingProposalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingProposalReject**
+```swift
+    open class func createListingProposalReject(id: String, createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = nil, completion: @escaping (_ data: ListingProposalResponse?, _ error: Error?) -> Void)
+```
+
+Reject proposed changes.
+
+Rejects the chosen pending items (`itemIds`; none = every pending item). Nothing is written. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let createInventoryCsvExportRequest = CreateInventoryCsvExportRequest(itemIds: ["itemIds_example"]) // CreateInventoryCsvExportRequest |  (optional)
+
+// Reject proposed changes.
+ListingsAPI.createListingProposalReject(id: id, createInventoryCsvExportRequest: createInventoryCsvExportRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createInventoryCsvExportRequest** | **CreateInventoryCsvExportRequest** |  | [optional] 
+
+### Return type
+
+**ListingProposalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingPublishTaskDiscard**
+```swift
+    open class func createListingPublishTaskDiscard(id: String, completion: @escaping (_ data: CreateListingPublishTaskDiscardResponse?, _ error: Error?) -> Void)
+```
+
+Discard a failed publish task.
+
+Moves a failed task to `done` as `discarded`; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Discard a failed publish task.
+ListingsAPI.createListingPublishTaskDiscard(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreateListingPublishTaskDiscardResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingPublishTaskRetry**
+```swift
+    open class func createListingPublishTaskRetry(createListingPublishTaskRetryRequest: CreateListingPublishTaskRetryRequest, completion: @escaping (_ data: CreateListingPublishTaskRetryResponse?, _ error: Error?) -> Void)
+```
+
+Retry failed publish tasks.
+
+Body `{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }`. Returns `{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }`: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingPublishTaskRetryRequest = CreateListingPublishTaskRetryRequest(taskIds: ["taskIds_example"], confirmOverFreeQuota: false) // CreateListingPublishTaskRetryRequest | 
+
+// Retry failed publish tasks.
+ListingsAPI.createListingPublishTaskRetry(createListingPublishTaskRetryRequest: createListingPublishTaskRetryRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingPublishTaskRetryRequest** | **CreateListingPublishTaskRetryRequest** |  | 
+
+### Return type
+
+**CreateListingPublishTaskRetryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingRevisionRestore**
+```swift
+    open class func createListingRevisionRestore(id: String, revisionId: String, completion: @escaping (_ data: CreateListingChangeSetRevertResponse?, _ error: Error?) -> Void)
+```
+
+Restore a listing to an earlier version.
+
+Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 `revision_nothing_to_restore` when the listing already matches.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let revisionId = "revisionId_example" // String | 
+
+// Restore a listing to an earlier version.
+ListingsAPI.createListingRevisionRestore(id: id, revisionId: revisionId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **revisionId** | **String** |  | 
+
+### Return type
+
+**CreateListingChangeSetRevertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingSchedule**
+```swift
+    open class func createListingSchedule(createListingScheduleRequest: CreateListingScheduleRequest, completion: @escaping (_ data: CreateListingScheduleResponse?, _ error: Error?) -> Void)
+```
+
+Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+
+`verb` publish (default), delist or relist. mode `at`: every listing at `at`. mode `drip`: `perDay` a day from `startAt`, or spread across `times` (\"HH:MM\" in `tz`) each day. publish: `platforms` = where to publish (omitted = keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (`confirmOverFreeQuota`). delist / relist: `platforms` omitted = every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingScheduleRequest = CreateListingScheduleRequest(ids: [123], verb: "verb_example", mode: "mode_example", at: Date(), perDay: 123, startAt: Date(), times: ["times_example"], tz: "tz_example", platforms: ["platforms_example"], confirmOverFreeQuota: false) // CreateListingScheduleRequest | 
+
+// Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+ListingsAPI.createListingSchedule(createListingScheduleRequest: createListingScheduleRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingScheduleRequest** | **CreateListingScheduleRequest** |  | 
+
+### Return type
+
+**CreateListingScheduleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingSearchParse**
+```swift
+    open class func createListingSearchParse(createListingSearchParseRequest: CreateListingSearchParseRequest, completion: @escaping (_ data: CreateListingSearchParseResponse?, _ error: Error?) -> Void)
+```
+
+Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createListingSearchParseRequest = CreateListingSearchParseRequest(q: "q_example") // CreateListingSearchParseRequest | 
+
+// Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+ListingsAPI.createListingSearchParse(createListingSearchParseRequest: createListingSearchParseRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingSearchParseRequest** | **CreateListingSearchParseRequest** |  | 
+
+### Return type
+
+**CreateListingSearchParseResponse**
 
 ### Authorization
 
@@ -1172,21 +2517,261 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **createLiveStream**
+# **createListingUnschedule**
 ```swift
-    open class func createLiveStream(createLiveStreamRequest: CreateLiveStreamRequest, completion: @escaping (_ data: LiveStreamResponse?, _ error: Error?) -> Void)
+    open class func createListingUnschedule(id: UUID, createListingUnscheduleRequest: CreateListingUnscheduleRequest, completion: @escaping (_ data: CreateListingUnscheduleResponse?, _ error: Error?) -> Void)
 ```
 
-Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+Take a listing off the scheduled queue.
+
+Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. `verb` or `actionId` clears only that booking. Returns { listingId, cleared, message }.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createLiveStreamRequest = CreateLiveStreamRequest(title: "title_example", scheduledAt: "scheduledAt_example", description: "description_example", coverImageUrl: "coverImageUrl_example", category: "category_example", platformListingIds: ["platformListingIds_example"]) // CreateLiveStreamRequest | 
+let id = 987 // UUID | 
+let createListingUnscheduleRequest = CreateListingUnscheduleRequest(verb: "verb_example", actionId: 123) // CreateListingUnscheduleRequest | 
 
-// Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+// Take a listing off the scheduled queue.
+ListingsAPI.createListingUnschedule(id: id, createListingUnscheduleRequest: createListingUnscheduleRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createListingUnscheduleRequest** | **CreateListingUnscheduleRequest** |  | 
+
+### Return type
+
+**CreateListingUnscheduleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingWordCheck**
+```swift
+    open class func createListingWordCheck(completion: @escaping (_ data: CreateListingWordCheckResponse?, _ error: Error?) -> Void)
+```
+
+Check a listing's words against the store's word alerts.
+
+Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted = only the rules that apply everywhere, reported as \"all\"), overrides? ({ <platform>: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns `blocked` (marketplaces a block hit stops) and `results` [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Check a listing's words against the store's word alerts.
+ListingsAPI.createListingWordCheck() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingWordCheckResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createListingWordRule**
+```swift
+    open class func createListingWordRule(completion: @escaping (_ data: CreateListingWordRuleResponse?, _ error: Error?) -> Void)
+```
+
+Add a word alert to the store.
+
+Body: { platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Add a word alert to the store.
+ListingsAPI.createListingWordRule() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLiveDestination**
+```swift
+    open class func createLiveDestination(createLiveDestinationRequest: CreateLiveDestinationRequest? = nil, completion: @escaping (_ data: LiveDestinationResponse?, _ error: Error?) -> Void)
+```
+
+Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createLiveDestinationRequest = CreateLiveDestinationRequest(platform: "platform_example", streamKey: "streamKey_example", label: "label_example", rtmpUrl: "rtmpUrl_example", enabled: false) // CreateLiveDestinationRequest |  (optional)
+
+// Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+ListingsAPI.createLiveDestination(createLiveDestinationRequest: createLiveDestinationRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLiveDestinationRequest** | **CreateLiveDestinationRequest** |  | [optional] 
+
+### Return type
+
+**LiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLiveDestinationTest**
+```swift
+    open class func createLiveDestinationTest(id: String, completion: @escaping (_ data: LiveDestinationResponse?, _ error: Error?) -> Void)
+```
+
+Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+ListingsAPI.createLiveDestinationTest(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**LiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLiveStream**
+```swift
+    open class func createLiveStream(createLiveStreamRequest: CreateLiveStreamRequest, completion: @escaping (_ data: LiveStreamResponse?, _ error: Error?) -> Void)
+```
+
+Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createLiveStreamRequest = CreateLiveStreamRequest(title: "title_example", scheduledAt: "scheduledAt_example", description: "description_example", coverImageUrl: "coverImageUrl_example", category: "category_example", platformListingIds: ["platformListingIds_example"], fromVault: [CreateLiveStreamRequestFromVault(platformListingId: "platformListingId_example", vaultItemId: "vaultItemId_example")], promote: UpdateLiveStreamPromoteRequest(story: false, push: false, email: false, shareCard: false)) // CreateLiveStreamRequest | 
+
+// Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
 ListingsAPI.createLiveStream(createLiveStreamRequest: createLiveStreamRequest) { (response, error) in
     guard error == nil else {
         print(error)
@@ -1208,6 +2793,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 **LiveStreamResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLiveStreamClip**
+```swift
+    open class func createLiveStreamClip(id: String, createLiveStreamClipRequest: CreateLiveStreamClipRequest? = nil, completion: @escaping (_ data: CreateLiveStreamClipResponse?, _ error: Error?) -> Void)
+```
+
+Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let createLiveStreamClipRequest = CreateLiveStreamClipRequest(startSec: "TODO", endSec: "TODO", title: "title_example", listingIds: ["listingIds_example"]) // CreateLiveStreamClipRequest |  (optional)
+
+// Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+ListingsAPI.createLiveStreamClip(id: id, createLiveStreamClipRequest: createLiveStreamClipRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **createLiveStreamClipRequest** | **CreateLiveStreamClipRequest** |  | [optional] 
+
+### Return type
+
+**CreateLiveStreamClipResponse**
 
 ### Authorization
 
@@ -1360,6 +2995,54 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLiveStreamNextLineup**
+```swift
+    open class func createLiveStreamNextLineup(createLiveStreamNextLineupRequest: CreateLiveStreamNextLineupRequest, completion: @escaping (_ data: CreateLiveStreamNextLineupResponse?, _ error: Error?) -> Void)
+```
+
+Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createLiveStreamNextLineupRequest = CreateLiveStreamNextLineupRequest(vaultItemId: "vaultItemId_example") // CreateLiveStreamNextLineupRequest | 
+
+// Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+ListingsAPI.createLiveStreamNextLineup(createLiveStreamNextLineupRequest: createLiveStreamNextLineupRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLiveStreamNextLineupRequest** | **CreateLiveStreamNextLineupRequest** |  | 
+
+### Return type
+
+**CreateLiveStreamNextLineupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1901,16 +3584,16 @@ Name | Type | Description  | Notes
     open class func createStory(createStoryRequest: CreateStoryRequest, completion: @escaping (_ data: CreateStoryResponse?, _ error: Error?) -> Void)
 ```
 
-Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createStoryRequest = CreateStoryRequest(slides: [CreateStoryRequestSlides(mediaUrl: "mediaUrl_example", mediaKind: "mediaKind_example", caption: "caption_example", taggedListingIds: ["taggedListingIds_example"], overlays: ["TODO"], fit: "fit_example", mediaTransform: ListStorefrontHighlightsItemItemsMediaTransform(scale: 123, x: 123, y: 123))], audience: "audience_example", expiresInHours: 123) // CreateStoryRequest | 
+let createStoryRequest = CreateStoryRequest(slides: [CreateStoryRequestSlides(mediaUrl: "mediaUrl_example", mediaKind: "mediaKind_example", caption: "caption_example", taggedListingIds: ["taggedListingIds_example"], overlays: ["TODO"], fit: "fit_example", mediaTransform: ListStorefrontHighlightsItemItemsMediaTransform(scale: 123, x: 123, y: 123))], audience: "audience_example", expiresInHours: 123, publishAt: "publishAt_example") // CreateStoryRequest | 
 
-// Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+// Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
 ListingsAPI.createStory(createStoryRequest: createStoryRequest) { (response, error) in
     guard error == nil else {
         print(error)
@@ -2378,6 +4061,152 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **deleteListingWordRule**
+```swift
+    open class func deleteListingWordRule(id: String, completion: @escaping (_ data: DeleteListingWordRuleResponse?, _ error: Error?) -> Void)
+```
+
+Remove a word alert.
+
+Removes the store's own rule (`deleted: true`). For a built-in it removes the store's changes, so Crossly's version applies again (`deleted: false`, `rule`).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Remove a word alert.
+ListingsAPI.deleteListingWordRule(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**DeleteListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteLiveClip**
+```swift
+    open class func deleteLiveClip(clipId: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
+```
+
+Take a clip down.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let clipId = "clipId_example" // String | 
+
+// Take a clip down.
+ListingsAPI.deleteLiveClip(clipId: clipId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clipId** | **String** |  | 
+
+### Return type
+
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteLiveDestination**
+```swift
+    open class func deleteLiveDestination(id: String, completion: @escaping (_ data: DeleteStoryResponse?, _ error: Error?) -> Void)
+```
+
+Remove a simulcast destination. Refused while a live show is sending to it.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Remove a simulcast destination. Refused while a live show is sending to it.
+ListingsAPI.deleteLiveDestination(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **deleteLiveStreamPinLaunch**
 ```swift
     open class func deleteLiveStreamPinLaunch(id: String, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
@@ -2428,7 +4257,7 @@ Name | Type | Description  | Notes
 
 # **deleteRentalOffer**
 ```swift
-    open class func deleteRentalOffer(platformListingId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteRentalOffer(platformListingId: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Stop offering a listing for rent (existing bookings stand).
@@ -2461,7 +4290,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2524,7 +4353,7 @@ Name | Type | Description  | Notes
 
 # **deleteVariationGroup**
 ```swift
-    open class func deleteVariationGroup(id: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteVariationGroup(id: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Dissolve a group. Its options stay as ordinary listings.
@@ -2557,7 +4386,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2714,6 +4543,146 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getListingChangeSet**
+```swift
+    open class func getListingChangeSet(id: String, completion: @escaping (_ data: GetListingChangeSetResponse?, _ error: Error?) -> Void)
+```
+
+Get a change set with its revisions.
+
+The change set and up to 200 of its revisions, each with its field `diff` ({ field: { from, to } }).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Get a change set with its revisions.
+ListingsAPI.getListingChangeSet(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**GetListingChangeSetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getListingCsvColumn**
+```swift
+    open class func getListingCsvColumn(completion: @escaping (_ data: GetListingCsvColumnResponse?, _ error: Error?) -> Void)
+```
+
+The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+ListingsAPI.getListingCsvColumn() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetListingCsvColumnResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getListingDefault**
+```swift
+    open class func getListingDefault(completion: @escaping (_ data: GetListingDefaultResponse?, _ error: Error?) -> Void)
+```
+
+Get the store's listing defaults.
+
+`ai` ({ tone: neutral | friendly | professional | humorous, length: standard | concise, `fillOptionalFields`, `instructions` { title, description, condition }, `templates` [{ id, name, prompt }] }), `descriptionFooter` (appended to every published description), `marketplaceFooters` (a marketplace's own footer, instead of the store's), `defaultMarketplaces` (where a new listing starts; [] = every listable one), `photoFit` (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent = as uploaded), `staleAfterDays`, `requireSku` and `version`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Get the store's listing defaults.
+ListingsAPI.getListingDefault() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetListingDefaultResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getListingFacet**
 ```swift
     open class func getListingFacet(completion: @escaping (_ data: GetListingFacetResponse?, _ error: Error?) -> Void)
@@ -2746,6 +4715,104 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetListingFacetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getListingPhotoCleanup**
+```swift
+    open class func getListingPhotoCleanup(jobId: UUID, completion: @escaping (_ data: GetListingPhotoCleanupResponse?, _ error: Error?) -> Void)
+```
+
+A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let jobId = 987 // UUID | 
+
+// A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+ListingsAPI.getListingPhotoCleanup(jobId: jobId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **jobId** | **UUID** |  | 
+
+### Return type
+
+**GetListingPhotoCleanupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getListingProposal**
+```swift
+    open class func getListingProposal(id: String, completion: @escaping (_ data: ListingProposalResponse?, _ error: Error?) -> Void)
+```
+
+Get a proposal with its items.
+
+Every item: the listing, the `field`, `before` (its value when proposed) and `after` (the proposed value), `status` and, when blocked or failed, the `reason`. Poll it while `status` is `generating`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Get a proposal with its items.
+ListingsAPI.getListingProposal(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**ListingProposalResponse**
 
 ### Authorization
 
@@ -2844,6 +4911,376 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetListingSkuExistResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getListingWordRule**
+```swift
+    open class func getListingWordRule(completion: @escaping (_ data: GetListingWordRuleResponse?, _ error: Error?) -> Void)
+```
+
+List the store's word alerts.
+
+`rules`: [{ id, platform (a marketplace id or \"all\"), pattern, match (word | regex), fields ([] = title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly's built-ins come first with id `default:<key>`; a block-severity hit stops that marketplace's publish.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// List the store's word alerts.
+ListingsAPI.getListingWordRule() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveDestination**
+```swift
+    open class func getLiveDestination(completion: @escaping (_ data: GetLiveDestinationResponse?, _ error: Error?) -> Void)
+```
+
+The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+ListingsAPI.getLiveDestination() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetLiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveSetting**
+```swift
+    open class func getLiveSetting(completion: @escaping (_ data: GetLiveSettingResponse?, _ error: Error?) -> Void)
+```
+
+The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+ListingsAPI.getLiveSetting() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetLiveSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveShowUpcoming**
+```swift
+    open class func getLiveShowUpcoming(include: String? = nil, completion: @escaping (_ data: GetLiveShowUpcomingResponse?, _ error: Error?) -> Void)
+```
+
+Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let include = "include_example" // String |  (optional)
+
+// Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+ListingsAPI.getLiveShowUpcoming(include: include) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **include** | **String** |  | [optional] 
+
+### Return type
+
+**GetLiveShowUpcomingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveStreamAnalytic**
+```swift
+    open class func getLiveStreamAnalytic(id: String, completion: @escaping (_ data: GetLiveStreamAnalyticResponse?, _ error: Error?) -> Void)
+```
+
+A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+ListingsAPI.getLiveStreamAnalytic(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**GetLiveStreamAnalyticResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveStreamDestination**
+```swift
+    open class func getLiveStreamDestination(id: String, completion: @escaping (_ data: GetLiveStreamDestinationResponse?, _ error: Error?) -> Void)
+```
+
+Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+ListingsAPI.getLiveStreamDestination(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**GetLiveStreamDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveStreamPromote**
+```swift
+    open class func getLiveStreamPromote(id: String, completion: @escaping (_ data: GetLiveStreamPromoteResponse?, _ error: Error?) -> Void)
+```
+
+A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+ListingsAPI.getLiveStreamPromote(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**GetLiveStreamPromoteResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLiveStreamPromoteSetting**
+```swift
+    open class func getLiveStreamPromoteSetting(completion: @escaping (_ data: GetLiveStreamPromoteSettingResponse?, _ error: Error?) -> Void)
+```
+
+Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+ListingsAPI.getLiveStreamPromoteSetting() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetLiveStreamPromoteSettingResponse**
 
 ### Authorization
 
@@ -3386,6 +5823,108 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getStoryAnalytic**
+```swift
+    open class func getStoryAnalytic(id: String, completion: @escaping (_ data: GetStoryAnalyticResponse?, _ error: Error?) -> Void)
+```
+
+One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+ListingsAPI.getStoryAnalytic(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**GetStoryAnalyticResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listCalendar**
+```swift
+    open class func listCalendar(from: String? = nil, to: String? = nil, kinds: String? = nil, completion: @escaping (_ data: ListCalendarResponse?, _ error: Error?) -> Void)
+```
+
+Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+
+Soonest first. Each entry: `kind`, `source` (the exact feature, e.g. brand_drop or auction), `title`, `startsAt` / `endsAt` (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), `href` (the dashboard page that manages it) and `conflict` with `conflicts[]` ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. `meta.partial` is true when a source could not be read.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let from = "from_example" // String | Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
+let to = "to_example" // String | End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
+let kinds = "kinds_example" // String | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+
+// Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+ListingsAPI.listCalendar(from: from, to: to, kinds: kinds) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** | Start: YYYY-MM-DD or an ISO 8601 date-time. | [optional] 
+ **to** | **String** | End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. | [optional] 
+ **kinds** | **String** | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. | [optional] 
+
+### Return type
+
+**ListCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listEventAttendees**
 ```swift
     open class func listEventAttendees(id: String, completion: @escaping (_ data: ListEventAttendeesResponse?, _ error: Error?) -> Void)
@@ -3526,6 +6065,118 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listListingChangeSets**
+```swift
+    open class func listListingChangeSets(limit: Double? = nil, before: String? = nil, source: Source_listListingChangeSets? = nil, completion: @escaping (_ data: ListListingChangeSetsResponse?, _ error: Error?) -> Void)
+```
+
+List change sets (edits that can be undone).
+
+Every action that changed listings: `source` (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), `rowCount` listings, the `fields` it touched, who made it (`actor.kind`: user, member, workflow, ai, api, mcp, system), `revertedAt` once undone and a `sample` of its listings. Filter with `source`. Kept 90 days. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let limit = 987 // Double |  (optional)
+let before = "before_example" // String |  (optional)
+let source = "source_example" // String |  (optional)
+
+// List change sets (edits that can be undone).
+ListingsAPI.listListingChangeSets(limit: limit, before: before, source: source) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **Double** |  | [optional] 
+ **before** | **String** |  | [optional] 
+ **source** | **String** |  | [optional] 
+
+### Return type
+
+**ListListingChangeSetsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listListingDelistOutcomes**
+```swift
+    open class func listListingDelistOutcomes(from: String? = nil, status: Status_listListingDelistOutcomes? = nil, listingId: UUID? = nil, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: ListListingDelistOutcomesResponse?, _ error: Error?) -> Void)
+```
+
+List delist outcomes: per sale, what happened on every other marketplace.
+
+Sales newest first, the last 60 days by default (`from` reaches further, up to 90). Each row: `saleId`, `listingId`, `listingTitle`, `soldOn`, `detectedAt`, `qtySold`, `qtyRemaining` and `outcomes[]` ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. `status` narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let from = "from_example" // String | Only sales from this time on (ISO date or date-time). (optional)
+let status = "status_example" // String |  (optional)
+let listingId = 987 // UUID | Only this listing's sales. (optional)
+let page = 987 // Int |  (optional)
+let limit = 987 // Int |  (optional)
+
+// List delist outcomes: per sale, what happened on every other marketplace.
+ListingsAPI.listListingDelistOutcomes(from: from, status: status, listingId: listingId, page: page, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String** | Only sales from this time on (ISO date or date-time). | [optional] 
+ **status** | **String** |  | [optional] 
+ **listingId** | **UUID** | Only this listing&#39;s sales. | [optional] 
+ **page** | **Int** |  | [optional] 
+ **limit** | **Int** |  | [optional] 
+
+### Return type
+
+**ListListingDelistOutcomesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listListingDiscrepancies**
 ```swift
     open class func listListingDiscrepancies(id: UUID, completion: @escaping (_ data: ListListingDiscrepanciesResponse?, _ error: Error?) -> Void)
@@ -3606,6 +6257,284 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listListingIssues**
+```swift
+    open class func listListingIssues(type: ModelType_listListingIssues? = nil, listingId: UUID? = nil, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: ListListingIssuesResponse?, _ error: Error?) -> Void)
+```
+
+List listing issues: what needs attention across the inventory, each with a one-click fix.
+
+Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let type = "type_example" // String |  (optional)
+let listingId = 987 // UUID | Only this listing's issues. (optional)
+let page = 987 // Int |  (optional)
+let limit = 987 // Int |  (optional)
+
+// List listing issues: what needs attention across the inventory, each with a one-click fix.
+ListingsAPI.listListingIssues(type: type, listingId: listingId, page: page, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **type** | **String** |  | [optional] 
+ **listingId** | **UUID** | Only this listing&#39;s issues. | [optional] 
+ **page** | **Int** |  | [optional] 
+ **limit** | **Int** |  | [optional] 
+
+### Return type
+
+**ListListingIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listListingProposals**
+```swift
+    open class func listListingProposals(status: Status_listListingProposals? = nil, source: Source_listListingProposals? = nil, limit: Double? = nil, before: String? = nil, completion: @escaping (_ data: ListListingProposalsResponse?, _ error: Error?) -> Void)
+```
+
+List proposed listing changes.
+
+Proposals waiting for review or already reviewed: `source` (ai_bulk, mcp, workflow, manual, api), `status` (generating, open, closed, failed), item `counts` by status (pending, applied, rejected, blocked, failed) and `listingCount`. Filter with `status` (open, closed, all) and `source`. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let status = "status_example" // String |  (optional)
+let source = "source_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let before = "before_example" // String |  (optional)
+
+// List proposed listing changes.
+ListingsAPI.listListingProposals(status: status, source: source, limit: limit, before: before) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String** |  | [optional] 
+ **source** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **before** | **String** |  | [optional] 
+
+### Return type
+
+**ListListingProposalsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listListingPublishTasks**
+```swift
+    open class func listListingPublishTasks(state: State_listListingPublishTasks? = nil, limit: Double? = nil, cursor: String? = nil, platform: String? = nil, listingId: String? = nil, completion: @escaping (_ data: ListListingPublishTasksResponse?, _ error: Error?) -> Void)
+```
+
+List publish tasks (the Publishing queue).
+
+One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. `state`: `active` (default), `failed` or `done`. Optional `platform`, `listingId`. Keyset paging: pass `meta.nextCursor` back as `cursor`. `meta.counts` holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let state = "state_example" // String |  (optional)
+let limit = 987 // Double |  (optional)
+let cursor = "cursor_example" // String |  (optional)
+let platform = "platform_example" // String |  (optional)
+let listingId = "listingId_example" // String |  (optional)
+
+// List publish tasks (the Publishing queue).
+ListingsAPI.listListingPublishTasks(state: state, limit: limit, cursor: cursor, platform: platform, listingId: listingId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **state** | **String** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
+ **cursor** | **String** |  | [optional] 
+ **platform** | **String** |  | [optional] 
+ **listingId** | **String** |  | [optional] 
+
+### Return type
+
+**ListListingPublishTasksResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listListingRevisions**
+```swift
+    open class func listListingRevisions(id: String, limit: Double? = nil, before: String? = nil, completion: @escaping (_ data: ListListingRevisionsResponse?, _ error: Error?) -> Void)
+```
+
+List a listing's revisions.
+
+Each revision: `diff` ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (`changeSetId`, `source`, `label`), who made it (`actor`) and `revertedAt` when that change set was undone. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let limit = 987 // Double |  (optional)
+let before = "before_example" // String |  (optional)
+
+// List a listing's revisions.
+ListingsAPI.listListingRevisions(id: id, limit: limit, before: before) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **limit** | **Double** |  | [optional] 
+ **before** | **String** |  | [optional] 
+
+### Return type
+
+**ListListingRevisionsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listListingScheduled**
+```swift
+    open class func listListingScheduled(from: Date? = nil, to: Date? = nil, verb: Verb_listListingScheduled? = nil, completion: @escaping (_ data: ListListingScheduledResponse?, _ error: Error?) -> Void)
+```
+
+List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+
+Each entry: `key`, `listingId`, `title`, `imageUrl`, `listingStatus`, `verb` (publish, delist or relist), `platforms` (null = every marketplace the listing is live on when it fires), `runAt` and `actionId` (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. `meta` holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let from = Date() // Date |  (optional)
+let to = Date() // Date |  (optional)
+let verb = "verb_example" // String |  (optional)
+
+// List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+ListingsAPI.listListingScheduled(from: from, to: to, verb: verb) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **Date** |  | [optional] 
+ **to** | **Date** |  | [optional] 
+ **verb** | **String** |  | [optional] 
+
+### Return type
+
+**ListListingScheduledResponse**
 
 ### Authorization
 
@@ -3718,7 +6647,7 @@ Name | Type | Description  | Notes
 
 # **listListings**
 ```swift
-    open class func listListings(page: Int? = nil, limit: Int? = nil, platform: String? = nil, status: String? = nil, sku: String? = nil, updatedSince: Date? = nil, kind: Kind_listListings? = nil, tag: [String]? = nil, stillLive: Bool? = nil, assignee: String? = nil, completion: @escaping (_ data: ListListingsResponse?, _ error: Error?) -> Void)
+    open class func listListings(page: Int? = nil, limit: Int? = nil, platform: String? = nil, status: String? = nil, sku: String? = nil, updatedSince: Date? = nil, kind: Kind_listListings? = nil, tag: [String]? = nil, stillLive: Bool? = nil, assignee: String? = nil, sortBy: SortBy_listListings? = nil, sortOrder: SortOrder_listListings? = nil, listedDaysMin: Int? = nil, listedDaysMax: Int? = nil, noPriceChangeDays: Int? = nil, engagementMin: Int? = nil, completion: @escaping (_ data: ListListingsResponse?, _ error: Error?) -> Void)
 ```
 
 List active platform listings.
@@ -3740,9 +6669,15 @@ let kind = "kind_example" // String | Physical goods or Web3 assets (NFT listing
 let tag = ["inner_example"] // [String] | Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate. (optional)
 let stillLive = true // Bool | Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
 let assignee = "assignee_example" // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
+let sortBy = "sortBy_example" // String | Order (default created_at). health = quality score (asc = worst first); days_listed = days since first listed (desc = stalest first); last_price_change = when the price last changed (asc = longest unchanged); likes / watchers / views = current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). (optional)
+let sortOrder = "sortOrder_example" // String | Default desc. (optional)
+let listedDaysMin = 987 // Int | Listed at least this many days. (optional)
+let listedDaysMax = 987 // Int | Listed at most this many days. (optional)
+let noPriceChangeDays = 987 // Int | The price has not changed for at least this many days. (optional)
+let engagementMin = 987 // Int | At least this many likes + watchers across the listing's marketplaces. (optional)
 
 // List active platform listings.
-ListingsAPI.listListings(page: page, limit: limit, platform: platform, status: status, sku: sku, updatedSince: updatedSince, kind: kind, tag: tag, stillLive: stillLive, assignee: assignee) { (response, error) in
+ListingsAPI.listListings(page: page, limit: limit, platform: platform, status: status, sku: sku, updatedSince: updatedSince, kind: kind, tag: tag, stillLive: stillLive, assignee: assignee, sortBy: sortBy, sortOrder: sortOrder, listedDaysMin: listedDaysMin, listedDaysMax: listedDaysMax, noPriceChangeDays: noPriceChangeDays, engagementMin: engagementMin) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3768,10 +6703,64 @@ Name | Type | Description  | Notes
  **tag** | [**[String]**](String.md) | Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. | [optional] 
  **stillLive** | **Bool** | Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). | [optional] 
  **assignee** | **String** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] 
+ **sortBy** | **String** | Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). | [optional] 
+ **sortOrder** | **String** | Default desc. | [optional] 
+ **listedDaysMin** | **Int** | Listed at least this many days. | [optional] 
+ **listedDaysMax** | **Int** | Listed at most this many days. | [optional] 
+ **noPriceChangeDays** | **Int** | The price has not changed for at least this many days. | [optional] 
+ **engagementMin** | **Int** | At least this many likes + watchers across the listing&#39;s marketplaces. | [optional] 
 
 ### Return type
 
 **ListListingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listLiveStreamClips**
+```swift
+    open class func listLiveStreamClips(id: String, completion: @escaping (_ data: ListLiveStreamClipsResponse?, _ error: Error?) -> Void)
+```
+
+The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+ListingsAPI.listLiveStreamClips(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**ListLiveStreamClipsResponse**
 
 ### Authorization
 
@@ -4120,6 +7109,50 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listStoryAuto**
+```swift
+    open class func listStoryAuto(completion: @escaping (_ data: ListStoryAutoResponse?, _ error: Error?) -> Void)
+```
+
+Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+ListingsAPI.listStoryAuto() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListStoryAutoResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateEvent**
 ```swift
     open class func updateEvent(id: String, updateEventRequest: UpdateEventRequest, completion: @escaping (_ data: EventResponse?, _ error: Error?) -> Void)
@@ -4220,7 +7253,7 @@ Name | Type | Description  | Notes
 
 # **updateListing**
 ```swift
-    open class func updateListing(id: UUID, completion: @escaping (_ data: UpdateListingResponse?, _ error: Error?) -> Void)
+    open class func updateListing(id: UUID, updateListingRequest: UpdateListingRequest, completion: @escaping (_ data: UpdateListingResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a listing and fan out update jobs to existing platform listings.
@@ -4233,9 +7266,10 @@ The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"
 import Crossly
 
 let id = 987 // UUID | 
+let updateListingRequest = UpdateListingRequest(changes: "TODO", aiMediaUrls: ["aiMediaUrls_example"], aiMediaDeclared: false, platforms: ["platforms_example"], storefrontId: 123, automationAssignedRuleIds: [123], automationBlockedRuleIds: [123], automationAssignedChainIds: [123], automationBlockedChainIds: [123], workflowAssignedIds: [123], workflowBlockedIds: [123], categoryId: "categoryId_example", itemSpecifics: "TODO", strictItemSpecifics: false, condition: "condition_example", brand: "brand_example", overrides: "TODO", policies: UpdateListingRequestPolicies(returnPresetId: 123, shippingPresetId: 123, paymentPresetId: 123), packageWeightAndSize: "TODO", listingPolicies: "TODO", shippingDetails: "TODO", dispatchTimeMax: "TODO", shippingPackageDetails: "TODO", data: "TODO") // UpdateListingRequest | 
 
 // Edit a listing and fan out update jobs to existing platform listings.
-ListingsAPI.updateListing(id: id) { (response, error) in
+ListingsAPI.updateListing(id: id, updateListingRequest: updateListingRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -4252,6 +7286,7 @@ ListingsAPI.updateListing(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updateListingRequest** | **UpdateListingRequest** |  | 
 
 ### Return type
 
@@ -4263,7 +7298,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4360,6 +7395,50 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateListingCsvPreset**
+```swift
+    open class func updateListingCsvPreset(completion: @escaping (_ data: UpdateListingCsvPresetResponse?, _ error: Error?) -> Void)
+```
+
+Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+ListingsAPI.updateListingCsvPreset() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateListingCsvPresetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateListingCustom**
 ```swift
     open class func updateListingCustom(id: UUID, updateListingCustomRequest: UpdateListingCustomRequest, completion: @escaping (_ data: UpdateListingCustomResponse?, _ error: Error?) -> Void)
@@ -4410,6 +7489,52 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateListingDefault**
+```swift
+    open class func updateListingDefault(completion: @escaping (_ data: UpdateListingDefaultResponse?, _ error: Error?) -> Void)
+```
+
+Update the store's listing defaults.
+
+Only the fields sent change. `ai` merges one level deep (`{ ai: { tone: \"friendly\" } }` keeps the rest); `ai.templates` (at most 10, each { id?, name, prompt }; a template without an id gets one), `marketplaceFooters`, `defaultMarketplaces` and `photoFit` (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send `expectedVersion` to refuse a save over a newer one (409). Returns the listing defaults.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Update the store's listing defaults.
+ListingsAPI.updateListingDefault() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateListingDefaultResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateListingPlatformListing**
 ```swift
     open class func updateListingPlatformListing(id: UUID, plId: UUID, updateListingPlatformListingRequest: UpdateListingPlatformListingRequest, completion: @escaping (_ data: UpdateListingPlatformListingResponse?, _ error: Error?) -> Void)
@@ -4450,6 +7575,154 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateListingPlatformListingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateListingWordRule**
+```swift
+    open class func updateListingWordRule(id: String, completion: @escaping (_ data: CreateListingWordRuleResponse?, _ error: Error?) -> Void)
+```
+
+Change a word alert.
+
+Only the fields sent change ({ platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }). A built-in (`default:<key>`) takes only `enabled` and `severity`. Returns the rule.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+
+// Change a word alert.
+ListingsAPI.updateListingWordRule(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+**CreateListingWordRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLiveDestination**
+```swift
+    open class func updateLiveDestination(id: String, updateLiveDestinationRequest: UpdateLiveDestinationRequest? = nil, completion: @escaping (_ data: LiveDestinationResponse?, _ error: Error?) -> Void)
+```
+
+Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let updateLiveDestinationRequest = UpdateLiveDestinationRequest(label: "label_example", rtmpUrl: "rtmpUrl_example", streamKey: "streamKey_example", enabled: false) // UpdateLiveDestinationRequest |  (optional)
+
+// Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+ListingsAPI.updateLiveDestination(id: id, updateLiveDestinationRequest: updateLiveDestinationRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **updateLiveDestinationRequest** | **UpdateLiveDestinationRequest** |  | [optional] 
+
+### Return type
+
+**LiveDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLiveSetting**
+```swift
+    open class func updateLiveSetting(updateLiveSettingRequest: UpdateLiveSettingRequest? = nil, completion: @escaping (_ data: GetLiveSettingResponse?, _ error: Error?) -> Void)
+```
+
+Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateLiveSettingRequest = UpdateLiveSettingRequest(auctionSeconds: 123, chatBannedKeywords: ["chatBannedKeywords_example"], giveaway: UpdateLiveSettingRequestGiveaway(entryMethod: "entryMethod_example", entryKeyword: "entryKeyword_example", winnersCount: 123)) // UpdateLiveSettingRequest |  (optional)
+
+// Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+ListingsAPI.updateLiveSetting(updateLiveSettingRequest: updateLiveSettingRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLiveSettingRequest** | **UpdateLiveSettingRequest** |  | [optional] 
+
+### Return type
+
+**GetLiveSettingResponse**
 
 ### Authorization
 
@@ -4512,12 +7785,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **updateLiveStreamLineup**
+# **updateLiveStreamDestination**
 ```swift
-    open class func updateLiveStreamLineup(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest, completion: @escaping (_ data: UpdateLiveStreamLineupResponse?, _ error: Error?) -> Void)
+    open class func updateLiveStreamDestination(id: String, updateLiveStreamDestinationRequest: UpdateLiveStreamDestinationRequest? = nil, completion: @escaping (_ data: GetLiveStreamDestinationResponse?, _ error: Error?) -> Void)
 ```
 
-Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
 
 ### Example
 ```swift
@@ -4525,9 +7798,59 @@ Set a live show’s lineup: your Crossly listings, in the order you will sell th
 import Crossly
 
 let id = "id_example" // String | 
-let updateLiveStreamLineupRequest = UpdateLiveStreamLineupRequest(platformListingIds: ["platformListingIds_example"]) // UpdateLiveStreamLineupRequest | 
+let updateLiveStreamDestinationRequest = UpdateLiveStreamDestinationRequest(destinationIds: ["destinationIds_example"]) // UpdateLiveStreamDestinationRequest |  (optional)
 
-// Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+// Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+ListingsAPI.updateLiveStreamDestination(id: id, updateLiveStreamDestinationRequest: updateLiveStreamDestinationRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **updateLiveStreamDestinationRequest** | **UpdateLiveStreamDestinationRequest** |  | [optional] 
+
+### Return type
+
+**GetLiveStreamDestinationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLiveStreamLineup**
+```swift
+    open class func updateLiveStreamLineup(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest, completion: @escaping (_ data: UpdateLiveStreamLineupResponse?, _ error: Error?) -> Void)
+```
+
+Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let updateLiveStreamLineupRequest = UpdateLiveStreamLineupRequest(platformListingIds: ["platformListingIds_example"], fromVault: [CreateLiveStreamRequestFromVault(platformListingId: "platformListingId_example", vaultItemId: "vaultItemId_example")]) // UpdateLiveStreamLineupRequest | 
+
+// Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
 ListingsAPI.updateLiveStreamLineup(id: id, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest) { (response, error) in
     guard error == nil else {
         print(error)
@@ -4550,6 +7873,104 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateLiveStreamLineupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLiveStreamPromote**
+```swift
+    open class func updateLiveStreamPromote(id: String, updateLiveStreamPromoteRequest: UpdateLiveStreamPromoteRequest? = nil, completion: @escaping (_ data: GetLiveStreamPromoteResponse?, _ error: Error?) -> Void)
+```
+
+Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = "id_example" // String | 
+let updateLiveStreamPromoteRequest = UpdateLiveStreamPromoteRequest(story: false, push: false, email: false, shareCard: false) // UpdateLiveStreamPromoteRequest |  (optional)
+
+// Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+ListingsAPI.updateLiveStreamPromote(id: id, updateLiveStreamPromoteRequest: updateLiveStreamPromoteRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+ **updateLiveStreamPromoteRequest** | **UpdateLiveStreamPromoteRequest** |  | [optional] 
+
+### Return type
+
+**GetLiveStreamPromoteResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLiveStreamPromoteSetting**
+```swift
+    open class func updateLiveStreamPromoteSetting(updateLiveStreamPromoteSettingRequest: UpdateLiveStreamPromoteSettingRequest? = nil, completion: @escaping (_ data: GetLiveStreamPromoteSettingResponse?, _ error: Error?) -> Void)
+```
+
+Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateLiveStreamPromoteSettingRequest = UpdateLiveStreamPromoteSettingRequest(story: false, push: false, email: false, shareCard: false, emailLookbookId: "emailLookbookId_example", emailFooterAddress: "emailFooterAddress_example") // UpdateLiveStreamPromoteSettingRequest |  (optional)
+
+// Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+ListingsAPI.updateLiveStreamPromoteSetting(updateLiveStreamPromoteSettingRequest: updateLiveStreamPromoteSettingRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLiveStreamPromoteSettingRequest** | **UpdateLiveStreamPromoteSettingRequest** |  | [optional] 
+
+### Return type
+
+**GetLiveStreamPromoteSettingResponse**
 
 ### Authorization
 
@@ -4796,6 +8217,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetRentalSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateStoryAuto**
+```swift
+    open class func updateStoryAuto(kind: String, enabledRequest: EnabledRequest, completion: @escaping (_ data: UpdateStoryAutoResponse?, _ error: Error?) -> Void)
+```
+
+Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let kind = "kind_example" // String | 
+let enabledRequest = EnabledRequest(enabled: false) // EnabledRequest | 
+
+// Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+ListingsAPI.updateStoryAuto(kind: kind, enabledRequest: enabledRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** |  | 
+ **enabledRequest** | **EnabledRequest** |  | 
+
+### Return type
+
+**UpdateStoryAutoResponse**
 
 ### Authorization
 

@@ -31,8 +31,8 @@ public struct GetCreatorEarningReconcileResponseLines: Codable, JSONEncodable, H
         case worldAds = "world_ads"
     }
     public enum Rail: String, Codable, CaseIterable {
-        case cosm = "cosm"
         case cash = "cash"
+        case cosm = "cosm"
         case cbx = "cbx"
     }
     public enum Unit: String, Codable, CaseIterable {

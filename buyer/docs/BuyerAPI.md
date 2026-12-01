@@ -271,6 +271,7 @@ Method | HTTP request | Description
 [**listBuyerSizeMemoryPrompts**](BuyerAPI.md#listbuyersizememoryprompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**listBuyerSizeMemorySizes**](BuyerAPI.md#listbuyersizememorysizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**listBuyerSplits**](BuyerAPI.md#listbuyersplits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**listBuyerStoreCredit**](BuyerAPI.md#listbuyerstorecredit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**listBuyerStoreListings**](BuyerAPI.md#listbuyerstorelistings) | **GET** /v1/buyer/stores/{slug}/listings | A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**listBuyerSubscriptions**](BuyerAPI.md#listbuyersubscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe &amp; save standing orders.
 [**listBuyerTogether**](BuyerAPI.md#listbuyertogether) | **GET** /v1/buyer/together | Shop-together rooms you are in.
@@ -13009,6 +13010,50 @@ This endpoint does not need any parameter.
 ### Return type
 
 **BuyerResponse3**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listBuyerStoreCredit**
+```swift
+    open class func listBuyerStoreCredit(completion: @escaping (_ data: ListBuyerStoreCreditResponse?, _ error: Error?) -> Void)
+```
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import CrosslyBuyer
+
+
+// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+BuyerAPI.listBuyerStoreCredit() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListBuyerStoreCreditResponse**
 
 ### Authorization
 

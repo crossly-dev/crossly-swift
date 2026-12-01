@@ -19,11 +19,12 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
     public var createdAt: Date
     public var status: String
     public var retailCents: Double?
+    public var externalId: String?
+    public var approvedAt: Date?
     public var imageUrl: String?
+    public var featured: Bool
     public var categorySlug: String
     public var approvedByUserId: String?
-    public var approvedAt: Date?
-    public var externalId: String?
     public var model: String?
     public var colorway: String?
     public var styleCode: String?
@@ -38,7 +39,6 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
     public var preferredProviderSlug: String?
     public var allowPreBid: Bool
     public var preBidOpensAt: Date?
-    public var featured: Bool
     public var externalSource: String?
     public var externalSyncedAt: Date?
     public var gradedGradeKeys: [String]
@@ -53,7 +53,7 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
     public var finenessPpm: Double?
     public var metalForm: String?
 
-    public init(images: GetMarketProductResponseDataProductImages, id: String, brand: String? = nil, name: String, createdAt: Date, status: String, retailCents: Double? = nil, imageUrl: String? = nil, categorySlug: String, approvedByUserId: String? = nil, approvedAt: Date? = nil, externalId: String? = nil, model: String? = nil, colorway: String? = nil, styleCode: String? = nil, releaseDate: String? = nil, submittedByUserId: String? = nil, rejectionReason: String? = nil, proposedVariants: [GetMarketProductResponseDataProductProposedVariants], verification: [String: AnyCodable], aiVerdict: [String: AnyCodable]? = nil, submissionSource: String? = nil, duplicateOfSkuId: String? = nil, preferredProviderSlug: String? = nil, allowPreBid: Bool, preBidOpensAt: Date? = nil, featured: Bool, externalSource: String? = nil, externalSyncedAt: Date? = nil, gradedGradeKeys: [String], lowestAskCents: Double? = nil, highestBidCents: Double? = nil, lastSaleCents: Double? = nil, tradesCount: Double, popularity: Double, colorFamily: [String], metal: String? = nil, grossWeightMg: Double? = nil, finenessPpm: Double? = nil, metalForm: String? = nil) {
+    public init(images: GetMarketProductResponseDataProductImages, id: String, brand: String? = nil, name: String, createdAt: Date, status: String, retailCents: Double? = nil, externalId: String? = nil, approvedAt: Date? = nil, imageUrl: String? = nil, featured: Bool, categorySlug: String, approvedByUserId: String? = nil, model: String? = nil, colorway: String? = nil, styleCode: String? = nil, releaseDate: String? = nil, submittedByUserId: String? = nil, rejectionReason: String? = nil, proposedVariants: [GetMarketProductResponseDataProductProposedVariants], verification: [String: AnyCodable], aiVerdict: [String: AnyCodable]? = nil, submissionSource: String? = nil, duplicateOfSkuId: String? = nil, preferredProviderSlug: String? = nil, allowPreBid: Bool, preBidOpensAt: Date? = nil, externalSource: String? = nil, externalSyncedAt: Date? = nil, gradedGradeKeys: [String], lowestAskCents: Double? = nil, highestBidCents: Double? = nil, lastSaleCents: Double? = nil, tradesCount: Double, popularity: Double, colorFamily: [String], metal: String? = nil, grossWeightMg: Double? = nil, finenessPpm: Double? = nil, metalForm: String? = nil) {
         self.images = images
         self.id = id
         self.brand = brand
@@ -61,11 +61,12 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
         self.createdAt = createdAt
         self.status = status
         self.retailCents = retailCents
+        self.externalId = externalId
+        self.approvedAt = approvedAt
         self.imageUrl = imageUrl
+        self.featured = featured
         self.categorySlug = categorySlug
         self.approvedByUserId = approvedByUserId
-        self.approvedAt = approvedAt
-        self.externalId = externalId
         self.model = model
         self.colorway = colorway
         self.styleCode = styleCode
@@ -80,7 +81,6 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
         self.preferredProviderSlug = preferredProviderSlug
         self.allowPreBid = allowPreBid
         self.preBidOpensAt = preBidOpensAt
-        self.featured = featured
         self.externalSource = externalSource
         self.externalSyncedAt = externalSyncedAt
         self.gradedGradeKeys = gradedGradeKeys
@@ -104,11 +104,12 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
         case createdAt
         case status
         case retailCents
+        case externalId
+        case approvedAt
         case imageUrl
+        case featured
         case categorySlug
         case approvedByUserId
-        case approvedAt
-        case externalId
         case model
         case colorway
         case styleCode
@@ -123,7 +124,6 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
         case preferredProviderSlug
         case allowPreBid
         case preBidOpensAt
-        case featured
         case externalSource
         case externalSyncedAt
         case gradedGradeKeys
@@ -150,11 +150,12 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(retailCents, forKey: .retailCents)
+        try container.encodeIfPresent(externalId, forKey: .externalId)
+        try container.encodeIfPresent(approvedAt, forKey: .approvedAt)
         try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
+        try container.encode(featured, forKey: .featured)
         try container.encode(categorySlug, forKey: .categorySlug)
         try container.encodeIfPresent(approvedByUserId, forKey: .approvedByUserId)
-        try container.encodeIfPresent(approvedAt, forKey: .approvedAt)
-        try container.encodeIfPresent(externalId, forKey: .externalId)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(colorway, forKey: .colorway)
         try container.encodeIfPresent(styleCode, forKey: .styleCode)
@@ -169,7 +170,6 @@ public struct GetMarketProductResponseDataProduct: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(preferredProviderSlug, forKey: .preferredProviderSlug)
         try container.encode(allowPreBid, forKey: .allowPreBid)
         try container.encodeIfPresent(preBidOpensAt, forKey: .preBidOpensAt)
-        try container.encode(featured, forKey: .featured)
         try container.encodeIfPresent(externalSource, forKey: .externalSource)
         try container.encodeIfPresent(externalSyncedAt, forKey: .externalSyncedAt)
         try container.encode(gradedGradeKeys, forKey: .gradedGradeKeys)

@@ -28,16 +28,16 @@ public struct ListWalletDefaultsItemResolved: Codable, JSONEncodable, Hashable {
     }
     public var source: Source
     public var label: String?
-    public var family: Family
     public var address: String
+    public var family: Family
     public var walletId: String
     public var isCrosslyWallet: Bool
 
-    public init(source: Source, label: String? = nil, family: Family, address: String, walletId: String, isCrosslyWallet: Bool) {
+    public init(source: Source, label: String? = nil, address: String, family: Family, walletId: String, isCrosslyWallet: Bool) {
         self.source = source
         self.label = label
-        self.family = family
         self.address = address
+        self.family = family
         self.walletId = walletId
         self.isCrosslyWallet = isCrosslyWallet
     }
@@ -45,8 +45,8 @@ public struct ListWalletDefaultsItemResolved: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case source
         case label
-        case family
         case address
+        case family
         case walletId
         case isCrosslyWallet
     }
@@ -57,8 +57,8 @@ public struct ListWalletDefaultsItemResolved: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(source, forKey: .source)
         try container.encodeIfPresent(label, forKey: .label)
-        try container.encode(family, forKey: .family)
         try container.encode(address, forKey: .address)
+        try container.encode(family, forKey: .family)
         try container.encode(walletId, forKey: .walletId)
         try container.encode(isCrosslyWallet, forKey: .isCrosslyWallet)
     }

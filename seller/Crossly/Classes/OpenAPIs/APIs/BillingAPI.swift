@@ -105,6 +105,51 @@ open class BillingAPI {
     }
 
     /**
+     A store's usage policy: what happens at 100% of a monthly plan limit.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getBillingUsagePolicy(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBillingUsagePolicyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getBillingUsagePolicyWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A store's usage policy: what happens at 100% of a monthly plan limit.
+     - GET /v1/billing/usage-policy
+     - `atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetBillingUsagePolicyResponse> 
+     */
+    open class func getBillingUsagePolicyWithRequestBuilder() -> RequestBuilder<GetBillingUsagePolicyResponse> {
+        let localVariablePath = "/v1/billing/usage-policy"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBillingUsagePolicyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -189,7 +234,7 @@ open class BillingAPI {
     /**
      List a store's plan invoices, newest first, with search and filters.
      - GET /v1/billing/invoices
-     - The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+     - The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `pagination.nextCursor` (also in `meta.nextCursor`) of the previous page; null means the last page. Amounts are cents in `currency`.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
@@ -274,5 +319,52 @@ open class BillingAPI {
         let localVariableRequestBuilder: RequestBuilder<ListBillingPlansResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set a store's usage policy: what happens at 100% of a monthly plan limit.
+     
+     - parameter updateBillingUsagePolicyRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateBillingUsagePolicy(updateBillingUsagePolicyRequest: UpdateBillingUsagePolicyRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetBillingUsagePolicyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateBillingUsagePolicyWithRequestBuilder(updateBillingUsagePolicyRequest: updateBillingUsagePolicyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set a store's usage policy: what happens at 100% of a monthly plan limit.
+     - PUT /v1/billing/usage-policy
+     - `notify` tells the seller only (75%, 90% and 100% notices and the `billing.usage_threshold` event); `pause_low_priority` also holds workflows tagged `low-priority` until the count resets on the 1st or the limit goes up. Switching to `notify` releases a hold at once. The store is `X-Storefront-Id`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateBillingUsagePolicyRequest: (body)  
+     - returns: RequestBuilder<GetBillingUsagePolicyResponse> 
+     */
+    open class func updateBillingUsagePolicyWithRequestBuilder(updateBillingUsagePolicyRequest: UpdateBillingUsagePolicyRequest) -> RequestBuilder<GetBillingUsagePolicyResponse> {
+        let localVariablePath = "/v1/billing/usage-policy"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateBillingUsagePolicyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetBillingUsagePolicyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

@@ -4,10 +4,10 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createSavedView**](SavedViewsAPI.md#createsavedview) | **POST** /v1/saved-views | Create a saved view preset.
-[**deleteSavedView**](SavedViewsAPI.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**listSavedViews**](SavedViewsAPI.md#listsavedviews) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-[**updateSavedView**](SavedViewsAPI.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**createSavedView**](SavedViewsAPI.md#createsavedview) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**deleteSavedView**](SavedViewsAPI.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**listSavedViews**](SavedViewsAPI.md#listsavedviews) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**updateSavedView**](SavedViewsAPI.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 # **createSavedView**
@@ -15,16 +15,16 @@ Method | HTTP request | Description
     open class func createSavedView(createSavedViewRequest: CreateSavedViewRequest, completion: @escaping (_ data: ListSavedViewsItem?, _ error: Error?) -> Void)
 ```
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createSavedViewRequest = CreateSavedViewRequest(resource: "resource_example", name: "name_example", filters: "TODO", viewMode: "viewMode_example", isDefault: false) // CreateSavedViewRequest | 
+let createSavedViewRequest = CreateSavedViewRequest(resource: "resource_example", name: "name_example", filters: "TODO", viewMode: "viewMode_example", layout: CreateSavedViewRequestLayout(columns: ["columns_example"], photo: false, density: "density_example", mobileMeta: [CreateSavedViewRequestLayoutMobileMetaItem()]), isDefault: false, visibility: "visibility_example", pinned: false) // CreateSavedViewRequest | 
 
-// Create a saved view preset.
+// Create a saved view in the store (private or shared, optionally pinned).
 SavedViewsAPI.createSavedView(createSavedViewRequest: createSavedViewRequest) { (response, error) in
     guard error == nil else {
         print(error)
@@ -63,7 +63,7 @@ Name | Type | Description  | Notes
     open class func deleteSavedView(id: UUID, completion: @escaping (_ data: OkResponse?, _ error: Error?) -> Void)
 ```
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 ```swift
@@ -72,7 +72,7 @@ import Crossly
 
 let id = 987 // UUID | 
 
-// Delete a saved view preset.
+// Delete a saved view.
 SavedViewsAPI.deleteSavedView(id: id) { (response, error) in
     guard error == nil else {
         print(error)
@@ -111,7 +111,7 @@ Name | Type | Description  | Notes
     open class func listSavedViews(resource: String? = nil, completion: @escaping (_ data: ListSavedViewsResponse?, _ error: Error?) -> Void)
 ```
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Example
 ```swift
@@ -120,7 +120,7 @@ import Crossly
 
 let resource = "resource_example" // String |  (optional)
 
-// List the seller's saved view presets.
+// List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 SavedViewsAPI.listSavedViews(resource: resource) { (response, error) in
     guard error == nil else {
         print(error)
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
     open class func updateSavedView(id: UUID, updateSavedViewRequest: UpdateSavedViewRequest, completion: @escaping (_ data: ListSavedViewsItem?, _ error: Error?) -> Void)
 ```
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 ```swift
@@ -167,9 +167,9 @@ Update a saved view preset.
 import Crossly
 
 let id = 987 // UUID | 
-let updateSavedViewRequest = UpdateSavedViewRequest(name: "name_example", filters: "TODO", viewMode: "viewMode_example", isDefault: false, sortOrder: 123) // UpdateSavedViewRequest | 
+let updateSavedViewRequest = UpdateSavedViewRequest(name: "name_example", filters: "TODO", viewMode: "viewMode_example", layout: CreateSavedViewRequestLayout(columns: ["columns_example"], photo: false, density: "density_example", mobileMeta: [CreateSavedViewRequestLayoutMobileMetaItem()]), isDefault: false, visibility: "visibility_example", pinned: false, sortOrder: 123) // UpdateSavedViewRequest | 
 
-// Update a saved view preset.
+// Update a saved view, or set it as your default.
 SavedViewsAPI.updateSavedView(id: id, updateSavedViewRequest: updateSavedViewRequest) { (response, error) in
     guard error == nil else {
         print(error)

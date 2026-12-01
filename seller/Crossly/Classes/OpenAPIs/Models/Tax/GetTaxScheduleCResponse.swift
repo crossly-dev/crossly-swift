@@ -12,13 +12,22 @@ import AnyCodable
 
 public struct GetTaxScheduleCResponse: Codable, JSONEncodable, Hashable {
 
+    public enum AccountingMethod: String, Codable, CaseIterable {
+        case cash = "cash"
+        case accrual = "accrual"
+    }
     public var year: Double
     public var businessName: String?
     public var ein: String?
     public var address: String?
+    /** Line F, the accounting method the books (and so every line) are kept on. */
+    public var accountingMethod: AccountingMethod
+    /** Line 1: sales, rental income and tips. */
     public var grossReceipts: Double
     public var returnsAndAllowances: Double
     public var netSales: Double
+    /** Line 6: rental deposits kept (damage claims recovered, deposits forfeited). */
+    public var otherIncome: Double
     public var expenses: GetTaxScheduleCResponseExpenses
     /** Line 28. Part II only: cost of goods is line 4, not an expense. */
     public var totalExpenses: Double
@@ -30,14 +39,16 @@ public struct GetTaxScheduleCResponse: Codable, JSONEncodable, Hashable {
     public var cents: GetTaxScheduleCResponseCents
     public var counts: GetTaxScheduleCResponseCounts
 
-    public init(year: Double, businessName: String? = nil, ein: String? = nil, address: String? = nil, grossReceipts: Double, returnsAndAllowances: Double, netSales: Double, expenses: GetTaxScheduleCResponseExpenses, totalExpenses: Double, netProfit: Double, partII: [GetTaxScheduleCResponsePartII], partIII: GetTaxScheduleCResponsePartIII, cents: GetTaxScheduleCResponseCents, counts: GetTaxScheduleCResponseCounts) {
+    public init(year: Double, businessName: String? = nil, ein: String? = nil, address: String? = nil, accountingMethod: AccountingMethod, grossReceipts: Double, returnsAndAllowances: Double, netSales: Double, otherIncome: Double, expenses: GetTaxScheduleCResponseExpenses, totalExpenses: Double, netProfit: Double, partII: [GetTaxScheduleCResponsePartII], partIII: GetTaxScheduleCResponsePartIII, cents: GetTaxScheduleCResponseCents, counts: GetTaxScheduleCResponseCounts) {
         self.year = year
         self.businessName = businessName
         self.ein = ein
         self.address = address
+        self.accountingMethod = accountingMethod
         self.grossReceipts = grossReceipts
         self.returnsAndAllowances = returnsAndAllowances
         self.netSales = netSales
+        self.otherIncome = otherIncome
         self.expenses = expenses
         self.totalExpenses = totalExpenses
         self.netProfit = netProfit
@@ -52,9 +63,11 @@ public struct GetTaxScheduleCResponse: Codable, JSONEncodable, Hashable {
         case businessName
         case ein
         case address
+        case accountingMethod
         case grossReceipts
         case returnsAndAllowances
         case netSales
+        case otherIncome
         case expenses
         case totalExpenses
         case netProfit
@@ -72,9 +85,11 @@ public struct GetTaxScheduleCResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(businessName, forKey: .businessName)
         try container.encodeIfPresent(ein, forKey: .ein)
         try container.encodeIfPresent(address, forKey: .address)
+        try container.encode(accountingMethod, forKey: .accountingMethod)
         try container.encode(grossReceipts, forKey: .grossReceipts)
         try container.encode(returnsAndAllowances, forKey: .returnsAndAllowances)
         try container.encode(netSales, forKey: .netSales)
+        try container.encode(otherIncome, forKey: .otherIncome)
         try container.encode(expenses, forKey: .expenses)
         try container.encode(totalExpenses, forKey: .totalExpenses)
         try container.encode(netProfit, forKey: .netProfit)

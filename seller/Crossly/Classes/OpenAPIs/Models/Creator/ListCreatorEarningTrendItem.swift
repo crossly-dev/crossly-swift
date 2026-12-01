@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListCreatorEarningTrendItem: Codable, JSONEncodable, Hashable {
 
     public enum Rail: String, Codable, CaseIterable {
-        case cosm = "cosm"
         case cash = "cash"
+        case cosm = "cosm"
         case cbx = "cbx"
     }
     public enum Unit: String, Codable, CaseIterable {

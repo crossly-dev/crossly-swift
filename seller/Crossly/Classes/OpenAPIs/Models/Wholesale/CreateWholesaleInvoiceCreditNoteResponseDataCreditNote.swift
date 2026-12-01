@@ -19,12 +19,12 @@ public struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote: Codable, J
     public var invoiceId: String
     public var note: String?
     public var createdByUserId: String?
+    public var sellerUserId: String
+    public var amountCents: Double
     public var buyerUserId: String
     public var reason: String?
-    public var amountCents: Double
-    public var sellerUserId: String
 
-    public init(number: String? = nil, id: String, createdAt: Date, kind: String, invoiceId: String, note: String? = nil, createdByUserId: String? = nil, buyerUserId: String, reason: String? = nil, amountCents: Double, sellerUserId: String) {
+    public init(number: String? = nil, id: String, createdAt: Date, kind: String, invoiceId: String, note: String? = nil, createdByUserId: String? = nil, sellerUserId: String, amountCents: Double, buyerUserId: String, reason: String? = nil) {
         self.number = number
         self.id = id
         self.createdAt = createdAt
@@ -32,10 +32,10 @@ public struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote: Codable, J
         self.invoiceId = invoiceId
         self.note = note
         self.createdByUserId = createdByUserId
+        self.sellerUserId = sellerUserId
+        self.amountCents = amountCents
         self.buyerUserId = buyerUserId
         self.reason = reason
-        self.amountCents = amountCents
-        self.sellerUserId = sellerUserId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -46,10 +46,10 @@ public struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote: Codable, J
         case invoiceId
         case note
         case createdByUserId
+        case sellerUserId
+        case amountCents
         case buyerUserId
         case reason
-        case amountCents
-        case sellerUserId
     }
 
     // Encodable protocol methods
@@ -63,10 +63,10 @@ public struct CreateWholesaleInvoiceCreditNoteResponseDataCreditNote: Codable, J
         try container.encode(invoiceId, forKey: .invoiceId)
         try container.encodeIfPresent(note, forKey: .note)
         try container.encodeIfPresent(createdByUserId, forKey: .createdByUserId)
+        try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encode(amountCents, forKey: .amountCents)
         try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encodeIfPresent(reason, forKey: .reason)
-        try container.encode(amountCents, forKey: .amountCents)
-        try container.encode(sellerUserId, forKey: .sellerUserId)
     }
 }
 

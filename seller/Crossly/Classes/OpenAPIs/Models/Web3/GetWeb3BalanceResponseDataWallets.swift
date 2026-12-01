@@ -19,8 +19,8 @@ public struct GetWeb3BalanceResponseDataWallets: Codable, JSONEncodable, Hashabl
     public enum Status: String, Codable, CaseIterable {
         case unavailable = "unavailable"
         case read = "read"
-        case notSolana = "not_solana"
         case notLive = "not_live"
+        case notSolana = "not_solana"
     }
     public var walletId: String
     public var family: Family

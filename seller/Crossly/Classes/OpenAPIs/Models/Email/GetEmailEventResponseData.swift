@@ -20,8 +20,8 @@ public struct GetEmailEventResponseData: Codable, JSONEncodable, Hashable {
         case offer = "offer"
         case shipped = "shipped"
         case notice = "notice"
-        case cancel = "cancel"
         case payout = "payout"
+        case cancel = "cancel"
     }
     public var fields: [String: AnyCodable]
     public var mailbox: GetEmailEventResponseDataMailbox?

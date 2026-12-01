@@ -15,11 +15,11 @@ public struct GetWorldExperienceNotificationReportResponseData: Codable, JSONEnc
     public var days: Double
     public var sent: Double
     public var suppressed: Double
-    public var byReason: [GetWorldExperienceNotificationReportResponseDataByReason]
+    public var byReason: [CreateListingBulkAutomationResponseDataSkippedWhy]
     public var byTemplate: [GetWorldExperienceNotificationReportResponseDataByTemplate]
     public var optedIn: Double
 
-    public init(days: Double, sent: Double, suppressed: Double, byReason: [GetWorldExperienceNotificationReportResponseDataByReason], byTemplate: [GetWorldExperienceNotificationReportResponseDataByTemplate], optedIn: Double) {
+    public init(days: Double, sent: Double, suppressed: Double, byReason: [CreateListingBulkAutomationResponseDataSkippedWhy], byTemplate: [GetWorldExperienceNotificationReportResponseDataByTemplate], optedIn: Double) {
         self.days = days
         self.sent = sent
         self.suppressed = suppressed

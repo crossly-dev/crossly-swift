@@ -18,15 +18,20 @@ public struct GetTaxScheduleCResponseCents: Codable, JSONEncodable, Hashable {
     public var line3: Double
     public var line4: Double
     public var line5: Double
+    public var line6: Double
+    /** Line 5 + line 6. */
+    public var line7: Double
     public var line28: Double
     public var line31: Double
 
-    public init(line1: Double, line2: Double, line3: Double, line4: Double, line5: Double, line28: Double, line31: Double) {
+    public init(line1: Double, line2: Double, line3: Double, line4: Double, line5: Double, line6: Double, line7: Double, line28: Double, line31: Double) {
         self.line1 = line1
         self.line2 = line2
         self.line3 = line3
         self.line4 = line4
         self.line5 = line5
+        self.line6 = line6
+        self.line7 = line7
         self.line28 = line28
         self.line31 = line31
     }
@@ -37,6 +42,8 @@ public struct GetTaxScheduleCResponseCents: Codable, JSONEncodable, Hashable {
         case line3
         case line4
         case line5
+        case line6
+        case line7
         case line28
         case line31
     }
@@ -50,6 +57,8 @@ public struct GetTaxScheduleCResponseCents: Codable, JSONEncodable, Hashable {
         try container.encode(line3, forKey: .line3)
         try container.encode(line4, forKey: .line4)
         try container.encode(line5, forKey: .line5)
+        try container.encode(line6, forKey: .line6)
+        try container.encode(line7, forKey: .line7)
         try container.encode(line28, forKey: .line28)
         try container.encode(line31, forKey: .line31)
     }

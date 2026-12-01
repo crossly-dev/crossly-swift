@@ -13,10 +13,10 @@ import AnyCodable
 public struct GetPayoutWalletResponseDataOneOf1Schedule: Codable, JSONEncodable, Hashable {
 
     public enum Interval: String, Codable, CaseIterable {
-        case manual = "manual"
-        case monthly = "monthly"
         case daily = "daily"
         case weekly = "weekly"
+        case manual = "manual"
+        case monthly = "monthly"
     }
     public enum WeeklyAnchor: String, Codable, CaseIterable {
         case monday = "monday"

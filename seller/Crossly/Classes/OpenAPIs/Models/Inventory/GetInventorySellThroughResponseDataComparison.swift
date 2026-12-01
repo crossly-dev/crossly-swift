@@ -18,9 +18,9 @@ public struct GetInventorySellThroughResponseDataComparison: Codable, JSONEncoda
     public var pp: Double?
     public var comparable: Bool
     public var reason: String?
-    public var delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta
+    public var delta: GetAnalyticOfferResponseDataKpisOffersDelta
 
-    public init(pctChange: AnyCodable?, pp: Double? = nil, comparable: Bool, reason: String? = nil, delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta) {
+    public init(pctChange: AnyCodable?, pp: Double? = nil, comparable: Bool, reason: String? = nil, delta: GetAnalyticOfferResponseDataKpisOffersDelta) {
         self.pctChange = pctChange
         self.pp = pp
         self.comparable = comparable

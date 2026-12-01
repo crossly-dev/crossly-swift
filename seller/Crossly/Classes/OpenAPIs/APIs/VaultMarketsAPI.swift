@@ -24347,6 +24347,50 @@ open class VaultMarketsAPI {
     }
 
     /**
+     Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listVaultMarketHoldingSellSources(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListVaultMarketHoldingSellSourcesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listVaultMarketHoldingSellSourcesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+     - GET /v1/vault-markets/holdings/sell-sources
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListVaultMarketHoldingSellSourcesResponse> 
+     */
+    open class func listVaultMarketHoldingSellSourcesWithRequestBuilder() -> RequestBuilder<ListVaultMarketHoldingSellSourcesResponse> {
+        let localVariablePath = "/v1/vault-markets/holdings/sell-sources"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListVaultMarketHoldingSellSourcesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (`valueCents` with `valueSource` mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (`actions`). Units sold or shipped home in the last 90 days have `past: true`. `meta` carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.

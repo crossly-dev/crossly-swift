@@ -14,12 +14,12 @@ public struct ListWorldProvenanceItem: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
         case window = "window"
+        case drop = "drop"
         case auction = "auction"
         case room = "room"
         case agent = "agent"
         case stall = "stall"
         case worn = "worn"
-        case drop = "drop"
         case space = "space"
     }
     public var platformListingId: String

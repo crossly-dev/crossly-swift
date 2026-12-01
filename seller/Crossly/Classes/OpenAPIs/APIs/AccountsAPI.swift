@@ -292,6 +292,84 @@ open class AccountsAPI {
     }
 
     /**
+     * enum for parameter panelId
+     */
+    public enum PanelId_createConnectionSettingAction: String, CaseIterable {
+        case offerDefaults = "offer_defaults"
+        case mercariSmartPricing = "mercari_smart_pricing"
+        case ebayOffersAndPolicies = "ebay_offers_and_policies"
+        case poshmarkListingDefaults = "poshmark_listing_defaults"
+        case bumpDefaults = "bump_defaults"
+        case whatnotDefaults = "whatnot_defaults"
+    }
+
+    /**
+     * enum for parameter actionId
+     */
+    public enum ActionId_createConnectionSettingAction: String, CaseIterable {
+        case syncBusinessPolicies = "sync_business_policies"
+    }
+
+    /**
+     Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+     
+     - parameter accountId: (path) A marketplace account id (browser-session account or OAuth / key connection). 
+     - parameter panelId: (path) The settings panel; which ones an account has depends on its marketplace. 
+     - parameter actionId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createConnectionSettingAction(accountId: UUID, panelId: PanelId_createConnectionSettingAction, actionId: ActionId_createConnectionSettingAction, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateConnectionSettingActionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createConnectionSettingActionWithRequestBuilder(accountId: accountId, panelId: panelId, actionId: actionId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+     - POST /v1/connections/{accountId}/settings/{panelId}/actions/{actionId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path) A marketplace account id (browser-session account or OAuth / key connection). 
+     - parameter panelId: (path) The settings panel; which ones an account has depends on its marketplace. 
+     - parameter actionId: (path)  
+     - returns: RequestBuilder<CreateConnectionSettingActionResponse> 
+     */
+    open class func createConnectionSettingActionWithRequestBuilder(accountId: UUID, panelId: PanelId_createConnectionSettingAction, actionId: ActionId_createConnectionSettingAction) -> RequestBuilder<CreateConnectionSettingActionResponse> {
+        var localVariablePath = "/v1/connections/{accountId}/settings/{panelId}/actions/{actionId}"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let panelIdPreEscape = "\(panelId.rawValue)"
+        let panelIdPostEscape = panelIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{panelId}", with: panelIdPostEscape, options: .literal, range: nil)
+        let actionIdPreEscape = "\(actionId.rawValue)"
+        let actionIdPostEscape = actionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{actionId}", with: actionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateConnectionSettingActionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Let this store (X-Storefront-Id) use one of your marketplace accounts.
      
      - parameter createConnectionStoreAttachRequest: (body)  (optional)
@@ -1067,6 +1145,72 @@ open class AccountsAPI {
     }
 
     /**
+     * enum for parameter panelId
+     */
+    public enum PanelId_getConnectionSetting: String, CaseIterable {
+        case offerDefaults = "offer_defaults"
+        case mercariSmartPricing = "mercari_smart_pricing"
+        case ebayOffersAndPolicies = "ebay_offers_and_policies"
+        case poshmarkListingDefaults = "poshmark_listing_defaults"
+        case bumpDefaults = "bump_defaults"
+        case whatnotDefaults = "whatnot_defaults"
+    }
+
+    /**
+     One of a marketplace account's settings panels: every field's saved value, else its default.
+     
+     - parameter accountId: (path) A marketplace account id (browser-session account or OAuth / key connection). 
+     - parameter panelId: (path) The settings panel; which ones an account has depends on its marketplace. 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getConnectionSetting(accountId: UUID, panelId: PanelId_getConnectionSetting, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetConnectionSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getConnectionSettingWithRequestBuilder(accountId: accountId, panelId: panelId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One of a marketplace account's settings panels: every field's saved value, else its default.
+     - GET /v1/connections/{accountId}/settings/{panelId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path) A marketplace account id (browser-session account or OAuth / key connection). 
+     - parameter panelId: (path) The settings panel; which ones an account has depends on its marketplace. 
+     - returns: RequestBuilder<GetConnectionSettingResponse> 
+     */
+    open class func getConnectionSettingWithRequestBuilder(accountId: UUID, panelId: PanelId_getConnectionSetting) -> RequestBuilder<GetConnectionSettingResponse> {
+        var localVariablePath = "/v1/connections/{accountId}/settings/{panelId}"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let panelIdPreEscape = "\(panelId.rawValue)"
+        let panelIdPostEscape = panelIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{panelId}", with: panelIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetConnectionSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1397,6 +1541,50 @@ open class AccountsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListConnectionEmailEmailsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listConnectionHealth(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListConnectionHealthResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listConnectionHealthWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+     - GET /v1/connections/health
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListConnectionHealthResponse> 
+     */
+    open class func listConnectionHealthWithRequestBuilder() -> RequestBuilder<ListConnectionHealthResponse> {
+        let localVariablePath = "/v1/connections/health"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListConnectionHealthResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1832,6 +2020,74 @@ open class AccountsAPI {
         let localVariableRequestBuilder: RequestBuilder<ListConnectionPolicyManagementItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter panelId
+     */
+    public enum PanelId_updateConnectionSetting: String, CaseIterable {
+        case offerDefaults = "offer_defaults"
+        case mercariSmartPricing = "mercari_smart_pricing"
+        case ebayOffersAndPolicies = "ebay_offers_and_policies"
+        case poshmarkListingDefaults = "poshmark_listing_defaults"
+        case bumpDefaults = "bump_defaults"
+        case whatnotDefaults = "whatnot_defaults"
+    }
+
+    /**
+     Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+     
+     - parameter accountId: (path) A marketplace account id (browser-session account or OAuth / key connection). 
+     - parameter panelId: (path) The settings panel; which ones an account has depends on its marketplace. 
+     - parameter requestBody: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateConnectionSetting(accountId: UUID, panelId: PanelId_updateConnectionSetting, requestBody: [String: AnyCodable], apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetConnectionSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateConnectionSettingWithRequestBuilder(accountId: accountId, panelId: panelId, requestBody: requestBody).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+     - PATCH /v1/connections/{accountId}/settings/{panelId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter accountId: (path) A marketplace account id (browser-session account or OAuth / key connection). 
+     - parameter panelId: (path) The settings panel; which ones an account has depends on its marketplace. 
+     - parameter requestBody: (body)  
+     - returns: RequestBuilder<GetConnectionSettingResponse> 
+     */
+    open class func updateConnectionSettingWithRequestBuilder(accountId: UUID, panelId: PanelId_updateConnectionSetting, requestBody: [String: AnyCodable]) -> RequestBuilder<GetConnectionSettingResponse> {
+        var localVariablePath = "/v1/connections/{accountId}/settings/{panelId}"
+        let accountIdPreEscape = "\(APIHelper.mapValueToPathItem(accountId))"
+        let accountIdPostEscape = accountIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{accountId}", with: accountIdPostEscape, options: .literal, range: nil)
+        let panelIdPreEscape = "\(panelId.rawValue)"
+        let panelIdPostEscape = panelIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{panelId}", with: panelIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetConnectionSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**

@@ -20,6 +20,7 @@ public struct UpdateWebhookResponseWebhook: Codable, JSONEncodable, Hashable {
         case telegram = "telegram"
         case googleChat = "google_chat"
         case mattermost = "mattermost"
+        case basecamp = "basecamp"
         case zapier = "zapier"
     }
     public var id: String
@@ -34,6 +35,7 @@ public struct UpdateWebhookResponseWebhook: Codable, JSONEncodable, Hashable {
     public var lastErrorAt: Date?
     public var events: [String]
     public var url: String
+    public var secretRotatedAt: Date?
     public var lastDeliveryAt: Date?
     public var oauthAppId: String?
     public var destination: [String: AnyCodable]
@@ -42,7 +44,7 @@ public struct UpdateWebhookResponseWebhook: Codable, JSONEncodable, Hashable {
     /** json: the custom header NAMES (values are credentials and never leave the api). */
     public var headerNames: [String]
 
-    public init(id: String, name: String? = nil, createdAt: Date, description: String? = nil, storefrontId: String? = nil, kind: Kind, enabled: Bool, consecutiveFailures: Double, lastError: String? = nil, lastErrorAt: Date? = nil, events: [String], url: String, lastDeliveryAt: Date? = nil, oauthAppId: String? = nil, destination: [String: AnyCodable], eventDelivery: Bool, hasBotToken: Bool, headerNames: [String]) {
+    public init(id: String, name: String? = nil, createdAt: Date, description: String? = nil, storefrontId: String? = nil, kind: Kind, enabled: Bool, consecutiveFailures: Double, lastError: String? = nil, lastErrorAt: Date? = nil, events: [String], url: String, secretRotatedAt: Date? = nil, lastDeliveryAt: Date? = nil, oauthAppId: String? = nil, destination: [String: AnyCodable], eventDelivery: Bool, hasBotToken: Bool, headerNames: [String]) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
@@ -55,6 +57,7 @@ public struct UpdateWebhookResponseWebhook: Codable, JSONEncodable, Hashable {
         self.lastErrorAt = lastErrorAt
         self.events = events
         self.url = url
+        self.secretRotatedAt = secretRotatedAt
         self.lastDeliveryAt = lastDeliveryAt
         self.oauthAppId = oauthAppId
         self.destination = destination
@@ -76,6 +79,7 @@ public struct UpdateWebhookResponseWebhook: Codable, JSONEncodable, Hashable {
         case lastErrorAt
         case events
         case url
+        case secretRotatedAt
         case lastDeliveryAt
         case oauthAppId
         case destination
@@ -100,6 +104,7 @@ public struct UpdateWebhookResponseWebhook: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(lastErrorAt, forKey: .lastErrorAt)
         try container.encode(events, forKey: .events)
         try container.encode(url, forKey: .url)
+        try container.encodeIfPresent(secretRotatedAt, forKey: .secretRotatedAt)
         try container.encodeIfPresent(lastDeliveryAt, forKey: .lastDeliveryAt)
         try container.encodeIfPresent(oauthAppId, forKey: .oauthAppId)
         try container.encode(destination, forKey: .destination)

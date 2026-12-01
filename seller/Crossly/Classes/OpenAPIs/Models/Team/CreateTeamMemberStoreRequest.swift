@@ -12,29 +12,35 @@ import AnyCodable
 
 public struct CreateTeamMemberStoreRequest: Codable, JSONEncodable, Hashable {
 
-    public var permissions: [String]
     public var store: String
+    /** The permissions they hold here. Following a role: the role's are always held, these add to them (overrides). */
+    public var permissions: [String]?
     public var limits: TeamMemberStoreResponseDataAccessLimits?
+    /** A saved team role to follow (team-custom-roles): its later edits reach this grant. null/absent = custom. */
+    public var roleId: String?
 
-    public init(permissions: [String], store: String, limits: TeamMemberStoreResponseDataAccessLimits? = nil) {
-        self.permissions = permissions
+    public init(store: String, permissions: [String]? = nil, limits: TeamMemberStoreResponseDataAccessLimits? = nil, roleId: String? = nil) {
         self.store = store
+        self.permissions = permissions
         self.limits = limits
+        self.roleId = roleId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case permissions
         case store
+        case permissions
         case limits
+        case roleId
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(permissions, forKey: .permissions)
         try container.encode(store, forKey: .store)
+        try container.encodeIfPresent(permissions, forKey: .permissions)
         try container.encodeIfPresent(limits, forKey: .limits)
+        try container.encodeIfPresent(roleId, forKey: .roleId)
     }
 }
 

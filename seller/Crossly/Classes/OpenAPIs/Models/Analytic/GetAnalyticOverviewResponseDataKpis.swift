@@ -12,17 +12,17 @@ import AnyCodable
 
 public struct GetAnalyticOverviewResponseDataKpis: Codable, JSONEncodable, Hashable {
 
-    public var netSales: GetAnalyticOverviewResponseDataKpisNetSales
-    public var netProfit: GetAnalyticOverviewResponseDataKpisNetSales
-    public var unitsSold: GetAnalyticOverviewResponseDataKpisNetSales
-    public var asp: GetAnalyticOverviewResponseDataKpisNetSales
-    public var marginRate: GetAnalyticOverviewResponseDataKpisNetSales
-    public var sellThroughRate: GetAnalyticOverviewResponseDataKpisNetSales
-    public var medianDaysToSell: GetAnalyticOverviewResponseDataKpisNetSales
-    public var activeListings: GetAnalyticOverviewResponseDataKpisNetSales
-    public var takeRate: GetAnalyticOverviewResponseDataKpisNetSales
+    public var netSales: GetAnalyticOfferResponseDataKpisOffers
+    public var netProfit: GetAnalyticOfferResponseDataKpisOffers
+    public var unitsSold: GetAnalyticOfferResponseDataKpisOffers
+    public var asp: GetAnalyticOfferResponseDataKpisOffers
+    public var marginRate: GetAnalyticOfferResponseDataKpisOffers
+    public var sellThroughRate: GetAnalyticOfferResponseDataKpisOffers
+    public var medianDaysToSell: GetAnalyticOfferResponseDataKpisOffers
+    public var activeListings: GetAnalyticOfferResponseDataKpisOffers
+    public var takeRate: GetAnalyticOfferResponseDataKpisOffers
 
-    public init(netSales: GetAnalyticOverviewResponseDataKpisNetSales, netProfit: GetAnalyticOverviewResponseDataKpisNetSales, unitsSold: GetAnalyticOverviewResponseDataKpisNetSales, asp: GetAnalyticOverviewResponseDataKpisNetSales, marginRate: GetAnalyticOverviewResponseDataKpisNetSales, sellThroughRate: GetAnalyticOverviewResponseDataKpisNetSales, medianDaysToSell: GetAnalyticOverviewResponseDataKpisNetSales, activeListings: GetAnalyticOverviewResponseDataKpisNetSales, takeRate: GetAnalyticOverviewResponseDataKpisNetSales) {
+    public init(netSales: GetAnalyticOfferResponseDataKpisOffers, netProfit: GetAnalyticOfferResponseDataKpisOffers, unitsSold: GetAnalyticOfferResponseDataKpisOffers, asp: GetAnalyticOfferResponseDataKpisOffers, marginRate: GetAnalyticOfferResponseDataKpisOffers, sellThroughRate: GetAnalyticOfferResponseDataKpisOffers, medianDaysToSell: GetAnalyticOfferResponseDataKpisOffers, activeListings: GetAnalyticOfferResponseDataKpisOffers, takeRate: GetAnalyticOfferResponseDataKpisOffers) {
         self.netSales = netSales
         self.netProfit = netProfit
         self.unitsSold = unitsSold

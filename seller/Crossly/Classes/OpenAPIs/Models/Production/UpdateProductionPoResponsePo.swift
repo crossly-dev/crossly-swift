@@ -18,8 +18,8 @@ public struct UpdateProductionPoResponsePo: Codable, JSONEncodable, Hashable {
     public var status: String
     public var notes: String?
     public var supplierName: String?
-    public var trackingCode: String?
     public var merchantId: String
+    public var trackingCode: String?
     public var candidateId: String
     public var supplierContact: String?
     public var freightMode: String?
@@ -36,15 +36,15 @@ public struct UpdateProductionPoResponsePo: Codable, JSONEncodable, Hashable {
     public var qcStatus: String?
     public var qcNotes: String?
 
-    public init(id: String, createdAt: Date, updatedAt: Date, status: String, notes: String? = nil, supplierName: String? = nil, trackingCode: String? = nil, merchantId: String, candidateId: String, supplierContact: String? = nil, freightMode: String? = nil, estimateLandedCents: Double? = nil, actualUnitFobCents: Double? = nil, actualToolingCents: Double? = nil, actualSamplesCents: Double? = nil, actualFreightCents: Double? = nil, actualDutyCents: Double? = nil, actualQcCents: Double? = nil, actualThreeplCents: Double? = nil, actualLandedCents: Double? = nil, sampleRounds: Double, qcStatus: String? = nil, qcNotes: String? = nil) {
+    public init(id: String, createdAt: Date, updatedAt: Date, status: String, notes: String? = nil, supplierName: String? = nil, merchantId: String, trackingCode: String? = nil, candidateId: String, supplierContact: String? = nil, freightMode: String? = nil, estimateLandedCents: Double? = nil, actualUnitFobCents: Double? = nil, actualToolingCents: Double? = nil, actualSamplesCents: Double? = nil, actualFreightCents: Double? = nil, actualDutyCents: Double? = nil, actualQcCents: Double? = nil, actualThreeplCents: Double? = nil, actualLandedCents: Double? = nil, sampleRounds: Double, qcStatus: String? = nil, qcNotes: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
         self.notes = notes
         self.supplierName = supplierName
-        self.trackingCode = trackingCode
         self.merchantId = merchantId
+        self.trackingCode = trackingCode
         self.candidateId = candidateId
         self.supplierContact = supplierContact
         self.freightMode = freightMode
@@ -69,8 +69,8 @@ public struct UpdateProductionPoResponsePo: Codable, JSONEncodable, Hashable {
         case status
         case notes
         case supplierName
-        case trackingCode
         case merchantId
+        case trackingCode
         case candidateId
         case supplierContact
         case freightMode
@@ -98,8 +98,8 @@ public struct UpdateProductionPoResponsePo: Codable, JSONEncodable, Hashable {
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(supplierName, forKey: .supplierName)
-        try container.encodeIfPresent(trackingCode, forKey: .trackingCode)
         try container.encode(merchantId, forKey: .merchantId)
+        try container.encodeIfPresent(trackingCode, forKey: .trackingCode)
         try container.encode(candidateId, forKey: .candidateId)
         try container.encodeIfPresent(supplierContact, forKey: .supplierContact)
         try container.encodeIfPresent(freightMode, forKey: .freightMode)

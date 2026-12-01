@@ -37,8 +37,10 @@ public struct WorkflowResponseDataWorkflow: Codable, JSONEncodable, Hashable {
     /** Derived for list views: the trigger types and the node types in order. */
     public var triggerTypes: [String]
     public var nodeTypes: [String]
+    /** The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller. */
+    public var managedBy: String?
 
-    public init(id: String, name: String, description: String? = nil, active: Bool, graph: WorkflowResponseDataWorkflowGraph, version: Double, templateId: String? = nil, tags: [String], createdAt: String, updatedAt: String, lastRunAt: String? = nil, lastRunStatus: LastRunStatus? = nil, triggerTypes: [String], nodeTypes: [String]) {
+    public init(id: String, name: String, description: String? = nil, active: Bool, graph: WorkflowResponseDataWorkflowGraph, version: Double, templateId: String? = nil, tags: [String], createdAt: String, updatedAt: String, lastRunAt: String? = nil, lastRunStatus: LastRunStatus? = nil, triggerTypes: [String], nodeTypes: [String], managedBy: String? = nil) {
         self.id = id
         self.name = name
         self.description = description
@@ -53,6 +55,7 @@ public struct WorkflowResponseDataWorkflow: Codable, JSONEncodable, Hashable {
         self.lastRunStatus = lastRunStatus
         self.triggerTypes = triggerTypes
         self.nodeTypes = nodeTypes
+        self.managedBy = managedBy
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -70,6 +73,7 @@ public struct WorkflowResponseDataWorkflow: Codable, JSONEncodable, Hashable {
         case lastRunStatus
         case triggerTypes
         case nodeTypes
+        case managedBy
     }
 
     // Encodable protocol methods
@@ -90,6 +94,7 @@ public struct WorkflowResponseDataWorkflow: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(lastRunStatus, forKey: .lastRunStatus)
         try container.encode(triggerTypes, forKey: .triggerTypes)
         try container.encode(nodeTypes, forKey: .nodeTypes)
+        try container.encodeIfPresent(managedBy, forKey: .managedBy)
     }
 }
 

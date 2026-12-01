@@ -20,10 +20,12 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
     public var storefrontId: String?
     public var memberUserId: String
     public var spendingCapCents: Double?
-    public var limits: [String: AnyCodable]
     public var updatedByUserId: String?
+    public var limits: [String: AnyCodable]
+    public var roleId: String?
+    public var overrides: [String]
 
-    public init(id: String, createdAt: Date, revokedAt: Date? = nil, scopes: [String], ownerUserId: String, storefrontId: String? = nil, memberUserId: String, spendingCapCents: Double? = nil, limits: [String: AnyCodable], updatedByUserId: String? = nil) {
+    public init(id: String, createdAt: Date, revokedAt: Date? = nil, scopes: [String], ownerUserId: String, storefrontId: String? = nil, memberUserId: String, spendingCapCents: Double? = nil, updatedByUserId: String? = nil, limits: [String: AnyCodable], roleId: String? = nil, overrides: [String]) {
         self.id = id
         self.createdAt = createdAt
         self.revokedAt = revokedAt
@@ -32,8 +34,10 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
         self.storefrontId = storefrontId
         self.memberUserId = memberUserId
         self.spendingCapCents = spendingCapCents
-        self.limits = limits
         self.updatedByUserId = updatedByUserId
+        self.limits = limits
+        self.roleId = roleId
+        self.overrides = overrides
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -45,8 +49,10 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
         case storefrontId
         case memberUserId
         case spendingCapCents
-        case limits
         case updatedByUserId
+        case limits
+        case roleId
+        case overrides
     }
 
     // Encodable protocol methods
@@ -61,8 +67,10 @@ public struct ListStorefrontTeamAccessItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(memberUserId, forKey: .memberUserId)
         try container.encodeIfPresent(spendingCapCents, forKey: .spendingCapCents)
-        try container.encode(limits, forKey: .limits)
         try container.encodeIfPresent(updatedByUserId, forKey: .updatedByUserId)
+        try container.encode(limits, forKey: .limits)
+        try container.encodeIfPresent(roleId, forKey: .roleId)
+        try container.encode(overrides, forKey: .overrides)
     }
 }
 

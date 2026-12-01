@@ -13,16 +13,17 @@ import AnyCodable
 public struct GetOrderResponse: Codable, JSONEncodable, Hashable {
 
     public enum CarrierTracking: String, Codable, CaseIterable {
+        case off = "off"
         case platform = "platform"
         case crossly = "crossly"
         case _none = "none"
-        case off = "off"
         case crosslyLabel = "crossly_label"
     }
     public var appShare: GetOrderResponseAppShare?
     public var carrierTracking: CarrierTracking
     public var trade: GetOrderResponseTrade?
     public var buyerCompany: GetOrderResponseBuyerCompany?
+    public var buyerAddress: GetOrderResponseBuyerAddress?
     /** DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending). */
     public var salePrice: Double?
     public var platformFee: Double?
@@ -114,11 +115,12 @@ public struct GetOrderResponse: Codable, JSONEncodable, Hashable {
     public var platformConfirmedAt: Date?
     public var deletedAt: Date?
 
-    public init(appShare: GetOrderResponseAppShare? = nil, carrierTracking: CarrierTracking, trade: GetOrderResponseTrade? = nil, buyerCompany: GetOrderResponseBuyerCompany? = nil, salePrice: Double? = nil, platformFee: Double? = nil, taxCollected: Double? = nil, shippingCharged: Double? = nil, feeSource: String? = nil, detailsPending: Bool, sku: String? = nil, quantity: Double, lineItems: [GetOrderResponseLineItems], id: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, status: String, notes: String? = nil, storefrontId: String? = nil, source: String? = nil, assigneeMemberId: String? = nil, inventoryItemId: String? = nil, listingId: String? = nil, platformListingId: String? = nil, handlingTimeDays: Double? = nil, platformOrderId: String? = nil, orderNumber: String? = nil, reportedByAppId: String? = nil, buyerUsername: String? = nil, pickupPoint: [String: AnyCodable]? = nil, consolidationId: String? = nil, dutiesCents: Double, dutiesRefundedAt: Date? = nil, salesChannel: String, channelLocationId: String? = nil, channel: String, invoiceId: String? = nil, buyerCompanyId: String? = nil, packagePresetId: String? = nil, carrier: String? = nil, service: String? = nil, trackingNumber: String? = nil, easypostShipmentId: String? = nil, easypostTrackerId: String? = nil, easypostRateId: String? = nil, shippingLabelUrl: String? = nil, labelPurchasedAt: Date? = nil, shippedAt: Date? = nil, estimatedDelivery: String? = nil, deliveredAt: Date? = nil, carrierStatus: String? = nil, carrierStatusDetail: String? = nil, trackingHistory: [GetOrderResponseTrackingHistory]? = nil, deliveryLocation: String? = nil, deliverySignature: String? = nil, trackingSubmittedAt: Date? = nil, trackingSubmitStatus: String? = nil, labelCost: String? = nil, costOfGoods: String? = nil, requestedCarrier: String? = nil, requestedService: String? = nil, shipByAt: Date? = nil, shipByAlertedAt: Date? = nil, oversoldBy: Double, lastStatusCheckAt: Date? = nil, lastChatCheckAt: Date? = nil, lastTrackingCheckAt: Date? = nil, isDisputed: Bool, disputeReason: String? = nil, disputePlatformCaseId: String? = nil, disputeResolvedAt: Date? = nil, refundAmount: String? = nil, refundReason: String? = nil, refundPlatformId: String? = nil, refundedAt: Date? = nil, cancelledAt: Date? = nil, cancellationReason: String? = nil, arrivalConditionRequestedAt: Date? = nil, arrivalConditionSubmittedAt: Date? = nil, arrivalConditionDeclinedAt: Date? = nil, deliveryPhotoUrl: String? = nil, deliveryPhotoSource: String? = nil, purchaseOrderRef: String? = nil, arrivalConditionPhotos: [String], buyerEmail: String? = nil, fulfillmentMethod: String, platformConfirmedAt: Date? = nil, deletedAt: Date? = nil) {
+    public init(appShare: GetOrderResponseAppShare? = nil, carrierTracking: CarrierTracking, trade: GetOrderResponseTrade? = nil, buyerCompany: GetOrderResponseBuyerCompany? = nil, buyerAddress: GetOrderResponseBuyerAddress? = nil, salePrice: Double? = nil, platformFee: Double? = nil, taxCollected: Double? = nil, shippingCharged: Double? = nil, feeSource: String? = nil, detailsPending: Bool, sku: String? = nil, quantity: Double, lineItems: [GetOrderResponseLineItems], id: String, createdAt: Date, updatedAt: Date, userId: String, platform: String, status: String, notes: String? = nil, storefrontId: String? = nil, source: String? = nil, assigneeMemberId: String? = nil, inventoryItemId: String? = nil, listingId: String? = nil, platformListingId: String? = nil, handlingTimeDays: Double? = nil, platformOrderId: String? = nil, orderNumber: String? = nil, reportedByAppId: String? = nil, buyerUsername: String? = nil, pickupPoint: [String: AnyCodable]? = nil, consolidationId: String? = nil, dutiesCents: Double, dutiesRefundedAt: Date? = nil, salesChannel: String, channelLocationId: String? = nil, channel: String, invoiceId: String? = nil, buyerCompanyId: String? = nil, packagePresetId: String? = nil, carrier: String? = nil, service: String? = nil, trackingNumber: String? = nil, easypostShipmentId: String? = nil, easypostTrackerId: String? = nil, easypostRateId: String? = nil, shippingLabelUrl: String? = nil, labelPurchasedAt: Date? = nil, shippedAt: Date? = nil, estimatedDelivery: String? = nil, deliveredAt: Date? = nil, carrierStatus: String? = nil, carrierStatusDetail: String? = nil, trackingHistory: [GetOrderResponseTrackingHistory]? = nil, deliveryLocation: String? = nil, deliverySignature: String? = nil, trackingSubmittedAt: Date? = nil, trackingSubmitStatus: String? = nil, labelCost: String? = nil, costOfGoods: String? = nil, requestedCarrier: String? = nil, requestedService: String? = nil, shipByAt: Date? = nil, shipByAlertedAt: Date? = nil, oversoldBy: Double, lastStatusCheckAt: Date? = nil, lastChatCheckAt: Date? = nil, lastTrackingCheckAt: Date? = nil, isDisputed: Bool, disputeReason: String? = nil, disputePlatformCaseId: String? = nil, disputeResolvedAt: Date? = nil, refundAmount: String? = nil, refundReason: String? = nil, refundPlatformId: String? = nil, refundedAt: Date? = nil, cancelledAt: Date? = nil, cancellationReason: String? = nil, arrivalConditionRequestedAt: Date? = nil, arrivalConditionSubmittedAt: Date? = nil, arrivalConditionDeclinedAt: Date? = nil, deliveryPhotoUrl: String? = nil, deliveryPhotoSource: String? = nil, purchaseOrderRef: String? = nil, arrivalConditionPhotos: [String], buyerEmail: String? = nil, fulfillmentMethod: String, platformConfirmedAt: Date? = nil, deletedAt: Date? = nil) {
         self.appShare = appShare
         self.carrierTracking = carrierTracking
         self.trade = trade
         self.buyerCompany = buyerCompany
+        self.buyerAddress = buyerAddress
         self.salePrice = salePrice
         self.platformFee = platformFee
         self.taxCollected = taxCollected
@@ -212,6 +214,7 @@ public struct GetOrderResponse: Codable, JSONEncodable, Hashable {
         case carrierTracking
         case trade
         case buyerCompany
+        case buyerAddress
         case salePrice
         case platformFee
         case taxCollected
@@ -308,6 +311,7 @@ public struct GetOrderResponse: Codable, JSONEncodable, Hashable {
         try container.encode(carrierTracking, forKey: .carrierTracking)
         try container.encodeIfPresent(trade, forKey: .trade)
         try container.encodeIfPresent(buyerCompany, forKey: .buyerCompany)
+        try container.encodeIfPresent(buyerAddress, forKey: .buyerAddress)
         try container.encodeIfPresent(salePrice, forKey: .salePrice)
         try container.encodeIfPresent(platformFee, forKey: .platformFee)
         try container.encodeIfPresent(taxCollected, forKey: .taxCollected)

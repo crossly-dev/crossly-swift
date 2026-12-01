@@ -16,53 +16,54 @@ public struct GetVaultMarketFeeQuoteResponse: Codable, JSONEncodable, Hashable {
         case buy = "buy"
         case sell = "sell"
     }
-    public var paidOnTop: Bool
-    public var programs: GetVaultMarketFeeQuoteResponsePrograms
+    public var bookKey: String
     public var side: Side
     public var priceCents: Double
     public var quantity: Double
     public var maker: GetVaultMarketFeeQuoteResponseMaker
     public var taker: GetVaultMarketFeeQuoteResponseMaker
     public var floorBps: Double
-    public var bookKey: String
+    /** True for a buyer: the fee is added to the price. A seller's comes out of the proceeds. */
+    public var paidOnTop: Bool
+    public var programs: GetVaultMarketFeeQuoteResponsePrograms
 
-    public init(paidOnTop: Bool, programs: GetVaultMarketFeeQuoteResponsePrograms, side: Side, priceCents: Double, quantity: Double, maker: GetVaultMarketFeeQuoteResponseMaker, taker: GetVaultMarketFeeQuoteResponseMaker, floorBps: Double, bookKey: String) {
-        self.paidOnTop = paidOnTop
-        self.programs = programs
+    public init(bookKey: String, side: Side, priceCents: Double, quantity: Double, maker: GetVaultMarketFeeQuoteResponseMaker, taker: GetVaultMarketFeeQuoteResponseMaker, floorBps: Double, paidOnTop: Bool, programs: GetVaultMarketFeeQuoteResponsePrograms) {
+        self.bookKey = bookKey
         self.side = side
         self.priceCents = priceCents
         self.quantity = quantity
         self.maker = maker
         self.taker = taker
         self.floorBps = floorBps
-        self.bookKey = bookKey
+        self.paidOnTop = paidOnTop
+        self.programs = programs
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case paidOnTop
-        case programs
+        case bookKey
         case side
         case priceCents
         case quantity
         case maker
         case taker
         case floorBps
-        case bookKey
+        case paidOnTop
+        case programs
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(paidOnTop, forKey: .paidOnTop)
-        try container.encode(programs, forKey: .programs)
+        try container.encode(bookKey, forKey: .bookKey)
         try container.encode(side, forKey: .side)
         try container.encode(priceCents, forKey: .priceCents)
         try container.encode(quantity, forKey: .quantity)
         try container.encode(maker, forKey: .maker)
         try container.encode(taker, forKey: .taker)
         try container.encode(floorBps, forKey: .floorBps)
-        try container.encode(bookKey, forKey: .bookKey)
+        try container.encode(paidOnTop, forKey: .paidOnTop)
+        try container.encode(programs, forKey: .programs)
     }
 }
 

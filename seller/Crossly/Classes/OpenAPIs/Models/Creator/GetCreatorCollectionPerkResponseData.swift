@@ -19,9 +19,9 @@ public struct GetCreatorCollectionPerkResponseData: Codable, JSONEncodable, Hash
     public var editable: Bool
     public var reason: String?
     /** Stored perks that no longer apply (a deleted loyalty tier), left out of `perks`. */
-    public var notices: [GetCreatorCollectionPerkResponseDataNotices]
+    public var notices: [CreateListingBulkCrosspostResponseRefusedError]
 
-    public init(collectionId: String, launchId: String? = nil, perks: [GetCreatorCollectionPerkResponseDataPerksItem], editable: Bool, reason: String? = nil, notices: [GetCreatorCollectionPerkResponseDataNotices]) {
+    public init(collectionId: String, launchId: String? = nil, perks: [GetCreatorCollectionPerkResponseDataPerksItem], editable: Bool, reason: String? = nil, notices: [CreateListingBulkCrosspostResponseRefusedError]) {
         self.collectionId = collectionId
         self.launchId = launchId
         self.perks = perks

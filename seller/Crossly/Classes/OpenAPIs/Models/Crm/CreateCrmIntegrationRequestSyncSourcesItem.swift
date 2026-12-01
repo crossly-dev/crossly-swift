@@ -12,8 +12,8 @@ import AnyCodable
 
 public enum CreateCrmIntegrationRequestSyncSourcesItem: String, Codable, CaseIterable {
     case orders = "orders"
+    case loyalty = "loyalty"
     case wholesaleBuyers = "wholesale_buyers"
     case lookbookOptins = "lookbook_optins"
     case groupBuys = "group_buys"
-    case loyalty = "loyalty"
 }

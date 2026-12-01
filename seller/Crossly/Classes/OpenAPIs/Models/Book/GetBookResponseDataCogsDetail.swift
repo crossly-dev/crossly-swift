@@ -13,19 +13,26 @@ import AnyCodable
 public struct GetBookResponseDataCogsDetail: Codable, JSONEncodable, Hashable {
 
     public var beginningInventoryCents: Double?
+    /** Line 36: items that entered inventory in the window at their cost, plus Inventory purchases expenses. */
     public var purchasesCents: Double
     public var endingInventoryCents: Double?
     public var derivedCogsCents: Double?
     public var soldCogsCents: Double
+    /** Lost / written-off stock at its cost (the \"Inventory written off\" line 4 cost); 0 with none. */
+    public var writeOffCents: Double?
+    /** How many write-off adjustments make it up. */
+    public var writeOffs: Double?
     public var soldWithoutCost: Double
     public var snapshotCoverage: GetBookResponseDataCogsDetailSnapshotCoverage
 
-    public init(beginningInventoryCents: Double? = nil, purchasesCents: Double, endingInventoryCents: Double? = nil, derivedCogsCents: Double? = nil, soldCogsCents: Double, soldWithoutCost: Double, snapshotCoverage: GetBookResponseDataCogsDetailSnapshotCoverage) {
+    public init(beginningInventoryCents: Double? = nil, purchasesCents: Double, endingInventoryCents: Double? = nil, derivedCogsCents: Double? = nil, soldCogsCents: Double, writeOffCents: Double? = nil, writeOffs: Double? = nil, soldWithoutCost: Double, snapshotCoverage: GetBookResponseDataCogsDetailSnapshotCoverage) {
         self.beginningInventoryCents = beginningInventoryCents
         self.purchasesCents = purchasesCents
         self.endingInventoryCents = endingInventoryCents
         self.derivedCogsCents = derivedCogsCents
         self.soldCogsCents = soldCogsCents
+        self.writeOffCents = writeOffCents
+        self.writeOffs = writeOffs
         self.soldWithoutCost = soldWithoutCost
         self.snapshotCoverage = snapshotCoverage
     }
@@ -36,6 +43,8 @@ public struct GetBookResponseDataCogsDetail: Codable, JSONEncodable, Hashable {
         case endingInventoryCents
         case derivedCogsCents
         case soldCogsCents
+        case writeOffCents
+        case writeOffs
         case soldWithoutCost
         case snapshotCoverage
     }
@@ -49,6 +58,8 @@ public struct GetBookResponseDataCogsDetail: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(endingInventoryCents, forKey: .endingInventoryCents)
         try container.encodeIfPresent(derivedCogsCents, forKey: .derivedCogsCents)
         try container.encode(soldCogsCents, forKey: .soldCogsCents)
+        try container.encodeIfPresent(writeOffCents, forKey: .writeOffCents)
+        try container.encodeIfPresent(writeOffs, forKey: .writeOffs)
         try container.encode(soldWithoutCost, forKey: .soldWithoutCost)
         try container.encode(snapshotCoverage, forKey: .snapshotCoverage)
     }

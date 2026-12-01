@@ -22,10 +22,10 @@ public struct GetSellerProfileResponseDataResolvedDocument: Codable, JSONEncodab
     public var contact: GetSellerProfileResponseDataResolvedDocumentContact
     public var sources: GetProfileResponseDataDraftSources
     public var share: GetProfileResponseDataDraftShare
-    public var seo: TitleDescription
+    public var seo: TitleDescription2
     public var privacy: GetProfileResponseDataDraftPrivacy
 
-    public init(version: Double, theme: GetSellerProfileResponseDataResolvedDocumentTheme, hero: GetSellerProfileResponseDataResolvedDocumentHero, sections: [AnyCodable], socials: [[String: AnyCodable]], contact: GetSellerProfileResponseDataResolvedDocumentContact, sources: GetProfileResponseDataDraftSources, share: GetProfileResponseDataDraftShare, seo: TitleDescription, privacy: GetProfileResponseDataDraftPrivacy) {
+    public init(version: Double, theme: GetSellerProfileResponseDataResolvedDocumentTheme, hero: GetSellerProfileResponseDataResolvedDocumentHero, sections: [AnyCodable], socials: [[String: AnyCodable]], contact: GetSellerProfileResponseDataResolvedDocumentContact, sources: GetProfileResponseDataDraftSources, share: GetProfileResponseDataDraftShare, seo: TitleDescription2, privacy: GetProfileResponseDataDraftPrivacy) {
         self.version = version
         self.theme = theme
         self.hero = hero

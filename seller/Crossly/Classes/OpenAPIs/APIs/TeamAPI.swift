@@ -292,6 +292,52 @@ open class TeamAPI {
     }
 
     /**
+     Save a custom team role: a name and the store permissions it holds.
+     
+     - parameter createTeamRoleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createTeamRole(createTeamRoleRequest: CreateTeamRoleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTeamRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createTeamRoleWithRequestBuilder(createTeamRoleRequest: createTeamRoleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save a custom team role: a name and the store permissions it holds.
+     - POST /v1/team/roles
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createTeamRoleRequest: (body)  
+     - returns: RequestBuilder<CreateTeamRoleResponse> 
+     */
+    open class func createTeamRoleWithRequestBuilder(createTeamRoleRequest: CreateTeamRoleRequest) -> RequestBuilder<CreateTeamRoleResponse> {
+        let localVariablePath = "/v1/team/roles"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTeamRoleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateTeamRoleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Remove a team member from one store (their other stores stay).
      
      - parameter id: (path)  
@@ -300,7 +346,7 @@ open class TeamAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteTeamMemberStore(id: String, store: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteTeamMemberStore(id: String, store: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteTeamMemberStoreWithRequestBuilder(id: id, store: store).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -319,9 +365,9 @@ open class TeamAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter store: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteTeamMemberStoreWithRequestBuilder(id: String, store: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteTeamMemberStoreWithRequestBuilder(id: String, store: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/team/members/{id}/stores/{store}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -340,7 +386,56 @@ open class TeamAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a saved team role; grants following it keep what they hold, as custom grants.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteTeamRole(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteTeamRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteTeamRoleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a saved team role; grants following it keep what they hold, as custom grants.
+     - DELETE /v1/team/roles/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteTeamRoleResponse> 
+     */
+    open class func deleteTeamRoleWithRequestBuilder(id: String) -> RequestBuilder<DeleteTeamRoleResponse> {
+        var localVariablePath = "/v1/team/roles/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteTeamRoleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -434,6 +529,55 @@ open class TeamAPI {
     }
 
     /**
+     Who gets each alert group of a store: the owner, routed teammates, and the teammates' channels.
+     
+     - parameter storefrontId: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getTeamAlertRouting(storefrontId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTeamAlertRoutingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getTeamAlertRoutingWithRequestBuilder(storefrontId: storefrontId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Who gets each alert group of a store: the owner, routed teammates, and the teammates' channels.
+     - GET /v1/team/alert-routing
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter storefrontId: (query)  (optional)
+     - returns: RequestBuilder<GetTeamAlertRoutingResponse> 
+     */
+    open class func getTeamAlertRoutingWithRequestBuilder(storefrontId: String? = nil) -> RequestBuilder<GetTeamAlertRoutingResponse> {
+        let localVariablePath = "/v1/team/alert-routing"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "storefrontId": storefrontId?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetTeamAlertRoutingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      One team member: added, last active and the stores they staff.
      
      - parameter id: (path)  
@@ -478,6 +622,55 @@ open class TeamAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetTeamMemberResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A teammate's access window (end date) and working hours.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getTeamMemberGovernance(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTeamMemberGovernanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getTeamMemberGovernanceWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A teammate's access window (end date) and working hours.
+     - GET /v1/team/members/{id}/governance
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetTeamMemberGovernanceResponse> 
+     */
+    open class func getTeamMemberGovernanceWithRequestBuilder(id: String) -> RequestBuilder<GetTeamMemberGovernanceResponse> {
+        var localVariablePath = "/v1/team/members/{id}/governance"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetTeamMemberGovernanceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -532,6 +725,99 @@ open class TeamAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<TeamMemberStoreResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One saved team role with the store grants following it.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getTeamRole(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTeamRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getTeamRoleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One saved team role with the store grants following it.
+     - GET /v1/team/roles/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetTeamRoleResponse> 
+     */
+    open class func getTeamRoleWithRequestBuilder(id: String) -> RequestBuilder<GetTeamRoleResponse> {
+        var localVariablePath = "/v1/team/roles/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetTeamRoleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The team's two-step sign-in rule, with which teammates have a second factor.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getTeamSecurity(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTeamSecurityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getTeamSecurityWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The team's two-step sign-in rule, with which teammates have a second factor.
+     - GET /v1/team/security
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetTeamSecurityResponse> 
+     */
+    open class func getTeamSecurityWithRequestBuilder() -> RequestBuilder<GetTeamSecurityResponse> {
+        let localVariablePath = "/v1/team/security"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetTeamSecurityResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -653,7 +939,7 @@ open class TeamAPI {
      List team members with the stores each staffs (search, store, preset, permission, status, last active).
      
      - parameter store: (query) A store id, or &#39;all&#39; (members holding the all-stores entry). (optional)
-     - parameter role: (query) A preset id (viewer…admin), &#39;custom&#39;, or the account role &#39;account_admin&#39;. (optional)
+     - parameter role: (query) A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). (optional)
      - parameter permission: (query)  (optional)
      - parameter status: (query) active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. (optional)
      - parameter lastActive: (query)  (optional)
@@ -683,7 +969,7 @@ open class TeamAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter store: (query) A store id, or &#39;all&#39; (members holding the all-stores entry). (optional)
-     - parameter role: (query) A preset id (viewer…admin), &#39;custom&#39;, or the account role &#39;account_admin&#39;. (optional)
+     - parameter role: (query) A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). (optional)
      - parameter permission: (query)  (optional)
      - parameter status: (query) active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. (optional)
      - parameter lastActive: (query)  (optional)
@@ -718,6 +1004,58 @@ open class TeamAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListTeamMembersResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List the saved custom team roles, each with how many store grants follow it.
+     
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listTeamRoles(page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListTeamRolesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listTeamRolesWithRequestBuilder(page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List the saved custom team roles, each with how many store grants follow it.
+     - GET /v1/team/roles
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListTeamRolesResponse> 
+     */
+    open class func listTeamRolesWithRequestBuilder(page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListTeamRolesResponse> {
+        let localVariablePath = "/v1/team/roles"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListTeamRolesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -818,6 +1156,103 @@ open class TeamAPI {
     }
 
     /**
+     Set who gets one alert group's alerts in a store (teammates, the owner, channels).
+     
+     - parameter updateTeamAlertRoutingRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateTeamAlertRouting(updateTeamAlertRoutingRequest: UpdateTeamAlertRoutingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateTeamAlertRoutingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateTeamAlertRoutingWithRequestBuilder(updateTeamAlertRoutingRequest: updateTeamAlertRoutingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set who gets one alert group's alerts in a store (teammates, the owner, channels).
+     - PATCH /v1/team/alert-routing
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateTeamAlertRoutingRequest: (body)  
+     - returns: RequestBuilder<UpdateTeamAlertRoutingResponse> 
+     */
+    open class func updateTeamAlertRoutingWithRequestBuilder(updateTeamAlertRoutingRequest: UpdateTeamAlertRoutingRequest) -> RequestBuilder<UpdateTeamAlertRoutingResponse> {
+        let localVariablePath = "/v1/team/alert-routing"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateTeamAlertRoutingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateTeamAlertRoutingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set or clear a teammate's access window (end date) and working hours.
+     
+     - parameter id: (path)  
+     - parameter updateTeamMemberGovernanceRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateTeamMemberGovernance(id: String, updateTeamMemberGovernanceRequest: UpdateTeamMemberGovernanceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTeamMemberGovernanceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateTeamMemberGovernanceWithRequestBuilder(id: id, updateTeamMemberGovernanceRequest: updateTeamMemberGovernanceRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set or clear a teammate's access window (end date) and working hours.
+     - PATCH /v1/team/members/{id}/governance
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateTeamMemberGovernanceRequest: (body)  
+     - returns: RequestBuilder<GetTeamMemberGovernanceResponse> 
+     */
+    open class func updateTeamMemberGovernanceWithRequestBuilder(id: String, updateTeamMemberGovernanceRequest: UpdateTeamMemberGovernanceRequest) -> RequestBuilder<GetTeamMemberGovernanceResponse> {
+        var localVariablePath = "/v1/team/members/{id}/governance"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateTeamMemberGovernanceRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetTeamMemberGovernanceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Set a member's permissions and limits in one store.
      
      - parameter id: (path)  
@@ -871,5 +1306,102 @@ open class TeamAPI {
         let localVariableRequestBuilder: RequestBuilder<TeamMemberStoreResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change a saved team role; a permission change reaches every store grant following it.
+     
+     - parameter id: (path)  
+     - parameter updateTeamRoleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateTeamRole(id: String, updateTeamRoleRequest: UpdateTeamRoleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateTeamRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateTeamRoleWithRequestBuilder(id: id, updateTeamRoleRequest: updateTeamRoleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a saved team role; a permission change reaches every store grant following it.
+     - PATCH /v1/team/roles/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateTeamRoleRequest: (body)  
+     - returns: RequestBuilder<CreateTeamRoleResponse> 
+     */
+    open class func updateTeamRoleWithRequestBuilder(id: String, updateTeamRoleRequest: UpdateTeamRoleRequest) -> RequestBuilder<CreateTeamRoleResponse> {
+        var localVariablePath = "/v1/team/roles/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateTeamRoleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateTeamRoleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Require (or stop requiring) two-step sign-in of every teammate.
+     
+     - parameter updateTeamSecurityRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateTeamSecurity(updateTeamSecurityRequest: UpdateTeamSecurityRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetTeamSecurityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateTeamSecurityWithRequestBuilder(updateTeamSecurityRequest: updateTeamSecurityRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Require (or stop requiring) two-step sign-in of every teammate.
+     - PATCH /v1/team/security
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateTeamSecurityRequest: (body)  
+     - returns: RequestBuilder<GetTeamSecurityResponse> 
+     */
+    open class func updateTeamSecurityWithRequestBuilder(updateTeamSecurityRequest: UpdateTeamSecurityRequest) -> RequestBuilder<GetTeamSecurityResponse> {
+        let localVariablePath = "/v1/team/security"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateTeamSecurityRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetTeamSecurityResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

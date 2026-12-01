@@ -17,8 +17,8 @@ public struct GetVaultMarketShareMeResponseAutoInvest: Codable, JSONEncodable, H
         case basket = "basket"
     }
     public enum Every: String, Codable, CaseIterable {
-        case monthly = "monthly"
         case weekly = "weekly"
+        case monthly = "monthly"
     }
     public enum Status: String, Codable, CaseIterable {
         case active = "active"

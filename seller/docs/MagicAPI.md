@@ -499,7 +499,7 @@ This endpoint does not need any parameter.
 
 # **updateMagicAutoSetting**
 ```swift
-    open class func updateMagicAutoSetting(updateMagicAutoSettingRequest: UpdateMagicAutoSettingRequest, completion: @escaping (_ data: GetMagicAutoSettingResponse?, _ error: Error?) -> Void)
+    open class func updateMagicAutoSetting(getMagicAutoSettingResponse: GetMagicAutoSettingResponse, completion: @escaping (_ data: GetMagicAutoSettingResponse?, _ error: Error?) -> Void)
 ```
 
 Set the Magic List automated-matching mode (off | auto | review_all).
@@ -509,10 +509,10 @@ Set the Magic List automated-matching mode (off | auto | review_all).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let updateMagicAutoSettingRequest = UpdateMagicAutoSettingRequest(mode: "mode_example") // UpdateMagicAutoSettingRequest | 
+let getMagicAutoSettingResponse = GetMagicAutoSettingResponse(mode: "mode_example") // GetMagicAutoSettingResponse | 
 
 // Set the Magic List automated-matching mode (off | auto | review_all).
-MagicAPI.updateMagicAutoSetting(updateMagicAutoSettingRequest: updateMagicAutoSettingRequest) { (response, error) in
+MagicAPI.updateMagicAutoSetting(getMagicAutoSettingResponse: getMagicAutoSettingResponse) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -528,7 +528,7 @@ MagicAPI.updateMagicAutoSetting(updateMagicAutoSettingRequest: updateMagicAutoSe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateMagicAutoSettingRequest** | **UpdateMagicAutoSettingRequest** |  | 
+ **getMagicAutoSettingResponse** | **GetMagicAutoSettingResponse** |  | 
 
 ### Return type
 

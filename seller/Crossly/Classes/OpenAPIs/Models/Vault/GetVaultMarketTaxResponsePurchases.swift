@@ -16,6 +16,7 @@ public struct GetVaultMarketTaxResponsePurchases: Codable, JSONEncodable, Hashab
         case buy = "buy"
         case sell = "sell"
         case pack = "pack"
+        case donate = "donate"
         case giftIn = "gift_in"
         case swapIn = "swap_in"
         case loanReturn = "loan_return"
@@ -25,7 +26,6 @@ public struct GetVaultMarketTaxResponsePurchases: Codable, JSONEncodable, Hashab
         case loanCash = "loan_cash"
         case buyback = "buyback"
         case giftOut = "gift_out"
-        case donate = "donate"
         case lentOut = "lent_out"
         case otherOut = "other_out"
     }

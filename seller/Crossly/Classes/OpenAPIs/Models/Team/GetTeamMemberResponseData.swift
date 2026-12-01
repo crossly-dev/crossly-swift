@@ -21,6 +21,7 @@ public struct GetTeamMemberResponseData: Codable, JSONEncodable, Hashable {
     /** Per store key: whether the caller may change or remove that store's access. */
     public var manageable: [String: AnyCodable]
     public var isSelf: Bool
+    public var governance: GetTeamMemberGovernanceResponseData
     public var id: String
     public var memberUserId: String
     public var email: String?
@@ -31,12 +32,13 @@ public struct GetTeamMemberResponseData: Codable, JSONEncodable, Hashable {
     public var lastActiveAt: String?
     public var stores: [GetTeamMemberResponseDataStores]
 
-    public init(addableStores: [GetTeamMemberResponseDataAddableStores], canAddAllStores: Bool, canRemove: Bool, manageable: [String: AnyCodable], isSelf: Bool, id: String, memberUserId: String, email: String? = nil, displayName: String? = nil, avatarUrl: String? = nil, role: String, addedAt: String, lastActiveAt: String? = nil, stores: [GetTeamMemberResponseDataStores]) {
+    public init(addableStores: [GetTeamMemberResponseDataAddableStores], canAddAllStores: Bool, canRemove: Bool, manageable: [String: AnyCodable], isSelf: Bool, governance: GetTeamMemberGovernanceResponseData, id: String, memberUserId: String, email: String? = nil, displayName: String? = nil, avatarUrl: String? = nil, role: String, addedAt: String, lastActiveAt: String? = nil, stores: [GetTeamMemberResponseDataStores]) {
         self.addableStores = addableStores
         self.canAddAllStores = canAddAllStores
         self.canRemove = canRemove
         self.manageable = manageable
         self.isSelf = isSelf
+        self.governance = governance
         self.id = id
         self.memberUserId = memberUserId
         self.email = email
@@ -54,6 +56,7 @@ public struct GetTeamMemberResponseData: Codable, JSONEncodable, Hashable {
         case canRemove
         case manageable
         case isSelf
+        case governance
         case id
         case memberUserId
         case email
@@ -74,6 +77,7 @@ public struct GetTeamMemberResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(canRemove, forKey: .canRemove)
         try container.encode(manageable, forKey: .manageable)
         try container.encode(isSelf, forKey: .isSelf)
+        try container.encode(governance, forKey: .governance)
         try container.encode(id, forKey: .id)
         try container.encode(memberUserId, forKey: .memberUserId)
         try container.encodeIfPresent(email, forKey: .email)

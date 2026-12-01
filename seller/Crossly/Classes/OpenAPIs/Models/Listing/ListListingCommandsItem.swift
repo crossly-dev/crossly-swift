@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListListingCommandsItem: Codable, JSONEncodable, Hashable {
 
     public enum ModelType: String, Codable, CaseIterable {
+        case relist = "relist"
         case delist = "delist"
         case update = "update"
-        case relist = "relist"
         case submitTracking = "submit_tracking"
         case removeTracking = "remove_tracking"
         case cancelOrder = "cancel_order"

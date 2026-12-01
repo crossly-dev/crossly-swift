@@ -18,8 +18,8 @@ public struct ListWorldPlaceTradeTablesItem: Codable, JSONEncodable, Hashable {
     }
     public enum Status: String, Codable, CaseIterable {
         case _open = "open"
-        case closed = "closed"
         case done = "done"
+        case closed = "closed"
     }
     public var visitor: GetWorldExperiencePlaceCollabOpResponseDataFramesBy?
     public var totals: ListWorldPlaceTradeTablesItemTotals

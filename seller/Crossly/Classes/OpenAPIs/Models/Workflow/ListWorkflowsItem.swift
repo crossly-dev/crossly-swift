@@ -30,6 +30,8 @@ public struct ListWorkflowsItem: Codable, JSONEncodable, Hashable {
     public var lastRunAt: String?
     /** Bumps on every save; a save names the version it edited (optimistic concurrency). */
     public var version: Double
+    /** The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller. */
+    public var managedBy: String?
     /** Template the workflow was created from, for \"update available\" and analytics. */
     public var templateId: String?
     public var lastRunStatus: LastRunStatus?
@@ -40,7 +42,7 @@ public struct ListWorkflowsItem: Codable, JSONEncodable, Hashable {
     public var legacyRef: String?
     public var sparkline: [ListWorkflowsItemSparkline]
 
-    public init(id: String, name: String, active: Bool, createdAt: String, updatedAt: String, description: String? = nil, tags: [String], lastRunAt: String? = nil, version: Double, templateId: String? = nil, lastRunStatus: LastRunStatus? = nil, triggerTypes: [String], nodeTypes: [String], runCount: Double, legacyRef: String? = nil, sparkline: [ListWorkflowsItemSparkline]) {
+    public init(id: String, name: String, active: Bool, createdAt: String, updatedAt: String, description: String? = nil, tags: [String], lastRunAt: String? = nil, version: Double, managedBy: String? = nil, templateId: String? = nil, lastRunStatus: LastRunStatus? = nil, triggerTypes: [String], nodeTypes: [String], runCount: Double, legacyRef: String? = nil, sparkline: [ListWorkflowsItemSparkline]) {
         self.id = id
         self.name = name
         self.active = active
@@ -50,6 +52,7 @@ public struct ListWorkflowsItem: Codable, JSONEncodable, Hashable {
         self.tags = tags
         self.lastRunAt = lastRunAt
         self.version = version
+        self.managedBy = managedBy
         self.templateId = templateId
         self.lastRunStatus = lastRunStatus
         self.triggerTypes = triggerTypes
@@ -69,6 +72,7 @@ public struct ListWorkflowsItem: Codable, JSONEncodable, Hashable {
         case tags
         case lastRunAt
         case version
+        case managedBy
         case templateId
         case lastRunStatus
         case triggerTypes
@@ -91,6 +95,7 @@ public struct ListWorkflowsItem: Codable, JSONEncodable, Hashable {
         try container.encode(tags, forKey: .tags)
         try container.encodeIfPresent(lastRunAt, forKey: .lastRunAt)
         try container.encode(version, forKey: .version)
+        try container.encodeIfPresent(managedBy, forKey: .managedBy)
         try container.encodeIfPresent(templateId, forKey: .templateId)
         try container.encodeIfPresent(lastRunStatus, forKey: .lastRunStatus)
         try container.encode(triggerTypes, forKey: .triggerTypes)

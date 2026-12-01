@@ -14,8 +14,8 @@ public struct GetShopLimitResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Tier: String, Codable, CaseIterable {
         case new = "new"
-        case building = "building"
         case established = "established"
+        case building = "building"
         case trusted = "trusted"
     }
     /** Sandbox sellers are never limited: limits are null then. */

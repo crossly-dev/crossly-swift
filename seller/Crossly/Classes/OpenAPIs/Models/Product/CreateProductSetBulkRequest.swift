@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateProductSetBulkRequest: Codable, JSONEncodable, Hashable {
 
     public enum Action: String, Codable, CaseIterable {
-        case delist = "delist"
         case relist = "relist"
+        case delist = "delist"
         case checkStatus = "check-status"
     }
     public var action: Action

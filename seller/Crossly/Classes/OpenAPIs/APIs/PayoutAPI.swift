@@ -199,14 +199,27 @@ open class PayoutAPI {
     }
 
     /**
+     * enum for parameter shippingPaidBy
+     */
+    public enum ShippingPaidBy_getPayoutEstimate: String, CaseIterable {
+        case buyer = "buyer"
+        case seller = "seller"
+    }
+
+    /**
      What one platform nets at a given price, after fees and shipping.
      
+     - parameter platform: (query) The platform id (e.g. ebay, poshmark). 
+     - parameter priceCents: (query) The sale price, in cents. 
+     - parameter shippingCents: (query) Shipping charged or paid, in cents. (optional)
+     - parameter shippingPaidBy: (query)  (optional)
+     - parameter weightOz: (query) Package weight in ounces, for platforms whose label cost depends on it. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getPayoutEstimate(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetPayoutEstimateResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return getPayoutEstimateWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getPayoutEstimate(platform: String, priceCents: Double, shippingCents: Double? = nil, shippingPaidBy: ShippingPaidBy_getPayoutEstimate? = nil, weightOz: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetPayoutEstimateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPayoutEstimateWithRequestBuilder(platform: platform, priceCents: priceCents, shippingCents: shippingCents, shippingPaidBy: shippingPaidBy, weightOz: weightOz).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -222,14 +235,26 @@ open class PayoutAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter platform: (query) The platform id (e.g. ebay, poshmark). 
+     - parameter priceCents: (query) The sale price, in cents. 
+     - parameter shippingCents: (query) Shipping charged or paid, in cents. (optional)
+     - parameter shippingPaidBy: (query)  (optional)
+     - parameter weightOz: (query) Package weight in ounces, for platforms whose label cost depends on it. (optional)
      - returns: RequestBuilder<GetPayoutEstimateResponse> 
      */
-    open class func getPayoutEstimateWithRequestBuilder() -> RequestBuilder<GetPayoutEstimateResponse> {
+    open class func getPayoutEstimateWithRequestBuilder(platform: String, priceCents: Double, shippingCents: Double? = nil, shippingPaidBy: ShippingPaidBy_getPayoutEstimate? = nil, weightOz: Double? = nil) -> RequestBuilder<GetPayoutEstimateResponse> {
         let localVariablePath = "/v1/payout/estimate"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "platform": platform.encodeToJSON(),
+            "priceCents": priceCents.encodeToJSON(),
+            "shippingCents": shippingCents?.encodeToJSON(),
+            "shippingPaidBy": shippingPaidBy?.encodeToJSON(),
+            "weightOz": weightOz?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

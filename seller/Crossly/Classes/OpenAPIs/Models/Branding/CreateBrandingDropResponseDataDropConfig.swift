@@ -22,9 +22,11 @@ public struct CreateBrandingDropResponseDataDropConfig: Codable, JSONEncodable, 
     public var promotion: [String: AnyCodable]
     public var fulfilment: [String: AnyCodable]
     public var after: [String: AnyCodable]
+    /** Drop everywhere: the other marketplaces it releases on (shared branding/drop-release.ts). */
+    public var release: [String: AnyCodable]
     public var world: [String: AnyCodable]?
 
-    public init(what: [String: AnyCodable], _where: [String: AnyCodable], format: [String: AnyCodable], access: [String: AnyCodable], limits: [String: AnyCodable], pricing: [String: AnyCodable], schedule: [String: AnyCodable], promotion: [String: AnyCodable], fulfilment: [String: AnyCodable], after: [String: AnyCodable], world: [String: AnyCodable]? = nil) {
+    public init(what: [String: AnyCodable], _where: [String: AnyCodable], format: [String: AnyCodable], access: [String: AnyCodable], limits: [String: AnyCodable], pricing: [String: AnyCodable], schedule: [String: AnyCodable], promotion: [String: AnyCodable], fulfilment: [String: AnyCodable], after: [String: AnyCodable], release: [String: AnyCodable], world: [String: AnyCodable]? = nil) {
         self.what = what
         self._where = _where
         self.format = format
@@ -35,6 +37,7 @@ public struct CreateBrandingDropResponseDataDropConfig: Codable, JSONEncodable, 
         self.promotion = promotion
         self.fulfilment = fulfilment
         self.after = after
+        self.release = release
         self.world = world
     }
 
@@ -49,6 +52,7 @@ public struct CreateBrandingDropResponseDataDropConfig: Codable, JSONEncodable, 
         case promotion
         case fulfilment
         case after
+        case release
         case world
     }
 
@@ -66,6 +70,7 @@ public struct CreateBrandingDropResponseDataDropConfig: Codable, JSONEncodable, 
         try container.encode(promotion, forKey: .promotion)
         try container.encode(fulfilment, forKey: .fulfilment)
         try container.encode(after, forKey: .after)
+        try container.encode(release, forKey: .release)
         try container.encodeIfPresent(world, forKey: .world)
     }
 }

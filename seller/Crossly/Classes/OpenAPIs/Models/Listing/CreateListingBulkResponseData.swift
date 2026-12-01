@@ -25,9 +25,9 @@ public struct CreateListingBulkResponseData: Codable, JSONEncodable, Hashable {
     public var jobs: [AnyCodable]?
     public var skipped: [AnyCodable]?
     public var warnings: [AnyCodable]?
-    public var error: CreateListingBulkResponseDataError?
+    public var error: CreateListingBulkDuplicateResponseResultsError?
 
-    public init(index: Double, clientReferenceId: String? = nil, status: Status, httpStatus: Double, listingId: String? = nil, jobs: [AnyCodable]? = nil, skipped: [AnyCodable]? = nil, warnings: [AnyCodable]? = nil, error: CreateListingBulkResponseDataError? = nil) {
+    public init(index: Double, clientReferenceId: String? = nil, status: Status, httpStatus: Double, listingId: String? = nil, jobs: [AnyCodable]? = nil, skipped: [AnyCodable]? = nil, warnings: [AnyCodable]? = nil, error: CreateListingBulkDuplicateResponseResultsError? = nil) {
         self.index = index
         self.clientReferenceId = clientReferenceId
         self.status = status

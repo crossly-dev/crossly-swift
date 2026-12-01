@@ -17,21 +17,33 @@ public struct ListMileageItem: Codable, JSONEncodable, Hashable {
     public var createdAt: Date
     public var userId: String
     public var notes: String?
-    public var miles: String
     public var purpose: String
+    public var miles: String
     public var startLocation: String?
     public var endLocation: String?
+    public var clientEntryId: String?
+    public var roundTrip: Bool
+    public var fromPlaceId: String?
+    public var toPlaceId: String?
+    public var sourcingLogRef: String?
+    public var seriesId: String?
 
-    public init(date: String, id: String, createdAt: Date, userId: String, notes: String? = nil, miles: String, purpose: String, startLocation: String? = nil, endLocation: String? = nil) {
+    public init(date: String, id: String, createdAt: Date, userId: String, notes: String? = nil, purpose: String, miles: String, startLocation: String? = nil, endLocation: String? = nil, clientEntryId: String? = nil, roundTrip: Bool, fromPlaceId: String? = nil, toPlaceId: String? = nil, sourcingLogRef: String? = nil, seriesId: String? = nil) {
         self.date = date
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
         self.notes = notes
-        self.miles = miles
         self.purpose = purpose
+        self.miles = miles
         self.startLocation = startLocation
         self.endLocation = endLocation
+        self.clientEntryId = clientEntryId
+        self.roundTrip = roundTrip
+        self.fromPlaceId = fromPlaceId
+        self.toPlaceId = toPlaceId
+        self.sourcingLogRef = sourcingLogRef
+        self.seriesId = seriesId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -40,10 +52,16 @@ public struct ListMileageItem: Codable, JSONEncodable, Hashable {
         case createdAt
         case userId
         case notes
-        case miles
         case purpose
+        case miles
         case startLocation
         case endLocation
+        case clientEntryId
+        case roundTrip
+        case fromPlaceId
+        case toPlaceId
+        case sourcingLogRef
+        case seriesId
     }
 
     // Encodable protocol methods
@@ -55,10 +73,16 @@ public struct ListMileageItem: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(userId, forKey: .userId)
         try container.encodeIfPresent(notes, forKey: .notes)
-        try container.encode(miles, forKey: .miles)
         try container.encode(purpose, forKey: .purpose)
+        try container.encode(miles, forKey: .miles)
         try container.encodeIfPresent(startLocation, forKey: .startLocation)
         try container.encodeIfPresent(endLocation, forKey: .endLocation)
+        try container.encodeIfPresent(clientEntryId, forKey: .clientEntryId)
+        try container.encode(roundTrip, forKey: .roundTrip)
+        try container.encodeIfPresent(fromPlaceId, forKey: .fromPlaceId)
+        try container.encodeIfPresent(toPlaceId, forKey: .toPlaceId)
+        try container.encodeIfPresent(sourcingLogRef, forKey: .sourcingLogRef)
+        try container.encodeIfPresent(seriesId, forKey: .seriesId)
     }
 }
 

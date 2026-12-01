@@ -22,15 +22,15 @@ public struct RentalResponseData: Codable, JSONEncodable, Hashable {
     public var deliveredAt: Date?
     public var cancelledAt: Date?
     public var orderId: String?
-    public var inspectedAt: Date?
+    public var shippingCents: Double
     public var sellerUserId: String
+    public var approvedAt: Date?
+    public var closedAt: Date?
+    public var inspectedAt: Date?
+    public var returnLabelUrl: String?
     public var stripePaymentIntentId: String?
     public var payoutAccountId: String?
     public var crosslyFeeCents: Double
-    public var shippingCents: Double
-    public var returnLabelUrl: String?
-    public var closedAt: Date?
-    public var approvedAt: Date?
     public var terms: [String: AnyCodable]
     public var depositCents: Double
     public var outboundLabelUrl: String?
@@ -69,7 +69,7 @@ public struct RentalResponseData: Codable, JSONEncodable, Hashable {
     public var buyoutCents: Double?
     public var notReturnedAt: Date?
 
-    public init(id: String, createdAt: Date, status: String, storefrontId: String? = nil, days: Double, platformListingId: String, shippedAt: Date? = nil, deliveredAt: Date? = nil, cancelledAt: Date? = nil, orderId: String? = nil, inspectedAt: Date? = nil, sellerUserId: String, stripePaymentIntentId: String? = nil, payoutAccountId: String? = nil, crosslyFeeCents: Double, shippingCents: Double, returnLabelUrl: String? = nil, closedAt: Date? = nil, approvedAt: Date? = nil, terms: [String: AnyCodable], depositCents: Double, outboundLabelUrl: String? = nil, claimedAt: Date? = nil, fulfilment: String, shipTo: [String: AnyCodable], renterUserId: String, startDate: String, endDate: String, rentCents: Double, shipFrom: [String: AnyCodable]? = nil, outboundTracking: String? = nil, returnTracking: String? = nil, returnedAt: Date? = nil, claimCents: Double, claimNote: String? = nil, claimPhotos: [String], claimDisputed: Bool, depositRefundedCents: Double, approvalDueAt: Date? = nil, conditionPhotosOut: [String], conditionPhotosIn: [String], unitIndex: Double, charges: [String: AnyCodable], damageWaiver: Bool, cleaningFeeCents: Double, damageWaiverCents: Double, lateFeeCents: Double, rentRefundedCents: Double, payoutTiming: String, payoutReleasedAt: Date? = nil, returnShippedAt: Date? = nil, conditionPhotosReturn: [String], inspection: [ItemOk], boughtOutAt: Date? = nil, buyoutCents: Double? = nil, notReturnedAt: Date? = nil) {
+    public init(id: String, createdAt: Date, status: String, storefrontId: String? = nil, days: Double, platformListingId: String, shippedAt: Date? = nil, deliveredAt: Date? = nil, cancelledAt: Date? = nil, orderId: String? = nil, shippingCents: Double, sellerUserId: String, approvedAt: Date? = nil, closedAt: Date? = nil, inspectedAt: Date? = nil, returnLabelUrl: String? = nil, stripePaymentIntentId: String? = nil, payoutAccountId: String? = nil, crosslyFeeCents: Double, terms: [String: AnyCodable], depositCents: Double, outboundLabelUrl: String? = nil, claimedAt: Date? = nil, fulfilment: String, shipTo: [String: AnyCodable], renterUserId: String, startDate: String, endDate: String, rentCents: Double, shipFrom: [String: AnyCodable]? = nil, outboundTracking: String? = nil, returnTracking: String? = nil, returnedAt: Date? = nil, claimCents: Double, claimNote: String? = nil, claimPhotos: [String], claimDisputed: Bool, depositRefundedCents: Double, approvalDueAt: Date? = nil, conditionPhotosOut: [String], conditionPhotosIn: [String], unitIndex: Double, charges: [String: AnyCodable], damageWaiver: Bool, cleaningFeeCents: Double, damageWaiverCents: Double, lateFeeCents: Double, rentRefundedCents: Double, payoutTiming: String, payoutReleasedAt: Date? = nil, returnShippedAt: Date? = nil, conditionPhotosReturn: [String], inspection: [ItemOk], boughtOutAt: Date? = nil, buyoutCents: Double? = nil, notReturnedAt: Date? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.status = status
@@ -80,15 +80,15 @@ public struct RentalResponseData: Codable, JSONEncodable, Hashable {
         self.deliveredAt = deliveredAt
         self.cancelledAt = cancelledAt
         self.orderId = orderId
-        self.inspectedAt = inspectedAt
+        self.shippingCents = shippingCents
         self.sellerUserId = sellerUserId
+        self.approvedAt = approvedAt
+        self.closedAt = closedAt
+        self.inspectedAt = inspectedAt
+        self.returnLabelUrl = returnLabelUrl
         self.stripePaymentIntentId = stripePaymentIntentId
         self.payoutAccountId = payoutAccountId
         self.crosslyFeeCents = crosslyFeeCents
-        self.shippingCents = shippingCents
-        self.returnLabelUrl = returnLabelUrl
-        self.closedAt = closedAt
-        self.approvedAt = approvedAt
         self.terms = terms
         self.depositCents = depositCents
         self.outboundLabelUrl = outboundLabelUrl
@@ -139,15 +139,15 @@ public struct RentalResponseData: Codable, JSONEncodable, Hashable {
         case deliveredAt
         case cancelledAt
         case orderId
-        case inspectedAt
+        case shippingCents
         case sellerUserId
+        case approvedAt
+        case closedAt
+        case inspectedAt
+        case returnLabelUrl
         case stripePaymentIntentId
         case payoutAccountId
         case crosslyFeeCents
-        case shippingCents
-        case returnLabelUrl
-        case closedAt
-        case approvedAt
         case terms
         case depositCents
         case outboundLabelUrl
@@ -201,15 +201,15 @@ public struct RentalResponseData: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(deliveredAt, forKey: .deliveredAt)
         try container.encodeIfPresent(cancelledAt, forKey: .cancelledAt)
         try container.encodeIfPresent(orderId, forKey: .orderId)
-        try container.encodeIfPresent(inspectedAt, forKey: .inspectedAt)
+        try container.encode(shippingCents, forKey: .shippingCents)
         try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encodeIfPresent(approvedAt, forKey: .approvedAt)
+        try container.encodeIfPresent(closedAt, forKey: .closedAt)
+        try container.encodeIfPresent(inspectedAt, forKey: .inspectedAt)
+        try container.encodeIfPresent(returnLabelUrl, forKey: .returnLabelUrl)
         try container.encodeIfPresent(stripePaymentIntentId, forKey: .stripePaymentIntentId)
         try container.encodeIfPresent(payoutAccountId, forKey: .payoutAccountId)
         try container.encode(crosslyFeeCents, forKey: .crosslyFeeCents)
-        try container.encode(shippingCents, forKey: .shippingCents)
-        try container.encodeIfPresent(returnLabelUrl, forKey: .returnLabelUrl)
-        try container.encodeIfPresent(closedAt, forKey: .closedAt)
-        try container.encodeIfPresent(approvedAt, forKey: .approvedAt)
         try container.encode(terms, forKey: .terms)
         try container.encode(depositCents, forKey: .depositCents)
         try container.encodeIfPresent(outboundLabelUrl, forKey: .outboundLabelUrl)

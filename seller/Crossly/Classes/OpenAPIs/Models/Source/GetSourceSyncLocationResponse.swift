@@ -21,9 +21,9 @@ public struct GetSourceSyncLocationResponse: Codable, JSONEncodable, Hashable {
     /** 'shop' (Lightspeed R-Series), 'outlet' (X-Series) or 'location' (Square): what the seller calls it. */
     public var label: Label
     public var selectedId: String?
-    public var locations: [IdName]
+    public var locations: [ListIntegrationQuickbookTaxCodesItem]
 
-    public init(platform: String, label: Label, selectedId: String? = nil, locations: [IdName]) {
+    public init(platform: String, label: Label, selectedId: String? = nil, locations: [ListIntegrationQuickbookTaxCodesItem]) {
         self.platform = platform
         self.label = label
         self.selectedId = selectedId

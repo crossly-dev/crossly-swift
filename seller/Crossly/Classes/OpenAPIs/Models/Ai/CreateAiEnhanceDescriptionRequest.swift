@@ -18,14 +18,16 @@ public struct CreateAiEnhanceDescriptionRequest: Codable, JSONEncodable, Hashabl
     public var condition: String?
     public var category: String?
     public var platformStyle: String?
+    public var templateId: String?
 
-    public init(title: String, description: String? = nil, brand: String? = nil, condition: String? = nil, category: String? = nil, platformStyle: String? = nil) {
+    public init(title: String, description: String? = nil, brand: String? = nil, condition: String? = nil, category: String? = nil, platformStyle: String? = nil, templateId: String? = nil) {
         self.title = title
         self.description = description
         self.brand = brand
         self.condition = condition
         self.category = category
         self.platformStyle = platformStyle
+        self.templateId = templateId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +37,7 @@ public struct CreateAiEnhanceDescriptionRequest: Codable, JSONEncodable, Hashabl
         case condition
         case category
         case platformStyle
+        case templateId
     }
 
     // Encodable protocol methods
@@ -47,6 +50,7 @@ public struct CreateAiEnhanceDescriptionRequest: Codable, JSONEncodable, Hashabl
         try container.encodeIfPresent(condition, forKey: .condition)
         try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(platformStyle, forKey: .platformStyle)
+        try container.encodeIfPresent(templateId, forKey: .templateId)
     }
 }
 

@@ -14,15 +14,21 @@ public struct CreateSourcingReceiptResponse: Codable, JSONEncodable, Hashable {
 
     public var ok: Bool
     public var count: Double
+    public var loggedAt: String
+    public var sourcingLogRef: String
 
-    public init(ok: Bool, count: Double) {
+    public init(ok: Bool, count: Double, loggedAt: String, sourcingLogRef: String) {
         self.ok = ok
         self.count = count
+        self.loggedAt = loggedAt
+        self.sourcingLogRef = sourcingLogRef
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case ok
         case count
+        case loggedAt
+        case sourcingLogRef
     }
 
     // Encodable protocol methods
@@ -31,6 +37,8 @@ public struct CreateSourcingReceiptResponse: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(ok, forKey: .ok)
         try container.encode(count, forKey: .count)
+        try container.encode(loggedAt, forKey: .loggedAt)
+        try container.encode(sourcingLogRef, forKey: .sourcingLogRef)
     }
 }
 

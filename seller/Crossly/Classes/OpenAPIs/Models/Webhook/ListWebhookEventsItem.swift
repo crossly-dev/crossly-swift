@@ -102,6 +102,7 @@ public struct ListWebhookEventsItem: Codable, JSONEncodable, Hashable {
         case importPeriodCompleted = "import.completed"
         case magicPeriodDraftReady = "magic.draft_ready"
         case shopPeriodFollowed = "shop.followed"
+        case billingPeriodUsageThreshold = "billing.usage_threshold"
         case automationPeriodFailed = "automation.failed"
         case workflowPeriodEvent = "workflow.event"
         case detectedEventPeriodActed = "detected_event.acted"
@@ -143,6 +144,7 @@ public struct ListWebhookEventsItem: Codable, JSONEncodable, Hashable {
         case eventPeriodTicketIssued = "event.ticket_issued"
         case eventPeriodCheckedIn = "event.checked_in"
         case auctionPeriodLotSold = "auction.lot_sold"
+        case livePeriodShowScheduled = "live.show_scheduled"
         case livePeriodShowStarted = "live.show_started"
         case livePeriodShowEnded = "live.show_ended"
         case roomPeriodVisitDigest = "room.visit_digest"
@@ -282,6 +284,7 @@ public struct ListWebhookEventsItem: Codable, JSONEncodable, Hashable {
         case referralPeriodActivated = "referral.activated"
     }
     public enum Group: String, Codable, CaseIterable {
+        case listings = "Listings"
         case wholesale = "Wholesale"
         case ads = "Ads"
         case branding = "Branding"
@@ -290,7 +293,6 @@ public struct ListWebhookEventsItem: Codable, JSONEncodable, Hashable {
         case sales = "Sales"
         case offers = "Offers"
         case messages = "Messages"
-        case listings = "Listings"
         case inventory = "Inventory"
         case world = "World"
         case builders = "Builders"

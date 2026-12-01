@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct GetStorefrontRequirementResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: GetStorefrontOnboardingResponseRequirements
+    public var data: GetStorefrontRequirementResponseData
 
-    public init(data: GetStorefrontOnboardingResponseRequirements) {
+    public init(data: GetStorefrontRequirementResponseData) {
         self.data = data
     }
 

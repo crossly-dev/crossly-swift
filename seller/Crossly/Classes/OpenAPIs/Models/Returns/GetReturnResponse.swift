@@ -20,8 +20,8 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
     public var assigneeMemberId: String?
     public var refundAmount: String?
     public var orderId: String
-    public var reason: String?
     public var receivedAt: Date?
+    public var reason: String?
     public var restockedToInventoryItemId: String?
     public var requestedAt: Date
     public var inspectedAt: Date?
@@ -30,8 +30,18 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
     public var identityCheck: String
     public var restockedAt: Date?
     public var disputeCaseId: String?
+    public var reasonCode: String?
+    public var restockingFeeCents: Double?
+    public var refundOnReceipt: Bool
+    public var refundIssuedAt: Date?
+    public var returnLabelId: String?
+    public var returnLabelUrl: String?
+    public var returnTrackingNumber: String?
+    public var returnCarrier: String?
+    public var returnLabelCostCents: Double?
+    public var returnLabelPurchasedAt: Date?
 
-    public init(id: String, createdAt: Date, userId: String, status: String, notes: String? = nil, assigneeMemberId: String? = nil, refundAmount: String? = nil, orderId: String, reason: String? = nil, receivedAt: Date? = nil, restockedToInventoryItemId: String? = nil, requestedAt: Date, inspectedAt: Date? = nil, inspectedUnitId: String? = nil, inspectedIdentifier: String? = nil, identityCheck: String, restockedAt: Date? = nil, disputeCaseId: String? = nil) {
+    public init(id: String, createdAt: Date, userId: String, status: String, notes: String? = nil, assigneeMemberId: String? = nil, refundAmount: String? = nil, orderId: String, receivedAt: Date? = nil, reason: String? = nil, restockedToInventoryItemId: String? = nil, requestedAt: Date, inspectedAt: Date? = nil, inspectedUnitId: String? = nil, inspectedIdentifier: String? = nil, identityCheck: String, restockedAt: Date? = nil, disputeCaseId: String? = nil, reasonCode: String? = nil, restockingFeeCents: Double? = nil, refundOnReceipt: Bool, refundIssuedAt: Date? = nil, returnLabelId: String? = nil, returnLabelUrl: String? = nil, returnTrackingNumber: String? = nil, returnCarrier: String? = nil, returnLabelCostCents: Double? = nil, returnLabelPurchasedAt: Date? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
@@ -40,8 +50,8 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         self.assigneeMemberId = assigneeMemberId
         self.refundAmount = refundAmount
         self.orderId = orderId
-        self.reason = reason
         self.receivedAt = receivedAt
+        self.reason = reason
         self.restockedToInventoryItemId = restockedToInventoryItemId
         self.requestedAt = requestedAt
         self.inspectedAt = inspectedAt
@@ -50,6 +60,16 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         self.identityCheck = identityCheck
         self.restockedAt = restockedAt
         self.disputeCaseId = disputeCaseId
+        self.reasonCode = reasonCode
+        self.restockingFeeCents = restockingFeeCents
+        self.refundOnReceipt = refundOnReceipt
+        self.refundIssuedAt = refundIssuedAt
+        self.returnLabelId = returnLabelId
+        self.returnLabelUrl = returnLabelUrl
+        self.returnTrackingNumber = returnTrackingNumber
+        self.returnCarrier = returnCarrier
+        self.returnLabelCostCents = returnLabelCostCents
+        self.returnLabelPurchasedAt = returnLabelPurchasedAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -61,8 +81,8 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         case assigneeMemberId
         case refundAmount
         case orderId
-        case reason
         case receivedAt
+        case reason
         case restockedToInventoryItemId
         case requestedAt
         case inspectedAt
@@ -71,6 +91,16 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         case identityCheck
         case restockedAt
         case disputeCaseId
+        case reasonCode
+        case restockingFeeCents
+        case refundOnReceipt
+        case refundIssuedAt
+        case returnLabelId
+        case returnLabelUrl
+        case returnTrackingNumber
+        case returnCarrier
+        case returnLabelCostCents
+        case returnLabelPurchasedAt
     }
 
     // Encodable protocol methods
@@ -85,8 +115,8 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
         try container.encodeIfPresent(refundAmount, forKey: .refundAmount)
         try container.encode(orderId, forKey: .orderId)
-        try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(receivedAt, forKey: .receivedAt)
+        try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(restockedToInventoryItemId, forKey: .restockedToInventoryItemId)
         try container.encode(requestedAt, forKey: .requestedAt)
         try container.encodeIfPresent(inspectedAt, forKey: .inspectedAt)
@@ -95,6 +125,16 @@ public struct GetReturnResponse: Codable, JSONEncodable, Hashable {
         try container.encode(identityCheck, forKey: .identityCheck)
         try container.encodeIfPresent(restockedAt, forKey: .restockedAt)
         try container.encodeIfPresent(disputeCaseId, forKey: .disputeCaseId)
+        try container.encodeIfPresent(reasonCode, forKey: .reasonCode)
+        try container.encodeIfPresent(restockingFeeCents, forKey: .restockingFeeCents)
+        try container.encode(refundOnReceipt, forKey: .refundOnReceipt)
+        try container.encodeIfPresent(refundIssuedAt, forKey: .refundIssuedAt)
+        try container.encodeIfPresent(returnLabelId, forKey: .returnLabelId)
+        try container.encodeIfPresent(returnLabelUrl, forKey: .returnLabelUrl)
+        try container.encodeIfPresent(returnTrackingNumber, forKey: .returnTrackingNumber)
+        try container.encodeIfPresent(returnCarrier, forKey: .returnCarrier)
+        try container.encodeIfPresent(returnLabelCostCents, forKey: .returnLabelCostCents)
+        try container.encodeIfPresent(returnLabelPurchasedAt, forKey: .returnLabelPurchasedAt)
     }
 }
 

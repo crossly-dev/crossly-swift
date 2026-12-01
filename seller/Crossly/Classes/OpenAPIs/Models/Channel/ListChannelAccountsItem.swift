@@ -33,13 +33,14 @@ public struct ListChannelAccountsItem: Codable, JSONEncodable, Hashable {
     public var exclusions: ListChannelAccountsItemExclusions
     public var capabilities: ListChannelAccountsItemCapabilities
     public var restock: ListChannelAccountsItemRestock
+    public var stockPush: ListChannelAccountsItemStockPush
     /** True when the account has no row of its own (its values are inherited, or the hard defaults). */
     public var isDefault: Bool
-    /** True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform, and the old switch when it was off. Saving writes them as its own. */
+    /** True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform. Saving writes them as its own. */
     public var inherited: Bool
     public var updatedAt: Date?
 
-    public init(accountId: String? = nil, platform: String, accountSlot: Double, storefrontId: String? = nil, label: String? = nil, connected: Bool, policy: ListChannelAccountsItemPolicy, effectiveOutOfStockAction: EffectiveOutOfStockAction, exclusions: ListChannelAccountsItemExclusions, capabilities: ListChannelAccountsItemCapabilities, restock: ListChannelAccountsItemRestock, isDefault: Bool, inherited: Bool, updatedAt: Date? = nil) {
+    public init(accountId: String? = nil, platform: String, accountSlot: Double, storefrontId: String? = nil, label: String? = nil, connected: Bool, policy: ListChannelAccountsItemPolicy, effectiveOutOfStockAction: EffectiveOutOfStockAction, exclusions: ListChannelAccountsItemExclusions, capabilities: ListChannelAccountsItemCapabilities, restock: ListChannelAccountsItemRestock, stockPush: ListChannelAccountsItemStockPush, isDefault: Bool, inherited: Bool, updatedAt: Date? = nil) {
         self.accountId = accountId
         self.platform = platform
         self.accountSlot = accountSlot
@@ -51,6 +52,7 @@ public struct ListChannelAccountsItem: Codable, JSONEncodable, Hashable {
         self.exclusions = exclusions
         self.capabilities = capabilities
         self.restock = restock
+        self.stockPush = stockPush
         self.isDefault = isDefault
         self.inherited = inherited
         self.updatedAt = updatedAt
@@ -68,6 +70,7 @@ public struct ListChannelAccountsItem: Codable, JSONEncodable, Hashable {
         case exclusions
         case capabilities
         case restock
+        case stockPush
         case isDefault
         case inherited
         case updatedAt
@@ -88,6 +91,7 @@ public struct ListChannelAccountsItem: Codable, JSONEncodable, Hashable {
         try container.encode(exclusions, forKey: .exclusions)
         try container.encode(capabilities, forKey: .capabilities)
         try container.encode(restock, forKey: .restock)
+        try container.encode(stockPush, forKey: .stockPush)
         try container.encode(isDefault, forKey: .isDefault)
         try container.encode(inherited, forKey: .inherited)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)

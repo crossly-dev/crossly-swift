@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **createSaleBulkDelete**
 ```swift
-    open class func createSaleBulkDelete(createListingByIdRequest: CreateListingByIdRequest, completion: @escaping (_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)
+    open class func createSaleBulkDelete(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest, completion: @escaping (_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)
 ```
 
 Bulk soft-delete sales rows.
@@ -20,10 +20,10 @@ Bulk soft-delete sales rows.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest | 
+let createSaleBulkDeleteRequest = CreateSaleBulkDeleteRequest(ids: ["ids_example"]) // CreateSaleBulkDeleteRequest | 
 
 // Bulk soft-delete sales rows.
-SalesAPI.createSaleBulkDelete(createListingByIdRequest: createListingByIdRequest) { (response, error) in
+SalesAPI.createSaleBulkDelete(createSaleBulkDeleteRequest: createSaleBulkDeleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -39,7 +39,7 @@ SalesAPI.createSaleBulkDelete(createListingByIdRequest: createListingByIdRequest
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest** |  | 
 
 ### Return type
 

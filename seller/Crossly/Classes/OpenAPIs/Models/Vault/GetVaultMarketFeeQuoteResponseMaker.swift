@@ -25,6 +25,7 @@ public struct GetVaultMarketFeeQuoteResponseMaker: Codable, JSONEncodable, Hasha
     public var role: Role
     public var program: Program
     public var rateBps: Double
+    /** Crossly One trim, per unit, already taken off. */
     public var trimCents: Double
     public var perUnitCents: Double
     public var totalCents: Double

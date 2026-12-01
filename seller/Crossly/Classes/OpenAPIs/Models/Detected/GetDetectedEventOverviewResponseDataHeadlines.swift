@@ -13,25 +13,25 @@ import AnyCodable
 /** Headline keys per topic card, in order. */
 public struct GetDetectedEventOverviewResponseDataHeadlines: Codable, JSONEncodable, Hashable {
 
+    public var sales: [String]
     public var listings: [String]
     public var orders: [String]
     public var account: [String]
-    public var sales: [String]
     public var buyers: [String]
 
-    public init(listings: [String], orders: [String], account: [String], sales: [String], buyers: [String]) {
+    public init(sales: [String], listings: [String], orders: [String], account: [String], buyers: [String]) {
+        self.sales = sales
         self.listings = listings
         self.orders = orders
         self.account = account
-        self.sales = sales
         self.buyers = buyers
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case sales
         case listings
         case orders
         case account
-        case sales
         case buyers
     }
 
@@ -39,10 +39,10 @@ public struct GetDetectedEventOverviewResponseDataHeadlines: Codable, JSONEncoda
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(sales, forKey: .sales)
         try container.encode(listings, forKey: .listings)
         try container.encode(orders, forKey: .orders)
         try container.encode(account, forKey: .account)
-        try container.encode(sales, forKey: .sales)
         try container.encode(buyers, forKey: .buyers)
     }
 }

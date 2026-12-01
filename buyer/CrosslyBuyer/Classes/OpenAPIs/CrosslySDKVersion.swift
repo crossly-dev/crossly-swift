@@ -1,4 +1,4 @@
 // Written by codegen/ci/check-swift.sh from CrosslyBuyer.podspec: the version CrosslyClient reports as its User-Agent.
 enum CrosslySDKVersion {
-    static let current = "0.3.1"
+    static let current = "0.4.0"
 }

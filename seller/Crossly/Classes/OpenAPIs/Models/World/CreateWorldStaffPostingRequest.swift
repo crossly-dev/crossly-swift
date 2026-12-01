@@ -28,8 +28,8 @@ public struct CreateWorldStaffPostingRequest: Codable, JSONEncodable, Hashable {
         case security = "security"
     }
     public enum Visibility: String, Codable, CaseIterable {
-        case _public = "public"
         case _private = "private"
+        case _public = "public"
     }
     public var targetKind: TargetKind
     public var targetId: String

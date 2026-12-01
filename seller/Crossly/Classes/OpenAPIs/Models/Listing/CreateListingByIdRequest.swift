@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct CreateListingByIdRequest: Codable, JSONEncodable, Hashable {
 
-    public var ids: [String]
+    public var ids: [UUID]
 
-    public init(ids: [String]) {
+    public init(ids: [UUID]) {
         self.ids = ids
     }
 

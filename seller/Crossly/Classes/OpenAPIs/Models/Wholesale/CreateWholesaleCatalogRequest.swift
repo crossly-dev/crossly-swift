@@ -23,8 +23,8 @@ public struct CreateWholesaleCatalogRequest: Codable, JSONEncodable, Hashable {
     }
     public enum Visibility: String, Codable, CaseIterable {
         case link = "link"
-        case _public = "public"
         case _private = "private"
+        case _public = "public"
         case invite = "invite"
         case publicPricesPrivate = "public_prices_private"
         case privateDiscoverable = "private_discoverable"

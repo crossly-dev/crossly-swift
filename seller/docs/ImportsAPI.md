@@ -5,6 +5,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createImport**](ImportsAPI.md#createimport) | **POST** /v1/imports | Start a bulk-import job for an existing platform connection.
+[**createImportCompetitor**](ImportsAPI.md#createimportcompetitor) | **POST** /v1/imports/competitor | Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
 [**getImport**](ImportsAPI.md#getimport) | **GET** /v1/imports/{id} | Get one import job.
 [**getImportSite**](ImportsAPI.md#getimportsite) | **GET** /v1/imports/sites | Which sites (eBay marketplaces) an account&#39;s listings are on, with counts — to choose what an import brings in.
 [**listImports**](ImportsAPI.md#listimports) | **GET** /v1/imports | List bulk-import jobs.
@@ -46,6 +47,54 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createImportCompetitor**
+```swift
+    open class func createImportCompetitor(createImportCompetitorRequest: CreateImportCompetitorRequest, completion: @escaping (_ data: CreateImportCompetitorResponse?, _ error: Error?) -> Void)
+```
+
+Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createImportCompetitorRequest = CreateImportCompetitorRequest(csv: "csv_example", tool: "tool_example", dryRun: false) // CreateImportCompetitorRequest | 
+
+// Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+ImportsAPI.createImportCompetitor(createImportCompetitorRequest: createImportCompetitorRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportCompetitorRequest** | **CreateImportCompetitorRequest** |  | 
+
+### Return type
+
+**CreateImportCompetitorResponse**
 
 ### Authorization
 

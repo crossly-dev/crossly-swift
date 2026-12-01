@@ -12,6 +12,10 @@ import AnyCodable
 
 public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashable {
 
+    public enum Entry: String, Codable, CaseIterable {
+        case sale = "sale"
+        case refund = "refund"
+    }
     public enum Status: String, Codable, CaseIterable {
         case pending = "pending"
         case completed = "completed"
@@ -19,7 +23,11 @@ public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashab
         case refunded = "refunded"
     }
     public var id: String
+    /** The day this entry is booked on (the method's recognition date). */
     public var date: String
+    /** The day the sale happened (local), whatever the method. */
+    public var saleDate: String
+    public var entry: Entry
     public var platform: String
     public var orderId: String?
     public var title: String?
@@ -41,10 +49,14 @@ public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashab
     public var taxCollectedCents: Double
     public var currency: String
     public var netCents: Double
+    /** The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale). */
+    public var storeId: String?
 
-    public init(id: String, date: String, platform: String, orderId: String? = nil, title: String? = nil, status: Status, money: Bool, grossCents: Double, refundedCents: Double, keptCents: Double, feeCents: Double, feeSource: String? = nil, shippingCostCents: Double, shippingChargedCents: Double, cogsCents: Double, cogsKnown: Bool, fullyRefunded: Bool, appShareCents: Double, taxCollectedCents: Double, currency: String, netCents: Double) {
+    public init(id: String, date: String, saleDate: String, entry: Entry, platform: String, orderId: String? = nil, title: String? = nil, status: Status, money: Bool, grossCents: Double, refundedCents: Double, keptCents: Double, feeCents: Double, feeSource: String? = nil, shippingCostCents: Double, shippingChargedCents: Double, cogsCents: Double, cogsKnown: Bool, fullyRefunded: Bool, appShareCents: Double, taxCollectedCents: Double, currency: String, netCents: Double, storeId: String? = nil) {
         self.id = id
         self.date = date
+        self.saleDate = saleDate
+        self.entry = entry
         self.platform = platform
         self.orderId = orderId
         self.title = title
@@ -64,11 +76,14 @@ public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashab
         self.taxCollectedCents = taxCollectedCents
         self.currency = currency
         self.netCents = netCents
+        self.storeId = storeId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case date
+        case saleDate
+        case entry
         case platform
         case orderId
         case title
@@ -88,6 +103,7 @@ public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashab
         case taxCollectedCents
         case currency
         case netCents
+        case storeId
     }
 
     // Encodable protocol methods
@@ -96,6 +112,8 @@ public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashab
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(date, forKey: .date)
+        try container.encode(saleDate, forKey: .saleDate)
+        try container.encode(entry, forKey: .entry)
         try container.encode(platform, forKey: .platform)
         try container.encodeIfPresent(orderId, forKey: .orderId)
         try container.encodeIfPresent(title, forKey: .title)
@@ -115,6 +133,7 @@ public struct GetBookTransactionResponseDataRows: Codable, JSONEncodable, Hashab
         try container.encode(taxCollectedCents, forKey: .taxCollectedCents)
         try container.encode(currency, forKey: .currency)
         try container.encode(netCents, forKey: .netCents)
+        try container.encodeIfPresent(storeId, forKey: .storeId)
     }
 }
 

@@ -15,12 +15,12 @@ public struct ListLookbookCampaignsItem: Codable, JSONEncodable, Hashable {
     public var id: String
     public var createdAt: Date
     public var status: String
+    public var sellerUserId: String
+    public var error: String?
     public var subject: String
     public var startedAt: Date?
     public var finishedAt: Date?
     public var skippedCount: Double
-    public var error: String?
-    public var sellerUserId: String
     public var scheduledAt: Date
     public var designVersion: Double
     public var collectionId: String
@@ -38,16 +38,16 @@ public struct ListLookbookCampaignsItem: Codable, JSONEncodable, Hashable {
     public var unsubscribedCount: Double
     public var createdVia: String
 
-    public init(id: String, createdAt: Date, status: String, subject: String, startedAt: Date? = nil, finishedAt: Date? = nil, skippedCount: Double, error: String? = nil, sellerUserId: String, scheduledAt: Date, designVersion: Double, collectionId: String, idempotencyKey: String? = nil, credentialId: String? = nil, preheader: String? = nil, intro: String? = nil, footerAddress: String, recipientsTotal: Double, sentCount: Double, failedCount: Double, openedCount: Double, clickedCount: Double, bouncedCount: Double, unsubscribedCount: Double, createdVia: String) {
+    public init(id: String, createdAt: Date, status: String, sellerUserId: String, error: String? = nil, subject: String, startedAt: Date? = nil, finishedAt: Date? = nil, skippedCount: Double, scheduledAt: Date, designVersion: Double, collectionId: String, idempotencyKey: String? = nil, credentialId: String? = nil, preheader: String? = nil, intro: String? = nil, footerAddress: String, recipientsTotal: Double, sentCount: Double, failedCount: Double, openedCount: Double, clickedCount: Double, bouncedCount: Double, unsubscribedCount: Double, createdVia: String) {
         self.id = id
         self.createdAt = createdAt
         self.status = status
+        self.sellerUserId = sellerUserId
+        self.error = error
         self.subject = subject
         self.startedAt = startedAt
         self.finishedAt = finishedAt
         self.skippedCount = skippedCount
-        self.error = error
-        self.sellerUserId = sellerUserId
         self.scheduledAt = scheduledAt
         self.designVersion = designVersion
         self.collectionId = collectionId
@@ -70,12 +70,12 @@ public struct ListLookbookCampaignsItem: Codable, JSONEncodable, Hashable {
         case id
         case createdAt
         case status
+        case sellerUserId
+        case error
         case subject
         case startedAt
         case finishedAt
         case skippedCount
-        case error
-        case sellerUserId
         case scheduledAt
         case designVersion
         case collectionId
@@ -101,12 +101,12 @@ public struct ListLookbookCampaignsItem: Codable, JSONEncodable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(status, forKey: .status)
+        try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encodeIfPresent(error, forKey: .error)
         try container.encode(subject, forKey: .subject)
         try container.encodeIfPresent(startedAt, forKey: .startedAt)
         try container.encodeIfPresent(finishedAt, forKey: .finishedAt)
         try container.encode(skippedCount, forKey: .skippedCount)
-        try container.encodeIfPresent(error, forKey: .error)
-        try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encode(scheduledAt, forKey: .scheduledAt)
         try container.encode(designVersion, forKey: .designVersion)
         try container.encode(collectionId, forKey: .collectionId)

@@ -12,29 +12,43 @@ import AnyCodable
 
 public struct CreateListingBulkUpdateResponse: Codable, JSONEncodable, Hashable {
 
-    public var success: Bool
+    public var skipped: CreateListingBulkUpdateResponseSkipped?
+    public var rows: [CreateListingBulkUpdateResponseRows]
     public var updated: Double
-    public var bulkJobId: String
+    /** One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in). */
+    public var bulkJobIds: [String]
+    /** The whole save's change set (one Undo), or null when none was recorded. */
+    public var changeSetId: String?
+    public var success: Bool
 
-    public init(success: Bool, updated: Double, bulkJobId: String) {
-        self.success = success
+    public init(skipped: CreateListingBulkUpdateResponseSkipped? = nil, rows: [CreateListingBulkUpdateResponseRows], updated: Double, bulkJobIds: [String], changeSetId: String? = nil, success: Bool) {
+        self.skipped = skipped
+        self.rows = rows
         self.updated = updated
-        self.bulkJobId = bulkJobId
+        self.bulkJobIds = bulkJobIds
+        self.changeSetId = changeSetId
+        self.success = success
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case success
+        case skipped
+        case rows
         case updated
-        case bulkJobId
+        case bulkJobIds
+        case changeSetId
+        case success
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(success, forKey: .success)
+        try container.encodeIfPresent(skipped, forKey: .skipped)
+        try container.encode(rows, forKey: .rows)
         try container.encode(updated, forKey: .updated)
-        try container.encode(bulkJobId, forKey: .bulkJobId)
+        try container.encode(bulkJobIds, forKey: .bulkJobIds)
+        try container.encodeIfPresent(changeSetId, forKey: .changeSetId)
+        try container.encode(success, forKey: .success)
     }
 }
 

@@ -20,8 +20,8 @@ public struct ListVaultMarketAccountsItem: Codable, JSONEncodable, Hashable {
         case viewer = "viewer"
         case trader = "trader"
         case admin = "admin"
-        case risk = "risk"
         case ops = "ops"
+        case risk = "risk"
     }
     public var accountId: String
     public var kind: Kind

@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateWorldExperiencePlaceAssistantResponseDataAllowance: Codable, JSONEncodable, Hashable {
 
     public enum Reason: String, Codable, CaseIterable {
+        case daily = "daily"
         case monthly = "monthly"
         case plan = "plan"
-        case daily = "daily"
     }
     public var ok: Bool
     /** Why not (null when ok). */

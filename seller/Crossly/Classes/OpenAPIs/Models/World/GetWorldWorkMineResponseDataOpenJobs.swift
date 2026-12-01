@@ -18,8 +18,8 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         case closed = "closed"
     }
     public enum Visibility: String, Codable, CaseIterable {
-        case _public = "public"
         case _private = "private"
+        case _public = "public"
     }
     public var employer: GetWorldWorkMineResponseDataOpenJobsEmployer
     public var nextShift: GetWorldWorkMineResponseDataOpenJobsNextShift?
@@ -33,10 +33,10 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
     public var role: String
     public var title: String
     public var endsAt: String
+    public var visibility: Visibility
     public var target: WorldStaffPostingResponseDataTarget
     public var startsAt: String
     public var timezone: String
-    public var visibility: Visibility
     public var recurrence: WorldStaffPostingResponseDataRecurrence
     public var checkIn: WorldStaffPostingResponseDataCheckIn
     public var breaks: WorldStaffPostingResponseDataBreaks?
@@ -46,7 +46,7 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
     public var requiredBadges: [String]
     public var maxStaff: Double
 
-    public init(employer: GetWorldWorkMineResponseDataOpenJobsEmployer, nextShift: GetWorldWorkMineResponseDataOpenJobsNextShift? = nil, openSeats: Double, myApplication: GetWorldWorkMineResponseDataOpenJobsMyApplication? = nil, id: String, createdAt: String, description: String? = nil, status: Status, storefrontId: String? = nil, role: String, title: String, endsAt: String, target: WorldStaffPostingResponseDataTarget, startsAt: String, timezone: String, visibility: Visibility, recurrence: WorldStaffPostingResponseDataRecurrence, checkIn: WorldStaffPostingResponseDataCheckIn, breaks: WorldStaffPostingResponseDataBreaks? = nil, pay: WorldStaffPostingResponseDataPay, noShow: PenaltyRepStrikesToBlock, minWorkerRep: Double? = nil, requiredBadges: [String], maxStaff: Double) {
+    public init(employer: GetWorldWorkMineResponseDataOpenJobsEmployer, nextShift: GetWorldWorkMineResponseDataOpenJobsNextShift? = nil, openSeats: Double, myApplication: GetWorldWorkMineResponseDataOpenJobsMyApplication? = nil, id: String, createdAt: String, description: String? = nil, status: Status, storefrontId: String? = nil, role: String, title: String, endsAt: String, visibility: Visibility, target: WorldStaffPostingResponseDataTarget, startsAt: String, timezone: String, recurrence: WorldStaffPostingResponseDataRecurrence, checkIn: WorldStaffPostingResponseDataCheckIn, breaks: WorldStaffPostingResponseDataBreaks? = nil, pay: WorldStaffPostingResponseDataPay, noShow: PenaltyRepStrikesToBlock, minWorkerRep: Double? = nil, requiredBadges: [String], maxStaff: Double) {
         self.employer = employer
         self.nextShift = nextShift
         self.openSeats = openSeats
@@ -59,10 +59,10 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         self.role = role
         self.title = title
         self.endsAt = endsAt
+        self.visibility = visibility
         self.target = target
         self.startsAt = startsAt
         self.timezone = timezone
-        self.visibility = visibility
         self.recurrence = recurrence
         self.checkIn = checkIn
         self.breaks = breaks
@@ -86,10 +86,10 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         case role
         case title
         case endsAt
+        case visibility
         case target
         case startsAt
         case timezone
-        case visibility
         case recurrence
         case checkIn
         case breaks
@@ -116,10 +116,10 @@ public struct GetWorldWorkMineResponseDataOpenJobs: Codable, JSONEncodable, Hash
         try container.encode(role, forKey: .role)
         try container.encode(title, forKey: .title)
         try container.encode(endsAt, forKey: .endsAt)
+        try container.encode(visibility, forKey: .visibility)
         try container.encode(target, forKey: .target)
         try container.encode(startsAt, forKey: .startsAt)
         try container.encode(timezone, forKey: .timezone)
-        try container.encode(visibility, forKey: .visibility)
         try container.encode(recurrence, forKey: .recurrence)
         try container.encode(checkIn, forKey: .checkIn)
         try container.encodeIfPresent(breaks, forKey: .breaks)

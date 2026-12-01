@@ -542,7 +542,7 @@ Name | Type | Description  | Notes
 
 # **deleteWorldExperiencePlaceStudioScript**
 ```swift
-    open class func deleteWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, path: String, completion: @escaping (_ data: DeleteWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)
+    open class func deleteWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, nodePath: String, completion: @escaping (_ data: DeleteWorldExperiencePlaceCollabScriptResponse?, _ error: Error?) -> Void)
 ```
 
 Discard your draft of a script.
@@ -554,10 +554,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
-let path = "path_example" // String | 
+let nodePath = "nodePath_example" // String | 
 
 // Discard your draft of a script.
-WorldsStudioAPI.deleteWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, path: path) { (response, error) in
+WorldsStudioAPI.deleteWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, nodePath: nodePath) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -575,7 +575,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
- **path** | **String** |  | 
+ **nodePath** | **String** |  | 
 
 ### Return type
 
@@ -696,7 +696,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioInstance**
 ```swift
-    open class func getWorldExperiencePlaceStudioInstance(experienceId: String, placeId: String, path: String? = nil, id: String? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioInstanceResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioInstance(experienceId: String, placeId: String, nodePath: String? = nil, id: String? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioInstanceResponse?, _ error: Error?) -> Void)
 ```
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
@@ -708,11 +708,11 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
-let path = "path_example" // String |  (optional)
+let nodePath = "nodePath_example" // String |  (optional)
 let id = "id_example" // String |  (optional)
 
 // One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
-WorldsStudioAPI.getWorldExperiencePlaceStudioInstance(experienceId: experienceId, placeId: placeId, path: path, id: id) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioInstance(experienceId: experienceId, placeId: placeId, nodePath: nodePath, id: id) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -730,7 +730,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
- **path** | **String** |  | [optional] 
+ **nodePath** | **String** |  | [optional] 
  **id** | **String** |  | [optional] 
 
 ### Return type
@@ -860,7 +860,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioScript**
 ```swift
-    open class func getWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, path: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioScript(experienceId: String, placeId: String, nodePath: String, completion: @escaping (_ data: GetWorldExperiencePlaceStudioScriptResponse?, _ error: Error?) -> Void)
 ```
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
@@ -872,10 +872,10 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
-let path = "path_example" // String | 
+let nodePath = "nodePath_example" // String | 
 
 // A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
-WorldsStudioAPI.getWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, path: path) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioScript(experienceId: experienceId, placeId: placeId, nodePath: nodePath) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -893,7 +893,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
- **path** | **String** |  | 
+ **nodePath** | **String** |  | 
 
 ### Return type
 
@@ -912,7 +912,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioSnapshot**
 ```swift
-    open class func getWorldExperiencePlaceStudioSnapshot(experienceId: String, placeId: String, path: String? = nil, view: View_getWorldExperiencePlaceStudioSnapshot? = nil, labels: Labels_getWorldExperiencePlaceStudioSnapshot? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioSnapshotResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioSnapshot(experienceId: String, placeId: String, nodePath: String? = nil, view: View_getWorldExperiencePlaceStudioSnapshot? = nil, labels: Bool? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioSnapshotResponse?, _ error: Error?) -> Void)
 ```
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
@@ -924,12 +924,12 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
-let path = "path_example" // String |  (optional)
+let nodePath = "nodePath_example" // String |  (optional)
 let view = "view_example" // String |  (optional)
-let labels = "labels_example" // String |  (optional)
+let labels = true // Bool |  (optional)
 
 // A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
-WorldsStudioAPI.getWorldExperiencePlaceStudioSnapshot(experienceId: experienceId, placeId: placeId, path: path, view: view, labels: labels) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioSnapshot(experienceId: experienceId, placeId: placeId, nodePath: nodePath, view: view, labels: labels) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -947,9 +947,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
- **path** | **String** |  | [optional] 
+ **nodePath** | **String** |  | [optional] 
  **view** | **String** |  | [optional] 
- **labels** | **String** |  | [optional] 
+ **labels** | **Bool** |  | [optional] 
 
 ### Return type
 
@@ -968,7 +968,7 @@ Name | Type | Description  | Notes
 
 # **getWorldExperiencePlaceStudioTree**
 ```swift
-    open class func getWorldExperiencePlaceStudioTree(experienceId: String, placeId: String, path: String? = nil, depth: Double? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioTreeResponse?, _ error: Error?) -> Void)
+    open class func getWorldExperiencePlaceStudioTree(experienceId: String, placeId: String, nodePath: String? = nil, depth: Double? = nil, completion: @escaping (_ data: GetWorldExperiencePlaceStudioTreeResponse?, _ error: Error?) -> Void)
 ```
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
@@ -980,11 +980,11 @@ import Crossly
 
 let experienceId = "experienceId_example" // String | 
 let placeId = "placeId_example" // String | 
-let path = "path_example" // String |  (optional)
+let nodePath = "nodePath_example" // String |  (optional)
 let depth = 987 // Double |  (optional)
 
 // The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
-WorldsStudioAPI.getWorldExperiencePlaceStudioTree(experienceId: experienceId, placeId: placeId, path: path, depth: depth) { (response, error) in
+WorldsStudioAPI.getWorldExperiencePlaceStudioTree(experienceId: experienceId, placeId: placeId, nodePath: nodePath, depth: depth) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1002,7 +1002,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
  **placeId** | **String** |  | 
- **path** | **String** |  | [optional] 
+ **nodePath** | **String** |  | [optional] 
  **depth** | **Double** |  | [optional] 
 
 ### Return type

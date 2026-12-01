@@ -13,49 +13,55 @@ import AnyCodable
 public struct ListWebhookDeliveriesItem: Codable, JSONEncodable, Hashable {
 
     public var id: String
-    public var createdAt: Date
-    public var userId: String
-    public var status: String
-    public var deliveredAt: Date?
-    public var lastError: String?
-    public var attempts: Double
-    public var lastAttemptAt: Date?
-    public var eventId: String
     public var webhookId: String
+    public var userId: String
     public var eventName: String
+    public var eventId: String
+    /** pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL). */
+    public var status: String
+    public var attempts: Double
     public var lastStatusCode: Double?
+    public var lastError: String?
+    /** How long the last attempt took, request to answer or timeout (migration 1616). */
+    public var durationMs: Double?
+    /** The delivery this one re-sends, when it is a redelivery. */
     public var redeliveryOf: String?
+    public var createdAt: Date
+    public var lastAttemptAt: Date?
+    public var deliveredAt: Date?
 
-    public init(id: String, createdAt: Date, userId: String, status: String, deliveredAt: Date? = nil, lastError: String? = nil, attempts: Double, lastAttemptAt: Date? = nil, eventId: String, webhookId: String, eventName: String, lastStatusCode: Double? = nil, redeliveryOf: String? = nil) {
+    public init(id: String, webhookId: String, userId: String, eventName: String, eventId: String, status: String, attempts: Double, lastStatusCode: Double? = nil, lastError: String? = nil, durationMs: Double? = nil, redeliveryOf: String? = nil, createdAt: Date, lastAttemptAt: Date? = nil, deliveredAt: Date? = nil) {
         self.id = id
-        self.createdAt = createdAt
-        self.userId = userId
-        self.status = status
-        self.deliveredAt = deliveredAt
-        self.lastError = lastError
-        self.attempts = attempts
-        self.lastAttemptAt = lastAttemptAt
-        self.eventId = eventId
         self.webhookId = webhookId
+        self.userId = userId
         self.eventName = eventName
+        self.eventId = eventId
+        self.status = status
+        self.attempts = attempts
         self.lastStatusCode = lastStatusCode
+        self.lastError = lastError
+        self.durationMs = durationMs
         self.redeliveryOf = redeliveryOf
+        self.createdAt = createdAt
+        self.lastAttemptAt = lastAttemptAt
+        self.deliveredAt = deliveredAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
-        case createdAt
-        case userId
-        case status
-        case deliveredAt
-        case lastError
-        case attempts
-        case lastAttemptAt
-        case eventId
         case webhookId
+        case userId
         case eventName
+        case eventId
+        case status
+        case attempts
         case lastStatusCode
+        case lastError
+        case durationMs
         case redeliveryOf
+        case createdAt
+        case lastAttemptAt
+        case deliveredAt
     }
 
     // Encodable protocol methods
@@ -63,18 +69,19 @@ public struct ListWebhookDeliveriesItem: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
-        try container.encode(createdAt, forKey: .createdAt)
-        try container.encode(userId, forKey: .userId)
-        try container.encode(status, forKey: .status)
-        try container.encodeIfPresent(deliveredAt, forKey: .deliveredAt)
-        try container.encodeIfPresent(lastError, forKey: .lastError)
-        try container.encode(attempts, forKey: .attempts)
-        try container.encodeIfPresent(lastAttemptAt, forKey: .lastAttemptAt)
-        try container.encode(eventId, forKey: .eventId)
         try container.encode(webhookId, forKey: .webhookId)
+        try container.encode(userId, forKey: .userId)
         try container.encode(eventName, forKey: .eventName)
+        try container.encode(eventId, forKey: .eventId)
+        try container.encode(status, forKey: .status)
+        try container.encode(attempts, forKey: .attempts)
         try container.encodeIfPresent(lastStatusCode, forKey: .lastStatusCode)
+        try container.encodeIfPresent(lastError, forKey: .lastError)
+        try container.encodeIfPresent(durationMs, forKey: .durationMs)
         try container.encodeIfPresent(redeliveryOf, forKey: .redeliveryOf)
+        try container.encode(createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(lastAttemptAt, forKey: .lastAttemptAt)
+        try container.encodeIfPresent(deliveredAt, forKey: .deliveredAt)
     }
 }
 

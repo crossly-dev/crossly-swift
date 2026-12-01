@@ -14,11 +14,11 @@ public struct GetAppEarningResponse: Codable, JSONEncodable, Hashable {
 
     public var summary: GetAppEarningResponseSummary
     public var ledger: [GetAppEarningResponseLedger]
-    public var store: IdName2?
+    public var store: IdName?
     /** True while the app has no store: earnings keep accruing and wait here, never lost. */
     public var held: Bool
 
-    public init(summary: GetAppEarningResponseSummary, ledger: [GetAppEarningResponseLedger], store: IdName2? = nil, held: Bool) {
+    public init(summary: GetAppEarningResponseSummary, ledger: [GetAppEarningResponseLedger], store: IdName? = nil, held: Bool) {
         self.summary = summary
         self.ledger = ledger
         self.store = store

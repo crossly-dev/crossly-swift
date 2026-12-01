@@ -15,26 +15,33 @@ public struct CreateOrderPackScanResponse: Codable, JSONEncodable, Hashable {
     public enum MatchedBy: String, Codable, CaseIterable {
         case sku = "sku"
         case customLabel = "custom_label"
+        case passport = "passport"
         case itemId = "item_id"
+        case serial = "serial"
     }
     public enum Reason: String, Codable, CaseIterable {
         case wrongItem = "wrong_item"
         case noItem = "no_item"
+        case unitUnavailable = "unit_unavailable"
+        case orderComplete = "order_complete"
     }
     public var ok: Bool
     public var orderId: String
     public var matchedBy: MatchedBy?
     public var title: String?
     public var expectedQuantity: Double?
+    public var unit: CreateOrderPackScanResponseOneOfUnit?
+    /** wrong_item         the scan is another item (a SKU, or a unit of another item) no_item            the order has no inventory item to check against unit_unavailable   the unit is already on another order, or not available (sold, reserved, returned) order_complete     the order already has every unit it needs */
     public var reason: Reason?
     public var expected: CreateOrderPackScanResponseOneOf1Expected?
 
-    public init(ok: Bool, orderId: String, matchedBy: MatchedBy? = nil, title: String? = nil, expectedQuantity: Double? = nil, reason: Reason? = nil, expected: CreateOrderPackScanResponseOneOf1Expected? = nil) {
+    public init(ok: Bool, orderId: String, matchedBy: MatchedBy? = nil, title: String? = nil, expectedQuantity: Double? = nil, unit: CreateOrderPackScanResponseOneOfUnit? = nil, reason: Reason? = nil, expected: CreateOrderPackScanResponseOneOf1Expected? = nil) {
         self.ok = ok
         self.orderId = orderId
         self.matchedBy = matchedBy
         self.title = title
         self.expectedQuantity = expectedQuantity
+        self.unit = unit
         self.reason = reason
         self.expected = expected
     }
@@ -45,6 +52,7 @@ public struct CreateOrderPackScanResponse: Codable, JSONEncodable, Hashable {
         case matchedBy
         case title
         case expectedQuantity
+        case unit
         case reason
         case expected
     }
@@ -58,6 +66,7 @@ public struct CreateOrderPackScanResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(matchedBy, forKey: .matchedBy)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(expectedQuantity, forKey: .expectedQuantity)
+        try container.encodeIfPresent(unit, forKey: .unit)
         try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(expected, forKey: .expected)
     }

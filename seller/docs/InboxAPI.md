@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createInboxAiSuggest**](InboxAPI.md#createinboxaisuggest) | **POST** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 [**createInboxCannedResponse**](InboxAPI.md#createinboxcannedresponse) | **POST** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
-[**createInboxConversationBulk**](InboxAPI.md#createinboxconversationbulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete conversations.
+[**createInboxConversationBulk**](InboxAPI.md#createinboxconversationbulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 [**createInboxConversationBulkAiRespond**](InboxAPI.md#createinboxconversationbulkairespond) | **POST** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 [**createInboxConversationOfferAction**](InboxAPI.md#createinboxconversationofferaction) | **POST** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
 [**createInboxMessageTriage**](InboxAPI.md#createinboxmessagetriage) | **POST** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
@@ -18,15 +18,18 @@ Method | HTTP request | Description
 [**createVideoRequestUploadUrl**](InboxAPI.md#createvideorequestuploadurl) | **POST** /v1/video-requests/upload-url | A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 [**deleteInboxCannedResponse**](InboxAPI.md#deleteinboxcannedresponse) | **DELETE** /v1/inbox/canned-responses/{id} | Delete a canned response.
 [**getInbox**](InboxAPI.md#getinbox) | **GET** /v1/inbox/{id} | Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+[**getInboxAssignee**](InboxAPI.md#getinboxassignee) | **GET** /v1/inbox/assignees | Who a conversation can be assigned to: the account owner and every active teammate.
 [**getInboxCannedResponse**](InboxAPI.md#getinboxcannedresponse) | **GET** /v1/inbox/canned-responses | List canned responses in the seller&#39;s order.
 [**getInboxConversationMessage**](InboxAPI.md#getinboxconversationmessage) | **GET** /v1/inbox/conversations/{id}/messages | Paginated messages for a conversation.
 [**getInboxConversationUnreadCount**](InboxAPI.md#getinboxconversationunreadcount) | **GET** /v1/inbox/conversations/unread-count | Unread conversation count (threads only; /v1/inbox/counts adds offers).
 [**getInboxCount**](InboxAPI.md#getinboxcount) | **GET** /v1/inbox/counts | Inbox badges: unread and needs-reply, split into conversations and offers.
-[**listInbox**](InboxAPI.md#listinbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+[**getInboxSetting**](InboxAPI.md#getinboxsetting) | **GET** /v1/inbox/settings | Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+[**listInbox**](InboxAPI.md#listinbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 [**listVideoRequests**](InboxAPI.md#listvideorequests) | **GET** /v1/video-requests | Buyers asking for a video of your items. status: open (default), answered, declined or all.
 [**updateInboxCannedResponse**](InboxAPI.md#updateinboxcannedresponse) | **PUT** /v1/inbox/canned-responses/{id} | Update a canned response.
 [**updateInboxCannedResponseOrder**](InboxAPI.md#updateinboxcannedresponseorder) | **PUT** /v1/inbox/canned-responses/order | Reorder canned responses.
-[**updateInboxConversation**](InboxAPI.md#updateinboxconversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close conversation.
+[**updateInboxConversation**](InboxAPI.md#updateinboxconversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
+[**updateInboxSetting**](InboxAPI.md#updateinboxsetting) | **PUT** /v1/inbox/settings | Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
 
 
 # **createInboxAiSuggest**
@@ -130,16 +133,16 @@ Name | Type | Description  | Notes
     open class func createInboxConversationBulk(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest, completion: @escaping (_ data: CreateInboxConversationBulkResponse?, _ error: Error?) -> Void)
 ```
 
-Bulk mark read / mark unread / soft-delete conversations.
+Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createInboxConversationBulkRequest = CreateInboxConversationBulkRequest(conversationIds: ["conversationIds_example"], action: "action_example") // CreateInboxConversationBulkRequest | 
+let createInboxConversationBulkRequest = CreateInboxConversationBulkRequest(conversationIds: ["conversationIds_example"], action: "action_example", assigneeUserId: "assigneeUserId_example", snoozedUntil: "snoozedUntil_example") // CreateInboxConversationBulkRequest | 
 
-// Bulk mark read / mark unread / soft-delete conversations.
+// Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 InboxAPI.createInboxConversationBulk(createInboxConversationBulkRequest: createInboxConversationBulkRequest) { (response, error) in
     guard error == nil else {
         print(error)
@@ -713,6 +716,50 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getInboxAssignee**
+```swift
+    open class func getInboxAssignee(completion: @escaping (_ data: GetInboxAssigneeResponse?, _ error: Error?) -> Void)
+```
+
+Who a conversation can be assigned to: the account owner and every active teammate.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Who a conversation can be assigned to: the account owner and every active teammate.
+InboxAPI.getInboxAssignee() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInboxAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getInboxCannedResponse**
 ```swift
     open class func getInboxCannedResponse(completion: @escaping (_ data: GetInboxCannedResponseResponse?, _ error: Error?) -> Void)
@@ -893,12 +940,56 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **listInbox**
+# **getInboxSetting**
 ```swift
-    open class func listInbox(page: Int? = nil, limit: Int? = nil, filter: Filter_listInbox? = nil, completion: @escaping (_ data: ListInboxResponse?, _ error: Error?) -> Void)
+    open class func getInboxSetting(completion: @escaping (_ data: GetInboxSettingResponse?, _ error: Error?) -> Void)
 ```
 
-List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+InboxAPI.getInboxSetting() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInboxSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInbox**
+```swift
+    open class func listInbox(page: Int? = nil, limit: Int? = nil, filter: Filter_listInbox? = nil, assignee: String? = nil, snoozed: Bool? = nil, completion: @escaping (_ data: ListInboxResponse?, _ error: Error?) -> Void)
+```
+
+List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 
 ### Example
 ```swift
@@ -908,9 +999,11 @@ import Crossly
 let page = 987 // Int |  (optional) (default to 1)
 let limit = 987 // Int |  (optional) (default to 25)
 let filter = "filter_example" // String | unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+let assignee = "assignee_example" // String | me (the caller) | none (unassigned) | a user id. (optional)
+let snoozed = true // Bool | true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
 
-// List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
-InboxAPI.listInbox(page: page, limit: limit, filter: filter) { (response, error) in
+// List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
+InboxAPI.listInbox(page: page, limit: limit, filter: filter, assignee: assignee, snoozed: snoozed) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -929,6 +1022,8 @@ Name | Type | Description  | Notes
  **page** | **Int** |  | [optional] [default to 1]
  **limit** | **Int** |  | [optional] [default to 25]
  **filter** | **String** | unread | needs_reply (services/inbox/attention.ts). Omit for all. | [optional] 
+ **assignee** | **String** | me (the caller) | none (unassigned) | a user id. | [optional] 
+ **snoozed** | **Bool** | true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. | [optional] 
 
 ### Return type
 
@@ -1098,7 +1193,7 @@ Name | Type | Description  | Notes
     open class func updateInboxConversation(id: UUID, updateInboxConversationRequest: UpdateInboxConversationRequest, completion: @escaping (_ data: UpdateInboxConversationResponse?, _ error: Error?) -> Void)
 ```
 
-Mark read / change status / close conversation.
+Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
 
 ### Example
 ```swift
@@ -1106,9 +1201,9 @@ Mark read / change status / close conversation.
 import Crossly
 
 let id = 987 // UUID | 
-let updateInboxConversationRequest = UpdateInboxConversationRequest(isRead: false, status: "status_example") // UpdateInboxConversationRequest | 
+let updateInboxConversationRequest = UpdateInboxConversationRequest(isRead: false, status: "status_example", assigneeUserId: "assigneeUserId_example", snoozedUntil: "snoozedUntil_example") // UpdateInboxConversationRequest | 
 
-// Mark read / change status / close conversation.
+// Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
 InboxAPI.updateInboxConversation(id: id, updateInboxConversationRequest: updateInboxConversationRequest) { (response, error) in
     guard error == nil else {
         print(error)
@@ -1131,6 +1226,54 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateInboxConversationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateInboxSetting**
+```swift
+    open class func updateInboxSetting(updateInboxSettingRequest: UpdateInboxSettingRequest, completion: @escaping (_ data: GetInboxSettingResponse?, _ error: Error?) -> Void)
+```
+
+Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateInboxSettingRequest = UpdateInboxSettingRequest(slaWarnHours: 123, slaBreachHours: 123, autoAssignRules: [UpdateInboxSettingRequestAutoAssignRules(assigneeUserId: "assigneeUserId_example", id: "id_example", platform: "platform_example", label: "label_example")]) // UpdateInboxSettingRequest | 
+
+// Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+InboxAPI.updateInboxSetting(updateInboxSettingRequest: updateInboxSettingRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateInboxSettingRequest** | **UpdateInboxSettingRequest** |  | 
+
+### Return type
+
+**GetInboxSettingResponse**
 
 ### Authorization
 

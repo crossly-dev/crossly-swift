@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetSpatialSpaceResponseDataWarehouseUnits: Codable, JSONEncodable, Hashable {
 
     public enum SegmentKind: String, Codable, CaseIterable {
-        case level = "level"
         case bin = "bin"
         case zone = "zone"
+        case level = "level"
         case aisle = "aisle"
         case bay = "bay"
     }

@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateSpatialSceneGrantRequest: Codable, JSONEncodable, Hashable {
 
     public enum Role: String, Codable, CaseIterable {
-        case visitor = "visitor"
         case staff = "staff"
+        case visitor = "visitor"
     }
     public var userId: String
     public var role: Role?

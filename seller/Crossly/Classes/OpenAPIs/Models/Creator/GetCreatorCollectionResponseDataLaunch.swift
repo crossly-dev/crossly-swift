@@ -27,9 +27,9 @@ public struct GetCreatorCollectionResponseDataLaunch: Codable, JSONEncodable, Ha
         case deploying = "deploying"
     }
     public enum Phase: String, Codable, CaseIterable {
+        case upcoming = "upcoming"
         case _public = "public"
         case ended = "ended"
-        case upcoming = "upcoming"
         case holder = "holder"
         case soldOut = "sold_out"
     }
@@ -52,7 +52,7 @@ public struct GetCreatorCollectionResponseDataLaunch: Codable, JSONEncodable, Ha
     public var royaltyBps: Double
     public var platformBps: Double
     public var phase: Phase
-    public var creator: NameObject
+    public var creator: NameObject2
     /** Card checkout (Crossmint) is set up and the collection is verified there. */
     public var card: Bool
     /** The creator set an early-phase allowlist (check a wallet with /launch/:id/allowlist/:address). */
@@ -65,7 +65,7 @@ public struct GetCreatorCollectionResponseDataLaunch: Codable, JSONEncodable, Ha
     /** Migration 1178 (R-studio-15): what holding a token gets you, decided at mint (shared/creator/holder-perks). */
     public var holderPerks: [AnyCodable]?
 
-    public init(id: String, chain: Chain, contract: String? = nil, status: Status, name: String, symbol: String, description: String? = nil, imageUrl: String? = nil, maxSupply: Double, minted: Double, priceWei: String, holderStart: String? = nil, publicStart: String, endTime: String? = nil, holderGate: ContractName? = nil, maxPerWallet: Double, royaltyBps: Double, platformBps: Double, phase: Phase, creator: NameObject, card: Bool, allowlist: Bool, revealed: Bool, cardSetId: String? = nil, creationRefs: [String]? = nil, holderPerks: [AnyCodable]? = nil) {
+    public init(id: String, chain: Chain, contract: String? = nil, status: Status, name: String, symbol: String, description: String? = nil, imageUrl: String? = nil, maxSupply: Double, minted: Double, priceWei: String, holderStart: String? = nil, publicStart: String, endTime: String? = nil, holderGate: ContractName? = nil, maxPerWallet: Double, royaltyBps: Double, platformBps: Double, phase: Phase, creator: NameObject2, card: Bool, allowlist: Bool, revealed: Bool, cardSetId: String? = nil, creationRefs: [String]? = nil, holderPerks: [AnyCodable]? = nil) {
         self.id = id
         self.chain = chain
         self.contract = contract

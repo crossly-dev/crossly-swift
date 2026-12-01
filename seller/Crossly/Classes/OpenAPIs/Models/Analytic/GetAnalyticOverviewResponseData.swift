@@ -17,6 +17,8 @@ public struct GetAnalyticOverviewResponseData: Codable, JSONEncodable, Hashable 
     public var series: GetAnalyticOverviewResponseDataSeries
     public var byPlatform: [GetAnalyticOverviewResponseDataByPlatform]
     public var feesCents: Double
+    /** Sales cancelled in the period: with kpis.unitsSold, the cancel rate's inputs (cancelled / (sold + cancelled)). */
+    public var cancelledCount: Double
     public var topCategories: [GetAnalyticMarketplaceByPlatformResponseDataCategories]
     public var topBrands: [GetAnalyticMarketplaceByPlatformResponseDataCategories]
     public var topItems: [GetAnalyticMarketplaceByPlatformResponseDataTopItems]
@@ -25,12 +27,13 @@ public struct GetAnalyticOverviewResponseData: Codable, JSONEncodable, Hashable 
     public var health: GetAnalyticInventoryResponseDataHealth
     public var insights: [GetAnalyticMarketplaceResponseDataInsights]
 
-    public init(period: GetAnalyticInventoryResponseDataPeriod, kpis: GetAnalyticOverviewResponseDataKpis, series: GetAnalyticOverviewResponseDataSeries, byPlatform: [GetAnalyticOverviewResponseDataByPlatform], feesCents: Double, topCategories: [GetAnalyticMarketplaceByPlatformResponseDataCategories], topBrands: [GetAnalyticMarketplaceByPlatformResponseDataCategories], topItems: [GetAnalyticMarketplaceByPlatformResponseDataTopItems], byStore: [GetAnalyticOverviewResponseDataByStore]? = nil, sellThrough: GetAnalyticDashboardResponseSellThroughCohort, health: GetAnalyticInventoryResponseDataHealth, insights: [GetAnalyticMarketplaceResponseDataInsights]) {
+    public init(period: GetAnalyticInventoryResponseDataPeriod, kpis: GetAnalyticOverviewResponseDataKpis, series: GetAnalyticOverviewResponseDataSeries, byPlatform: [GetAnalyticOverviewResponseDataByPlatform], feesCents: Double, cancelledCount: Double, topCategories: [GetAnalyticMarketplaceByPlatformResponseDataCategories], topBrands: [GetAnalyticMarketplaceByPlatformResponseDataCategories], topItems: [GetAnalyticMarketplaceByPlatformResponseDataTopItems], byStore: [GetAnalyticOverviewResponseDataByStore]? = nil, sellThrough: GetAnalyticDashboardResponseSellThroughCohort, health: GetAnalyticInventoryResponseDataHealth, insights: [GetAnalyticMarketplaceResponseDataInsights]) {
         self.period = period
         self.kpis = kpis
         self.series = series
         self.byPlatform = byPlatform
         self.feesCents = feesCents
+        self.cancelledCount = cancelledCount
         self.topCategories = topCategories
         self.topBrands = topBrands
         self.topItems = topItems
@@ -46,6 +49,7 @@ public struct GetAnalyticOverviewResponseData: Codable, JSONEncodable, Hashable 
         case series
         case byPlatform
         case feesCents
+        case cancelledCount
         case topCategories
         case topBrands
         case topItems
@@ -64,6 +68,7 @@ public struct GetAnalyticOverviewResponseData: Codable, JSONEncodable, Hashable 
         try container.encode(series, forKey: .series)
         try container.encode(byPlatform, forKey: .byPlatform)
         try container.encode(feesCents, forKey: .feesCents)
+        try container.encode(cancelledCount, forKey: .cancelledCount)
         try container.encode(topCategories, forKey: .topCategories)
         try container.encode(topBrands, forKey: .topBrands)
         try container.encode(topItems, forKey: .topItems)

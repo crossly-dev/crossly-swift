@@ -13,12 +13,14 @@ import AnyCodable
 public struct GetAnalyticProgramResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Program: String, Codable, CaseIterable {
+        case vault = "vault"
+        case rentals = "rentals"
+        case live = "live"
         case worlds = "worlds"
+        case marketing = "marketing"
         case wholesale = "wholesale"
         case ads = "ads"
-        case rentals = "rentals"
         case funding = "funding"
-        case vault = "vault"
         case discounts = "discounts"
         case branding = "branding"
         case drops = "drops"

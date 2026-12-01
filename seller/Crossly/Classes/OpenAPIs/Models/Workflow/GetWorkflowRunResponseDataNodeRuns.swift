@@ -15,16 +15,16 @@ public struct GetWorkflowRunResponseDataNodeRuns: Codable, JSONEncodable, Hashab
     public enum Status: String, Codable, CaseIterable {
         case skipped = "skipped"
         case failed = "failed"
+        case pinned = "pinned"
         case running = "running"
         case waiting = "waiting"
         case succeeded = "succeeded"
         case dry = "dry"
-        case pinned = "pinned"
     }
     public var status: Status
+    public var error: GetWorkflowRunNodeItemError?
     public var startedAt: String
     public var finishedAt: String?
-    public var error: GetWorkflowRunNodeItemError?
     public var nodeId: String
     public var attempt: Double
     public var truncated: Bool?
@@ -35,11 +35,11 @@ public struct GetWorkflowRunResponseDataNodeRuns: Codable, JSONEncodable, Hashab
     public var outputCounts: [String: AnyCodable]
     public var durationMs: Double?
 
-    public init(status: Status, startedAt: String, finishedAt: String? = nil, error: GetWorkflowRunNodeItemError? = nil, nodeId: String, attempt: Double, truncated: Bool? = nil, id: String, seq: Double, nodeType: String, inputCount: Double, outputCounts: [String: AnyCodable], durationMs: Double? = nil) {
+    public init(status: Status, error: GetWorkflowRunNodeItemError? = nil, startedAt: String, finishedAt: String? = nil, nodeId: String, attempt: Double, truncated: Bool? = nil, id: String, seq: Double, nodeType: String, inputCount: Double, outputCounts: [String: AnyCodable], durationMs: Double? = nil) {
         self.status = status
+        self.error = error
         self.startedAt = startedAt
         self.finishedAt = finishedAt
-        self.error = error
         self.nodeId = nodeId
         self.attempt = attempt
         self.truncated = truncated
@@ -53,9 +53,9 @@ public struct GetWorkflowRunResponseDataNodeRuns: Codable, JSONEncodable, Hashab
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case status
+        case error
         case startedAt
         case finishedAt
-        case error
         case nodeId
         case attempt
         case truncated
@@ -72,9 +72,9 @@ public struct GetWorkflowRunResponseDataNodeRuns: Codable, JSONEncodable, Hashab
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(error, forKey: .error)
         try container.encode(startedAt, forKey: .startedAt)
         try container.encodeIfPresent(finishedAt, forKey: .finishedAt)
-        try container.encodeIfPresent(error, forKey: .error)
         try container.encode(nodeId, forKey: .nodeId)
         try container.encode(attempt, forKey: .attempt)
         try container.encodeIfPresent(truncated, forKey: .truncated)

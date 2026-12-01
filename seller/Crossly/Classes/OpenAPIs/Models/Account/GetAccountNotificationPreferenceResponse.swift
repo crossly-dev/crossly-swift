@@ -14,15 +14,18 @@ public struct GetAccountNotificationPreferenceResponse: Codable, JSONEncodable, 
 
     public var channels: [GetAccountNotificationPreferenceResponseChannelsItem]
     public var groups: [GetAccountNotificationPreferenceResponseGroups]
+    public var schedule: GetAccountNotificationPreferenceResponseSchedule?
 
-    public init(channels: [GetAccountNotificationPreferenceResponseChannelsItem], groups: [GetAccountNotificationPreferenceResponseGroups]) {
+    public init(channels: [GetAccountNotificationPreferenceResponseChannelsItem], groups: [GetAccountNotificationPreferenceResponseGroups], schedule: GetAccountNotificationPreferenceResponseSchedule? = nil) {
         self.channels = channels
         self.groups = groups
+        self.schedule = schedule
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case channels
         case groups
+        case schedule
     }
 
     // Encodable protocol methods
@@ -31,6 +34,7 @@ public struct GetAccountNotificationPreferenceResponse: Codable, JSONEncodable, 
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(channels, forKey: .channels)
         try container.encode(groups, forKey: .groups)
+        try container.encodeIfPresent(schedule, forKey: .schedule)
     }
 }
 

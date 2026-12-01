@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateMagicScanRequest: Codable, JSONEncodable, Hashable {
 
     public enum MatchMode: String, Codable, CaseIterable {
-        case auto = "auto"
         case off = "off"
+        case auto = "auto"
         case reviewAll = "review_all"
     }
     public var imageUrls: [String]?

@@ -17,8 +17,8 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
     public var expiresAt: Date?
     public var status: String
     public var note: String?
-    public var amountCents: Double
     public var sellerUserId: String
+    public var amountCents: Double
     public var poReference: String?
     public var decidedAt: Date?
     public var decisionNote: String?
@@ -27,14 +27,14 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
     public var companyId: String
     public var decidedByUserId: String?
 
-    public init(id: String, createdAt: Date, expiresAt: Date? = nil, status: String, note: String? = nil, amountCents: Double, sellerUserId: String, poReference: String? = nil, decidedAt: Date? = nil, decisionNote: String? = nil, usedAt: Date? = nil, requesterUserId: String, companyId: String, decidedByUserId: String? = nil) {
+    public init(id: String, createdAt: Date, expiresAt: Date? = nil, status: String, note: String? = nil, sellerUserId: String, amountCents: Double, poReference: String? = nil, decidedAt: Date? = nil, decisionNote: String? = nil, usedAt: Date? = nil, requesterUserId: String, companyId: String, decidedByUserId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.expiresAt = expiresAt
         self.status = status
         self.note = note
-        self.amountCents = amountCents
         self.sellerUserId = sellerUserId
+        self.amountCents = amountCents
         self.poReference = poReference
         self.decidedAt = decidedAt
         self.decisionNote = decisionNote
@@ -50,8 +50,8 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
         case expiresAt
         case status
         case note
-        case amountCents
         case sellerUserId
+        case amountCents
         case poReference
         case decidedAt
         case decisionNote
@@ -70,8 +70,8 @@ public struct CreateBuyerCompanyApprovalResponseData: Codable, JSONEncodable, Ha
         try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(note, forKey: .note)
-        try container.encode(amountCents, forKey: .amountCents)
         try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encode(amountCents, forKey: .amountCents)
         try container.encodeIfPresent(poReference, forKey: .poReference)
         try container.encodeIfPresent(decidedAt, forKey: .decidedAt)
         try container.encodeIfPresent(decisionNote, forKey: .decisionNote)

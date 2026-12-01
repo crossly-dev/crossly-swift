@@ -14,11 +14,11 @@ public struct UpdateShowroom2ResponseDataFixtures: Codable, JSONEncodable, Hasha
 
     public enum ModelType: String, Codable, CaseIterable {
         case table = "table"
-        case _case = "case"
-        case wall = "wall"
-        case shelf = "shelf"
-        case rack = "rack"
         case bin = "bin"
+        case _case = "case"
+        case shelf = "shelf"
+        case wall = "wall"
+        case rack = "rack"
     }
     public var type: ModelType
     public var displayLabel: String

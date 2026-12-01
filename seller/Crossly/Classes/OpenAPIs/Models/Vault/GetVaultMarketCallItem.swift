@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetVaultMarketCallItem: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case _open = "open"
         case daily = "daily"
+        case _open = "open"
         case buyIn = "buy_in"
         case sellOff = "sell_off"
         case reopen = "reopen"

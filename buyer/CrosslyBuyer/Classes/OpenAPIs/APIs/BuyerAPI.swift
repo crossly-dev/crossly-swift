@@ -12954,6 +12954,50 @@ open class BuyerAPI {
     }
 
     /**
+     Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listBuyerStoreCredit(apiResponseQueue: DispatchQueue = CrosslyBuyerAPI.apiResponseQueue, completion: @escaping ((_ data: ListBuyerStoreCreditResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listBuyerStoreCreditWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+     - GET /v1/buyer/store-credit
+     - BASIC:
+       - type: http
+       - name: BuyerOAuth
+     - returns: RequestBuilder<ListBuyerStoreCreditResponse> 
+     */
+    open class func listBuyerStoreCreditWithRequestBuilder() -> RequestBuilder<ListBuyerStoreCreditResponse> {
+        let localVariablePath = "/v1/buyer/store-credit"
+        let localVariableURLString = CrosslyBuyerAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListBuyerStoreCreditResponse>.Type = CrosslyBuyerAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      * enum for parameter sort
      */
     public enum Sort_listBuyerStoreListings: String, CaseIterable {

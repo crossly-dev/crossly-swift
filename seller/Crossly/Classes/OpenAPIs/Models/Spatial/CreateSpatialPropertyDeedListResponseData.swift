@@ -16,21 +16,21 @@ public struct CreateSpatialPropertyDeedListResponseData: Codable, JSONEncodable,
     public var createdAt: Date
     public var status: String
     public var storefrontId: String?
-    public var buyerUserId: String?
-    public var priceCents: Double
     public var sellerUserId: String
     public var closedAt: Date?
+    public var buyerUserId: String?
+    public var priceCents: Double
     public var deedId: String
 
-    public init(id: String, createdAt: Date, status: String, storefrontId: String? = nil, buyerUserId: String? = nil, priceCents: Double, sellerUserId: String, closedAt: Date? = nil, deedId: String) {
+    public init(id: String, createdAt: Date, status: String, storefrontId: String? = nil, sellerUserId: String, closedAt: Date? = nil, buyerUserId: String? = nil, priceCents: Double, deedId: String) {
         self.id = id
         self.createdAt = createdAt
         self.status = status
         self.storefrontId = storefrontId
-        self.buyerUserId = buyerUserId
-        self.priceCents = priceCents
         self.sellerUserId = sellerUserId
         self.closedAt = closedAt
+        self.buyerUserId = buyerUserId
+        self.priceCents = priceCents
         self.deedId = deedId
     }
 
@@ -39,10 +39,10 @@ public struct CreateSpatialPropertyDeedListResponseData: Codable, JSONEncodable,
         case createdAt
         case status
         case storefrontId
-        case buyerUserId
-        case priceCents
         case sellerUserId
         case closedAt
+        case buyerUserId
+        case priceCents
         case deedId
     }
 
@@ -54,10 +54,10 @@ public struct CreateSpatialPropertyDeedListResponseData: Codable, JSONEncodable,
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
-        try container.encodeIfPresent(buyerUserId, forKey: .buyerUserId)
-        try container.encode(priceCents, forKey: .priceCents)
         try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encodeIfPresent(closedAt, forKey: .closedAt)
+        try container.encodeIfPresent(buyerUserId, forKey: .buyerUserId)
+        try container.encode(priceCents, forKey: .priceCents)
         try container.encode(deedId, forKey: .deedId)
     }
 }

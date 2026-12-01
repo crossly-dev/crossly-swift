@@ -2040,7 +2040,7 @@ Name | Type | Description  | Notes
 
 # **createWorldParentalChildrenUnlink**
 ```swift
-    open class func createWorldParentalChildrenUnlink(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil, completion: @escaping (_ data: CreateWorldParentalChildrenUnlinkResponse?, _ error: Error?) -> Void)
+    open class func createWorldParentalChildrenUnlink(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil, completion: @escaping (_ data: DeleteDiscordResponse?, _ error: Error?) -> Void)
 ```
 
 Remove the parent link (and its limits) with your PIN: { pin }.
@@ -2075,7 +2075,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorldParentalChildrenUnlinkResponse**
+**DeleteDiscordResponse**
 
 ### Authorization
 
@@ -3250,7 +3250,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
@@ -4702,7 +4702,7 @@ Name | Type | Description  | Notes
 
 # **listWorldExperienceEvents**
 ```swift
-    open class func listWorldExperienceEvents(experienceId: String, includeEnded: IncludeEnded_listWorldExperienceEvents? = nil, completion: @escaping (_ data: ListWorldExperienceEventsResponse?, _ error: Error?) -> Void)
+    open class func listWorldExperienceEvents(experienceId: String, includeEnded: Bool? = nil, completion: @escaping (_ data: ListWorldExperienceEventsResponse?, _ error: Error?) -> Void)
 ```
 
 Scheduled and live events (?includeEnded=true for history).
@@ -4713,7 +4713,7 @@ Scheduled and live events (?includeEnded=true for history).
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
-let includeEnded = "includeEnded_example" // String |  (optional)
+let includeEnded = true // Bool |  (optional)
 
 // Scheduled and live events (?includeEnded=true for history).
 WorldsAPI.listWorldExperienceEvents(experienceId: experienceId, includeEnded: includeEnded) { (response, error) in
@@ -4733,7 +4733,7 @@ WorldsAPI.listWorldExperienceEvents(experienceId: experienceId, includeEnded: in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
- **includeEnded** | **String** |  | [optional] 
+ **includeEnded** | **Bool** |  | [optional] 
 
 ### Return type
 

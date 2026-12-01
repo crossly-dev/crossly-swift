@@ -496,13 +496,13 @@ open class MagicAPI {
     /**
      Set the Magic List automated-matching mode (off | auto | review_all).
      
-     - parameter updateMagicAutoSettingRequest: (body)  
+     - parameter getMagicAutoSettingResponse: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateMagicAutoSetting(updateMagicAutoSettingRequest: UpdateMagicAutoSettingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetMagicAutoSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateMagicAutoSettingWithRequestBuilder(updateMagicAutoSettingRequest: updateMagicAutoSettingRequest).execute(apiResponseQueue) { result in
+    open class func updateMagicAutoSetting(getMagicAutoSettingResponse: GetMagicAutoSettingResponse, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetMagicAutoSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateMagicAutoSettingWithRequestBuilder(getMagicAutoSettingResponse: getMagicAutoSettingResponse).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -518,13 +518,13 @@ open class MagicAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter updateMagicAutoSettingRequest: (body)  
+     - parameter getMagicAutoSettingResponse: (body)  
      - returns: RequestBuilder<GetMagicAutoSettingResponse> 
      */
-    open class func updateMagicAutoSettingWithRequestBuilder(updateMagicAutoSettingRequest: UpdateMagicAutoSettingRequest) -> RequestBuilder<GetMagicAutoSettingResponse> {
+    open class func updateMagicAutoSettingWithRequestBuilder(getMagicAutoSettingResponse: GetMagicAutoSettingResponse) -> RequestBuilder<GetMagicAutoSettingResponse> {
         let localVariablePath = "/v1/magic/auto/settings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateMagicAutoSettingRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: getMagicAutoSettingResponse)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

@@ -49,6 +49,7 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
     public var tags: [String]
     public var gradeKey: String?
     public var grading: CreateBulkBatchItemResponseGrading?
+    public var firstListedAt: Date?
     public var priceFloorCents: Double?
     public var floorIsNet: Bool
     public var weightLb: String?
@@ -81,12 +82,15 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
     public var soldAt: Date?
     public var ebayAttributesEnrichedAt: Date?
     public var duplicateOfListingId: String?
+    public var duplicatedFromId: String?
     public var clientDraftId: String?
     public var attributedOauthAppId: String?
     public var attributedGrantId: String?
     public var quotaBucket: String?
+    public var lastPriceChangeAt: Date?
+    public var qualityScore: Double?
 
-    public init(aiMedia: Bool, aiMediaDetected: Bool, platformListings: [GetListingResponsePlatformListings], id: String, brand: String? = nil, name: String? = nil, createdAt: Date, updatedAt: Date, userId: String, description: String? = nil, status: String, currency: String? = nil, storefrontId: String? = nil, source: String, images: [String]? = nil, sku: String? = nil, quantity: Double, quantityAvailable: Double, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], videoUrl: String? = nil, tags: [String], gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, assigneeMemberId: String? = nil, title: String? = nil, descriptionHtml: String? = nil, price: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], isDigital: Bool, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, duplicateOfListingId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil) {
+    public init(aiMedia: Bool, aiMediaDetected: Bool, platformListings: [GetListingResponsePlatformListings], id: String, brand: String? = nil, name: String? = nil, createdAt: Date, updatedAt: Date, userId: String, description: String? = nil, status: String, currency: String? = nil, storefrontId: String? = nil, source: String, images: [String]? = nil, sku: String? = nil, quantity: Double, quantityAvailable: Double, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], videoUrl: String? = nil, tags: [String], gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, firstListedAt: Date? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, assigneeMemberId: String? = nil, title: String? = nil, descriptionHtml: String? = nil, price: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], isDigital: Bool, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, duplicateOfListingId: String? = nil, duplicatedFromId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil, lastPriceChangeAt: Date? = nil, qualityScore: Double? = nil) {
         self.aiMedia = aiMedia
         self.aiMediaDetected = aiMediaDetected
         self.platformListings = platformListings
@@ -119,6 +123,7 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
         self.tags = tags
         self.gradeKey = gradeKey
         self.grading = grading
+        self.firstListedAt = firstListedAt
         self.priceFloorCents = priceFloorCents
         self.floorIsNet = floorIsNet
         self.weightLb = weightLb
@@ -151,10 +156,13 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
         self.soldAt = soldAt
         self.ebayAttributesEnrichedAt = ebayAttributesEnrichedAt
         self.duplicateOfListingId = duplicateOfListingId
+        self.duplicatedFromId = duplicatedFromId
         self.clientDraftId = clientDraftId
         self.attributedOauthAppId = attributedOauthAppId
         self.attributedGrantId = attributedGrantId
         self.quotaBucket = quotaBucket
+        self.lastPriceChangeAt = lastPriceChangeAt
+        self.qualityScore = qualityScore
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -190,6 +198,7 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
         case tags
         case gradeKey
         case grading
+        case firstListedAt
         case priceFloorCents
         case floorIsNet
         case weightLb
@@ -222,10 +231,13 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
         case soldAt
         case ebayAttributesEnrichedAt
         case duplicateOfListingId
+        case duplicatedFromId
         case clientDraftId
         case attributedOauthAppId
         case attributedGrantId
         case quotaBucket
+        case lastPriceChangeAt
+        case qualityScore
     }
 
     // Encodable protocol methods
@@ -264,6 +276,7 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
         try container.encode(tags, forKey: .tags)
         try container.encodeIfPresent(gradeKey, forKey: .gradeKey)
         try container.encodeIfPresent(grading, forKey: .grading)
+        try container.encodeIfPresent(firstListedAt, forKey: .firstListedAt)
         try container.encodeIfPresent(priceFloorCents, forKey: .priceFloorCents)
         try container.encode(floorIsNet, forKey: .floorIsNet)
         try container.encodeIfPresent(weightLb, forKey: .weightLb)
@@ -296,10 +309,13 @@ public struct GetListingResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(soldAt, forKey: .soldAt)
         try container.encodeIfPresent(ebayAttributesEnrichedAt, forKey: .ebayAttributesEnrichedAt)
         try container.encodeIfPresent(duplicateOfListingId, forKey: .duplicateOfListingId)
+        try container.encodeIfPresent(duplicatedFromId, forKey: .duplicatedFromId)
         try container.encodeIfPresent(clientDraftId, forKey: .clientDraftId)
         try container.encodeIfPresent(attributedOauthAppId, forKey: .attributedOauthAppId)
         try container.encodeIfPresent(attributedGrantId, forKey: .attributedGrantId)
         try container.encodeIfPresent(quotaBucket, forKey: .quotaBucket)
+        try container.encodeIfPresent(lastPriceChangeAt, forKey: .lastPriceChangeAt)
+        try container.encodeIfPresent(qualityScore, forKey: .qualityScore)
     }
 }
 

@@ -22,9 +22,10 @@ public struct CreateBrandingDropPublishResponseDataConfig: Codable, JSONEncodabl
     public var promotion: CreateBrandingDropPublishResponseDataConfigPromotion
     public var fulfilment: CreateBrandingDropPublishResponseDataConfigFulfilment
     public var after: ListBrandingDropsItemConfigAfter
+    public var release: ListBrandingDropsItemConfigRelease
     public var world: CreateBrandingDropPublishResponseDataConfigWorld?
 
-    public init(what: CreateBrandingDropPublishResponseDataConfigWhat, _where: ListBrandingDropsItemConfigWhere, format: CreateBrandingDropPublishResponseDataConfigFormat, access: CreateBrandingDropPublishResponseDataConfigAccess, limits: CreateBrandingDropPublishResponseDataConfigLimits, pricing: ListBrandingDropsItemConfigPricing, schedule: ListBrandingDropsItemConfigSchedule, promotion: CreateBrandingDropPublishResponseDataConfigPromotion, fulfilment: CreateBrandingDropPublishResponseDataConfigFulfilment, after: ListBrandingDropsItemConfigAfter, world: CreateBrandingDropPublishResponseDataConfigWorld? = nil) {
+    public init(what: CreateBrandingDropPublishResponseDataConfigWhat, _where: ListBrandingDropsItemConfigWhere, format: CreateBrandingDropPublishResponseDataConfigFormat, access: CreateBrandingDropPublishResponseDataConfigAccess, limits: CreateBrandingDropPublishResponseDataConfigLimits, pricing: ListBrandingDropsItemConfigPricing, schedule: ListBrandingDropsItemConfigSchedule, promotion: CreateBrandingDropPublishResponseDataConfigPromotion, fulfilment: CreateBrandingDropPublishResponseDataConfigFulfilment, after: ListBrandingDropsItemConfigAfter, release: ListBrandingDropsItemConfigRelease, world: CreateBrandingDropPublishResponseDataConfigWorld? = nil) {
         self.what = what
         self._where = _where
         self.format = format
@@ -35,6 +36,7 @@ public struct CreateBrandingDropPublishResponseDataConfig: Codable, JSONEncodabl
         self.promotion = promotion
         self.fulfilment = fulfilment
         self.after = after
+        self.release = release
         self.world = world
     }
 
@@ -49,6 +51,7 @@ public struct CreateBrandingDropPublishResponseDataConfig: Codable, JSONEncodabl
         case promotion
         case fulfilment
         case after
+        case release
         case world
     }
 
@@ -66,6 +69,7 @@ public struct CreateBrandingDropPublishResponseDataConfig: Codable, JSONEncodabl
         try container.encode(promotion, forKey: .promotion)
         try container.encode(fulfilment, forKey: .fulfilment)
         try container.encode(after, forKey: .after)
+        try container.encode(release, forKey: .release)
         try container.encodeIfPresent(world, forKey: .world)
     }
 }

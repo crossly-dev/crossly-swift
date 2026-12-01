@@ -16,7 +16,7 @@ public struct GetTaxScheduleCResponsePartIII: Codable, JSONEncodable, Hashable {
     public var line35BeginningInventory: Double?
     public var line36Purchases: Double
     public var line41EndingInventory: Double?
-    /** What the books deduct: Σ cost of goods of the sales. */
+    /** What the books deduct, = line 4: accrual Σ cost of the units sold + write-offs; cash the inventory bought. */
     public var line42CostOfGoodsSold: Double
     /** Lines 35 + 36 − 41 when both snapshots exist, for comparison. */
     public var derivedCostOfGoodsSold: Double?

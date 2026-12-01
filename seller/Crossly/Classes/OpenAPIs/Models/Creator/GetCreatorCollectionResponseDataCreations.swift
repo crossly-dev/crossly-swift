@@ -38,8 +38,8 @@ public struct GetCreatorCollectionResponseDataCreations: Codable, JSONEncodable,
         case retired = "retired"
     }
     public enum Rail: String, Codable, CaseIterable {
-        case cosm = "cosm"
         case cash = "cash"
+        case cosm = "cosm"
     }
     public var ref: String
     public var format: Format
@@ -47,7 +47,7 @@ public struct GetCreatorCollectionResponseDataCreations: Codable, JSONEncodable,
     public var id: String
     public var name: String
     public var status: Status
-    public var collection: NameObject2?
+    public var collection: NameObject3?
     public var rail: Rail?
     public var priceCents: Double?
     public var priceBaseUnits: String?
@@ -63,7 +63,7 @@ public struct GetCreatorCollectionResponseDataCreations: Codable, JSONEncodable,
     /** The buyer-side catalogue id when it differs from `id` (a template wearable's on-sale colourway). */
     public var listingId: String?
 
-    public init(ref: String, format: Format, kind: Kind, id: String, name: String, status: Status, collection: NameObject2? = nil, rail: Rail? = nil, priceCents: Double? = nil, priceBaseUnits: String? = nil, previewImageUrl: String? = nil, reviewNote: String? = nil, createdAt: String, updatedAt: String, earnings: [[String: AnyCodable]], rating: ListCreatorCreationsItemRating? = nil, mint: ListCreatorCreationsItemMint, canPause: Bool, listingId: String? = nil) {
+    public init(ref: String, format: Format, kind: Kind, id: String, name: String, status: Status, collection: NameObject3? = nil, rail: Rail? = nil, priceCents: Double? = nil, priceBaseUnits: String? = nil, previewImageUrl: String? = nil, reviewNote: String? = nil, createdAt: String, updatedAt: String, earnings: [[String: AnyCodable]], rating: ListCreatorCreationsItemRating? = nil, mint: ListCreatorCreationsItemMint, canPause: Bool, listingId: String? = nil) {
         self.ref = ref
         self.format = format
         self.kind = kind

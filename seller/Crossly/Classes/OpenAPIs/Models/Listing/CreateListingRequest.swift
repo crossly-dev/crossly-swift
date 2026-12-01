@@ -15,8 +15,8 @@ public struct CreateListingRequest: Codable, JSONEncodable, Hashable {
     public enum Condition: String, Codable, CaseIterable {
         case new = "new"
         case good = "good"
-        case fair = "fair"
         case likeNew = "like_new"
+        case fair = "fair"
         case poor = "poor"
         case refurbished = "refurbished"
     }
@@ -40,7 +40,7 @@ public struct CreateListingRequest: Codable, JSONEncodable, Hashable {
     public var strictItemSpecifics: Bool?
     public var condition: Condition?
     public var brand: String?
-    /** Per-marketplace overrides, e.g. { ebay: { conditionId: '3000' }, poshmark: { brand: 'Nike' } }. */
+    /** Per-marketplace overrides, e.g. { ebay: { conditionId: '3000' }, poshmark: { brand: 'Nike' } }; `photos` ({ ids: [<photo url>] }) is that marketplace's photo subset and order. */
     public var overrides: [String: AnyCodable]?
     public var supplier: CreateListingRequestSupplier?
     public var aiMediaUrls: [String]?

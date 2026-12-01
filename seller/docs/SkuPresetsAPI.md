@@ -73,7 +73,7 @@ Generate a SKU from a saved preset (presetId) or an unsaved template, for the gi
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createSkuPresetPreviewRequest = CreateSkuPresetPreviewRequest(presetId: "presetId_example", template: "template_example", fields: CreateSkuPresetPreviewRequestFields(itemName: "itemName_example", brand: "brand_example", category: "category_example", condition: "condition_example", color: "color_example", size: "size_example", price: "TODO", source: "source_example")) // CreateSkuPresetPreviewRequest | 
+let createSkuPresetPreviewRequest = CreateSkuPresetPreviewRequest(presetId: "presetId_example", template: "template_example", fields: CreateSkuPresetPreviewRequestFields(itemName: "itemName_example", brand: "brand_example", category: "category_example", condition: "condition_example", color: "color_example", size: "size_example", price: "TODO", source: "source_example", locationCode: "locationCode_example")) // CreateSkuPresetPreviewRequest | 
 
 // Generate a SKU from a saved preset (presetId) or an unsaved template, for the given listing fields (or a sample listing when fields is omitted). Nothing is written.
 SkuPresetsAPI.createSkuPresetPreview(createSkuPresetPreviewRequest: createSkuPresetPreviewRequest) { (response, error) in

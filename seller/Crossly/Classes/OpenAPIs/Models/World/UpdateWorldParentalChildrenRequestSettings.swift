@@ -17,8 +17,8 @@ public struct UpdateWorldParentalChildrenRequestSettings: Codable, JSONEncodable
         case teen = "teen"
     }
     public enum Chat: String, Codable, CaseIterable {
-        case friends = "friends"
         case off = "off"
+        case friends = "friends"
         case on = "on"
     }
     public var maxRating: MaxRating?

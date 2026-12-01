@@ -13,8 +13,8 @@ import AnyCodable
 public struct UpdateWorldExperienceCollaboratorRequest: Codable, JSONEncodable, Hashable {
 
     public enum Role: String, Codable, CaseIterable {
-        case admin = "admin"
         case editor = "editor"
+        case admin = "admin"
         case scripter = "scripter"
         case builder = "builder"
         case tester = "tester"

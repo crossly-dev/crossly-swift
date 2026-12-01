@@ -1094,7 +1094,7 @@ Name | Type | Description  | Notes
 
 # **deleteWholesaleBuyerTerm**
 ```swift
-    open class func deleteWholesaleBuyerTerm(buyerUserId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteWholesaleBuyerTerm(buyerUserId: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
@@ -1127,7 +1127,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1142,7 +1142,7 @@ Name | Type | Description  | Notes
 
 # **deleteWholesaleCatalog**
 ```swift
-    open class func deleteWholesaleCatalog(id: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteWholesaleCatalog(id: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
@@ -1175,7 +1175,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1240,7 +1240,7 @@ Name | Type | Description  | Notes
 
 # **deleteWholesaleCatalogItem**
 ```swift
-    open class func deleteWholesaleCatalogItem(id: String, platformListingId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteWholesaleCatalogItem(id: String, platformListingId: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Take an item out of a catalog. The listing itself is untouched.
@@ -1275,7 +1275,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1290,7 +1290,7 @@ Name | Type | Description  | Notes
 
 # **deleteWholesaleGroup**
 ```swift
-    open class func deleteWholesaleGroup(id: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteWholesaleGroup(id: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Delete a customer group. Its members keep any other group or account rate.
@@ -1323,7 +1323,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1338,7 +1338,7 @@ Name | Type | Description  | Notes
 
 # **deleteWholesaleGroupMember**
 ```swift
-    open class func deleteWholesaleGroupMember(id: String, buyerUserId: String, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func deleteWholesaleGroupMember(id: String, buyerUserId: String, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Take a buyer out of a group.
@@ -1373,7 +1373,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2514,7 +2514,7 @@ Name | Type | Description  | Notes
 
 # **updateWholesaleCatalogItemByPlatformListingId**
 ```swift
-    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleCatalogItemByPlatformListingId(id: String, platformListingId: String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = nil, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
@@ -2551,7 +2551,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2566,7 +2566,7 @@ Name | Type | Description  | Notes
 
 # **updateWholesaleCatalogItemOrder**
 ```swift
-    open class func updateWholesaleCatalogItemOrder(id: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest? = nil, completion: @escaping (_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)
+    open class func updateWholesaleCatalogItemOrder(id: String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest? = nil, completion: @escaping (_ data: ListWholesaleCatalogItemsResponse?, _ error: Error?) -> Void)
 ```
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
@@ -2577,10 +2577,10 @@ Set the merchandising order: platform listing ids, first to last. Items left out
 import Crossly
 
 let id = "id_example" // String | 
-let updateLiveStreamLineupRequest = UpdateLiveStreamLineupRequest(platformListingIds: ["platformListingIds_example"]) // UpdateLiveStreamLineupRequest |  (optional)
+let createSponsoredAdBoostRemoveRequest = CreateSponsoredAdBoostRemoveRequest(platformListingIds: ["platformListingIds_example"]) // CreateSponsoredAdBoostRemoveRequest |  (optional)
 
 // Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
-WholesaleAPI.updateWholesaleCatalogItemOrder(id: id, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest) { (response, error) in
+WholesaleAPI.updateWholesaleCatalogItemOrder(id: id, createSponsoredAdBoostRemoveRequest: createSponsoredAdBoostRemoveRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -2597,7 +2597,7 @@ WholesaleAPI.updateWholesaleCatalogItemOrder(id: id, updateLiveStreamLineupReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
- **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | [optional] 
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest** |  | [optional] 
 
 ### Return type
 

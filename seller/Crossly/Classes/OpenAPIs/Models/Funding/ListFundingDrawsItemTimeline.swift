@@ -13,19 +13,19 @@ import AnyCodable
 public struct ListFundingDrawsItemTimeline: Codable, JSONEncodable, Hashable {
 
     public enum Stage: String, Codable, CaseIterable {
+        case disbursed = "disbursed"
         case requested = "requested"
         case rejected = "rejected"
         case reversed = "reversed"
         case approved = "approved"
-        case disbursed = "disbursed"
         case spent = "spent"
         case repaid = "repaid"
     }
     public enum State: String, Codable, CaseIterable {
         case skipped = "skipped"
         case current = "current"
-        case done = "done"
         case upcoming = "upcoming"
+        case done = "done"
     }
     public var stage: Stage
     public var label: String

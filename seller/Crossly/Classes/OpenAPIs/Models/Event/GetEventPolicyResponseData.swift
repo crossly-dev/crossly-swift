@@ -15,9 +15,9 @@ public struct GetEventPolicyResponseData: Codable, JSONEncodable, Hashable {
     public var matrix: [GetEventPolicyResponseDataMatrix]
     public var rules: [GetEventPolicyResponseDataRules]
     public var platforms: [GetEventPolicyResponseDataPlatforms]
-    public var apps: [IdName]
+    public var apps: [ListIntegrationQuickbookTaxCodesItem]
 
-    public init(matrix: [GetEventPolicyResponseDataMatrix], rules: [GetEventPolicyResponseDataRules], platforms: [GetEventPolicyResponseDataPlatforms], apps: [IdName]) {
+    public init(matrix: [GetEventPolicyResponseDataMatrix], rules: [GetEventPolicyResponseDataRules], platforms: [GetEventPolicyResponseDataPlatforms], apps: [ListIntegrationQuickbookTaxCodesItem]) {
         self.matrix = matrix
         self.rules = rules
         self.platforms = platforms

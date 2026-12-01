@@ -251,13 +251,13 @@ open class DiscountsAPI {
      Pause, resume (active) or archive a discount code.
      
      - parameter id: (path)  
-     - parameter createDiscountCodeStatusRequest: (body)  
+     - parameter createPromoRuleStatusRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDiscountCodeStatus(id: String, createDiscountCodeStatusRequest: CreateDiscountCodeStatusRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DiscountCodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createDiscountCodeStatusWithRequestBuilder(id: id, createDiscountCodeStatusRequest: createDiscountCodeStatusRequest).execute(apiResponseQueue) { result in
+    open class func createDiscountCodeStatus(id: String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DiscountCodeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountCodeStatusWithRequestBuilder(id: id, createPromoRuleStatusRequest: createPromoRuleStatusRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -274,16 +274,16 @@ open class DiscountsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - parameter createDiscountCodeStatusRequest: (body)  
+     - parameter createPromoRuleStatusRequest: (body)  
      - returns: RequestBuilder<DiscountCodeResponse> 
      */
-    open class func createDiscountCodeStatusWithRequestBuilder(id: String, createDiscountCodeStatusRequest: CreateDiscountCodeStatusRequest) -> RequestBuilder<DiscountCodeResponse> {
+    open class func createDiscountCodeStatusWithRequestBuilder(id: String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) -> RequestBuilder<DiscountCodeResponse> {
         var localVariablePath = "/v1/discount-codes/{id}/status"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDiscountCodeStatusRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPromoRuleStatusRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -294,6 +294,148 @@ open class DiscountsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<DiscountCodeResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Issue a store gift card (no payment): `{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }`. The code is emailed to the recipient and redeems to credit at the store.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDiscountGiftCard(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DiscountGiftCardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountGiftCardWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Issue a store gift card (no payment): `{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }`. The code is emailed to the recipient and redeems to credit at the store.
+     - POST /v1/discounts/gift-cards
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<DiscountGiftCardResponse> 
+     */
+    open class func createDiscountGiftCardWithRequestBuilder() -> RequestBuilder<DiscountGiftCardResponse> {
+        let localVariablePath = "/v1/discounts/gift-cards"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DiscountGiftCardResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDiscountGiftCardResend(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DiscountGiftCardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountGiftCardResendWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+     - POST /v1/discounts/gift-cards/{id}/resend
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DiscountGiftCardResponse> 
+     */
+    open class func createDiscountGiftCardResendWithRequestBuilder(id: UUID) -> RequestBuilder<DiscountGiftCardResponse> {
+        var localVariablePath = "/v1/discounts/gift-cards/{id}/resend"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DiscountGiftCardResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDiscountGiftCardVoid(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DiscountGiftCardResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountGiftCardVoidWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+     - POST /v1/discounts/gift-cards/{id}/void
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DiscountGiftCardResponse> 
+     */
+    open class func createDiscountGiftCardVoidWithRequestBuilder(id: UUID) -> RequestBuilder<DiscountGiftCardResponse> {
+        var localVariablePath = "/v1/discounts/gift-cards/{id}/void"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DiscountGiftCardResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -343,6 +485,288 @@ open class DiscountsAPI {
     }
 
     /**
+     Crossly shop: send a percent-off offer to the watchers of every watched live listing (or `listingIds`).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDiscountOfferRuleSendNow(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDiscountOfferRuleSendNowResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountOfferRuleSendNowWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Crossly shop: send a percent-off offer to the watchers of every watched live listing (or `listingIds`).
+     - POST /v1/discounts/offer-rules/send-now
+     - Body `{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }`. A listing whose offer would be under the seller's offer floor is skipped (`skipped`).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateDiscountOfferRuleSendNowResponse> 
+     */
+    open class func createDiscountOfferRuleSendNowWithRequestBuilder() -> RequestBuilder<CreateDiscountOfferRuleSendNowResponse> {
+        let localVariablePath = "/v1/discounts/offer-rules/send-now"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateDiscountOfferRuleSendNowResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDiscountSale(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDiscountSaleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountSaleWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+     - POST /v1/discounts/sales
+     - Body `{ name, discountType: \"percent\" | \"fixed_price\", percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }`. Runs the store's sale workflow once (`runId`); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateDiscountSaleResponse> 
+     */
+    open class func createDiscountSaleWithRequestBuilder() -> RequestBuilder<CreateDiscountSaleResponse> {
+        let localVariablePath = "/v1/discounts/sales"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateDiscountSaleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createDiscountSaleEnd(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDiscountSaleEndResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDiscountSaleEndWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+     - POST /v1/discounts/sales/{id}/end
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateDiscountSaleEndResponse> 
+     */
+    open class func createDiscountSaleEndWithRequestBuilder(id: String) -> RequestBuilder<CreateDiscountSaleEndResponse> {
+        var localVariablePath = "/v1/discounts/sales/{id}/end"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateDiscountSaleEndResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Create a store promo rule.
+     
+     - parameter createPromoRuleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createPromoRule(createPromoRuleRequest: CreatePromoRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: PromoRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPromoRuleWithRequestBuilder(createPromoRuleRequest: createPromoRuleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create a store promo rule.
+     - POST /v1/promo-rules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createPromoRuleRequest: (body)  
+     - returns: RequestBuilder<PromoRuleResponse> 
+     */
+    open class func createPromoRuleWithRequestBuilder(createPromoRuleRequest: CreatePromoRuleRequest) -> RequestBuilder<PromoRuleResponse> {
+        let localVariablePath = "/v1/promo-rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPromoRuleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PromoRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+     
+     - parameter createPromoRulePreviewRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createPromoRulePreview(createPromoRulePreviewRequest: CreatePromoRulePreviewRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePromoRulePreviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPromoRulePreviewWithRequestBuilder(createPromoRulePreviewRequest: createPromoRulePreviewRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+     - POST /v1/promo-rules/preview
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createPromoRulePreviewRequest: (body)  
+     - returns: RequestBuilder<CreatePromoRulePreviewResponse> 
+     */
+    open class func createPromoRulePreviewWithRequestBuilder(createPromoRulePreviewRequest: CreatePromoRulePreviewRequest) -> RequestBuilder<CreatePromoRulePreviewResponse> {
+        let localVariablePath = "/v1/promo-rules/preview"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPromoRulePreviewRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreatePromoRulePreviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Pause, resume or archive a store promo rule.
+     
+     - parameter id: (path)  
+     - parameter createPromoRuleStatusRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createPromoRuleStatus(id: String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: PromoRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPromoRuleStatusWithRequestBuilder(id: id, createPromoRuleStatusRequest: createPromoRuleStatusRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Pause, resume or archive a store promo rule.
+     - POST /v1/promo-rules/{id}/status
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createPromoRuleStatusRequest: (body)  
+     - returns: RequestBuilder<PromoRuleResponse> 
+     */
+    open class func createPromoRuleStatusWithRequestBuilder(id: String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) -> RequestBuilder<PromoRuleResponse> {
+        var localVariablePath = "/v1/promo-rules/{id}/status"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPromoRuleStatusRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PromoRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Delete an automatic discount.
      
      - parameter id: (path)  
@@ -350,7 +774,7 @@ open class DiscountsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteAutomaticDiscount(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteAutomaticDiscount(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteAutomaticDiscountWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -368,9 +792,9 @@ open class DiscountsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteAutomaticDiscountWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteAutomaticDiscountWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/automatic-discounts/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -386,7 +810,7 @@ open class DiscountsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -436,6 +860,55 @@ open class DiscountsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a store promo rule; carts stop getting it at once.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deletePromoRule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deletePromoRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a store promo rule; carts stop getting it at once.
+     - DELETE /v1/promo-rules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
+     */
+    open class func deletePromoRuleWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
+        var localVariablePath = "/v1/promo-rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -539,6 +1012,50 @@ open class DiscountsAPI {
     }
 
     /**
+     The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null = never).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getDiscountGiftCardSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDiscountGiftCardSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDiscountGiftCardSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null = never).
+     - GET /v1/discounts/gift-cards/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDiscountGiftCardSettingResponse> 
+     */
+    open class func getDiscountGiftCardSettingWithRequestBuilder() -> RequestBuilder<GetDiscountGiftCardSettingResponse> {
+        let localVariablePath = "/v1/discounts/gift-cards/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDiscountGiftCardSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      One Collection holders deal with its usage (uses, cents given).
      
      - parameter id: (path)  
@@ -588,14 +1105,111 @@ open class DiscountsAPI {
     }
 
     /**
-     Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
+     Your \"send offers to interested buyers\" rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listAutomaticDiscounts(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAutomaticDiscountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listAutomaticDiscountsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func getDiscountOfferRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDiscountOfferRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDiscountOfferRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your \"send offers to interested buyers\" rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
+     - GET /v1/discounts/offer-rules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDiscountOfferRuleResponse> 
+     */
+    open class func getDiscountOfferRuleWithRequestBuilder() -> RequestBuilder<GetDiscountOfferRuleResponse> {
+        let localVariablePath = "/v1/discounts/offer-rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDiscountOfferRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One store promo rule.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getPromoRule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: PromoRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPromoRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One store promo rule.
+     - GET /v1/promo-rules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<PromoRuleResponse> 
+     */
+    open class func getPromoRuleWithRequestBuilder(id: String) -> RequestBuilder<PromoRuleResponse> {
+        var localVariablePath = "/v1/promo-rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PromoRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
+     
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listAutomaticDiscounts(q: String? = nil, status: String? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAutomaticDiscountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listAutomaticDiscountsWithRequestBuilder(q: q, status: status, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -611,14 +1225,24 @@ open class DiscountsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
      - returns: RequestBuilder<ListAutomaticDiscountsResponse> 
      */
-    open class func listAutomaticDiscountsWithRequestBuilder() -> RequestBuilder<ListAutomaticDiscountsResponse> {
+    open class func listAutomaticDiscountsWithRequestBuilder(q: String? = nil, status: String? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListAutomaticDiscountsResponse> {
         let localVariablePath = "/v1/automatic-discounts"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -689,23 +1313,18 @@ open class DiscountsAPI {
     }
 
     /**
-     * enum for parameter archived
-     */
-    public enum Archived_listDiscountCodes: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
-    }
-
-    /**
      Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
      
-     - parameter archived: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listDiscountCodes(archived: Archived_listDiscountCodes? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDiscountCodesResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listDiscountCodesWithRequestBuilder(archived: archived).execute(apiResponseQueue) { result in
+    open class func listDiscountCodes(q: String? = nil, status: String? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDiscountCodesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDiscountCodesWithRequestBuilder(q: q, status: status, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -721,17 +1340,23 @@ open class DiscountsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter archived: (query)  (optional)
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
      - returns: RequestBuilder<ListDiscountCodesResponse> 
      */
-    open class func listDiscountCodesWithRequestBuilder(archived: Archived_listDiscountCodes? = nil) -> RequestBuilder<ListDiscountCodesResponse> {
+    open class func listDiscountCodesWithRequestBuilder(q: String? = nil, status: String? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListDiscountCodesResponse> {
         let localVariablePath = "/v1/discount-codes"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "archived": archived?.encodeToJSON(),
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -746,14 +1371,62 @@ open class DiscountsAPI {
     }
 
     /**
-     The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
+     The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with `meta.summary`: sold, issued, redeemed and the balance outstanding. Codes are never returned.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listDiscountHolders(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDiscountHoldersResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listDiscountHoldersWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listDiscountGiftCards(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDiscountGiftCardsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDiscountGiftCardsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with `meta.summary`: sold, issued, redeemed and the balance outstanding. Codes are never returned.
+     - GET /v1/discounts/gift-cards
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListDiscountGiftCardsResponse> 
+     */
+    open class func listDiscountGiftCardsWithRequestBuilder() -> RequestBuilder<ListDiscountGiftCardsResponse> {
+        let localVariablePath = "/v1/discounts/gift-cards"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListDiscountGiftCardsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
+     
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listDiscountHolders(q: String? = nil, status: String? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDiscountHoldersResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDiscountHoldersWithRequestBuilder(q: q, status: status, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -769,10 +1442,64 @@ open class DiscountsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
      - returns: RequestBuilder<ListDiscountHoldersResponse> 
      */
-    open class func listDiscountHoldersWithRequestBuilder() -> RequestBuilder<ListDiscountHoldersResponse> {
+    open class func listDiscountHoldersWithRequestBuilder(q: String? = nil, status: String? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListDiscountHoldersResponse> {
         let localVariablePath = "/v1/discounts/holders"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListDiscountHoldersResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Run history of the offer-rule workflows (`page`, `pageSize`).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listDiscountOfferRuleActivity(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorkflowRunsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDiscountOfferRuleActivityWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Run history of the offer-rule workflows (`page`, `pageSize`).
+     - GET /v1/discounts/offer-rules/activity
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListWorkflowRunsResponse> 
+     */
+    open class func listDiscountOfferRuleActivityWithRequestBuilder() -> RequestBuilder<ListWorkflowRunsResponse> {
+        let localVariablePath = "/v1/discounts/offer-rules/activity"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -784,7 +1511,114 @@ open class DiscountsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ListDiscountHoldersResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ListWorkflowRunsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listDiscountSales: String, CaseIterable {
+        case live = "live"
+        case scheduled = "scheduled"
+        case ended = "ended"
+    }
+
+    /**
+     Your timed sales, newest first: live, scheduled or ended (`status` filters), with the workflow that runs each.
+     
+     - parameter status: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listDiscountSales(status: Status_listDiscountSales? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListDiscountSalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listDiscountSalesWithRequestBuilder(status: status).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your timed sales, newest first: live, scheduled or ended (`status` filters), with the workflow that runs each.
+     - GET /v1/discounts/sales
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - returns: RequestBuilder<ListDiscountSalesResponse> 
+     */
+    open class func listDiscountSalesWithRequestBuilder(status: Status_listDiscountSales? = nil) -> RequestBuilder<ListDiscountSalesResponse> {
+        let localVariablePath = "/v1/discounts/sales"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListDiscountSalesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+     
+     - parameter archived: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listPromoRules(archived: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListPromoRulesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listPromoRulesWithRequestBuilder(archived: archived).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+     - GET /v1/promo-rules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter archived: (query)  (optional)
+     - returns: RequestBuilder<ListPromoRulesResponse> 
+     */
+    open class func listPromoRulesWithRequestBuilder(archived: Bool? = nil) -> RequestBuilder<ListPromoRulesResponse> {
+        let localVariablePath = "/v1/promo-rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "archived": archived?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListPromoRulesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -892,6 +1726,50 @@ open class DiscountsAPI {
     }
 
     /**
+     Patch the store’s gift card settings: `{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }`.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateDiscountGiftCardSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDiscountGiftCardSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateDiscountGiftCardSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Patch the store’s gift card settings: `{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }`.
+     - PUT /v1/discounts/gift-cards/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDiscountGiftCardSettingResponse> 
+     */
+    open class func updateDiscountGiftCardSettingWithRequestBuilder() -> RequestBuilder<GetDiscountGiftCardSettingResponse> {
+        let localVariablePath = "/v1/discounts/gift-cards/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDiscountGiftCardSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Replace a Collection holders deal.
      
      - parameter id: (path)  
@@ -936,6 +1814,102 @@ open class DiscountsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateDiscountHolderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Save the offer rules.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateDiscountOfferRule(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDiscountOfferRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateDiscountOfferRuleWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save the offer rules.
+     - PUT /v1/discounts/offer-rules
+     - Body `{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }`. Each marketplace's own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller's offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDiscountOfferRuleResponse> 
+     */
+    open class func updateDiscountOfferRuleWithRequestBuilder() -> RequestBuilder<GetDiscountOfferRuleResponse> {
+        let localVariablePath = "/v1/discounts/offer-rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDiscountOfferRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Replace a store promo rule.
+     
+     - parameter id: (path)  
+     - parameter createPromoRuleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updatePromoRule(id: String, createPromoRuleRequest: CreatePromoRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: PromoRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updatePromoRuleWithRequestBuilder(id: id, createPromoRuleRequest: createPromoRuleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Replace a store promo rule.
+     - PUT /v1/promo-rules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createPromoRuleRequest: (body)  
+     - returns: RequestBuilder<PromoRuleResponse> 
+     */
+    open class func updatePromoRuleWithRequestBuilder(id: String, createPromoRuleRequest: CreatePromoRuleRequest) -> RequestBuilder<PromoRuleResponse> {
+        var localVariablePath = "/v1/promo-rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPromoRuleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PromoRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

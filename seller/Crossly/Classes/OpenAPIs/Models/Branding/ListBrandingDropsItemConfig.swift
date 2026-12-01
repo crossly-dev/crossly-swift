@@ -22,9 +22,10 @@ public struct ListBrandingDropsItemConfig: Codable, JSONEncodable, Hashable {
     public var promotion: ListBrandingDropsItemConfigPromotion
     public var fulfilment: ListBrandingDropsItemConfigFulfilment
     public var after: ListBrandingDropsItemConfigAfter
+    public var release: ListBrandingDropsItemConfigRelease
     public var world: ListBrandingDropsItemConfigWorld?
 
-    public init(what: ListBrandingDropsItemConfigWhat, _where: ListBrandingDropsItemConfigWhere, format: ListBrandingDropsItemConfigFormat, access: ListBrandingDropsItemConfigAccess, limits: ListBrandingDropsItemConfigLimits, pricing: ListBrandingDropsItemConfigPricing, schedule: ListBrandingDropsItemConfigSchedule, promotion: ListBrandingDropsItemConfigPromotion, fulfilment: ListBrandingDropsItemConfigFulfilment, after: ListBrandingDropsItemConfigAfter, world: ListBrandingDropsItemConfigWorld? = nil) {
+    public init(what: ListBrandingDropsItemConfigWhat, _where: ListBrandingDropsItemConfigWhere, format: ListBrandingDropsItemConfigFormat, access: ListBrandingDropsItemConfigAccess, limits: ListBrandingDropsItemConfigLimits, pricing: ListBrandingDropsItemConfigPricing, schedule: ListBrandingDropsItemConfigSchedule, promotion: ListBrandingDropsItemConfigPromotion, fulfilment: ListBrandingDropsItemConfigFulfilment, after: ListBrandingDropsItemConfigAfter, release: ListBrandingDropsItemConfigRelease, world: ListBrandingDropsItemConfigWorld? = nil) {
         self.what = what
         self._where = _where
         self.format = format
@@ -35,6 +36,7 @@ public struct ListBrandingDropsItemConfig: Codable, JSONEncodable, Hashable {
         self.promotion = promotion
         self.fulfilment = fulfilment
         self.after = after
+        self.release = release
         self.world = world
     }
 
@@ -49,6 +51,7 @@ public struct ListBrandingDropsItemConfig: Codable, JSONEncodable, Hashable {
         case promotion
         case fulfilment
         case after
+        case release
         case world
     }
 
@@ -66,6 +69,7 @@ public struct ListBrandingDropsItemConfig: Codable, JSONEncodable, Hashable {
         try container.encode(promotion, forKey: .promotion)
         try container.encode(fulfilment, forKey: .fulfilment)
         try container.encode(after, forKey: .after)
+        try container.encode(release, forKey: .release)
         try container.encodeIfPresent(world, forKey: .world)
     }
 }

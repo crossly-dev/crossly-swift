@@ -18,7 +18,7 @@ public struct ListDiscountHoldersItem: Codable, JSONEncodable, Hashable {
     public var kind: String
     public var holder: ListDiscountHoldersItemHolder
     public var percentBps: Double
-    public var appliesTo: ListAutomaticDiscountsItemAppliesTo
+    public var appliesTo: ListPromoRulesItemConditionsEligible
     public var exclusions: ListAutomaticDiscountsItemExclusions
     public var channels: [ListDiscountHoldersItemChannelsItem]
     public var schedule: ListAutomaticDiscountsItemSchedule
@@ -28,7 +28,7 @@ public struct ListDiscountHoldersItem: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, storefrontId: String? = nil, name: String, kind: String, holder: ListDiscountHoldersItemHolder, percentBps: Double, appliesTo: ListAutomaticDiscountsItemAppliesTo, exclusions: ListAutomaticDiscountsItemExclusions, channels: [ListDiscountHoldersItemChannelsItem], schedule: ListAutomaticDiscountsItemSchedule, stacking: ListAutomaticDiscountsItemStacking, limits: ListDiscountHoldersItemLimits, active: Bool, createdAt: String, updatedAt: String) {
+    public init(id: String, storefrontId: String? = nil, name: String, kind: String, holder: ListDiscountHoldersItemHolder, percentBps: Double, appliesTo: ListPromoRulesItemConditionsEligible, exclusions: ListAutomaticDiscountsItemExclusions, channels: [ListDiscountHoldersItemChannelsItem], schedule: ListAutomaticDiscountsItemSchedule, stacking: ListAutomaticDiscountsItemStacking, limits: ListDiscountHoldersItemLimits, active: Bool, createdAt: String, updatedAt: String) {
         self.id = id
         self.storefrontId = storefrontId
         self.name = name

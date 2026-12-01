@@ -22,8 +22,8 @@ public struct GetWorldGameMineResponseDataTimeline: Codable, JSONEncodable, Hash
         case skipped = "skipped"
         case current = "current"
         case failed = "failed"
-        case done = "done"
         case upcoming = "upcoming"
+        case done = "done"
     }
     public var key: Key
     public var label: String

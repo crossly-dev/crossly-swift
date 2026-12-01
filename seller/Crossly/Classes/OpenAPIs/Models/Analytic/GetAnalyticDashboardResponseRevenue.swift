@@ -15,9 +15,9 @@ public struct GetAnalyticDashboardResponseRevenue: Codable, JSONEncodable, Hasha
     public var current: Double
     public var previous: Double
     public var pctChange: Double?
-    public var delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta
+    public var delta: GetAnalyticOfferResponseDataKpisOffersDelta
 
-    public init(current: Double, previous: Double, pctChange: Double? = nil, delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta) {
+    public init(current: Double, previous: Double, pctChange: Double? = nil, delta: GetAnalyticOfferResponseDataKpisOffersDelta) {
         self.current = current
         self.previous = previous
         self.pctChange = pctChange

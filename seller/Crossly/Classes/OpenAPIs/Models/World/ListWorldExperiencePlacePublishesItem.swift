@@ -24,9 +24,9 @@ public struct ListWorldExperiencePlacePublishesItem: Codable, JSONEncodable, Has
         case rollingOut = "rolling_out"
     }
     public enum Access: String, Codable, CaseIterable {
+        case _private = "private"
         case unlisted = "unlisted"
         case _public = "public"
-        case _private = "private"
         case friends = "friends"
     }
     public enum Lane: String, Codable, CaseIterable {

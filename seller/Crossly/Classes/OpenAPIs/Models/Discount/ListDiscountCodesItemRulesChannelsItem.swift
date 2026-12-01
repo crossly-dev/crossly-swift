@@ -11,11 +11,11 @@ import AnyCodable
 #endif
 
 public enum ListDiscountCodesItemRulesChannelsItem: String, Codable, CaseIterable {
+    case rentals = "rentals"
     case storefront = "storefront"
     case live = "live"
     case marketplace = "marketplace"
-    case rentals = "rentals"
     case world = "world"
-    case website = "website"
     case pos = "pos"
+    case website = "website"
 }

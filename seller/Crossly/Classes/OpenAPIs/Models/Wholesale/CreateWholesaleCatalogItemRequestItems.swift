@@ -22,8 +22,8 @@ public struct CreateWholesaleCatalogItemRequestItems: Codable, JSONEncodable, Ha
         case preorder = "preorder"
     }
     public enum Source: String, Codable, CaseIterable {
-        case listing = "listing"
         case vault = "vault"
+        case listing = "listing"
     }
     public var platformListingId: String
     public var restockEta: String?

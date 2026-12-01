@@ -19,8 +19,8 @@ public struct CreateMeTemplateRequest: Codable, JSONEncodable, Hashable {
     public enum Condition: String, Codable, CaseIterable {
         case new = "new"
         case good = "good"
-        case fair = "fair"
         case likeNew = "like_new"
+        case fair = "fair"
         case poor = "poor"
     }
     public var scope: Scope?
@@ -48,10 +48,12 @@ public struct CreateMeTemplateRequest: Codable, JSONEncodable, Hashable {
     public var platformOverrides: [String: AnyCodable]?
     public var defaultForCategory: String?
     public var isDefault: Bool?
+    /** Apply this template to the empty fields of every new listing. Setting it clears the seller's previous one. */
+    public var defaultForAll: Bool?
     public var extras: [String: AnyCodable]?
     public var sortOrder: Double?
 
-    public init(scope: Scope? = nil, name: String? = nil, notes: String? = nil, description: String? = nil, descriptionVariants: [String]? = nil, title: String? = nil, titleVariants: [String]? = nil, brand: String? = nil, condition: Condition? = nil, color: String? = nil, material: String? = nil, size: String? = nil, sizeSystem: String? = nil, weightOz: Double? = nil, dimensions: CreateMeTemplateRequestDimensions? = nil, categoryPath: CreateMeTemplateRequestCategoryPath? = nil, department: String? = nil, gender: String? = nil, style: String? = nil, pattern: String? = nil, itemType: String? = nil, tags: [String]? = nil, platformOverrides: [String: AnyCodable]? = nil, defaultForCategory: String? = nil, isDefault: Bool? = nil, extras: [String: AnyCodable]? = nil, sortOrder: Double? = nil) {
+    public init(scope: Scope? = nil, name: String? = nil, notes: String? = nil, description: String? = nil, descriptionVariants: [String]? = nil, title: String? = nil, titleVariants: [String]? = nil, brand: String? = nil, condition: Condition? = nil, color: String? = nil, material: String? = nil, size: String? = nil, sizeSystem: String? = nil, weightOz: Double? = nil, dimensions: CreateMeTemplateRequestDimensions? = nil, categoryPath: CreateMeTemplateRequestCategoryPath? = nil, department: String? = nil, gender: String? = nil, style: String? = nil, pattern: String? = nil, itemType: String? = nil, tags: [String]? = nil, platformOverrides: [String: AnyCodable]? = nil, defaultForCategory: String? = nil, isDefault: Bool? = nil, defaultForAll: Bool? = nil, extras: [String: AnyCodable]? = nil, sortOrder: Double? = nil) {
         self.scope = scope
         self.name = name
         self.notes = notes
@@ -77,6 +79,7 @@ public struct CreateMeTemplateRequest: Codable, JSONEncodable, Hashable {
         self.platformOverrides = platformOverrides
         self.defaultForCategory = defaultForCategory
         self.isDefault = isDefault
+        self.defaultForAll = defaultForAll
         self.extras = extras
         self.sortOrder = sortOrder
     }
@@ -107,6 +110,7 @@ public struct CreateMeTemplateRequest: Codable, JSONEncodable, Hashable {
         case platformOverrides
         case defaultForCategory
         case isDefault
+        case defaultForAll
         case extras
         case sortOrder
     }
@@ -140,6 +144,7 @@ public struct CreateMeTemplateRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(platformOverrides, forKey: .platformOverrides)
         try container.encodeIfPresent(defaultForCategory, forKey: .defaultForCategory)
         try container.encodeIfPresent(isDefault, forKey: .isDefault)
+        try container.encodeIfPresent(defaultForAll, forKey: .defaultForAll)
         try container.encodeIfPresent(extras, forKey: .extras)
         try container.encodeIfPresent(sortOrder, forKey: .sortOrder)
     }

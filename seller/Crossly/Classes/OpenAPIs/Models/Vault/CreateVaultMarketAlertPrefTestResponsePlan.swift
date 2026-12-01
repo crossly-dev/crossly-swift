@@ -13,32 +13,32 @@ import AnyCodable
 public struct CreateVaultMarketAlertPrefTestResponsePlan: Codable, JSONEncodable, Hashable {
 
     public enum Email: String, Codable, CaseIterable {
-        case unavailable = "unavailable"
         case off = "off"
+        case unavailable = "unavailable"
         case send = "send"
         case quiet = "quiet"
     }
     public enum Push: String, Codable, CaseIterable {
-        case unavailable = "unavailable"
         case off = "off"
+        case unavailable = "unavailable"
         case send = "send"
         case quiet = "quiet"
     }
     public enum Telegram: String, Codable, CaseIterable {
-        case unavailable = "unavailable"
         case off = "off"
+        case unavailable = "unavailable"
         case send = "send"
         case quiet = "quiet"
     }
     public enum Webhook: String, Codable, CaseIterable {
-        case unavailable = "unavailable"
         case off = "off"
+        case unavailable = "unavailable"
         case send = "send"
         case quiet = "quiet"
     }
     public enum Terminal: String, Codable, CaseIterable {
-        case unavailable = "unavailable"
         case off = "off"
+        case unavailable = "unavailable"
         case send = "send"
         case quiet = "quiet"
     }

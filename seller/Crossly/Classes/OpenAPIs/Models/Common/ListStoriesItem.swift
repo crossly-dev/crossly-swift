@@ -26,8 +26,10 @@ public struct ListStoriesItem: Codable, JSONEncodable, Hashable {
     public var viewCount: Double
     public var expiresAt: String
     public var createdAt: String
+    /** Scheduled: when it goes up (ISO); null once it is up. */
+    public var publishAt: String?
 
-    public init(id: String, mediaUrl: String, mediaKind: String, caption: String? = nil, taggedListingIds: [String], overlays: [ListStoriesItemOverlaysItem], fit: String, mediaTransform: ListStorefrontHighlightsItemItemsMediaTransform, audience: String, batchId: String? = nil, position: Double, viewCount: Double, expiresAt: String, createdAt: String) {
+    public init(id: String, mediaUrl: String, mediaKind: String, caption: String? = nil, taggedListingIds: [String], overlays: [ListStoriesItemOverlaysItem], fit: String, mediaTransform: ListStorefrontHighlightsItemItemsMediaTransform, audience: String, batchId: String? = nil, position: Double, viewCount: Double, expiresAt: String, createdAt: String, publishAt: String? = nil) {
         self.id = id
         self.mediaUrl = mediaUrl
         self.mediaKind = mediaKind
@@ -42,6 +44,7 @@ public struct ListStoriesItem: Codable, JSONEncodable, Hashable {
         self.viewCount = viewCount
         self.expiresAt = expiresAt
         self.createdAt = createdAt
+        self.publishAt = publishAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -59,6 +62,7 @@ public struct ListStoriesItem: Codable, JSONEncodable, Hashable {
         case viewCount
         case expiresAt
         case createdAt
+        case publishAt
     }
 
     // Encodable protocol methods
@@ -79,6 +83,7 @@ public struct ListStoriesItem: Codable, JSONEncodable, Hashable {
         try container.encode(viewCount, forKey: .viewCount)
         try container.encode(expiresAt, forKey: .expiresAt)
         try container.encode(createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(publishAt, forKey: .publishAt)
     }
 }
 

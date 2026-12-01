@@ -5033,7 +5033,7 @@ This endpoint does not need any parameter.
 
 # **listWeb3Listings**
 ```swift
-    open class func listWeb3Listings(chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, page: Double? = nil, limit: Double? = nil, completion: @escaping (_ data: ListWeb3ListingsResponse?, _ error: Error?) -> Void)
+    open class func listWeb3Listings(page: Double? = nil, limit: Double? = nil, chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, completion: @escaping (_ data: ListWeb3ListingsResponse?, _ error: Error?) -> Void)
 ```
 
 Open NFT listings in the Crossly book — the cheapest per token.
@@ -5043,14 +5043,14 @@ Open NFT listings in the Crossly book — the cheapest per token.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let page = 987 // Double |  (optional)
+let limit = 987 // Double |  (optional)
 let chain = "chain_example" // String |  (optional)
 let contract = "contract_example" // String |  (optional)
 let sort = "sort_example" // String |  (optional)
-let page = 987 // Double |  (optional)
-let limit = 987 // Double |  (optional)
 
 // Open NFT listings in the Crossly book — the cheapest per token.
-Web3API.listWeb3Listings(chain: chain, contract: contract, sort: sort, page: page, limit: limit) { (response, error) in
+Web3API.listWeb3Listings(page: page, limit: limit, chain: chain, contract: contract, sort: sort) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -5066,11 +5066,11 @@ Web3API.listWeb3Listings(chain: chain, contract: contract, sort: sort, page: pag
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **Double** |  | [optional] 
+ **limit** | **Double** |  | [optional] 
  **chain** | **String** |  | [optional] 
  **contract** | **String** |  | [optional] 
  **sort** | **String** |  | [optional] 
- **page** | **Double** |  | [optional] 
- **limit** | **Double** |  | [optional] 
 
 ### Return type
 

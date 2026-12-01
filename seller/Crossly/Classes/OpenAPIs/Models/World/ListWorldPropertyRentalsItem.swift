@@ -40,9 +40,9 @@ public struct ListWorldPropertyRentalsItem: Codable, JSONEncodable, Hashable {
     public var autopay: Bool
     /** Renting out: who rents it. Renting: who owns it. Display name only. */
     public var counterparty: String?
-    public var showroom: IdName2?
+    public var showroom: IdName?
 
-    public init(leaseId: String, plotId: String, label: String, street: String, number: Double, status: Status, rentWeeklyCents: Double, paidThrough: String? = nil, nextDueAt: String? = nil, endsIfUnpaidAt: String? = nil, termsFrozenAt: String? = nil, createdAt: String, endedAt: String? = nil, endReason: String? = nil, rail: Rail? = nil, autopay: Bool, counterparty: String? = nil, showroom: IdName2? = nil) {
+    public init(leaseId: String, plotId: String, label: String, street: String, number: Double, status: Status, rentWeeklyCents: Double, paidThrough: String? = nil, nextDueAt: String? = nil, endsIfUnpaidAt: String? = nil, termsFrozenAt: String? = nil, createdAt: String, endedAt: String? = nil, endReason: String? = nil, rail: Rail? = nil, autopay: Bool, counterparty: String? = nil, showroom: IdName? = nil) {
         self.leaseId = leaseId
         self.plotId = plotId
         self.label = label

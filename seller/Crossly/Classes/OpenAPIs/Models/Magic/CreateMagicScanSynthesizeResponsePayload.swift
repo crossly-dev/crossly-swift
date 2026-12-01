@@ -15,8 +15,8 @@ public struct CreateMagicScanSynthesizeResponsePayload: Codable, JSONEncodable, 
     public enum Condition: String, Codable, CaseIterable {
         case new = "new"
         case good = "good"
-        case fair = "fair"
         case likeNew = "like_new"
+        case fair = "fair"
         case poor = "poor"
         case refurbished = "refurbished"
     }

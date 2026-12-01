@@ -17,6 +17,11 @@ public struct UpdateChannelInventoryRequest: Codable, JSONEncodable, Hashable {
         case endOption = "end"
         case zero = "zero"
     }
+    public enum StockPush: String, Codable, CaseIterable {
+        case always = "always"
+        case never = "never"
+        case ask = "ask"
+    }
     public var quantityCap: Double?
     public var quantityBuffer: Double?
     public var syncQuantity: Bool?
@@ -26,8 +31,10 @@ public struct UpdateChannelInventoryRequest: Codable, JSONEncodable, Hashable {
     public var excludedSetIds: [String]?
     /** \"Republish automatically when stock returns\" for this account. */
     public var autoRepublish: Bool?
+    /** \"Push stock changes\" for a manual stock edit on this account; null = follow the store default. */
+    public var stockPush: StockPush?
 
-    public init(quantityCap: Double? = nil, quantityBuffer: Double? = nil, syncQuantity: Bool? = nil, outOfStockAction: OutOfStockAction? = nil, excludedListingIds: [String]? = nil, excludedCategories: [String]? = nil, excludedSetIds: [String]? = nil, autoRepublish: Bool? = nil) {
+    public init(quantityCap: Double? = nil, quantityBuffer: Double? = nil, syncQuantity: Bool? = nil, outOfStockAction: OutOfStockAction? = nil, excludedListingIds: [String]? = nil, excludedCategories: [String]? = nil, excludedSetIds: [String]? = nil, autoRepublish: Bool? = nil, stockPush: StockPush? = nil) {
         self.quantityCap = quantityCap
         self.quantityBuffer = quantityBuffer
         self.syncQuantity = syncQuantity
@@ -36,6 +43,7 @@ public struct UpdateChannelInventoryRequest: Codable, JSONEncodable, Hashable {
         self.excludedCategories = excludedCategories
         self.excludedSetIds = excludedSetIds
         self.autoRepublish = autoRepublish
+        self.stockPush = stockPush
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -47,6 +55,7 @@ public struct UpdateChannelInventoryRequest: Codable, JSONEncodable, Hashable {
         case excludedCategories
         case excludedSetIds
         case autoRepublish
+        case stockPush
     }
 
     // Encodable protocol methods
@@ -61,6 +70,7 @@ public struct UpdateChannelInventoryRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(excludedCategories, forKey: .excludedCategories)
         try container.encodeIfPresent(excludedSetIds, forKey: .excludedSetIds)
         try container.encodeIfPresent(autoRepublish, forKey: .autoRepublish)
+        try container.encodeIfPresent(stockPush, forKey: .stockPush)
     }
 }
 

@@ -19,15 +19,18 @@ public struct CreateInventoryUnitLookupRequest: Codable, JSONEncodable, Hashable
         case imei = "imei"
         case licenceKey = "licence_key"
     }
-    public var value: String
+    public var code: String?
+    public var value: String?
     public var namespace: Namespace?
 
-    public init(value: String, namespace: Namespace? = nil) {
+    public init(code: String? = nil, value: String? = nil, namespace: Namespace? = nil) {
+        self.code = code
         self.value = value
         self.namespace = namespace
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case code
         case value
         case namespace
     }
@@ -36,7 +39,8 @@ public struct CreateInventoryUnitLookupRequest: Codable, JSONEncodable, Hashable
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(value, forKey: .value)
+        try container.encodeIfPresent(code, forKey: .code)
+        try container.encodeIfPresent(value, forKey: .value)
         try container.encodeIfPresent(namespace, forKey: .namespace)
     }
 }

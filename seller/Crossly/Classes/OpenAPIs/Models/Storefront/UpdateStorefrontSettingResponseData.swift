@@ -35,10 +35,10 @@ public struct UpdateStorefrontSettingResponseData: Codable, JSONEncodable, Hasha
     public var tagline: String?
     public var bannerImageUrl: String?
     public var bundleDiscountBps: Double
+    public var shipFromZip: String?
     public var featuredListingIds: [String]?
     public var shipFromCity: String?
     public var shipFromState: String?
-    public var shipFromZip: String?
     public var shipFromCountry: String?
     public var acceptsCustomOrders: Bool
     public var customDomain: String?
@@ -73,7 +73,7 @@ public struct UpdateStorefrontSettingResponseData: Codable, JSONEncodable, Hasha
     public var policySource: UpdateStorefrontSettingResponseDataPolicySource
     public var usesOwnPolicy: Bool
 
-    public init(storePolicies: UpdateStorefrontSettingResponseDataStorePolicies, offersFreeShipping: Bool? = nil, freeShippingThresholdCents: Double? = nil, offersLocalPickup: Bool? = nil, localCourierEnabled: Bool? = nil, acceptsLayaway: Bool? = nil, sellerProtections: [String]? = nil, requestArrivalCondition: Bool? = nil, arrivalConditionWindowHours: Double? = nil, theme: [String: AnyCodable]? = nil, updatedAt: Date, storefrontId: String, published: Bool, publishedAt: Date? = nil, bio: String? = nil, tagline: String? = nil, bannerImageUrl: String? = nil, bundleDiscountBps: Double, featuredListingIds: [String]? = nil, shipFromCity: String? = nil, shipFromState: String? = nil, shipFromZip: String? = nil, shipFromCountry: String? = nil, acceptsCustomOrders: Bool, customDomain: String? = nil, customDomainVerifiedAt: Date? = nil, logoImageUrl: String? = nil, seoTitle: String? = nil, seoDescription: String? = nil, autoShareHours: Double? = nil, lastSharedAt: Date? = nil, returnName: String? = nil, returnStreet1: String? = nil, returnStreet2: String? = nil, returnCity: String? = nil, returnState: String? = nil, returnZip: String? = nil, returnCountry: String? = nil, shipFromAddressId: String? = nil, returnAddressId: String? = nil, matchOwnPrices: Bool, shippingPresetId: String? = nil, returnPresetId: String? = nil, paymentPresetId: String? = nil, sitePublishedAt: Date? = nil, siteDraftUpdatedAt: Date? = nil, siteEnabled: Bool, brandingDefaults: [String: AnyCodable], tradeSitePublishedAt: Date? = nil, tradeSiteDraftUpdatedAt: Date? = nil, tradeSiteEnabled: Bool, tradeSiteGating: TradeSiteGating, policySummary: UpdateStorefrontSettingResponseDataPolicySummary, policySource: UpdateStorefrontSettingResponseDataPolicySource, usesOwnPolicy: Bool) {
+    public init(storePolicies: UpdateStorefrontSettingResponseDataStorePolicies, offersFreeShipping: Bool? = nil, freeShippingThresholdCents: Double? = nil, offersLocalPickup: Bool? = nil, localCourierEnabled: Bool? = nil, acceptsLayaway: Bool? = nil, sellerProtections: [String]? = nil, requestArrivalCondition: Bool? = nil, arrivalConditionWindowHours: Double? = nil, theme: [String: AnyCodable]? = nil, updatedAt: Date, storefrontId: String, published: Bool, publishedAt: Date? = nil, bio: String? = nil, tagline: String? = nil, bannerImageUrl: String? = nil, bundleDiscountBps: Double, shipFromZip: String? = nil, featuredListingIds: [String]? = nil, shipFromCity: String? = nil, shipFromState: String? = nil, shipFromCountry: String? = nil, acceptsCustomOrders: Bool, customDomain: String? = nil, customDomainVerifiedAt: Date? = nil, logoImageUrl: String? = nil, seoTitle: String? = nil, seoDescription: String? = nil, autoShareHours: Double? = nil, lastSharedAt: Date? = nil, returnName: String? = nil, returnStreet1: String? = nil, returnStreet2: String? = nil, returnCity: String? = nil, returnState: String? = nil, returnZip: String? = nil, returnCountry: String? = nil, shipFromAddressId: String? = nil, returnAddressId: String? = nil, matchOwnPrices: Bool, shippingPresetId: String? = nil, returnPresetId: String? = nil, paymentPresetId: String? = nil, sitePublishedAt: Date? = nil, siteDraftUpdatedAt: Date? = nil, siteEnabled: Bool, brandingDefaults: [String: AnyCodable], tradeSitePublishedAt: Date? = nil, tradeSiteDraftUpdatedAt: Date? = nil, tradeSiteEnabled: Bool, tradeSiteGating: TradeSiteGating, policySummary: UpdateStorefrontSettingResponseDataPolicySummary, policySource: UpdateStorefrontSettingResponseDataPolicySource, usesOwnPolicy: Bool) {
         self.storePolicies = storePolicies
         self.offersFreeShipping = offersFreeShipping
         self.freeShippingThresholdCents = freeShippingThresholdCents
@@ -92,10 +92,10 @@ public struct UpdateStorefrontSettingResponseData: Codable, JSONEncodable, Hasha
         self.tagline = tagline
         self.bannerImageUrl = bannerImageUrl
         self.bundleDiscountBps = bundleDiscountBps
+        self.shipFromZip = shipFromZip
         self.featuredListingIds = featuredListingIds
         self.shipFromCity = shipFromCity
         self.shipFromState = shipFromState
-        self.shipFromZip = shipFromZip
         self.shipFromCountry = shipFromCountry
         self.acceptsCustomOrders = acceptsCustomOrders
         self.customDomain = customDomain
@@ -150,10 +150,10 @@ public struct UpdateStorefrontSettingResponseData: Codable, JSONEncodable, Hasha
         case tagline
         case bannerImageUrl
         case bundleDiscountBps
+        case shipFromZip
         case featuredListingIds
         case shipFromCity
         case shipFromState
-        case shipFromZip
         case shipFromCountry
         case acceptsCustomOrders
         case customDomain
@@ -211,10 +211,10 @@ public struct UpdateStorefrontSettingResponseData: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(tagline, forKey: .tagline)
         try container.encodeIfPresent(bannerImageUrl, forKey: .bannerImageUrl)
         try container.encode(bundleDiscountBps, forKey: .bundleDiscountBps)
+        try container.encodeIfPresent(shipFromZip, forKey: .shipFromZip)
         try container.encodeIfPresent(featuredListingIds, forKey: .featuredListingIds)
         try container.encodeIfPresent(shipFromCity, forKey: .shipFromCity)
         try container.encodeIfPresent(shipFromState, forKey: .shipFromState)
-        try container.encodeIfPresent(shipFromZip, forKey: .shipFromZip)
         try container.encodeIfPresent(shipFromCountry, forKey: .shipFromCountry)
         try container.encode(acceptsCustomOrders, forKey: .acceptsCustomOrders)
         try container.encodeIfPresent(customDomain, forKey: .customDomain)

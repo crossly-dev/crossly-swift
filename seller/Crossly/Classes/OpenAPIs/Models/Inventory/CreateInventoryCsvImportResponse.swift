@@ -25,11 +25,13 @@ public struct CreateInventoryCsvImportResponse: Codable, JSONEncodable, Hashable
     public var listingsCreated: Double
     /** New rows left out because the monthly item limit was reached. */
     public var skippedOverLimit: Double
-    public var capacity: CreateInventoryCsvImportResponseCapacity
+    public var capacity: CreateImportCompetitorResponseCapacity
     /** True when nothing was written — a preview pass. */
     public var dryRun: Bool
+    /** Per-row outcome, in file order — only when the caller asked (`withRows`). */
+    public var rows: [CreateInventoryCsvImportResponseRows]?
 
-    public init(problems: [CreateInventoryCsvImportResponseProblems], problemCount: Double, maxRows: Double, created: Double, updated: Double, usable: Double, totalRows: Double, listingsCreated: Double, skippedOverLimit: Double, capacity: CreateInventoryCsvImportResponseCapacity, dryRun: Bool) {
+    public init(problems: [CreateInventoryCsvImportResponseProblems], problemCount: Double, maxRows: Double, created: Double, updated: Double, usable: Double, totalRows: Double, listingsCreated: Double, skippedOverLimit: Double, capacity: CreateImportCompetitorResponseCapacity, dryRun: Bool, rows: [CreateInventoryCsvImportResponseRows]? = nil) {
         self.problems = problems
         self.problemCount = problemCount
         self.maxRows = maxRows
@@ -41,6 +43,7 @@ public struct CreateInventoryCsvImportResponse: Codable, JSONEncodable, Hashable
         self.skippedOverLimit = skippedOverLimit
         self.capacity = capacity
         self.dryRun = dryRun
+        self.rows = rows
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -55,6 +58,7 @@ public struct CreateInventoryCsvImportResponse: Codable, JSONEncodable, Hashable
         case skippedOverLimit
         case capacity
         case dryRun
+        case rows
     }
 
     // Encodable protocol methods
@@ -72,6 +76,7 @@ public struct CreateInventoryCsvImportResponse: Codable, JSONEncodable, Hashable
         try container.encode(skippedOverLimit, forKey: .skippedOverLimit)
         try container.encode(capacity, forKey: .capacity)
         try container.encode(dryRun, forKey: .dryRun)
+        try container.encodeIfPresent(rows, forKey: .rows)
     }
 }
 

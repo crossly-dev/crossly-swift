@@ -16,8 +16,8 @@ public struct GetVaultMarketUnitStoryResponseEvents: Codable, JSONEncodable, Has
         case sale = "sale"
         case receipt = "receipt"
         case received = "received"
-        case released = "released"
         case evidence = "evidence"
+        case released = "released"
         case graded = "graded"
         case transfer = "transfer"
         case pledged = "pledged"
@@ -37,8 +37,8 @@ public struct GetVaultMarketUnitStoryResponseEvents: Codable, JSONEncodable, Has
         case shippedOut = "shipped_out"
     }
     public enum Group: String, Codable, CaseIterable {
-        case grade = "grade"
         case token = "token"
+        case grade = "grade"
         case receipt = "receipt"
         case owner = "owner"
         case hall = "hall"

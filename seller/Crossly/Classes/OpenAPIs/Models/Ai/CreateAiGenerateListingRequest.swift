@@ -18,14 +18,16 @@ public struct CreateAiGenerateListingRequest: Codable, JSONEncodable, Hashable {
     public var condition: String?
     public var notes: String?
     public var model: String?
+    public var templateId: String?
 
-    public init(imageUrls: [String], brand: String? = nil, category: String? = nil, condition: String? = nil, notes: String? = nil, model: String? = nil) {
+    public init(imageUrls: [String], brand: String? = nil, category: String? = nil, condition: String? = nil, notes: String? = nil, model: String? = nil, templateId: String? = nil) {
         self.imageUrls = imageUrls
         self.brand = brand
         self.category = category
         self.condition = condition
         self.notes = notes
         self.model = model
+        self.templateId = templateId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +37,7 @@ public struct CreateAiGenerateListingRequest: Codable, JSONEncodable, Hashable {
         case condition
         case notes
         case model
+        case templateId
     }
 
     // Encodable protocol methods
@@ -47,6 +50,7 @@ public struct CreateAiGenerateListingRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(condition, forKey: .condition)
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(model, forKey: .model)
+        try container.encodeIfPresent(templateId, forKey: .templateId)
     }
 }
 

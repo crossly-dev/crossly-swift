@@ -17,10 +17,11 @@ public struct GetStorefrontProfileResponseDataProfileBlocks: Codable, JSONEncoda
         case shelves = "shelves"
         case about = "about"
         case reviews = "reviews"
-        case club = "club"
         case policies = "policies"
+        case club = "club"
         case lookbooks = "lookbooks"
         case highlights = "highlights"
+        case clips = "clips"
         case catalogs = "catalogs"
     }
     public var kind: Kind

@@ -10,13 +10,12 @@ import Foundation
 import AnyCodable
 #endif
 
-/** ≤ 70 / ≤ 200. */
 public struct TitleDescription: Codable, JSONEncodable, Hashable {
 
-    public var title: String?
-    public var description: String?
+    public var title: String
+    public var description: String
 
-    public init(title: String? = nil, description: String? = nil) {
+    public init(title: String, description: String) {
         self.title = title
         self.description = description
     }
@@ -30,8 +29,8 @@ public struct TitleDescription: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(title, forKey: .title)
-        try container.encodeIfPresent(description, forKey: .description)
+        try container.encode(title, forKey: .title)
+        try container.encode(description, forKey: .description)
     }
 }
 

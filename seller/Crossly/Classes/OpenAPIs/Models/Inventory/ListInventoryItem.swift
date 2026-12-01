@@ -53,6 +53,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
     public var warehouseLocation: String?
     public var storageBin: String?
     public var storageNote: String?
+    public var locationId: String?
     public var marketSkuId: String?
     public var marketVariantId: String?
     public var gradeKey: String?
@@ -64,6 +65,11 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
     public var supplier: ListInventoryItemSupplier?
     public var priceFloorCents: Double?
     public var floorIsNet: Bool
+    public var reorderPoint: Double?
+    public var parLevel: Double?
+    public var preferredSupplier: String?
+    public var reorderAlertedAt: Date?
+    public var isKit: Bool
     public var acquiredAt: Date?
     public var acquiredSource: String?
     public var weightLb: String?
@@ -74,9 +80,10 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
     public var parcelSource: String?
     public var allowanceAppId: String?
     public var assigneeMemberId: String?
+    public var consignorId: String?
     public var category: MainSub?
 
-    public init(id: String, brand: String? = nil, createdAt: Date, updatedAt: Date, userId: String, status: String, notes: String? = nil, storefrontId: String? = nil, source: String, images: [String], sku: String? = nil, quantity: Double, quantityAvailable: Double, quantityReserved: Double, wholesaleReserve: Double, quantitySold: Double, originalPrice: String? = nil, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], defaultTitle: String, videoUrl: String? = nil, provenanceReceiptId: String? = nil, tags: [String], labels: [String], customLabel: String? = nil, warehouseLocation: String? = nil, storageBin: String? = nil, storageNote: String? = nil, marketSkuId: String? = nil, marketVariantId: String? = nil, gradeKey: String? = nil, vaultSellFrom: VaultSellFrom? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, firstListedAt: Date? = nil, includeTaxInLanded: Bool, costBasisCents: Double? = nil, supplier: ListInventoryItemSupplier? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, acquiredAt: Date? = nil, acquiredSource: String? = nil, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, parcelSource: String? = nil, allowanceAppId: String? = nil, assigneeMemberId: String? = nil, category: MainSub? = nil) {
+    public init(id: String, brand: String? = nil, createdAt: Date, updatedAt: Date, userId: String, status: String, notes: String? = nil, storefrontId: String? = nil, source: String, images: [String], sku: String? = nil, quantity: Double, quantityAvailable: Double, quantityReserved: Double, wholesaleReserve: Double, quantitySold: Double, originalPrice: String? = nil, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], defaultTitle: String, videoUrl: String? = nil, provenanceReceiptId: String? = nil, tags: [String], labels: [String], customLabel: String? = nil, warehouseLocation: String? = nil, storageBin: String? = nil, storageNote: String? = nil, locationId: String? = nil, marketSkuId: String? = nil, marketVariantId: String? = nil, gradeKey: String? = nil, vaultSellFrom: VaultSellFrom? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, firstListedAt: Date? = nil, includeTaxInLanded: Bool, costBasisCents: Double? = nil, supplier: ListInventoryItemSupplier? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, reorderPoint: Double? = nil, parLevel: Double? = nil, preferredSupplier: String? = nil, reorderAlertedAt: Date? = nil, isKit: Bool, acquiredAt: Date? = nil, acquiredSource: String? = nil, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, parcelSource: String? = nil, allowanceAppId: String? = nil, assigneeMemberId: String? = nil, consignorId: String? = nil, category: MainSub? = nil) {
         self.id = id
         self.brand = brand
         self.createdAt = createdAt
@@ -113,6 +120,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         self.warehouseLocation = warehouseLocation
         self.storageBin = storageBin
         self.storageNote = storageNote
+        self.locationId = locationId
         self.marketSkuId = marketSkuId
         self.marketVariantId = marketVariantId
         self.gradeKey = gradeKey
@@ -124,6 +132,11 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         self.supplier = supplier
         self.priceFloorCents = priceFloorCents
         self.floorIsNet = floorIsNet
+        self.reorderPoint = reorderPoint
+        self.parLevel = parLevel
+        self.preferredSupplier = preferredSupplier
+        self.reorderAlertedAt = reorderAlertedAt
+        self.isKit = isKit
         self.acquiredAt = acquiredAt
         self.acquiredSource = acquiredSource
         self.weightLb = weightLb
@@ -134,6 +147,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         self.parcelSource = parcelSource
         self.allowanceAppId = allowanceAppId
         self.assigneeMemberId = assigneeMemberId
+        self.consignorId = consignorId
         self.category = category
     }
 
@@ -174,6 +188,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         case warehouseLocation
         case storageBin
         case storageNote
+        case locationId
         case marketSkuId
         case marketVariantId
         case gradeKey
@@ -185,6 +200,11 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         case supplier
         case priceFloorCents
         case floorIsNet
+        case reorderPoint
+        case parLevel
+        case preferredSupplier
+        case reorderAlertedAt
+        case isKit
         case acquiredAt
         case acquiredSource
         case weightLb
@@ -195,6 +215,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         case parcelSource
         case allowanceAppId
         case assigneeMemberId
+        case consignorId
         case category
     }
 
@@ -238,6 +259,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(warehouseLocation, forKey: .warehouseLocation)
         try container.encodeIfPresent(storageBin, forKey: .storageBin)
         try container.encodeIfPresent(storageNote, forKey: .storageNote)
+        try container.encodeIfPresent(locationId, forKey: .locationId)
         try container.encodeIfPresent(marketSkuId, forKey: .marketSkuId)
         try container.encodeIfPresent(marketVariantId, forKey: .marketVariantId)
         try container.encodeIfPresent(gradeKey, forKey: .gradeKey)
@@ -249,6 +271,11 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(supplier, forKey: .supplier)
         try container.encodeIfPresent(priceFloorCents, forKey: .priceFloorCents)
         try container.encode(floorIsNet, forKey: .floorIsNet)
+        try container.encodeIfPresent(reorderPoint, forKey: .reorderPoint)
+        try container.encodeIfPresent(parLevel, forKey: .parLevel)
+        try container.encodeIfPresent(preferredSupplier, forKey: .preferredSupplier)
+        try container.encodeIfPresent(reorderAlertedAt, forKey: .reorderAlertedAt)
+        try container.encode(isKit, forKey: .isKit)
         try container.encodeIfPresent(acquiredAt, forKey: .acquiredAt)
         try container.encodeIfPresent(acquiredSource, forKey: .acquiredSource)
         try container.encodeIfPresent(weightLb, forKey: .weightLb)
@@ -259,6 +286,7 @@ public struct ListInventoryItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(parcelSource, forKey: .parcelSource)
         try container.encodeIfPresent(allowanceAppId, forKey: .allowanceAppId)
         try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
+        try container.encodeIfPresent(consignorId, forKey: .consignorId)
         try container.encodeIfPresent(category, forKey: .category)
     }
 }

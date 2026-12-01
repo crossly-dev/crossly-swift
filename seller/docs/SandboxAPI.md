@@ -254,7 +254,7 @@ Name | Type | Description  | Notes
 
 # **createSandboxSimulateOrderCancelled**
 ```swift
-    open class func createSandboxSimulateOrderCancelled(orderIdReasonRequest: OrderIdReasonRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderCancelledResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest: CreateSandboxSimulateOrderCancelledRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderCancelledResponse?, _ error: Error?) -> Void)
 ```
 
 The buyer or the marketplace cancels an order (order.cancelled).
@@ -264,10 +264,10 @@ The buyer or the marketplace cancels an order (order.cancelled).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let orderIdReasonRequest = OrderIdReasonRequest(orderId: "orderId_example", reason: "reason_example") // OrderIdReasonRequest | 
+let createSandboxSimulateOrderCancelledRequest = CreateSandboxSimulateOrder.cancelledRequest(orderId: "orderId_example", reason: "reason_example") // CreateSandboxSimulateOrderCancelledRequest | 
 
 // The buyer or the marketplace cancels an order (order.cancelled).
-SandboxAPI.createSandboxSimulateOrderCancelled(orderIdReasonRequest: orderIdReasonRequest) { (response, error) in
+SandboxAPI.createSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest: createSandboxSimulateOrderCancelledRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -283,7 +283,7 @@ SandboxAPI.createSandboxSimulateOrderCancelled(orderIdReasonRequest: orderIdReas
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest** |  | 
 
 ### Return type
 
@@ -302,7 +302,7 @@ Name | Type | Description  | Notes
 
 # **createSandboxSimulateOrderDelivered**
 ```swift
-    open class func createSandboxSimulateOrderDelivered(orderIdReasonRequest: OrderIdReasonRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderDeliveredResponse?, _ error: Error?) -> Void)
+    open class func createSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest: CreateSandboxSimulateOrderCancelledRequest, completion: @escaping (_ data: CreateSandboxSimulateOrderDeliveredResponse?, _ error: Error?) -> Void)
 ```
 
 The carrier delivers a shipped order (order.delivered).
@@ -312,10 +312,10 @@ The carrier delivers a shipped order (order.delivered).
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let orderIdReasonRequest = OrderIdReasonRequest(orderId: "orderId_example", reason: "reason_example") // OrderIdReasonRequest | 
+let createSandboxSimulateOrderCancelledRequest = CreateSandboxSimulateOrder.cancelledRequest(orderId: "orderId_example", reason: "reason_example") // CreateSandboxSimulateOrderCancelledRequest | 
 
 // The carrier delivers a shipped order (order.delivered).
-SandboxAPI.createSandboxSimulateOrderDelivered(orderIdReasonRequest: orderIdReasonRequest) { (response, error) in
+SandboxAPI.createSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest: createSandboxSimulateOrderCancelledRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -331,7 +331,7 @@ SandboxAPI.createSandboxSimulateOrderDelivered(orderIdReasonRequest: orderIdReas
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest** |  | 
 
 ### Return type
 

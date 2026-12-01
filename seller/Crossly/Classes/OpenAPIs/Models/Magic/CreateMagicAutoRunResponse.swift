@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateMagicAutoRunResponse: Codable, JSONEncodable, Hashable {
 
     public enum Mode: String, Codable, CaseIterable {
-        case auto = "auto"
         case off = "off"
+        case auto = "auto"
         case reviewAll = "review_all"
     }
     public enum Verdict: String, Codable, CaseIterable {

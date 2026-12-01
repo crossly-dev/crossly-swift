@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateOrderLabelRequest: Codable, JSONEncodable, Hashable {
 
     public enum LabelSize: String, Codable, CaseIterable {
-        case letter = "letter"
         case _4x6 = "4x6"
+        case letter = "letter"
     }
     public var rateId: String
     public var weightOz: Double?

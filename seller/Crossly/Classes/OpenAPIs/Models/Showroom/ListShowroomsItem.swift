@@ -13,9 +13,9 @@ import AnyCodable
 public struct ListShowroomsItem: Codable, JSONEncodable, Hashable {
 
     public enum Visibility: String, Codable, CaseIterable {
+        case _private = "private"
         case unlisted = "unlisted"
         case _public = "public"
-        case _private = "private"
     }
     public var id: String
     public var name: String

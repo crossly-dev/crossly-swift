@@ -16,8 +16,8 @@ public struct GetCreatorCollectionResponseDataSteps: Codable, JSONEncodable, Has
         case skipped = "skipped"
         case current = "current"
         case failed = "failed"
-        case done = "done"
         case upcoming = "upcoming"
+        case done = "done"
     }
     public var key: String
     public var label: String

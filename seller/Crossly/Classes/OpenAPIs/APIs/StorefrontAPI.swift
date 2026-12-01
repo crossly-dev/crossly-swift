@@ -13,6 +13,358 @@ import AnyCodable
 open class StorefrontAPI {
 
     /**
+     Add a consignor and their first agreement (the store’s default terms unless `agreement` is sent). A Stripe Connect payout method needs their `stripeAccountId`.
+     
+     - parameter createStorefrontConsignmentConsignorRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentConsignor(createStorefrontConsignmentConsignorRequest: CreateStorefrontConsignmentConsignorRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentConsignorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentConsignorWithRequestBuilder(createStorefrontConsignmentConsignorRequest: createStorefrontConsignmentConsignorRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Add a consignor and their first agreement (the store’s default terms unless `agreement` is sent). A Stripe Connect payout method needs their `stripeAccountId`.
+     - POST /v1/storefront/consignment/consignors
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createStorefrontConsignmentConsignorRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentConsignorResponse> 
+     */
+    open class func createStorefrontConsignmentConsignorWithRequestBuilder(createStorefrontConsignmentConsignorRequest: CreateStorefrontConsignmentConsignorRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentConsignorResponse> {
+        let localVariablePath = "/v1/storefront/consignment/consignors"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontConsignmentConsignorRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentConsignorResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A new agreement for a consignor (new terms, or their signature: `signed` + `signatureName`). Items taken in from now on use it; items already in keep the split they came in on.
+     
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentConsignorAgreementRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentConsignorAgreement(id: String, createStorefrontConsignmentConsignorAgreementRequest: CreateStorefrontConsignmentConsignorAgreementRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentConsignorAgreementResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentConsignorAgreementWithRequestBuilder(id: id, createStorefrontConsignmentConsignorAgreementRequest: createStorefrontConsignmentConsignorAgreementRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A new agreement for a consignor (new terms, or their signature: `signed` + `signatureName`). Items taken in from now on use it; items already in keep the split they came in on.
+     - POST /v1/storefront/consignment/consignors/{id}/agreements
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentConsignorAgreementRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentConsignorAgreementResponse> 
+     */
+    open class func createStorefrontConsignmentConsignorAgreementWithRequestBuilder(id: String, createStorefrontConsignmentConsignorAgreementRequest: CreateStorefrontConsignmentConsignorAgreementRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentConsignorAgreementResponse> {
+        var localVariablePath = "/v1/storefront/consignment/consignors/{id}/agreements"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontConsignmentConsignorAgreementRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentConsignorAgreementResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+     
+     - parameter id: (path)  
+     - parameter listVaultMarketSupplyDeclaredValuesItem: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentConsignorItem(id: String, listVaultMarketSupplyDeclaredValuesItem: ListVaultMarketSupplyDeclaredValuesItem? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentConsignorItemWithRequestBuilder(id: id, listVaultMarketSupplyDeclaredValuesItem: listVaultMarketSupplyDeclaredValuesItem).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+     - POST /v1/storefront/consignment/consignors/{id}/items
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter listVaultMarketSupplyDeclaredValuesItem: (body)  (optional)
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
+     */
+    open class func createStorefrontConsignmentConsignorItemWithRequestBuilder(id: String, listVaultMarketSupplyDeclaredValuesItem: ListVaultMarketSupplyDeclaredValuesItem? = nil) -> RequestBuilder<DeleteLiveClipResponse> {
+        var localVariablePath = "/v1/storefront/consignment/consignors/{id}/items"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: listVaultMarketSupplyDeclaredValuesItem)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Mark money paid to a consignor (`amountCents`, at most what is owed). `method` manual (default) or stripe_connect_transfer with the `stripeTransferId` you made.
+     
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentConsignorPayoutRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentConsignorPayout(id: String, createStorefrontConsignmentConsignorPayoutRequest: CreateStorefrontConsignmentConsignorPayoutRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentConsignorPayoutResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentConsignorPayoutWithRequestBuilder(id: id, createStorefrontConsignmentConsignorPayoutRequest: createStorefrontConsignmentConsignorPayoutRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Mark money paid to a consignor (`amountCents`, at most what is owed). `method` manual (default) or stripe_connect_transfer with the `stripeTransferId` you made.
+     - POST /v1/storefront/consignment/consignors/{id}/payouts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentConsignorPayoutRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentConsignorPayoutResponse> 
+     */
+    open class func createStorefrontConsignmentConsignorPayoutWithRequestBuilder(id: String, createStorefrontConsignmentConsignorPayoutRequest: CreateStorefrontConsignmentConsignorPayoutRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentConsignorPayoutResponse> {
+        var localVariablePath = "/v1/storefront/consignment/consignors/{id}/payouts"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontConsignmentConsignorPayoutRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentConsignorPayoutResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Accept a lot into inventory: one item per `items` entry (else `itemCount` items from the description), for `consignorId` or a new consignor from the sender. Items with photos get a Magic List AI draft (`magicDraft`, default true); nothing is published.
+     
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentIntakeAcceptRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentIntakeAccept(id: String, createStorefrontConsignmentIntakeAcceptRequest: CreateStorefrontConsignmentIntakeAcceptRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentIntakeAcceptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentIntakeAcceptWithRequestBuilder(id: id, createStorefrontConsignmentIntakeAcceptRequest: createStorefrontConsignmentIntakeAcceptRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Accept a lot into inventory: one item per `items` entry (else `itemCount` items from the description), for `consignorId` or a new consignor from the sender. Items with photos get a Magic List AI draft (`magicDraft`, default true); nothing is published.
+     - POST /v1/storefront/consignment/intakes/{id}/accept
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentIntakeAcceptRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentIntakeAcceptResponse> 
+     */
+    open class func createStorefrontConsignmentIntakeAcceptWithRequestBuilder(id: String, createStorefrontConsignmentIntakeAcceptRequest: CreateStorefrontConsignmentIntakeAcceptRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentIntakeAcceptResponse> {
+        var localVariablePath = "/v1/storefront/consignment/intakes/{id}/accept"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontConsignmentIntakeAcceptRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentIntakeAcceptResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Decline a lot, with an optional `reason`.
+     
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentIntakeDeclineRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentIntakeDecline(id: String, createStorefrontConsignmentIntakeDeclineRequest: CreateStorefrontConsignmentIntakeDeclineRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentIntakeDeclineResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentIntakeDeclineWithRequestBuilder(id: id, createStorefrontConsignmentIntakeDeclineRequest: createStorefrontConsignmentIntakeDeclineRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Decline a lot, with an optional `reason`.
+     - POST /v1/storefront/consignment/intakes/{id}/decline
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentIntakeDeclineRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentIntakeDeclineResponse> 
+     */
+    open class func createStorefrontConsignmentIntakeDeclineWithRequestBuilder(id: String, createStorefrontConsignmentIntakeDeclineRequest: CreateStorefrontConsignmentIntakeDeclineRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentIntakeDeclineResponse> {
+        var localVariablePath = "/v1/storefront/consignment/intakes/{id}/decline"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontConsignmentIntakeDeclineRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentIntakeDeclineResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+     
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentItemResolveRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontConsignmentItemResolve(id: String, createStorefrontConsignmentItemResolveRequest: CreateStorefrontConsignmentItemResolveRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentItemResolveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontConsignmentItemResolveWithRequestBuilder(id: id, createStorefrontConsignmentItemResolveRequest: createStorefrontConsignmentItemResolveRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+     - POST /v1/storefront/consignment/items/{id}/resolve
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontConsignmentItemResolveRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentItemResolveResponse> 
+     */
+    open class func createStorefrontConsignmentItemResolveWithRequestBuilder(id: String, createStorefrontConsignmentItemResolveRequest: CreateStorefrontConsignmentItemResolveRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentItemResolveResponse> {
+        var localVariablePath = "/v1/storefront/consignment/items/{id}/resolve"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontConsignmentItemResolveRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentItemResolveResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
      
      - parameter createStorefrontHighlightRequest: (body)  (optional)
@@ -154,6 +506,154 @@ open class StorefrontAPI {
     }
 
     /**
+     Copy new feedback from eBay and Etsy now (or just `platform`). Each result says how many were added and updated, or why it did not run (not connected, already running).
+     
+     - parameter createStorefrontReviewImportRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontReviewImport(createStorefrontReviewImportRequest: CreateStorefrontReviewImportRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontReviewImportResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontReviewImportWithRequestBuilder(createStorefrontReviewImportRequest: createStorefrontReviewImportRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Copy new feedback from eBay and Etsy now (or just `platform`). Each result says how many were added and updated, or why it did not run (not connected, already running).
+     - POST /v1/storefront/reviews/import
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createStorefrontReviewImportRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontReviewImportResponse> 
+     */
+    open class func createStorefrontReviewImportWithRequestBuilder(createStorefrontReviewImportRequest: CreateStorefrontReviewImportRequest? = nil) -> RequestBuilder<CreateStorefrontReviewImportResponse> {
+        let localVariablePath = "/v1/storefront/reviews/import"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontReviewImportRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontReviewImportResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+     
+     - parameter id: (path)  
+     - parameter bodyRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontReviewReply(id: String, bodyRequest: BodyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateStorefrontReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontReviewReplyWithRequestBuilder(id: id, bodyRequest: bodyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+     - POST /v1/storefront/reviews/{id}/reply
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter bodyRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateStorefrontReviewResponse> 
+     */
+    open class func createStorefrontReviewReplyWithRequestBuilder(id: String, bodyRequest: BodyRequest? = nil) -> RequestBuilder<UpdateStorefrontReviewResponse> {
+        var localVariablePath = "/v1/storefront/reviews/{id}/reply"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bodyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateStorefrontReviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+     
+     - parameter id: (path)  
+     - parameter createStorefrontReviewSuggestReplyRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontReviewSuggestReply(id: String, createStorefrontReviewSuggestReplyRequest: CreateStorefrontReviewSuggestReplyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontReviewSuggestReplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontReviewSuggestReplyWithRequestBuilder(id: id, createStorefrontReviewSuggestReplyRequest: createStorefrontReviewSuggestReplyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+     - POST /v1/storefront/reviews/{id}/suggest-reply
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontReviewSuggestReplyRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontReviewSuggestReplyResponse> 
+     */
+    open class func createStorefrontReviewSuggestReplyWithRequestBuilder(id: String, createStorefrontReviewSuggestReplyRequest: CreateStorefrontReviewSuggestReplyRequest? = nil) -> RequestBuilder<CreateStorefrontReviewSuggestReplyResponse> {
+        var localVariablePath = "/v1/storefront/reviews/{id}/suggest-reply"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontReviewSuggestReplyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontReviewSuggestReplyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
      
      - parameter createStorefrontSectionRequest: (body)  (optional)
@@ -195,6 +695,150 @@ open class StorefrontAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<StorefrontSectionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+     
+     - parameter createStorefrontSitePostRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontSitePost(createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontSitePostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontSitePostWithRequestBuilder(createStorefrontSitePostRequest: createStorefrontSitePostRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+     - POST /v1/storefront/site/posts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createStorefrontSitePostRequest: (body)  (optional)
+     - returns: RequestBuilder<StorefrontSitePostResponse> 
+     */
+    open class func createStorefrontSitePostWithRequestBuilder(createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = nil) -> RequestBuilder<StorefrontSitePostResponse> {
+        let localVariablePath = "/v1/storefront/site/posts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontSitePostRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StorefrontSitePostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontSitePostPublish(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontSitePostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontSitePostPublishWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+     - POST /v1/storefront/site/posts/{id}/publish
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<StorefrontSitePostResponse> 
+     */
+    open class func createStorefrontSitePostPublishWithRequestBuilder(id: String) -> RequestBuilder<StorefrontSitePostResponse> {
+        var localVariablePath = "/v1/storefront/site/posts/{id}/publish"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StorefrontSitePostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Take a Journal post down (its draft is kept).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createStorefrontSitePostUnpublish(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontSitePostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createStorefrontSitePostUnpublishWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Take a Journal post down (its draft is kept).
+     - POST /v1/storefront/site/posts/{id}/unpublish
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<StorefrontSitePostResponse> 
+     */
+    open class func createStorefrontSitePostUnpublishWithRequestBuilder(id: String) -> RequestBuilder<StorefrontSitePostResponse> {
+        var localVariablePath = "/v1/storefront/site/posts/{id}/unpublish"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StorefrontSitePostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -761,7 +1405,7 @@ open class StorefrontAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteStorefrontSection(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteStorefrontSection(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteStorefrontSectionWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -779,9 +1423,9 @@ open class StorefrontAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteStorefrontSectionWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteStorefrontSectionWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/storefront/sections/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -797,7 +1441,56 @@ open class StorefrontAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a Journal post.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteStorefrontSitePost(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteStorefrontSitePostWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a Journal post.
+     - DELETE /v1/storefront/site/posts/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
+     */
+    open class func deleteStorefrontSitePostWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
+        var localVariablePath = "/v1/storefront/site/posts/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -842,6 +1535,202 @@ open class StorefrontAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetStorefrontResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One consignor: their agreements (newest = current), items (active, sold, ended, with share and due date) and payouts.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStorefrontConsignmentConsignor(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStorefrontConsignmentConsignorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStorefrontConsignmentConsignorWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One consignor: their agreements (newest = current), items (active, sold, ended, with share and due date) and payouts.
+     - GET /v1/storefront/consignment/consignors/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetStorefrontConsignmentConsignorResponse> 
+     */
+    open class func getStorefrontConsignmentConsignorWithRequestBuilder(id: String) -> RequestBuilder<GetStorefrontConsignmentConsignorResponse> {
+        var localVariablePath = "/v1/storefront/consignment/consignors/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStorefrontConsignmentConsignorResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A consignor’s statement for `month` (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+     
+     - parameter id: (path)  
+     - parameter month: (query)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStorefrontConsignmentConsignorStatement(id: String, month: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStorefrontConsignmentConsignorStatementResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStorefrontConsignmentConsignorStatementWithRequestBuilder(id: id, month: month).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A consignor’s statement for `month` (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+     - GET /v1/storefront/consignment/consignors/{id}/statement
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter month: (query)  
+     - returns: RequestBuilder<GetStorefrontConsignmentConsignorStatementResponse> 
+     */
+    open class func getStorefrontConsignmentConsignorStatementWithRequestBuilder(id: String, month: String) -> RequestBuilder<GetStorefrontConsignmentConsignorStatementResponse> {
+        var localVariablePath = "/v1/storefront/consignment/consignors/{id}/statement"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "month": month.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStorefrontConsignmentConsignorStatementResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+     
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStorefrontConsignmentNeedsYou(limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStorefrontConsignmentNeedsYouResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStorefrontConsignmentNeedsYouWithRequestBuilder(limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+     - GET /v1/storefront/consignment/needs-you
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<GetStorefrontConsignmentNeedsYouResponse> 
+     */
+    open class func getStorefrontConsignmentNeedsYouWithRequestBuilder(limit: Double? = nil) -> RequestBuilder<GetStorefrontConsignmentNeedsYouResponse> {
+        let localVariablePath = "/v1/storefront/consignment/needs-you"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStorefrontConsignmentNeedsYouResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStorefrontConsignmentSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStorefrontConsignmentSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStorefrontConsignmentSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+     - GET /v1/storefront/consignment/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetStorefrontConsignmentSettingResponse> 
+     */
+    open class func getStorefrontConsignmentSettingWithRequestBuilder() -> RequestBuilder<GetStorefrontConsignmentSettingResponse> {
+        let localVariablePath = "/v1/storefront/consignment/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStorefrontConsignmentSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -935,6 +1824,50 @@ open class StorefrontAPI {
     }
 
     /**
+     The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStorefrontReviewSummary(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStorefrontReviewSummaryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStorefrontReviewSummaryWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+     - GET /v1/storefront/reviews/summary
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetStorefrontReviewSummaryResponse> 
+     */
+    open class func getStorefrontReviewSummaryWithRequestBuilder() -> RequestBuilder<GetStorefrontReviewSummaryResponse> {
+        let localVariablePath = "/v1/storefront/reviews/summary"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStorefrontReviewSummaryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1023,6 +1956,55 @@ open class StorefrontAPI {
     }
 
     /**
+     One Journal post: its draft, what is live, status and dates.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStorefrontSitePost(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontSitePostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStorefrontSitePostWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One Journal post: its draft, what is live, status and dates.
+     - GET /v1/storefront/site/posts/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<StorefrontSitePostResponse> 
+     */
+    open class func getStorefrontSitePostWithRequestBuilder(id: String) -> RequestBuilder<StorefrontSitePostResponse> {
+        var localVariablePath = "/v1/storefront/site/posts/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StorefrontSitePostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your store's trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1062,6 +2044,149 @@ open class StorefrontAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<StorefrontResponse3>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listStorefrontConsignmentConsignors: String, CaseIterable {
+        case active = "active"
+        case all = "all"
+        case archived = "archived"
+    }
+
+    /**
+     * enum for parameter owed
+     */
+    public enum Owed_listStorefrontConsignmentConsignors: String, CaseIterable {
+        case all = "all"
+        case owed = "owed"
+    }
+
+    /**
+     Your consignors with items, sold and owed (cents). Filters: `q` (name, email, phone), `status` (active | archived | all), `owed` (owed | all), `page`, `pageSize` (≤ 100).
+     
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter owed: (query) owed &#x3D; something is owed to them right now. (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStorefrontConsignmentConsignors(q: String? = nil, status: Status_listStorefrontConsignmentConsignors? = nil, owed: Owed_listStorefrontConsignmentConsignors? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStorefrontConsignmentConsignorsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStorefrontConsignmentConsignorsWithRequestBuilder(q: q, status: status, owed: owed, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your consignors with items, sold and owed (cents). Filters: `q` (name, email, phone), `status` (active | archived | all), `owed` (owed | all), `page`, `pageSize` (≤ 100).
+     - GET /v1/storefront/consignment/consignors
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter owed: (query) owed &#x3D; something is owed to them right now. (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListStorefrontConsignmentConsignorsResponse> 
+     */
+    open class func listStorefrontConsignmentConsignorsWithRequestBuilder(q: String? = nil, status: Status_listStorefrontConsignmentConsignors? = nil, owed: Owed_listStorefrontConsignmentConsignors? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListStorefrontConsignmentConsignorsResponse> {
+        let localVariablePath = "/v1/storefront/consignment/consignors"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "owed": owed?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListStorefrontConsignmentConsignorsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listStorefrontConsignmentIntakes: String, CaseIterable {
+        case all = "all"
+        case pending = "pending"
+        case accepted = "accepted"
+        case declined = "declined"
+    }
+
+    /**
+     Lots sent through your public Consign with us page. `status` pending (default) | accepted | declined | all, `page`, `pageSize`.
+     
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStorefrontConsignmentIntakes(status: Status_listStorefrontConsignmentIntakes? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStorefrontConsignmentIntakesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStorefrontConsignmentIntakesWithRequestBuilder(status: status, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Lots sent through your public Consign with us page. `status` pending (default) | accepted | declined | all, `page`, `pageSize`.
+     - GET /v1/storefront/consignment/intakes
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListStorefrontConsignmentIntakesResponse> 
+     */
+    open class func listStorefrontConsignmentIntakesWithRequestBuilder(status: Status_listStorefrontConsignmentIntakes? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListStorefrontConsignmentIntakesResponse> {
+        let localVariablePath = "/v1/storefront/consignment/intakes"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListStorefrontConsignmentIntakesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1111,6 +2236,127 @@ open class StorefrontAPI {
     }
 
     /**
+     * enum for parameter source
+     */
+    public enum Source_listStorefrontReviews: String, CaseIterable {
+        case all = "all"
+        case ebay = "ebay"
+        case etsy = "etsy"
+        case crossly = "crossly"
+    }
+
+    /**
+     * enum for parameter rating
+     */
+    public enum Rating_listStorefrontReviews: String, CaseIterable {
+        case all = "all"
+        case _1 = "1"
+        case _2 = "2"
+        case _3 = "3"
+        case _4 = "4"
+        case _5 = "5"
+    }
+
+    /**
+     * enum for parameter reply
+     */
+    public enum Reply_listStorefrontReviews: String, CaseIterable {
+        case all = "all"
+        case replied = "replied"
+        case needs = "needs"
+    }
+
+    /**
+     * enum for parameter visibility
+     */
+    public enum Visibility_listStorefrontReviews: String, CaseIterable {
+        case all = "all"
+        case featured = "featured"
+        case hidden = "hidden"
+        case shown = "shown"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listStorefrontReviews: String, CaseIterable {
+        case newest = "newest"
+        case oldest = "oldest"
+        case lowest = "lowest"
+        case highest = "highest"
+    }
+
+    /**
+     Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: `q` (text or item), `source` (crossly | ebay | etsy | all), `rating` (1-5 | all), `reply` (needs | replied | all), `visibility` (shown | hidden | featured | all), `sort` (newest | oldest | lowest | highest), `page`, `pageSize` (≤ 100).
+     
+     - parameter q: (query)  (optional)
+     - parameter source: (query) REVIEW_SOURCES, or all. (optional)
+     - parameter rating: (query)  (optional)
+     - parameter reply: (query) needs &#x3D; no reply yet; replied &#x3D; has one. (optional)
+     - parameter visibility: (query) shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. (optional)
+     - parameter sort: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStorefrontReviews(q: String? = nil, source: Source_listStorefrontReviews? = nil, rating: Rating_listStorefrontReviews? = nil, reply: Reply_listStorefrontReviews? = nil, visibility: Visibility_listStorefrontReviews? = nil, sort: Sort_listStorefrontReviews? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStorefrontReviewsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStorefrontReviewsWithRequestBuilder(q: q, source: source, rating: rating, reply: reply, visibility: visibility, sort: sort, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: `q` (text or item), `source` (crossly | ebay | etsy | all), `rating` (1-5 | all), `reply` (needs | replied | all), `visibility` (shown | hidden | featured | all), `sort` (newest | oldest | lowest | highest), `page`, `pageSize` (≤ 100).
+     - GET /v1/storefront/reviews
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter source: (query) REVIEW_SOURCES, or all. (optional)
+     - parameter rating: (query)  (optional)
+     - parameter reply: (query) needs &#x3D; no reply yet; replied &#x3D; has one. (optional)
+     - parameter visibility: (query) shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. (optional)
+     - parameter sort: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListStorefrontReviewsResponse> 
+     */
+    open class func listStorefrontReviewsWithRequestBuilder(q: String? = nil, source: Source_listStorefrontReviews? = nil, rating: Rating_listStorefrontReviews? = nil, reply: Reply_listStorefrontReviews? = nil, visibility: Visibility_listStorefrontReviews? = nil, sort: Sort_listStorefrontReviews? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListStorefrontReviewsResponse> {
+        let localVariablePath = "/v1/storefront/reviews"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "source": source?.encodeToJSON(),
+            "rating": rating?.encodeToJSON(),
+            "reply": reply?.encodeToJSON(),
+            "visibility": visibility?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListStorefrontReviewsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -1150,6 +2396,50 @@ open class StorefrontAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<StorefrontResponse4>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Your website's Journal posts (drafts and published), newest change first.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStorefrontSitePosts(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStorefrontSitePostsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStorefrontSitePostsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your website's Journal posts (drafts and published), newest change first.
+     - GET /v1/storefront/site/posts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListStorefrontSitePostsResponse> 
+     */
+    open class func listStorefrontSitePostsWithRequestBuilder() -> RequestBuilder<ListStorefrontSitePostsResponse> {
+        let localVariablePath = "/v1/storefront/site/posts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListStorefrontSitePostsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1297,6 +2587,103 @@ open class StorefrontAPI {
     }
 
     /**
+     Change a consignor’s contact, payout method, notes or default split, or archive them (`archived: true`).
+     
+     - parameter id: (path)  
+     - parameter updateStorefrontConsignmentConsignorRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateStorefrontConsignmentConsignor(id: String, updateStorefrontConsignmentConsignorRequest: UpdateStorefrontConsignmentConsignorRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateStorefrontConsignmentConsignorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontConsignmentConsignorWithRequestBuilder(id: id, updateStorefrontConsignmentConsignorRequest: updateStorefrontConsignmentConsignorRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a consignor’s contact, payout method, notes or default split, or archive them (`archived: true`).
+     - PATCH /v1/storefront/consignment/consignors/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateStorefrontConsignmentConsignorRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateStorefrontConsignmentConsignorResponse> 
+     */
+    open class func updateStorefrontConsignmentConsignorWithRequestBuilder(id: String, updateStorefrontConsignmentConsignorRequest: UpdateStorefrontConsignmentConsignorRequest? = nil) -> RequestBuilder<CreateStorefrontConsignmentConsignorResponse> {
+        var localVariablePath = "/v1/storefront/consignment/consignors/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateStorefrontConsignmentConsignorRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateStorefrontConsignmentConsignorResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change the consignment settings: `accepting`, `showOnProfile`, `intro`, `terms` { splitBps, minPriceCents, durationDays, unsoldAction }.
+     
+     - parameter updateStorefrontConsignmentSettingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateStorefrontConsignmentSetting(updateStorefrontConsignmentSettingRequest: UpdateStorefrontConsignmentSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetStorefrontConsignmentSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontConsignmentSettingWithRequestBuilder(updateStorefrontConsignmentSettingRequest: updateStorefrontConsignmentSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change the consignment settings: `accepting`, `showOnProfile`, `intro`, `terms` { splitBps, minPriceCents, durationDays, unsoldAction }.
+     - PATCH /v1/storefront/consignment/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateStorefrontConsignmentSettingRequest: (body)  (optional)
+     - returns: RequestBuilder<GetStorefrontConsignmentSettingResponse> 
+     */
+    open class func updateStorefrontConsignmentSettingWithRequestBuilder(updateStorefrontConsignmentSettingRequest: UpdateStorefrontConsignmentSettingRequest? = nil) -> RequestBuilder<GetStorefrontConsignmentSettingResponse> {
+        let localVariablePath = "/v1/storefront/consignment/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateStorefrontConsignmentSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetStorefrontConsignmentSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Rename a highlight or change its cover (coverUrl null = use the first story).
      
      - parameter id: (path)  
@@ -1351,13 +2738,13 @@ open class StorefrontAPI {
      Set the order of a highlight’s saved stories: every item id, first to last.
      
      - parameter id: (path)  
-     - parameter createListingByIdRequest: (body)  (optional)
+     - parameter createSaleBulkDeleteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateStorefrontHighlightItemOrder(id: String, createListingByIdRequest: CreateListingByIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateStorefrontHighlightItemOrderWithRequestBuilder(id: id, createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func updateStorefrontHighlightItemOrder(id: String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontHighlightResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontHighlightItemOrderWithRequestBuilder(id: id, createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1374,16 +2761,16 @@ open class StorefrontAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - parameter createListingByIdRequest: (body)  (optional)
+     - parameter createSaleBulkDeleteRequest: (body)  (optional)
      - returns: RequestBuilder<StorefrontHighlightResponse> 
      */
-    open class func updateStorefrontHighlightItemOrderWithRequestBuilder(id: String, createListingByIdRequest: CreateListingByIdRequest? = nil) -> RequestBuilder<StorefrontHighlightResponse> {
+    open class func updateStorefrontHighlightItemOrderWithRequestBuilder(id: String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil) -> RequestBuilder<StorefrontHighlightResponse> {
         var localVariablePath = "/v1/storefront/highlights/{id}/items/order"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1401,13 +2788,13 @@ open class StorefrontAPI {
     /**
      Set the highlight order in one call: every highlight id, first to last.
      
-     - parameter createListingByIdRequest: (body)  (optional)
+     - parameter createSaleBulkDeleteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateStorefrontHighlightOrder(createListingByIdRequest: CreateListingByIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStorefrontHighlightsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateStorefrontHighlightOrderWithRequestBuilder(createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func updateStorefrontHighlightOrder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListStorefrontHighlightsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontHighlightOrderWithRequestBuilder(createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1423,13 +2810,13 @@ open class StorefrontAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter createListingByIdRequest: (body)  (optional)
+     - parameter createSaleBulkDeleteRequest: (body)  (optional)
      - returns: RequestBuilder<ListStorefrontHighlightsResponse> 
      */
-    open class func updateStorefrontHighlightOrderWithRequestBuilder(createListingByIdRequest: CreateListingByIdRequest? = nil) -> RequestBuilder<ListStorefrontHighlightsResponse> {
+    open class func updateStorefrontHighlightOrderWithRequestBuilder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil) -> RequestBuilder<ListStorefrontHighlightsResponse> {
         let localVariablePath = "/v1/storefront/highlights/order"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1489,6 +2876,57 @@ open class StorefrontAPI {
     }
 
     /**
+     Take a review off your showcase (`hidden`) or pin it to its front (`featured`). Hiding never removes a review from your public list or your rating.
+     
+     - parameter id: (path)  
+     - parameter updateStorefrontReviewRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateStorefrontReview(id: String, updateStorefrontReviewRequest: UpdateStorefrontReviewRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateStorefrontReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontReviewWithRequestBuilder(id: id, updateStorefrontReviewRequest: updateStorefrontReviewRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Take a review off your showcase (`hidden`) or pin it to its front (`featured`). Hiding never removes a review from your public list or your rating.
+     - PATCH /v1/storefront/reviews/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateStorefrontReviewRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateStorefrontReviewResponse> 
+     */
+    open class func updateStorefrontReviewWithRequestBuilder(id: String, updateStorefrontReviewRequest: UpdateStorefrontReviewRequest? = nil) -> RequestBuilder<UpdateStorefrontReviewResponse> {
+        var localVariablePath = "/v1/storefront/reviews/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateStorefrontReviewRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateStorefrontReviewResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Rename, show/hide, refill (listings shelves) or reconfigure a section.
      
      - parameter id: (path)  
@@ -1542,13 +2980,13 @@ open class StorefrontAPI {
     /**
      Set the section order in one atomic call: every section id, top to bottom.
      
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateStorefrontSectionReorder(createListingByIdRequest: CreateListingByIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontResponse4?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateStorefrontSectionReorderWithRequestBuilder(createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func updateStorefrontSectionReorder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontResponse4?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontSectionReorderWithRequestBuilder(createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1564,13 +3002,13 @@ open class StorefrontAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - returns: RequestBuilder<StorefrontResponse4> 
      */
-    open class func updateStorefrontSectionReorderWithRequestBuilder(createListingByIdRequest: CreateListingByIdRequest) -> RequestBuilder<StorefrontResponse4> {
+    open class func updateStorefrontSectionReorderWithRequestBuilder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) -> RequestBuilder<StorefrontResponse4> {
         let localVariablePath = "/v1/storefront/sections/reorder"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1715,6 +3153,57 @@ open class StorefrontAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<StorefrontResponse3>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Save a Journal post's draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+     
+     - parameter id: (path)  
+     - parameter createStorefrontSitePostRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateStorefrontSitePost(id: String, createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: StorefrontSitePostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateStorefrontSitePostWithRequestBuilder(id: id, createStorefrontSitePostRequest: createStorefrontSitePostRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save a Journal post's draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+     - PUT /v1/storefront/site/posts/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createStorefrontSitePostRequest: (body)  (optional)
+     - returns: RequestBuilder<StorefrontSitePostResponse> 
+     */
+    open class func updateStorefrontSitePostWithRequestBuilder(id: String, createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = nil) -> RequestBuilder<StorefrontSitePostResponse> {
+        var localVariablePath = "/v1/storefront/site/posts/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStorefrontSitePostRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StorefrontSitePostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

@@ -12,15 +12,15 @@ import AnyCodable
 
 public struct GetBookResponseDataKpis: Codable, JSONEncodable, Hashable {
 
-    public var netSales: GetAnalyticOverviewResponseDataKpisNetSales
-    public var netProfit: GetAnalyticOverviewResponseDataKpisNetSales
-    public var marginRate: GetAnalyticOverviewResponseDataKpisNetSales
-    public var grossSales: GetAnalyticOverviewResponseDataKpisNetSales
-    public var refunds: GetAnalyticOverviewResponseDataKpisNetSales
-    public var grossProfit: GetAnalyticOverviewResponseDataKpisNetSales
-    public var setAside: GetAnalyticOverviewResponseDataKpisNetSales
+    public var netSales: GetAnalyticOfferResponseDataKpisOffers
+    public var netProfit: GetAnalyticOfferResponseDataKpisOffers
+    public var marginRate: GetAnalyticOfferResponseDataKpisOffers
+    public var grossSales: GetAnalyticOfferResponseDataKpisOffers
+    public var refunds: GetAnalyticOfferResponseDataKpisOffers
+    public var grossProfit: GetAnalyticOfferResponseDataKpisOffers
+    public var setAside: GetAnalyticOfferResponseDataKpisOffers
 
-    public init(netSales: GetAnalyticOverviewResponseDataKpisNetSales, netProfit: GetAnalyticOverviewResponseDataKpisNetSales, marginRate: GetAnalyticOverviewResponseDataKpisNetSales, grossSales: GetAnalyticOverviewResponseDataKpisNetSales, refunds: GetAnalyticOverviewResponseDataKpisNetSales, grossProfit: GetAnalyticOverviewResponseDataKpisNetSales, setAside: GetAnalyticOverviewResponseDataKpisNetSales) {
+    public init(netSales: GetAnalyticOfferResponseDataKpisOffers, netProfit: GetAnalyticOfferResponseDataKpisOffers, marginRate: GetAnalyticOfferResponseDataKpisOffers, grossSales: GetAnalyticOfferResponseDataKpisOffers, refunds: GetAnalyticOfferResponseDataKpisOffers, grossProfit: GetAnalyticOfferResponseDataKpisOffers, setAside: GetAnalyticOfferResponseDataKpisOffers) {
         self.netSales = netSales
         self.netProfit = netProfit
         self.marginRate = marginRate

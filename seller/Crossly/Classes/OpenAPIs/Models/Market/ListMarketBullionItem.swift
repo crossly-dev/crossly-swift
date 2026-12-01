@@ -24,8 +24,8 @@ public struct ListMarketBullionItem: Codable, JSONEncodable, Hashable {
         case round = "round"
     }
     public enum Size: String, Codable, CaseIterable {
-        case fractional = "fractional"
         case quarter = "quarter"
+        case fractional = "fractional"
         case half = "half"
         case one = "one"
         case twoFive = "two-five"

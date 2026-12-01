@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**createConnectionEmailImap**](AccountsAPI.md#createconnectionemailimap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
 [**createConnectionEmailImapTest**](AccountsAPI.md#createconnectionemailimaptest) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 [**createConnectionLightspeedXToken**](AccountsAPI.md#createconnectionlightspeedxtoken) | **POST** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+[**createConnectionSettingAction**](AccountsAPI.md#createconnectionsettingaction) | **POST** /v1/connections/{accountId}/settings/{panelId}/actions/{actionId} | Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
 [**createConnectionStoreAttach**](AccountsAPI.md#createconnectionstoreattach) | **POST** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
 [**createConnectionStoreCopy**](AccountsAPI.md#createconnectionstorecopy) | **POST** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
 [**createConnectionStoreDetach**](AccountsAPI.md#createconnectionstoredetach) | **POST** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
@@ -26,12 +27,14 @@ Method | HTTP request | Description
 [**getConnectionEmail**](AccountsAPI.md#getconnectionemail) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**getConnectionExtensionOnline**](AccountsAPI.md#getconnectionextensiononline) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 [**getConnectionPolicyManagementOption**](AccountsAPI.md#getconnectionpolicymanagementoption) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+[**getConnectionSetting**](AccountsAPI.md#getconnectionsetting) | **GET** /v1/connections/{accountId}/settings/{panelId} | One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
 [**getConnectionStore**](AccountsAPI.md#getconnectionstore) | **GET** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 [**getOauthInit**](AccountsAPI.md#getoauthinit) | **GET** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 [**getPlatformLimit**](AccountsAPI.md#getplatformlimit) | **GET** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 [**listAccounts**](AccountsAPI.md#listaccounts) | **GET** /v1/accounts | List your connected platform accounts.
 [**listConnectionEmail**](AccountsAPI.md#listconnectionemail) | **GET** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
 [**listConnectionEmailEmails**](AccountsAPI.md#listconnectionemailemails) | **GET** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+[**listConnectionHealth**](AccountsAPI.md#listconnectionhealth) | **GET** /v1/connections/health | Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
 [**listConnectionOwnApps**](AccountsAPI.md#listconnectionownapps) | **GET** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 [**listConnectionPolicyManagement**](AccountsAPI.md#listconnectionpolicymanagement) | **GET** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
 [**listConnections**](AccountsAPI.md#listconnections) | **GET** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
@@ -41,6 +44,7 @@ Method | HTTP request | Description
 [**updateConnectionEmailImap**](AccountsAPI.md#updateconnectionemailimap) | **PATCH** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 [**updateConnectionOwnApp**](AccountsAPI.md#updateconnectionownapp) | **PUT** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 [**updateConnectionPolicyManagement**](AccountsAPI.md#updateconnectionpolicymanagement) | **PUT** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
+[**updateConnectionSetting**](AccountsAPI.md#updateconnectionsetting) | **PATCH** /v1/connections/{accountId}/settings/{panelId} | Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
 [**updatePlatformPreference**](AccountsAPI.md#updateplatformpreference) | **PATCH** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 
 
@@ -328,6 +332,58 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createConnectionSettingAction**
+```swift
+    open class func createConnectionSettingAction(accountId: UUID, panelId: PanelId_createConnectionSettingAction, actionId: ActionId_createConnectionSettingAction, completion: @escaping (_ data: CreateConnectionSettingActionResponse?, _ error: Error?) -> Void)
+```
+
+Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let accountId = 987 // UUID | A marketplace account id (browser-session account or OAuth / key connection).
+let panelId = "panelId_example" // String | The settings panel; which ones an account has depends on its marketplace.
+let actionId = "actionId_example" // String | 
+
+// Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+AccountsAPI.createConnectionSettingAction(accountId: accountId, panelId: panelId, actionId: actionId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **UUID** | A marketplace account id (browser-session account or OAuth / key connection). | 
+ **panelId** | **String** | The settings panel; which ones an account has depends on its marketplace. | 
+ **actionId** | **String** |  | 
+
+### Return type
+
+**CreateConnectionSettingActionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1100,6 +1156,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getConnectionSetting**
+```swift
+    open class func getConnectionSetting(accountId: UUID, panelId: PanelId_getConnectionSetting, completion: @escaping (_ data: GetConnectionSettingResponse?, _ error: Error?) -> Void)
+```
+
+One of a marketplace account's settings panels: every field's saved value, else its default.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let accountId = 987 // UUID | A marketplace account id (browser-session account or OAuth / key connection).
+let panelId = "panelId_example" // String | The settings panel; which ones an account has depends on its marketplace.
+
+// One of a marketplace account's settings panels: every field's saved value, else its default.
+AccountsAPI.getConnectionSetting(accountId: accountId, panelId: panelId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **UUID** | A marketplace account id (browser-session account or OAuth / key connection). | 
+ **panelId** | **String** | The settings panel; which ones an account has depends on its marketplace. | 
+
+### Return type
+
+**GetConnectionSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getConnectionStore**
 ```swift
     open class func getConnectionStore(completion: @escaping (_ data: GetConnectionStoreResponse?, _ error: Error?) -> Void)
@@ -1384,6 +1490,50 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listConnectionHealth**
+```swift
+    open class func listConnectionHealth(completion: @escaping (_ data: ListConnectionHealthResponse?, _ error: Error?) -> Void)
+```
+
+Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+AccountsAPI.listConnectionHealth() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListConnectionHealthResponse**
 
 ### Authorization
 
@@ -1814,6 +1964,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConnectionPolicyManagementItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateConnectionSetting**
+```swift
+    open class func updateConnectionSetting(accountId: UUID, panelId: PanelId_updateConnectionSetting, requestBody: [String: AnyCodable], completion: @escaping (_ data: GetConnectionSettingResponse?, _ error: Error?) -> Void)
+```
+
+Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let accountId = 987 // UUID | A marketplace account id (browser-session account or OAuth / key connection).
+let panelId = "panelId_example" // String | The settings panel; which ones an account has depends on its marketplace.
+let requestBody = "TODO" // [String: AnyCodable] | 
+
+// Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+AccountsAPI.updateConnectionSetting(accountId: accountId, panelId: panelId, requestBody: requestBody) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **UUID** | A marketplace account id (browser-session account or OAuth / key connection). | 
+ **panelId** | **String** | The settings panel; which ones an account has depends on its marketplace. | 
+ **requestBody** | [**[String: AnyCodable]**](AnyCodable.md) |  | 
+
+### Return type
+
+**GetConnectionSettingResponse**
 
 ### Authorization
 

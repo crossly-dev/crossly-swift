@@ -23,13 +23,13 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
     public var floorCents: Double?
     public var decidedAt: Date?
     public var strategy: String
+    public var newPriceCents: Double?
     public var approval: String?
     public var oldPriceCents: Double?
-    public var newPriceCents: Double?
     public var changed: Bool
     public var floorWasNet: Bool
 
-    public init(id: String, createdAt: Date, userId: String, platform: String? = nil, listingId: String? = nil, platformListingId: String? = nil, reason: String, ruleId: String? = nil, floorCents: Double? = nil, decidedAt: Date? = nil, strategy: String, approval: String? = nil, oldPriceCents: Double? = nil, newPriceCents: Double? = nil, changed: Bool, floorWasNet: Bool) {
+    public init(id: String, createdAt: Date, userId: String, platform: String? = nil, listingId: String? = nil, platformListingId: String? = nil, reason: String, ruleId: String? = nil, floorCents: Double? = nil, decidedAt: Date? = nil, strategy: String, newPriceCents: Double? = nil, approval: String? = nil, oldPriceCents: Double? = nil, changed: Bool, floorWasNet: Bool) {
         self.id = id
         self.createdAt = createdAt
         self.userId = userId
@@ -41,9 +41,9 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
         self.floorCents = floorCents
         self.decidedAt = decidedAt
         self.strategy = strategy
+        self.newPriceCents = newPriceCents
         self.approval = approval
         self.oldPriceCents = oldPriceCents
-        self.newPriceCents = newPriceCents
         self.changed = changed
         self.floorWasNet = floorWasNet
     }
@@ -60,9 +60,9 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
         case floorCents
         case decidedAt
         case strategy
+        case newPriceCents
         case approval
         case oldPriceCents
-        case newPriceCents
         case changed
         case floorWasNet
     }
@@ -82,9 +82,9 @@ public struct ListRepriceEventsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(floorCents, forKey: .floorCents)
         try container.encodeIfPresent(decidedAt, forKey: .decidedAt)
         try container.encode(strategy, forKey: .strategy)
+        try container.encodeIfPresent(newPriceCents, forKey: .newPriceCents)
         try container.encodeIfPresent(approval, forKey: .approval)
         try container.encodeIfPresent(oldPriceCents, forKey: .oldPriceCents)
-        try container.encodeIfPresent(newPriceCents, forKey: .newPriceCents)
         try container.encode(changed, forKey: .changed)
         try container.encode(floorWasNet, forKey: .floorWasNet)
     }

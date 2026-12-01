@@ -17,13 +17,16 @@ public struct GetAnalyticMarketplaceResponseData: Codable, JSONEncodable, Hashab
     public var headToHead: GetAnalyticMarketplaceResponseDataHeadToHead?
     public var health: GetAnalyticInventoryResponseDataHealth
     public var insights: [GetAnalyticMarketplaceResponseDataInsights]
+    /** Why things came back: the period's returns (returns_records by requested_at, the same rows the returnRate reads) grouped by their order's platform, the sold listing's main category and the return's reason, most returns first (top 50). A marketplace-reported return carries the platform's reason in words (api-orders returns/platform-return.ts); a return with none is `reason: null`. */
+    public var returnReasons: [GetAnalyticMarketplaceResponseDataReturnReasons]
 
-    public init(period: GetAnalyticInventoryResponseDataPeriod, rows: [GetAnalyticMarketplaceResponseDataRows], headToHead: GetAnalyticMarketplaceResponseDataHeadToHead? = nil, health: GetAnalyticInventoryResponseDataHealth, insights: [GetAnalyticMarketplaceResponseDataInsights]) {
+    public init(period: GetAnalyticInventoryResponseDataPeriod, rows: [GetAnalyticMarketplaceResponseDataRows], headToHead: GetAnalyticMarketplaceResponseDataHeadToHead? = nil, health: GetAnalyticInventoryResponseDataHealth, insights: [GetAnalyticMarketplaceResponseDataInsights], returnReasons: [GetAnalyticMarketplaceResponseDataReturnReasons]) {
         self.period = period
         self.rows = rows
         self.headToHead = headToHead
         self.health = health
         self.insights = insights
+        self.returnReasons = returnReasons
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +35,7 @@ public struct GetAnalyticMarketplaceResponseData: Codable, JSONEncodable, Hashab
         case headToHead
         case health
         case insights
+        case returnReasons
     }
 
     // Encodable protocol methods
@@ -43,6 +47,7 @@ public struct GetAnalyticMarketplaceResponseData: Codable, JSONEncodable, Hashab
         try container.encodeIfPresent(headToHead, forKey: .headToHead)
         try container.encode(health, forKey: .health)
         try container.encode(insights, forKey: .insights)
+        try container.encode(returnReasons, forKey: .returnReasons)
     }
 }
 

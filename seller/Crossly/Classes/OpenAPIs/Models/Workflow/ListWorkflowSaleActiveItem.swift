@@ -30,9 +30,9 @@ public struct ListWorkflowSaleActiveItem: Codable, JSONEncodable, Hashable {
     /** Platform listings the sale covers now. */
     public var listingCount: Double
     public var scope: String
-    public var workflow: ListWorkflowSaleActiveItemWorkflow?
+    public var workflow: ListDiscountSalesItemWorkflow?
 
-    public init(id: String, name: String, percentOff: Double, percentOffBps: Double, fixedPriceCents: Double? = nil, startsAt: String, endsAt: String, platforms: [String], status: Status, listingCount: Double, scope: String, workflow: ListWorkflowSaleActiveItemWorkflow? = nil) {
+    public init(id: String, name: String, percentOff: Double, percentOffBps: Double, fixedPriceCents: Double? = nil, startsAt: String, endsAt: String, platforms: [String], status: Status, listingCount: Double, scope: String, workflow: ListDiscountSalesItemWorkflow? = nil) {
         self.id = id
         self.name = name
         self.percentOff = percentOff

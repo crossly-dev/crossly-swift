@@ -16,8 +16,8 @@ public struct CreateVaultMarketEntityHaltResponseView: Codable, JSONEncodable, H
         case viewer = "viewer"
         case trader = "trader"
         case admin = "admin"
-        case risk = "risk"
         case ops = "ops"
+        case risk = "risk"
     }
     public var entity: GetVaultMarketEntityByIdResponseEntity
     public var myRole: MyRole

@@ -13,10 +13,10 @@ import AnyCodable
 public struct BuyerHomeResponseDataLayoutRef: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case inventory = "inventory"
         case vault = "vault"
-        case portal = "portal"
         case token = "token"
+        case inventory = "inventory"
+        case portal = "portal"
         case purchase = "purchase"
         case nft = "nft"
         case portfolio = "portfolio"

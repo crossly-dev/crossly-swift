@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetVaultMarketGradingOrderResponseOrderCards: Codable, JSONEncodable, Hashable {
 
     public enum Source: String, Codable, CaseIterable {
-        case inventory = "inventory"
         case vault = "vault"
+        case inventory = "inventory"
     }
     public enum Status: String, Codable, CaseIterable {
         case refunded = "refunded"

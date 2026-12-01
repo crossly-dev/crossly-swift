@@ -19,9 +19,9 @@ public struct GetAnalyticDashboardResponseSellThroughCohort: Codable, JSONEncoda
     public var n: Double
     public var immature: Double
     public var prev: GetAnalyticDashboardResponseSellThroughCohortPrev?
-    public var delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta
+    public var delta: GetAnalyticOfferResponseDataKpisOffersDelta
 
-    public init(window: CreateListingTagRenameRequest, maturityDays: Double, rate: Double? = nil, sold: Double, n: Double, immature: Double, prev: GetAnalyticDashboardResponseSellThroughCohortPrev? = nil, delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta) {
+    public init(window: CreateListingTagRenameRequest, maturityDays: Double, rate: Double? = nil, sold: Double, n: Double, immature: Double, prev: GetAnalyticDashboardResponseSellThroughCohortPrev? = nil, delta: GetAnalyticOfferResponseDataKpisOffersDelta) {
         self.window = window
         self.maturityDays = maturityDays
         self.rate = rate

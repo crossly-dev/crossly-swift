@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateCbxAccrualPurchaseResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Source: String, Codable, CaseIterable {
+        case boost = "boost"
         case tier = "tier"
         case base = "base"
-        case boost = "boost"
     }
     public var accrualId: String?
     public var duplicate: Bool

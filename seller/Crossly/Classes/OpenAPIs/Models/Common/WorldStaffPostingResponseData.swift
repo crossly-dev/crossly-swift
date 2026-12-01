@@ -13,8 +13,8 @@ import AnyCodable
 public struct WorldStaffPostingResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Visibility: String, Codable, CaseIterable {
-        case _public = "public"
         case _private = "private"
+        case _public = "public"
     }
     public enum Status: String, Codable, CaseIterable {
         case paused = "paused"

@@ -19,8 +19,8 @@ public struct UpdateOrderRequest: Codable, JSONEncodable, Hashable {
         case shipped = "shipped"
         case delivered = "delivered"
         case disputed = "disputed"
-        case inTransit = "in_transit"
         case labelPurchased = "label_purchased"
+        case inTransit = "in_transit"
     }
     public var notes: String?
     public var trackingNumber: String?

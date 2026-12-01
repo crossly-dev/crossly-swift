@@ -10,12 +10,11 @@ import Foundation
 import AnyCodable
 #endif
 
-/** A card → its set; any creation → a launch that uses it. */
 public struct NameObject2: Codable, JSONEncodable, Hashable {
 
-    public var name: String
+    public var name: String?
 
-    public init(name: String) {
+    public init(name: String? = nil) {
         self.name = name
     }
 
@@ -27,7 +26,7 @@ public struct NameObject2: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(name, forKey: .name)
     }
 }
 

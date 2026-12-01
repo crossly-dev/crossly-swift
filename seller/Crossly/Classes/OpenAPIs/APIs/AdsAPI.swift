@@ -262,13 +262,13 @@ open class AdsAPI {
      
      - parameter platform: (path)  
      - parameter campaignId: (path)  
-     - parameter updateLiveStreamLineupRequest: (body)  
+     - parameter createSponsoredAdBoostRemoveRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createListingAdCampaignListingRemove(platform: String, campaignId: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingAdCampaignListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createListingAdCampaignListingRemoveWithRequestBuilder(platform: platform, campaignId: campaignId, updateLiveStreamLineupRequest: updateLiveStreamLineupRequest).execute(apiResponseQueue) { result in
+    open class func createListingAdCampaignListingRemove(platform: String, campaignId: String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingAdCampaignListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createListingAdCampaignListingRemoveWithRequestBuilder(platform: platform, campaignId: campaignId, createSponsoredAdBoostRemoveRequest: createSponsoredAdBoostRemoveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -286,10 +286,10 @@ open class AdsAPI {
        - name: PersonalAccessToken
      - parameter platform: (path)  
      - parameter campaignId: (path)  
-     - parameter updateLiveStreamLineupRequest: (body)  
+     - parameter createSponsoredAdBoostRemoveRequest: (body)  
      - returns: RequestBuilder<CreateListingAdCampaignListingResponse> 
      */
-    open class func createListingAdCampaignListingRemoveWithRequestBuilder(platform: String, campaignId: String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest) -> RequestBuilder<CreateListingAdCampaignListingResponse> {
+    open class func createListingAdCampaignListingRemoveWithRequestBuilder(platform: String, campaignId: String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) -> RequestBuilder<CreateListingAdCampaignListingResponse> {
         var localVariablePath = "/v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove"
         let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
         let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -298,7 +298,7 @@ open class AdsAPI {
         let campaignIdPostEscape = campaignIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{campaignId}", with: campaignIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamLineupRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSponsoredAdBoostRemoveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -309,6 +309,159 @@ open class AdsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateListingAdCampaignListingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+     
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter createMarketplaceAdCampaignEnrolRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createMarketplaceAdCampaignEnrol(platform: String, campaignId: String, createMarketplaceAdCampaignEnrolRequest: CreateMarketplaceAdCampaignEnrolRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMarketplaceAdCampaignEnrolResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMarketplaceAdCampaignEnrolWithRequestBuilder(platform: platform, campaignId: campaignId, createMarketplaceAdCampaignEnrolRequest: createMarketplaceAdCampaignEnrolRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+     - POST /v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter createMarketplaceAdCampaignEnrolRequest: (body)  
+     - returns: RequestBuilder<CreateMarketplaceAdCampaignEnrolResponse> 
+     */
+    open class func createMarketplaceAdCampaignEnrolWithRequestBuilder(platform: String, campaignId: String, createMarketplaceAdCampaignEnrolRequest: CreateMarketplaceAdCampaignEnrolRequest) -> RequestBuilder<CreateMarketplaceAdCampaignEnrolResponse> {
+        var localVariablePath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let campaignIdPreEscape = "\(APIHelper.mapValueToPathItem(campaignId))"
+        let campaignIdPostEscape = campaignIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{campaignId}", with: campaignIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMarketplaceAdCampaignEnrolRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateMarketplaceAdCampaignEnrolResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+     
+     - parameter createMarketplaceAdRuleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createMarketplaceAdRule(createMarketplaceAdRuleRequest: CreateMarketplaceAdRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: MarketplaceAdRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMarketplaceAdRuleWithRequestBuilder(createMarketplaceAdRuleRequest: createMarketplaceAdRuleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+     - POST /v1/marketplace-ads/rules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createMarketplaceAdRuleRequest: (body)  
+     - returns: RequestBuilder<MarketplaceAdRuleResponse> 
+     */
+    open class func createMarketplaceAdRuleWithRequestBuilder(createMarketplaceAdRuleRequest: CreateMarketplaceAdRuleRequest) -> RequestBuilder<MarketplaceAdRuleResponse> {
+        let localVariablePath = "/v1/marketplace-ads/rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMarketplaceAdRuleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MarketplaceAdRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+     
+     - parameter id: (path)  
+     - parameter createMarketplaceAdRuleRunRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createMarketplaceAdRuleRun(id: String, createMarketplaceAdRuleRunRequest: CreateMarketplaceAdRuleRunRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMarketplaceAdRuleRunResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMarketplaceAdRuleRunWithRequestBuilder(id: id, createMarketplaceAdRuleRunRequest: createMarketplaceAdRuleRunRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+     - POST /v1/marketplace-ads/rules/{id}/run
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createMarketplaceAdRuleRunRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateMarketplaceAdRuleRunResponse> 
+     */
+    open class func createMarketplaceAdRuleRunWithRequestBuilder(id: String, createMarketplaceAdRuleRunRequest: CreateMarketplaceAdRuleRunRequest? = nil) -> RequestBuilder<CreateMarketplaceAdRuleRunResponse> {
+        var localVariablePath = "/v1/marketplace-ads/rules/{id}/run"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMarketplaceAdRuleRunRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateMarketplaceAdRuleRunResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -362,13 +515,13 @@ open class AdsAPI {
     /**
      Stop boosting listings in bulk.
      
-     - parameter updateLiveStreamLineupRequest: (body)  
+     - parameter createSponsoredAdBoostRemoveRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSponsoredAdBoostRemove(updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSponsoredAdBoostRemoveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSponsoredAdBoostRemoveWithRequestBuilder(updateLiveStreamLineupRequest: updateLiveStreamLineupRequest).execute(apiResponseQueue) { result in
+    open class func createSponsoredAdBoostRemove(createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSponsoredAdBoostRemoveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSponsoredAdBoostRemoveWithRequestBuilder(createSponsoredAdBoostRemoveRequest: createSponsoredAdBoostRemoveRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -384,13 +537,13 @@ open class AdsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter updateLiveStreamLineupRequest: (body)  
+     - parameter createSponsoredAdBoostRemoveRequest: (body)  
      - returns: RequestBuilder<CreateSponsoredAdBoostRemoveResponse> 
      */
-    open class func createSponsoredAdBoostRemoveWithRequestBuilder(updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest) -> RequestBuilder<CreateSponsoredAdBoostRemoveResponse> {
+    open class func createSponsoredAdBoostRemoveWithRequestBuilder(createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) -> RequestBuilder<CreateSponsoredAdBoostRemoveResponse> {
         let localVariablePath = "/v1/sponsored-ads/boosts/remove"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLiveStreamLineupRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSponsoredAdBoostRemoveRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -408,12 +561,13 @@ open class AdsAPI {
     /**
      Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
      
+     - parameter createSponsoredAdCampaignRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSponsoredAdCampaign(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SponsoredAdCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSponsoredAdCampaignWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createSponsoredAdCampaign(createSponsoredAdCampaignRequest: CreateSponsoredAdCampaignRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SponsoredAdCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSponsoredAdCampaignWithRequestBuilder(createSponsoredAdCampaignRequest: createSponsoredAdCampaignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -429,12 +583,13 @@ open class AdsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createSponsoredAdCampaignRequest: (body)  
      - returns: RequestBuilder<SponsoredAdCampaignResponse> 
      */
-    open class func createSponsoredAdCampaignWithRequestBuilder() -> RequestBuilder<SponsoredAdCampaignResponse> {
+    open class func createSponsoredAdCampaignWithRequestBuilder(createSponsoredAdCampaignRequest: CreateSponsoredAdCampaignRequest) -> RequestBuilder<SponsoredAdCampaignResponse> {
         let localVariablePath = "/v1/sponsored-ads/campaigns"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSponsoredAdCampaignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -545,6 +700,55 @@ open class AdsAPI {
         let localVariableRequestBuilder: RequestBuilder<SponsoredAdCampaignResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteMarketplaceAdRule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteStoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteMarketplaceAdRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+     - DELETE /v1/marketplace-ads/rules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteStoryResponse> 
+     */
+    open class func deleteMarketplaceAdRuleWithRequestBuilder(id: String) -> RequestBuilder<DeleteStoryResponse> {
+        var localVariablePath = "/v1/marketplace-ads/rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteStoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -751,11 +955,106 @@ open class AdsAPI {
     }
 
     /**
-     * enum for parameter refresh
+     One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+     
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
      */
-    public enum Refresh_getSponsoredAdBilling: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
+    @discardableResult
+    open class func getMarketplaceAdCampaign(platform: String, campaignId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetMarketplaceAdCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getMarketplaceAdCampaignWithRequestBuilder(platform: platform, campaignId: campaignId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+     - GET /v1/marketplace-ads/{platform}/campaigns/{campaignId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - returns: RequestBuilder<GetMarketplaceAdCampaignResponse> 
+     */
+    open class func getMarketplaceAdCampaignWithRequestBuilder(platform: String, campaignId: String) -> RequestBuilder<GetMarketplaceAdCampaignResponse> {
+        var localVariablePath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let campaignIdPreEscape = "\(APIHelper.mapValueToPathItem(campaignId))"
+        let campaignIdPostEscape = campaignIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{campaignId}", with: campaignIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetMarketplaceAdCampaignResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One auto-enrol rule.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getMarketplaceAdRule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: MarketplaceAdRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getMarketplaceAdRuleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One auto-enrol rule.
+     - GET /v1/marketplace-ads/rules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<MarketplaceAdRuleResponse> 
+     */
+    open class func getMarketplaceAdRuleWithRequestBuilder(id: String) -> RequestBuilder<MarketplaceAdRuleResponse> {
+        var localVariablePath = "/v1/marketplace-ads/rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MarketplaceAdRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -766,7 +1065,7 @@ open class AdsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getSponsoredAdBilling(refresh: Refresh_getSponsoredAdBilling? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetSponsoredAdBillingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func getSponsoredAdBilling(refresh: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetSponsoredAdBillingResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return getSponsoredAdBillingWithRequestBuilder(refresh: refresh).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -786,7 +1085,7 @@ open class AdsAPI {
      - parameter refresh: (query)  (optional)
      - returns: RequestBuilder<GetSponsoredAdBillingResponse> 
      */
-    open class func getSponsoredAdBillingWithRequestBuilder(refresh: Refresh_getSponsoredAdBilling? = nil) -> RequestBuilder<GetSponsoredAdBillingResponse> {
+    open class func getSponsoredAdBillingWithRequestBuilder(refresh: Bool? = nil) -> RequestBuilder<GetSponsoredAdBillingResponse> {
         let localVariablePath = "/v1/sponsored-ads/billing"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1012,14 +1311,6 @@ open class AdsAPI {
     }
 
     /**
-     * enum for parameter refresh
-     */
-    public enum Refresh_getSponsoredAdFund: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
-    }
-
-    /**
      What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
      
      - parameter refresh: (query)  (optional)
@@ -1027,7 +1318,7 @@ open class AdsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func getSponsoredAdFund(refresh: Refresh_getSponsoredAdFund? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetSponsoredAdFundResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func getSponsoredAdFund(refresh: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetSponsoredAdFundResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return getSponsoredAdFundWithRequestBuilder(refresh: refresh).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1047,7 +1338,7 @@ open class AdsAPI {
      - parameter refresh: (query)  (optional)
      - returns: RequestBuilder<GetSponsoredAdFundResponse> 
      */
-    open class func getSponsoredAdFundWithRequestBuilder(refresh: Refresh_getSponsoredAdFund? = nil) -> RequestBuilder<GetSponsoredAdFundResponse> {
+    open class func getSponsoredAdFundWithRequestBuilder(refresh: Bool? = nil) -> RequestBuilder<GetSponsoredAdFundResponse> {
         let localVariablePath = "/v1/sponsored-ads/funds"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1273,11 +1564,299 @@ open class AdsAPI {
     }
 
     /**
+     Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+     
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter q: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listMarketplaceAdCampaignCandidates(platform: String, campaignId: String, q: String? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMarketplaceAdCampaignCandidatesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listMarketplaceAdCampaignCandidatesWithRequestBuilder(platform: platform, campaignId: campaignId, q: q, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+     - GET /v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter q: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListMarketplaceAdCampaignCandidatesResponse> 
+     */
+    open class func listMarketplaceAdCampaignCandidatesWithRequestBuilder(platform: String, campaignId: String, q: String? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListMarketplaceAdCampaignCandidatesResponse> {
+        var localVariablePath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let campaignIdPreEscape = "\(APIHelper.mapValueToPathItem(campaignId))"
+        let campaignIdPostEscape = campaignIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{campaignId}", with: campaignIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMarketplaceAdCampaignCandidatesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listMarketplaceAdCampaignListings: String, CaseIterable {
+        case live = "live"
+        case paused = "paused"
+        case pending = "pending"
+        case failed = "failed"
+        case rejected = "rejected"
+    }
+
+    /**
+     A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+     
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listMarketplaceAdCampaignListings(platform: String, campaignId: String, q: String? = nil, status: Status_listMarketplaceAdCampaignListings? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMarketplaceAdCampaignListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listMarketplaceAdCampaignListingsWithRequestBuilder(platform: platform, campaignId: campaignId, q: q, status: status, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+     - GET /v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter platform: (path)  
+     - parameter campaignId: (path)  
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListMarketplaceAdCampaignListingsResponse> 
+     */
+    open class func listMarketplaceAdCampaignListingsWithRequestBuilder(platform: String, campaignId: String, q: String? = nil, status: Status_listMarketplaceAdCampaignListings? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListMarketplaceAdCampaignListingsResponse> {
+        var localVariablePath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings"
+        let platformPreEscape = "\(APIHelper.mapValueToPathItem(platform))"
+        let platformPostEscape = platformPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{platform}", with: platformPostEscape, options: .literal, range: nil)
+        let campaignIdPreEscape = "\(APIHelper.mapValueToPathItem(campaignId))"
+        let campaignIdPostEscape = campaignIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{campaignId}", with: campaignIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMarketplaceAdCampaignListingsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listMarketplaceAdRules(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMarketplaceAdRulesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listMarketplaceAdRulesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+     - GET /v1/marketplace-ads/rules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListMarketplaceAdRulesResponse> 
+     */
+    open class func listMarketplaceAdRulesWithRequestBuilder() -> RequestBuilder<ListMarketplaceAdRulesResponse> {
+        let localVariablePath = "/v1/marketplace-ads/rules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMarketplaceAdRulesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listMarketplaceAds: String, CaseIterable {
+        case paused = "paused"
+        case running = "running"
+        case other = "other"
+        case ended = "ended"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_listMarketplaceAds: String, CaseIterable {
+        case name = "name"
+        case sales = "sales"
+        case listings = "listings"
+        case platform = "platform"
+    }
+
+    /**
+     * enum for parameter refresh
+     */
+    public enum Refresh_listMarketplaceAds: String, CaseIterable {
+        case _0 = "0"
+        case _1 = "1"
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
+     Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+     
+     - parameter q: (query)  (optional)
+     - parameter platform: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter days: (query) Attribution window for sales while promoted, in days. (optional)
+     - parameter refresh: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listMarketplaceAds(q: String? = nil, platform: String? = nil, status: Status_listMarketplaceAds? = nil, sort: Sort_listMarketplaceAds? = nil, days: Double? = nil, refresh: Refresh_listMarketplaceAds? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMarketplaceAdsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listMarketplaceAdsWithRequestBuilder(q: q, platform: platform, status: status, sort: sort, days: days, refresh: refresh, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+     - GET /v1/marketplace-ads
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter platform: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter sort: (query)  (optional)
+     - parameter days: (query) Attribution window for sales while promoted, in days. (optional)
+     - parameter refresh: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<ListMarketplaceAdsResponse> 
+     */
+    open class func listMarketplaceAdsWithRequestBuilder(q: String? = nil, platform: String? = nil, status: Status_listMarketplaceAds? = nil, sort: Sort_listMarketplaceAds? = nil, days: Double? = nil, refresh: Refresh_listMarketplaceAds? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<ListMarketplaceAdsResponse> {
+        let localVariablePath = "/v1/marketplace-ads"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "platform": platform?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "sort": sort?.encodeToJSON(),
+            "days": days?.encodeToJSON(),
+            "refresh": refresh?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMarketplaceAdsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      * enum for parameter kind
      */
     public enum Kind_listSponsoredAdBillingHistory: String, CaseIterable {
-        case topup = "topup"
         case refund = "refund"
+        case topup = "topup"
         case credit = "credit"
         case charge = "charge"
         case boostFee = "boost_fee"
@@ -1690,6 +2269,57 @@ open class AdsAPI {
     }
 
     /**
+     Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+     
+     - parameter id: (path)  
+     - parameter updateMarketplaceAdRuleRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateMarketplaceAdRule(id: String, updateMarketplaceAdRuleRequest: UpdateMarketplaceAdRuleRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: MarketplaceAdRuleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateMarketplaceAdRuleWithRequestBuilder(id: id, updateMarketplaceAdRuleRequest: updateMarketplaceAdRuleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+     - PATCH /v1/marketplace-ads/rules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateMarketplaceAdRuleRequest: (body)  
+     - returns: RequestBuilder<MarketplaceAdRuleResponse> 
+     */
+    open class func updateMarketplaceAdRuleWithRequestBuilder(id: String, updateMarketplaceAdRuleRequest: UpdateMarketplaceAdRuleRequest) -> RequestBuilder<MarketplaceAdRuleResponse> {
+        var localVariablePath = "/v1/marketplace-ads/rules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateMarketplaceAdRuleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MarketplaceAdRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
      
      - parameter updateSponsoredAdBillingAutoTopupRequest: (body)  
@@ -1785,12 +2415,13 @@ open class AdsAPI {
      Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
      
      - parameter id: (path)  
+     - parameter updateSponsoredAdCampaignRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateSponsoredAdCampaign(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SponsoredAdCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateSponsoredAdCampaignWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateSponsoredAdCampaign(id: String, updateSponsoredAdCampaignRequest: UpdateSponsoredAdCampaignRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SponsoredAdCampaignResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateSponsoredAdCampaignWithRequestBuilder(id: id, updateSponsoredAdCampaignRequest: updateSponsoredAdCampaignRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1807,15 +2438,16 @@ open class AdsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter updateSponsoredAdCampaignRequest: (body)  
      - returns: RequestBuilder<SponsoredAdCampaignResponse> 
      */
-    open class func updateSponsoredAdCampaignWithRequestBuilder(id: String) -> RequestBuilder<SponsoredAdCampaignResponse> {
+    open class func updateSponsoredAdCampaignWithRequestBuilder(id: String, updateSponsoredAdCampaignRequest: UpdateSponsoredAdCampaignRequest) -> RequestBuilder<SponsoredAdCampaignResponse> {
         var localVariablePath = "/v1/sponsored-ads/campaigns/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateSponsoredAdCampaignRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

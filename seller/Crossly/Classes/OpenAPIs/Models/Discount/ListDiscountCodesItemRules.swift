@@ -22,7 +22,7 @@ public struct ListDiscountCodesItemRules: Codable, JSONEncodable, Hashable {
     public var spendTiers: [CreateDiscountCodeRequestRulesSpendTiers]
     public var fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet?
     public var requirements: ListDiscountCodesItemRulesRequirements
-    public var appliesTo: ListAutomaticDiscountsItemAppliesTo
+    public var appliesTo: ListPromoRulesItemConditionsEligible
     public var exclusions: ListAutomaticDiscountsItemExclusions
     public var limits: ListDiscountCodesItemRulesLimits
     public var schedule: ListDiscountCodesItemRulesSchedule
@@ -31,7 +31,7 @@ public struct ListDiscountCodesItemRules: Codable, JSONEncodable, Hashable {
     public var channels: [ListDiscountCodesItemRulesChannelsItem]
     public var display: ListDiscountCodesItemRulesDisplay
 
-    public init(value: ListDiscountCodesItemRulesValue, bxgy: ListDiscountCodesItemRulesBxgy? = nil, spendTiers: [CreateDiscountCodeRequestRulesSpendTiers], fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet? = nil, requirements: ListDiscountCodesItemRulesRequirements, appliesTo: ListAutomaticDiscountsItemAppliesTo, exclusions: ListAutomaticDiscountsItemExclusions, limits: ListDiscountCodesItemRulesLimits, schedule: ListDiscountCodesItemRulesSchedule, stacking: ListAutomaticDiscountsItemStacking, delivery: Delivery, channels: [ListDiscountCodesItemRulesChannelsItem], display: ListDiscountCodesItemRulesDisplay) {
+    public init(value: ListDiscountCodesItemRulesValue, bxgy: ListDiscountCodesItemRulesBxgy? = nil, spendTiers: [CreateDiscountCodeRequestRulesSpendTiers], fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet? = nil, requirements: ListDiscountCodesItemRulesRequirements, appliesTo: ListPromoRulesItemConditionsEligible, exclusions: ListAutomaticDiscountsItemExclusions, limits: ListDiscountCodesItemRulesLimits, schedule: ListDiscountCodesItemRulesSchedule, stacking: ListAutomaticDiscountsItemStacking, delivery: Delivery, channels: [ListDiscountCodesItemRulesChannelsItem], display: ListDiscountCodesItemRulesDisplay) {
         self.value = value
         self.bxgy = bxgy
         self.spendTiers = spendTiers

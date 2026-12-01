@@ -2152,7 +2152,7 @@ Name | Type | Description  | Notes
 
 # **createWorldConventionPaid**
 ```swift
-    open class func createWorldConventionPaid(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionPaid(id: String, createWorldConventionPaidRequest: CreateWorldConventionPaidRequest? = nil, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
@@ -2187,7 +2187,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2302,7 +2302,7 @@ Name | Type | Description  | Notes
 
 # **createWorldConventionWithdraw**
 ```swift
-    open class func createWorldConventionWithdraw(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func createWorldConventionWithdraw(id: String, createWorldConventionWithdrawRequest: CreateWorldConventionWithdrawRequest? = nil, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
@@ -2337,7 +2337,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

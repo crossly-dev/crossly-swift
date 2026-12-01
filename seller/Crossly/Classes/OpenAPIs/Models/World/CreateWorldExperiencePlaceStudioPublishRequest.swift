@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateWorldExperiencePlaceStudioPublishRequest: Codable, JSONEncodable, Hashable {
 
     public enum Access: String, Codable, CaseIterable {
+        case _private = "private"
         case unlisted = "unlisted"
         case _public = "public"
-        case _private = "private"
         case friends = "friends"
     }
     public var notes: String?

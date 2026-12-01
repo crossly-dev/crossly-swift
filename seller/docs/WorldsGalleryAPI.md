@@ -266,7 +266,7 @@ Name | Type | Description  | Notes
 
 # **updateWorldExperienceGalleryOrder**
 ```swift
-    open class func updateWorldExperienceGalleryOrder(experienceId: String, createListingByIdRequest: CreateListingByIdRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)
+    open class func updateWorldExperienceGalleryOrder(experienceId: String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil, completion: @escaping (_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)
 ```
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
@@ -277,10 +277,10 @@ Set the order on the game's page: the ids you list first, the rest after in thei
 import Crossly
 
 let experienceId = "experienceId_example" // String | 
-let createListingByIdRequest = CreateListingByIdRequest(ids: ["ids_example"]) // CreateListingByIdRequest |  (optional)
+let createSaleBulkDeleteRequest = CreateSaleBulkDeleteRequest(ids: ["ids_example"]) // CreateSaleBulkDeleteRequest |  (optional)
 
 // Set the order on the game's page: the ids you list first, the rest after in their current order.
-WorldsGalleryAPI.updateWorldExperienceGalleryOrder(experienceId: experienceId, createListingByIdRequest: createListingByIdRequest) { (response, error) in
+WorldsGalleryAPI.updateWorldExperienceGalleryOrder(experienceId: experienceId, createSaleBulkDeleteRequest: createSaleBulkDeleteRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -297,7 +297,7 @@ WorldsGalleryAPI.updateWorldExperienceGalleryOrder(experienceId: experienceId, c
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String** |  | 
- **createListingByIdRequest** | **CreateListingByIdRequest** |  | [optional] 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest** |  | [optional] 
 
 ### Return type
 

@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateSpatialSceneInviteRequest: Codable, JSONEncodable, Hashable {
 
     public enum Role: String, Codable, CaseIterable {
-        case visitor = "visitor"
         case staff = "staff"
+        case visitor = "visitor"
     }
     public var role: Role?
     /** Null means it never expires — a deliberate choice, not a default. */

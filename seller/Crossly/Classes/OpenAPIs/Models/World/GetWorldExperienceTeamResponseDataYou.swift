@@ -14,8 +14,8 @@ public struct GetWorldExperienceTeamResponseDataYou: Codable, JSONEncodable, Has
 
     public enum Role: String, Codable, CaseIterable {
         case owner = "owner"
-        case admin = "admin"
         case editor = "editor"
+        case admin = "admin"
         case scripter = "scripter"
         case builder = "builder"
         case tester = "tester"

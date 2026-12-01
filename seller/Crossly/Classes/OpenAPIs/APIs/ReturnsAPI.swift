@@ -13,15 +13,16 @@ import AnyCodable
 open class ReturnsAPI {
 
     /**
-     Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+     Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
      
      - parameter id: (path)  
+     - parameter createPolicyReturnReceivedRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createPolicyReturnReceived(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePolicyReturnReceivedResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createPolicyReturnReceivedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createPolicyReturnReceived(id: String, createPolicyReturnReceivedRequest: CreatePolicyReturnReceivedRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreatePolicyReturnReceivedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createPolicyReturnReceivedWithRequestBuilder(id: id, createPolicyReturnReceivedRequest: createPolicyReturnReceivedRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -32,21 +33,22 @@ open class ReturnsAPI {
     }
 
     /**
-     Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+     Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
      - POST /v1/policy-returns/{id}/received
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
+     - parameter createPolicyReturnReceivedRequest: (body)  (optional)
      - returns: RequestBuilder<CreatePolicyReturnReceivedResponse> 
      */
-    open class func createPolicyReturnReceivedWithRequestBuilder(id: String) -> RequestBuilder<CreatePolicyReturnReceivedResponse> {
+    open class func createPolicyReturnReceivedWithRequestBuilder(id: String, createPolicyReturnReceivedRequest: CreatePolicyReturnReceivedRequest? = nil) -> RequestBuilder<CreatePolicyReturnReceivedResponse> {
         var localVariablePath = "/v1/policy-returns/{id}/received"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createPolicyReturnReceivedRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -64,13 +66,13 @@ open class ReturnsAPI {
     /**
      Open a return record on an order (rejects if another open return exists).
      
-     - parameter orderIdReasonRequest: (body)  
+     - parameter createReturnRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createReturn(orderIdReasonRequest: OrderIdReasonRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetReturnResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createReturnWithRequestBuilder(orderIdReasonRequest: orderIdReasonRequest).execute(apiResponseQueue) { result in
+    open class func createReturn(createReturnRequest: CreateReturnRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetReturnResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createReturnWithRequestBuilder(createReturnRequest: createReturnRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -86,13 +88,13 @@ open class ReturnsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter orderIdReasonRequest: (body)  
+     - parameter createReturnRequest: (body)  
      - returns: RequestBuilder<GetReturnResponse> 
      */
-    open class func createReturnWithRequestBuilder(orderIdReasonRequest: OrderIdReasonRequest) -> RequestBuilder<GetReturnResponse> {
+    open class func createReturnWithRequestBuilder(createReturnRequest: CreateReturnRequest) -> RequestBuilder<GetReturnResponse> {
         let localVariablePath = "/v1/returns"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: orderIdReasonRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createReturnRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -210,6 +212,106 @@ open class ReturnsAPI {
     }
 
     /**
+     Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+     
+     - parameter id: (path)  
+     - parameter createReturnLabelRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createReturnLabel(id: UUID, createReturnLabelRequest: CreateReturnLabelRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateReturnLabelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createReturnLabelWithRequestBuilder(id: id, createReturnLabelRequest: createReturnLabelRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+     - POST /v1/returns/{id}/label
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createReturnLabelRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateReturnLabelResponse> 
+     */
+    open class func createReturnLabelWithRequestBuilder(id: UUID, createReturnLabelRequest: CreateReturnLabelRequest? = nil) -> RequestBuilder<CreateReturnLabelResponse> {
+        var localVariablePath = "/v1/returns/{id}/label"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createReturnLabelRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateReturnLabelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Send a return record's label link to the buyer through the order messages.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createReturnLabelSend(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateReturnLabelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createReturnLabelSendWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Send a return record's label link to the buyer through the order messages.
+     - POST /v1/returns/{id}/label/send
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateReturnLabelResponse> 
+     */
+    open class func createReturnLabelSendWithRequestBuilder(id: UUID) -> RequestBuilder<CreateReturnLabelResponse> {
+        var localVariablePath = "/v1/returns/{id}/label/send"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateReturnLabelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Get one return record.
      
      - parameter id: (path)  
@@ -254,6 +356,104 @@ open class ReturnsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetReturnResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getReturnBackToSelling(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetReturnBackToSellingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getReturnBackToSellingWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+     - GET /v1/returns/{id}/back-to-selling
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetReturnBackToSellingResponse> 
+     */
+    open class func getReturnBackToSellingWithRequestBuilder(id: UUID) -> RequestBuilder<GetReturnBackToSellingResponse> {
+        var localVariablePath = "/v1/returns/{id}/back-to-selling"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetReturnBackToSellingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getReturnRefundQuote(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetReturnRefundQuoteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getReturnRefundQuoteWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+     - GET /v1/returns/{id}/refund-quote
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetReturnRefundQuoteResponse> 
+     */
+    open class func getReturnRefundQuoteWithRequestBuilder(id: UUID) -> RequestBuilder<GetReturnRefundQuoteResponse> {
+        var localVariablePath = "/v1/returns/{id}/refund-quote"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetReturnRefundQuoteResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -308,15 +508,26 @@ open class ReturnsAPI {
     }
 
     /**
+     * enum for parameter source
+     */
+    public enum Source_listReturns: String, CaseIterable {
+        case request = "request"
+    }
+
+    /**
      List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
      
+     - parameter status: (query) &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status. (optional)
+     - parameter source: (query) &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records. (optional)
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query) Page size, at most 100. (optional, default to 25)
      - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listReturns(assignee: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListReturnsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listReturnsWithRequestBuilder(assignee: assignee).execute(apiResponseQueue) { result in
+    open class func listReturns(status: String? = nil, source: Source_listReturns? = nil, page: Int? = nil, limit: Int? = nil, assignee: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListReturnsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listReturnsWithRequestBuilder(status: status, source: source, page: page, limit: limit, assignee: assignee).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -332,16 +543,24 @@ open class ReturnsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query) &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status. (optional)
+     - parameter source: (query) &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records. (optional)
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query) Page size, at most 100. (optional, default to 25)
      - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      - returns: RequestBuilder<ListReturnsResponse> 
      */
-    open class func listReturnsWithRequestBuilder(assignee: String? = nil) -> RequestBuilder<ListReturnsResponse> {
+    open class func listReturnsWithRequestBuilder(status: String? = nil, source: Source_listReturns? = nil, page: Int? = nil, limit: Int? = nil, assignee: String? = nil) -> RequestBuilder<ListReturnsResponse> {
         let localVariablePath = "/v1/returns"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "source": source?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
             "assignee": assignee?.encodeToJSON(),
         ])
 

@@ -21,9 +21,9 @@ public struct ListWorldDecorStreetsItem: Codable, JSONEncodable, Hashable {
     public var decor: ListWorldDecorStreetsItemDecor
     /** The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store). */
     public var storeId: String?
-    public var store: IdName2?
+    public var store: IdName?
 
-    public init(street: String, name: String, platform: Bool, canEdit: Bool, decor: ListWorldDecorStreetsItemDecor, storeId: String? = nil, store: IdName2? = nil) {
+    public init(street: String, name: String, platform: Bool, canEdit: Bool, decor: ListWorldDecorStreetsItemDecor, storeId: String? = nil, store: IdName? = nil) {
         self.street = street
         self.name = name
         self.platform = platform

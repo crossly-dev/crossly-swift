@@ -19,10 +19,11 @@ public struct StorefrontResponse2DataDraft: Codable, JSONEncodable, Hashable {
     public var footer: StorefrontResponse3DataDraftFooter
     public var popup: StorefrontResponse3DataDraftPopup
     public var seo: StorefrontResponse3DataDraftSeo
+    public var tracking: StorefrontResponse2DataDraftTracking
     public var pages: [[String: AnyCodable]]
     public var templates: StorefrontResponse2DataDraftTemplates
 
-    public init(version: Double, theme: StorefrontResponse2DataDraftTheme, header: StorefrontResponse3DataDraftHeader, announcement: StorefrontResponse3DataDraftAnnouncement, footer: StorefrontResponse3DataDraftFooter, popup: StorefrontResponse3DataDraftPopup, seo: StorefrontResponse3DataDraftSeo, pages: [[String: AnyCodable]], templates: StorefrontResponse2DataDraftTemplates) {
+    public init(version: Double, theme: StorefrontResponse2DataDraftTheme, header: StorefrontResponse3DataDraftHeader, announcement: StorefrontResponse3DataDraftAnnouncement, footer: StorefrontResponse3DataDraftFooter, popup: StorefrontResponse3DataDraftPopup, seo: StorefrontResponse3DataDraftSeo, tracking: StorefrontResponse2DataDraftTracking, pages: [[String: AnyCodable]], templates: StorefrontResponse2DataDraftTemplates) {
         self.version = version
         self.theme = theme
         self.header = header
@@ -30,6 +31,7 @@ public struct StorefrontResponse2DataDraft: Codable, JSONEncodable, Hashable {
         self.footer = footer
         self.popup = popup
         self.seo = seo
+        self.tracking = tracking
         self.pages = pages
         self.templates = templates
     }
@@ -42,6 +44,7 @@ public struct StorefrontResponse2DataDraft: Codable, JSONEncodable, Hashable {
         case footer
         case popup
         case seo
+        case tracking
         case pages
         case templates
     }
@@ -57,6 +60,7 @@ public struct StorefrontResponse2DataDraft: Codable, JSONEncodable, Hashable {
         try container.encode(footer, forKey: .footer)
         try container.encode(popup, forKey: .popup)
         try container.encode(seo, forKey: .seo)
+        try container.encode(tracking, forKey: .tracking)
         try container.encode(pages, forKey: .pages)
         try container.encode(templates, forKey: .templates)
     }

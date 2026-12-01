@@ -21,23 +21,23 @@ public struct GetWorkflowCatalogResponseDataNodes: Codable, JSONEncodable, Hasha
     }
     public enum Group: String, Codable, CaseIterable {
         case data = "data"
-        case storefront = "storefront"
+        case sales = "sales"
         case listings = "listings"
+        case storefront = "storefront"
         case inventory = "inventory"
         case orders = "orders"
         case shipping = "shipping"
         case account = "account"
         case offers = "offers"
-        case sales = "sales"
         case inbox = "inbox"
         case notify = "notify"
+        case integrations = "integrations"
         case flow = "flow"
         case triggers = "triggers"
         case pricing = "pricing"
         case social = "social"
         case ai = "ai"
         case money = "money"
-        case integrations = "integrations"
         case lookup = "lookup"
     }
     public enum Risk: String, Codable, CaseIterable {

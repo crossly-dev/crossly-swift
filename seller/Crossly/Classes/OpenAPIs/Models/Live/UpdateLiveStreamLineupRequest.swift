@@ -13,13 +13,16 @@ import AnyCodable
 public struct UpdateLiveStreamLineupRequest: Codable, JSONEncodable, Hashable {
 
     public var platformListingIds: [String]
+    public var fromVault: [CreateLiveStreamRequestFromVault]?
 
-    public init(platformListingIds: [String]) {
+    public init(platformListingIds: [String], fromVault: [CreateLiveStreamRequestFromVault]? = nil) {
         self.platformListingIds = platformListingIds
+        self.fromVault = fromVault
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case platformListingIds
+        case fromVault
     }
 
     // Encodable protocol methods
@@ -27,6 +30,7 @@ public struct UpdateLiveStreamLineupRequest: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(platformListingIds, forKey: .platformListingIds)
+        try container.encodeIfPresent(fromVault, forKey: .fromVault)
     }
 }
 

@@ -13,8 +13,8 @@ import AnyCodable
 public struct UpdateBrandingSettingRequest: Codable, JSONEncodable, Hashable {
 
     public enum Leftovers: String, Codable, CaseIterable {
-        case close = "close"
         case relist = "relist"
+        case close = "close"
         case waitlistNext = "waitlist_next"
     }
     /** IANA zone drops and events are scheduled in; null = the seller's browser zone. */

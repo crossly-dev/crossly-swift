@@ -16,9 +16,9 @@ public struct CreateWholesaleInvoiceCreditNoteRequest: Codable, JSONEncodable, H
         case other = "other"
         case returned = "returned"
         case damaged = "damaged"
+        case goodwill = "goodwill"
         case shortShipment = "short_shipment"
         case pricingError = "pricing_error"
-        case goodwill = "goodwill"
     }
     public var amountCents: Double
     public var reason: Reason

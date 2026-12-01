@@ -17,21 +17,21 @@ public struct CreateBuyerRegistryResponseData: Codable, JSONEncodable, Hashable 
     public var updatedAt: Date
     public var ownerUserId: String
     public var kind: String
+    public var token: String
     public var message: String?
     public var wishlistId: String
-    public var token: String
     public var eventDate: String?
     public var shipAddressId: String?
 
-    public init(id: String, createdAt: Date, updatedAt: Date, ownerUserId: String, kind: String, message: String? = nil, wishlistId: String, token: String, eventDate: String? = nil, shipAddressId: String? = nil) {
+    public init(id: String, createdAt: Date, updatedAt: Date, ownerUserId: String, kind: String, token: String, message: String? = nil, wishlistId: String, eventDate: String? = nil, shipAddressId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.ownerUserId = ownerUserId
         self.kind = kind
+        self.token = token
         self.message = message
         self.wishlistId = wishlistId
-        self.token = token
         self.eventDate = eventDate
         self.shipAddressId = shipAddressId
     }
@@ -42,9 +42,9 @@ public struct CreateBuyerRegistryResponseData: Codable, JSONEncodable, Hashable 
         case updatedAt
         case ownerUserId
         case kind
+        case token
         case message
         case wishlistId
-        case token
         case eventDate
         case shipAddressId
     }
@@ -58,9 +58,9 @@ public struct CreateBuyerRegistryResponseData: Codable, JSONEncodable, Hashable 
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(ownerUserId, forKey: .ownerUserId)
         try container.encode(kind, forKey: .kind)
+        try container.encode(token, forKey: .token)
         try container.encodeIfPresent(message, forKey: .message)
         try container.encode(wishlistId, forKey: .wishlistId)
-        try container.encode(token, forKey: .token)
         try container.encodeIfPresent(eventDate, forKey: .eventDate)
         try container.encodeIfPresent(shipAddressId, forKey: .shipAddressId)
     }

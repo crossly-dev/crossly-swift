@@ -2753,6 +2753,8 @@ open class CreatorStudioAPI {
         case cardGame = "card_game"
         case model = "model"
         case toolbox = "toolbox"
+        case notification = "notification"
+        case gameMedia = "game_media"
     }
 
     /**

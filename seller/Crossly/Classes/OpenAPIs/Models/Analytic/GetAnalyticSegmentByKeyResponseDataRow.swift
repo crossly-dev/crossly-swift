@@ -25,10 +25,13 @@ public struct GetAnalyticSegmentByKeyResponseDataRow: Codable, JSONEncodable, Ha
     public var roi: Double?
     public var aspCents: Double?
     public var avgDiscountFromAskRate: Double?
+    /** Average seller shipping cost per completed sale (the label), null with no sales. */
+    public var avgShippingCostCents: Double?
     public var share: Double
+    /** n < minN: shown greyed, excluded from \"best\" insights. n = the cohort, or units sold on a sale-only dim (buyer_region: it has no listings, so no cohort). */
     public var lowSample: Bool
 
-    public init(key: String, label: String, listedCount: Double, activeCount: Double, unitsSold: Double, sellThrough: GetAnalyticDashboardResponseSellThroughCohort, medianDaysToSell: Double? = nil, netSalesCents: Double, netProfitCents: Double? = nil, marginRate: Double? = nil, roi: Double? = nil, aspCents: Double? = nil, avgDiscountFromAskRate: Double? = nil, share: Double, lowSample: Bool) {
+    public init(key: String, label: String, listedCount: Double, activeCount: Double, unitsSold: Double, sellThrough: GetAnalyticDashboardResponseSellThroughCohort, medianDaysToSell: Double? = nil, netSalesCents: Double, netProfitCents: Double? = nil, marginRate: Double? = nil, roi: Double? = nil, aspCents: Double? = nil, avgDiscountFromAskRate: Double? = nil, avgShippingCostCents: Double? = nil, share: Double, lowSample: Bool) {
         self.key = key
         self.label = label
         self.listedCount = listedCount
@@ -42,6 +45,7 @@ public struct GetAnalyticSegmentByKeyResponseDataRow: Codable, JSONEncodable, Ha
         self.roi = roi
         self.aspCents = aspCents
         self.avgDiscountFromAskRate = avgDiscountFromAskRate
+        self.avgShippingCostCents = avgShippingCostCents
         self.share = share
         self.lowSample = lowSample
     }
@@ -60,6 +64,7 @@ public struct GetAnalyticSegmentByKeyResponseDataRow: Codable, JSONEncodable, Ha
         case roi
         case aspCents
         case avgDiscountFromAskRate
+        case avgShippingCostCents
         case share
         case lowSample
     }
@@ -81,6 +86,7 @@ public struct GetAnalyticSegmentByKeyResponseDataRow: Codable, JSONEncodable, Ha
         try container.encodeIfPresent(roi, forKey: .roi)
         try container.encodeIfPresent(aspCents, forKey: .aspCents)
         try container.encodeIfPresent(avgDiscountFromAskRate, forKey: .avgDiscountFromAskRate)
+        try container.encodeIfPresent(avgShippingCostCents, forKey: .avgShippingCostCents)
         try container.encode(share, forKey: .share)
         try container.encode(lowSample, forKey: .lowSample)
     }

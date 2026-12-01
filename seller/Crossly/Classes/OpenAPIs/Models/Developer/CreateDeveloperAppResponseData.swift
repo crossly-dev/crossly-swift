@@ -23,8 +23,10 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
     public var scopes: [String]
     public var slug: String?
     public var category: String?
+    public var payoutMethod: String
     public var listedAt: Date?
     public var verified: Bool
+    public var featured: Bool
     public var audience: String
     public var isPublic: Bool
     public var verifiedAt: Date?
@@ -36,12 +38,11 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
     public var revShareBps: Double?
     public var supportUrl: String?
     public var privacyUrl: String?
-    public var featured: Bool
+    public var secretRotatedAt: Date?
     public var bannerUrl: String?
     public var ownerStorefrontId: String?
     public var needsStoreChoice: Bool
     public var clientSecretPrefix: String
-    public var secretRotatedAt: Date?
     public var redirectUris: [String]
     public var screenshots: [String]
     public var supportEmail: String?
@@ -54,10 +55,9 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
     public var monetization: String
     public var revShareCapCents: Double?
     public var revShareMinOrderCents: Double?
-    public var payoutMethod: String
     public var payoutState: String
 
-    public init(clientSecret: String? = nil, clientId: String, storeName: String, id: String, name: String, createdAt: Date, revokedAt: Date? = nil, description: String? = nil, scopes: [String], slug: String? = nil, category: String? = nil, listedAt: Date? = nil, verified: Bool, audience: String, isPublic: Bool, verifiedAt: Date? = nil, termsUrl: String? = nil, tagline: String? = nil, listingStatus: String, logoUrl: String? = nil, homepageUrl: String? = nil, revShareBps: Double? = nil, supportUrl: String? = nil, privacyUrl: String? = nil, featured: Bool, bannerUrl: String? = nil, ownerStorefrontId: String? = nil, needsStoreChoice: Bool, clientSecretPrefix: String, secretRotatedAt: Date? = nil, redirectUris: [String], screenshots: [String], supportEmail: String? = nil, audienceOverride: String? = nil, longDescription: String? = nil, docsLinks: [LabelUrl], demoVideoUrl: String? = nil, pricingNote: String? = nil, installUrl: String? = nil, monetization: String, revShareCapCents: Double? = nil, revShareMinOrderCents: Double? = nil, payoutMethod: String, payoutState: String) {
+    public init(clientSecret: String? = nil, clientId: String, storeName: String, id: String, name: String, createdAt: Date, revokedAt: Date? = nil, description: String? = nil, scopes: [String], slug: String? = nil, category: String? = nil, payoutMethod: String, listedAt: Date? = nil, verified: Bool, featured: Bool, audience: String, isPublic: Bool, verifiedAt: Date? = nil, termsUrl: String? = nil, tagline: String? = nil, listingStatus: String, logoUrl: String? = nil, homepageUrl: String? = nil, revShareBps: Double? = nil, supportUrl: String? = nil, privacyUrl: String? = nil, secretRotatedAt: Date? = nil, bannerUrl: String? = nil, ownerStorefrontId: String? = nil, needsStoreChoice: Bool, clientSecretPrefix: String, redirectUris: [String], screenshots: [String], supportEmail: String? = nil, audienceOverride: String? = nil, longDescription: String? = nil, docsLinks: [LabelUrl], demoVideoUrl: String? = nil, pricingNote: String? = nil, installUrl: String? = nil, monetization: String, revShareCapCents: Double? = nil, revShareMinOrderCents: Double? = nil, payoutState: String) {
         self.clientSecret = clientSecret
         self.clientId = clientId
         self.storeName = storeName
@@ -69,8 +69,10 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         self.scopes = scopes
         self.slug = slug
         self.category = category
+        self.payoutMethod = payoutMethod
         self.listedAt = listedAt
         self.verified = verified
+        self.featured = featured
         self.audience = audience
         self.isPublic = isPublic
         self.verifiedAt = verifiedAt
@@ -82,12 +84,11 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         self.revShareBps = revShareBps
         self.supportUrl = supportUrl
         self.privacyUrl = privacyUrl
-        self.featured = featured
+        self.secretRotatedAt = secretRotatedAt
         self.bannerUrl = bannerUrl
         self.ownerStorefrontId = ownerStorefrontId
         self.needsStoreChoice = needsStoreChoice
         self.clientSecretPrefix = clientSecretPrefix
-        self.secretRotatedAt = secretRotatedAt
         self.redirectUris = redirectUris
         self.screenshots = screenshots
         self.supportEmail = supportEmail
@@ -100,7 +101,6 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         self.monetization = monetization
         self.revShareCapCents = revShareCapCents
         self.revShareMinOrderCents = revShareMinOrderCents
-        self.payoutMethod = payoutMethod
         self.payoutState = payoutState
     }
 
@@ -116,8 +116,10 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         case scopes
         case slug
         case category
+        case payoutMethod
         case listedAt
         case verified
+        case featured
         case audience
         case isPublic
         case verifiedAt
@@ -129,12 +131,11 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         case revShareBps
         case supportUrl
         case privacyUrl
-        case featured
+        case secretRotatedAt
         case bannerUrl
         case ownerStorefrontId
         case needsStoreChoice
         case clientSecretPrefix
-        case secretRotatedAt
         case redirectUris
         case screenshots
         case supportEmail
@@ -147,7 +148,6 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         case monetization
         case revShareCapCents
         case revShareMinOrderCents
-        case payoutMethod
         case payoutState
     }
 
@@ -166,8 +166,10 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(scopes, forKey: .scopes)
         try container.encodeIfPresent(slug, forKey: .slug)
         try container.encodeIfPresent(category, forKey: .category)
+        try container.encode(payoutMethod, forKey: .payoutMethod)
         try container.encodeIfPresent(listedAt, forKey: .listedAt)
         try container.encode(verified, forKey: .verified)
+        try container.encode(featured, forKey: .featured)
         try container.encode(audience, forKey: .audience)
         try container.encode(isPublic, forKey: .isPublic)
         try container.encodeIfPresent(verifiedAt, forKey: .verifiedAt)
@@ -179,12 +181,11 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(revShareBps, forKey: .revShareBps)
         try container.encodeIfPresent(supportUrl, forKey: .supportUrl)
         try container.encodeIfPresent(privacyUrl, forKey: .privacyUrl)
-        try container.encode(featured, forKey: .featured)
+        try container.encodeIfPresent(secretRotatedAt, forKey: .secretRotatedAt)
         try container.encodeIfPresent(bannerUrl, forKey: .bannerUrl)
         try container.encodeIfPresent(ownerStorefrontId, forKey: .ownerStorefrontId)
         try container.encode(needsStoreChoice, forKey: .needsStoreChoice)
         try container.encode(clientSecretPrefix, forKey: .clientSecretPrefix)
-        try container.encodeIfPresent(secretRotatedAt, forKey: .secretRotatedAt)
         try container.encode(redirectUris, forKey: .redirectUris)
         try container.encode(screenshots, forKey: .screenshots)
         try container.encodeIfPresent(supportEmail, forKey: .supportEmail)
@@ -197,7 +198,6 @@ public struct CreateDeveloperAppResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(monetization, forKey: .monetization)
         try container.encodeIfPresent(revShareCapCents, forKey: .revShareCapCents)
         try container.encodeIfPresent(revShareMinOrderCents, forKey: .revShareMinOrderCents)
-        try container.encode(payoutMethod, forKey: .payoutMethod)
         try container.encode(payoutState, forKey: .payoutState)
     }
 }

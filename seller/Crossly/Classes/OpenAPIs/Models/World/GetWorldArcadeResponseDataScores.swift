@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetWorldArcadeResponseDataScores: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case record = "record"
         case top = "top"
+        case record = "record"
         case leaderboard = "leaderboard"
     }
     /** The cabinet's `game`. */

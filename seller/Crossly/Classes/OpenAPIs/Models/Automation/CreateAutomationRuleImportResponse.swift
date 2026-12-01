@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct CreateAutomationRuleImportResponse: Codable, JSONEncodable, Hashable {
 
-    public var created: [IdName]
+    public var created: [ListIntegrationQuickbookTaxCodesItem]
     public var errors: [CreateAutomationRuleImportResponseErrors]
 
-    public init(created: [IdName], errors: [CreateAutomationRuleImportResponseErrors]) {
+    public init(created: [ListIntegrationQuickbookTaxCodesItem], errors: [CreateAutomationRuleImportResponseErrors]) {
         self.created = created
         self.errors = errors
     }

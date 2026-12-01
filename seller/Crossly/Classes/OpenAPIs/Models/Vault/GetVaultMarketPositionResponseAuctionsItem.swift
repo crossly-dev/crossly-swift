@@ -23,6 +23,7 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
     public var reason: String
     public var startedAt: Date
     public var priceCents: AnyCodable?
+    public var checkedAt: Date?
     public var tradeId: String?
     public var bidId: String?
     public var askId: String?
@@ -30,9 +31,8 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
     public var positionId: String
     public var markCents: AnyCodable?
     public var settledAt: Date?
-    public var checkedAt: Date?
 
-    public init(id: String, status: String, kind: Kind, endsAt: Date, reason: String, startedAt: Date, priceCents: AnyCodable?, tradeId: String? = nil, bidId: String? = nil, askId: String? = nil, vaultItemId: String? = nil, positionId: String, markCents: AnyCodable?, settledAt: Date? = nil, checkedAt: Date? = nil) {
+    public init(id: String, status: String, kind: Kind, endsAt: Date, reason: String, startedAt: Date, priceCents: AnyCodable?, checkedAt: Date? = nil, tradeId: String? = nil, bidId: String? = nil, askId: String? = nil, vaultItemId: String? = nil, positionId: String, markCents: AnyCodable?, settledAt: Date? = nil) {
         self.id = id
         self.status = status
         self.kind = kind
@@ -40,6 +40,7 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         self.reason = reason
         self.startedAt = startedAt
         self.priceCents = priceCents
+        self.checkedAt = checkedAt
         self.tradeId = tradeId
         self.bidId = bidId
         self.askId = askId
@@ -47,7 +48,6 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         self.positionId = positionId
         self.markCents = markCents
         self.settledAt = settledAt
-        self.checkedAt = checkedAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -58,6 +58,7 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         case reason
         case startedAt
         case priceCents
+        case checkedAt
         case tradeId
         case bidId
         case askId
@@ -65,7 +66,6 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         case positionId
         case markCents
         case settledAt
-        case checkedAt
     }
 
     // Encodable protocol methods
@@ -79,6 +79,7 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         try container.encode(reason, forKey: .reason)
         try container.encode(startedAt, forKey: .startedAt)
         try container.encode(priceCents, forKey: .priceCents)
+        try container.encodeIfPresent(checkedAt, forKey: .checkedAt)
         try container.encodeIfPresent(tradeId, forKey: .tradeId)
         try container.encodeIfPresent(bidId, forKey: .bidId)
         try container.encodeIfPresent(askId, forKey: .askId)
@@ -86,7 +87,6 @@ public struct GetVaultMarketPositionResponseAuctionsItem: Codable, JSONEncodable
         try container.encode(positionId, forKey: .positionId)
         try container.encode(markCents, forKey: .markCents)
         try container.encodeIfPresent(settledAt, forKey: .settledAt)
-        try container.encodeIfPresent(checkedAt, forKey: .checkedAt)
     }
 }
 

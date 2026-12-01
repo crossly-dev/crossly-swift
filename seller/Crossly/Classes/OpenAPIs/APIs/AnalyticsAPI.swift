@@ -15,12 +15,13 @@ open class AnalyticsAPI {
     /**
      Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
      
+     - parameter createAnalyticExperimentRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAnalyticExperiment(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AnalyticExperimentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAnalyticExperimentWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createAnalyticExperiment(createAnalyticExperimentRequest: CreateAnalyticExperimentRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AnalyticExperimentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAnalyticExperimentWithRequestBuilder(createAnalyticExperimentRequest: createAnalyticExperimentRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class AnalyticsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createAnalyticExperimentRequest: (body)  
      - returns: RequestBuilder<AnalyticExperimentResponse> 
      */
-    open class func createAnalyticExperimentWithRequestBuilder() -> RequestBuilder<AnalyticExperimentResponse> {
+    open class func createAnalyticExperimentWithRequestBuilder(createAnalyticExperimentRequest: CreateAnalyticExperimentRequest) -> RequestBuilder<AnalyticExperimentResponse> {
         let localVariablePath = "/v1/analytics/experiments"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAnalyticExperimentRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -60,12 +62,13 @@ open class AnalyticsAPI {
      Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
      
      - parameter id: (path) The experiment id (a uuid; any other id is a 404). 
+     - parameter createAnalyticExperimentDeclareRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createAnalyticExperimentDeclare(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AnalyticExperimentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createAnalyticExperimentDeclareWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func createAnalyticExperimentDeclare(id: String, createAnalyticExperimentDeclareRequest: CreateAnalyticExperimentDeclareRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AnalyticExperimentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAnalyticExperimentDeclareWithRequestBuilder(id: id, createAnalyticExperimentDeclareRequest: createAnalyticExperimentDeclareRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -82,15 +85,16 @@ open class AnalyticsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path) The experiment id (a uuid; any other id is a 404). 
+     - parameter createAnalyticExperimentDeclareRequest: (body)  
      - returns: RequestBuilder<AnalyticExperimentResponse> 
      */
-    open class func createAnalyticExperimentDeclareWithRequestBuilder(id: String) -> RequestBuilder<AnalyticExperimentResponse> {
+    open class func createAnalyticExperimentDeclareWithRequestBuilder(id: String, createAnalyticExperimentDeclareRequest: CreateAnalyticExperimentDeclareRequest) -> RequestBuilder<AnalyticExperimentResponse> {
         var localVariablePath = "/v1/analytics/experiments/{id}/declare"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAnalyticExperimentDeclareRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -155,6 +159,50 @@ open class AnalyticsAPI {
     }
 
     /**
+     Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAnalyticGoal(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAnalyticGoalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAnalyticGoalWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+     - POST /v1/analytics/goals
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateAnalyticGoalResponse> 
+     */
+    open class func createAnalyticGoalWithRequestBuilder() -> RequestBuilder<CreateAnalyticGoalResponse> {
+        let localVariablePath = "/v1/analytics/goals"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAnalyticGoalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Delete an experiment. The listings are untouched.
      
      - parameter id: (path) The experiment id (a uuid; any other id is a 404). 
@@ -201,6 +249,236 @@ open class AnalyticsAPI {
         let localVariableRequestBuilder: RequestBuilder<DeleteStoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a goal.
+     
+     - parameter id: (path) The goal id (a uuid; any other id is a 404). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteAnalyticGoal(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteStoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteAnalyticGoalWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a goal.
+     - DELETE /v1/analytics/goals/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path) The goal id (a uuid; any other id is a 404). 
+     - returns: RequestBuilder<DeleteStoryResponse> 
+     */
+    open class func deleteAnalyticGoalWithRequestBuilder(id: String) -> RequestBuilder<DeleteStoryResponse> {
+        var localVariablePath = "/v1/analytics/goals/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteStoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticAutomation(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticAutomationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticAutomationWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+     - GET /v1/analytics/automation
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAnalyticAutomationResponse> 
+     */
+    open class func getAnalyticAutomationWithRequestBuilder() -> RequestBuilder<GetAnalyticAutomationResponse> {
+        let localVariablePath = "/v1/analytics/automation"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticAutomationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One workflow's automation impact with a daily series.
+     
+     - parameter workflowId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticAutomationByWorkflowId(workflowId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticAutomationByWorkflowIdResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticAutomationByWorkflowIdWithRequestBuilder(workflowId: workflowId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One workflow's automation impact with a daily series.
+     - GET /v1/analytics/automation/{workflowId}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter workflowId: (path)  
+     - returns: RequestBuilder<GetAnalyticAutomationByWorkflowIdResponse> 
+     */
+    open class func getAnalyticAutomationByWorkflowIdWithRequestBuilder(workflowId: String) -> RequestBuilder<GetAnalyticAutomationByWorkflowIdResponse> {
+        var localVariablePath = "/v1/analytics/automation/{workflowId}"
+        let workflowIdPreEscape = "\(APIHelper.mapValueToPathItem(workflowId))"
+        let workflowIdPostEscape = workflowIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{workflowId}", with: workflowIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticAutomationByWorkflowIdResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticBenchmark(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticBenchmarkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticBenchmarkWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+     - GET /v1/analytics/benchmarks
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAnalyticBenchmarkResponse> 
+     */
+    open class func getAnalyticBenchmarkWithRequestBuilder() -> RequestBuilder<GetAnalyticBenchmarkResponse> {
+        let localVariablePath = "/v1/analytics/benchmarks"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticBenchmarkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticBenchmarkSharing(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticBenchmarkSharingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticBenchmarkSharingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+     - GET /v1/analytics/benchmarks/sharing
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAnalyticBenchmarkSharingResponse> 
+     */
+    open class func getAnalyticBenchmarkSharingWithRequestBuilder() -> RequestBuilder<GetAnalyticBenchmarkSharingResponse> {
+        let localVariablePath = "/v1/analytics/benchmarks/sharing"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticBenchmarkSharingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -552,6 +830,120 @@ open class AnalyticsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetAnalyticExperimentByIdResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter scope
+     */
+    public enum Scope_getAnalyticGoal: String, CaseIterable {
+        case store = "store"
+        case all = "all"
+    }
+
+    /**
+     Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+     
+     - parameter scope: (query) &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticGoal(scope: Scope_getAnalyticGoal? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticGoalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticGoalWithRequestBuilder(scope: scope).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+     - GET /v1/analytics/goals
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter scope: (query) &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+     - returns: RequestBuilder<GetAnalyticGoalResponse> 
+     */
+    open class func getAnalyticGoalWithRequestBuilder(scope: Scope_getAnalyticGoal? = nil) -> RequestBuilder<GetAnalyticGoalResponse> {
+        let localVariablePath = "/v1/analytics/goals"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "scope": scope?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticGoalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter scope
+     */
+    public enum Scope_getAnalyticGoalProgress: String, CaseIterable {
+        case store = "store"
+        case all = "all"
+    }
+
+    /**
+     Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+     
+     - parameter scope: (query) &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticGoalProgress(scope: Scope_getAnalyticGoalProgress? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticGoalProgressResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticGoalProgressWithRequestBuilder(scope: scope).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+     - GET /v1/analytics/goals/progress
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter scope: (query) &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+     - returns: RequestBuilder<GetAnalyticGoalProgressResponse> 
+     */
+    open class func getAnalyticGoalProgressWithRequestBuilder(scope: Scope_getAnalyticGoalProgress? = nil) -> RequestBuilder<GetAnalyticGoalProgressResponse> {
+        let localVariablePath = "/v1/analytics/goals/progress"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "scope": scope?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticGoalProgressResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1068,6 +1460,111 @@ open class AnalyticsAPI {
     /**
      * enum for parameter range
      */
+    public enum ModelRange_getAnalyticOffer: String, CaseIterable {
+        case _7d = "7d"
+        case _30d = "30d"
+        case _90d = "90d"
+        case _1y = "1y"
+        case ytd = "ytd"
+        case all = "all"
+        case custom = "custom"
+    }
+
+    /**
+     * enum for parameter compare
+     */
+    public enum Compare_getAnalyticOffer: String, CaseIterable {
+        case prev = "prev"
+        case yoy = "yoy"
+        case _none = "none"
+        case custom = "custom"
+    }
+
+    /**
+     Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+     
+     - parameter range: (query) Reporting window. Default 30d. custom needs from and to. (optional)
+     - parameter from: (query) YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+     - parameter to: (query) YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+     - parameter compare: (query) Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+     - parameter cmpFrom: (query) YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+     - parameter cmpTo: (query) YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+     - parameter labels: (query) Comma-separated inventory labels (any of them). (optional)
+     - parameter platforms: (query) Comma-separated platform ids. (optional)
+     - parameter category: (query) Canonical main-category key. (optional)
+     - parameter brand: (query) Brand name. (optional)
+     - parameter tz: (query) IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+     - parameter platform: (query) Only this marketplace (a platform id, e.g. ebay, poshmark). (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAnalyticOffer(range: ModelRange_getAnalyticOffer? = nil, from: String? = nil, to: String? = nil, compare: Compare_getAnalyticOffer? = nil, cmpFrom: String? = nil, cmpTo: String? = nil, labels: String? = nil, platforms: String? = nil, category: String? = nil, brand: String? = nil, tz: String? = nil, platform: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticOfferResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAnalyticOfferWithRequestBuilder(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, platform: platform).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+     - GET /v1/analytics/offers
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter range: (query) Reporting window. Default 30d. custom needs from and to. (optional)
+     - parameter from: (query) YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+     - parameter to: (query) YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+     - parameter compare: (query) Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+     - parameter cmpFrom: (query) YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+     - parameter cmpTo: (query) YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+     - parameter labels: (query) Comma-separated inventory labels (any of them). (optional)
+     - parameter platforms: (query) Comma-separated platform ids. (optional)
+     - parameter category: (query) Canonical main-category key. (optional)
+     - parameter brand: (query) Brand name. (optional)
+     - parameter tz: (query) IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+     - parameter platform: (query) Only this marketplace (a platform id, e.g. ebay, poshmark). (optional)
+     - returns: RequestBuilder<GetAnalyticOfferResponse> 
+     */
+    open class func getAnalyticOfferWithRequestBuilder(range: ModelRange_getAnalyticOffer? = nil, from: String? = nil, to: String? = nil, compare: Compare_getAnalyticOffer? = nil, cmpFrom: String? = nil, cmpTo: String? = nil, labels: String? = nil, platforms: String? = nil, category: String? = nil, brand: String? = nil, tz: String? = nil, platform: String? = nil) -> RequestBuilder<GetAnalyticOfferResponse> {
+        let localVariablePath = "/v1/analytics/offers"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "range": range?.encodeToJSON(),
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "compare": compare?.encodeToJSON(),
+            "cmpFrom": cmpFrom?.encodeToJSON(),
+            "cmpTo": cmpTo?.encodeToJSON(),
+            "labels": labels?.encodeToJSON(),
+            "platforms": platforms?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "brand": brand?.encodeToJSON(),
+            "tz": tz?.encodeToJSON(),
+            "platform": platform?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticOfferResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter range
+     */
     public enum ModelRange_getAnalyticOverview: String, CaseIterable {
         case _7d = "7d"
         case _30d = "30d"
@@ -1354,6 +1851,8 @@ open class AnalyticsAPI {
         case market = "market"
         case worlds = "worlds"
         case funding = "funding"
+        case marketing = "marketing"
+        case live = "live"
         case vault = "vault"
         case team = "team"
         case referrals = "referrals"
@@ -1456,6 +1955,9 @@ open class AnalyticsAPI {
         case department = "department"
         case priceband = "priceBand"
         case ageband = "ageBand"
+        case label = "label"
+        case tag = "tag"
+        case buyerRegion = "buyer_region"
     }
 
     /**
@@ -1499,7 +2001,7 @@ open class AnalyticsAPI {
      - parameter category: (query) Canonical main-category key. (optional)
      - parameter brand: (query) Brand name. (optional)
      - parameter tz: (query) IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     - parameter dim: (query) category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
+     - parameter dim: (query) category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional)
      - parameter sort: (query) Default netSales. (optional)
      - parameter dir: (query) Default desc. (optional)
      - parameter minN: (query) Minimum sample for a row to count as a winner or loser. Default 3. (optional)
@@ -1536,7 +2038,7 @@ open class AnalyticsAPI {
      - parameter category: (query) Canonical main-category key. (optional)
      - parameter brand: (query) Brand name. (optional)
      - parameter tz: (query) IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     - parameter dim: (query) category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
+     - parameter dim: (query) category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional)
      - parameter sort: (query) Default netSales. (optional)
      - parameter dir: (query) Default desc. (optional)
      - parameter minN: (query) Minimum sample for a row to count as a winner or loser. Default 3. (optional)
@@ -1605,7 +2107,7 @@ open class AnalyticsAPI {
     /**
      One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
      
-     - parameter dim: (path) One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). 
+     - parameter dim: (path) One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). 
      - parameter key: (path) The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. 
      - parameter range: (query) Reporting window. Default 30d. custom needs from and to. (optional)
      - parameter from: (query) YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
@@ -1639,7 +2141,7 @@ open class AnalyticsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter dim: (path) One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). 
+     - parameter dim: (path) One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). 
      - parameter key: (path) The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. 
      - parameter range: (query) Reporting window. Default 30d. custom needs from and to. (optional)
      - parameter from: (query) YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
@@ -1889,15 +2391,62 @@ open class AnalyticsAPI {
     }
 
     /**
-     Rename an experiment or change its hypothesis, notes or planned end.
+     Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
      
-     - parameter id: (path) The experiment id (a uuid; any other id is a 404). 
+     - parameter updateAnalyticBenchmarkSharingRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateAnalyticExperiment(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AnalyticExperimentResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateAnalyticExperimentWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+    open class func updateAnalyticBenchmarkSharing(updateAnalyticBenchmarkSharingRequest: UpdateAnalyticBenchmarkSharingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAnalyticBenchmarkSharingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAnalyticBenchmarkSharingWithRequestBuilder(updateAnalyticBenchmarkSharingRequest: updateAnalyticBenchmarkSharingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+     - PUT /v1/analytics/benchmarks/sharing
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateAnalyticBenchmarkSharingRequest: (body)  
+     - returns: RequestBuilder<GetAnalyticBenchmarkSharingResponse> 
+     */
+    open class func updateAnalyticBenchmarkSharingWithRequestBuilder(updateAnalyticBenchmarkSharingRequest: UpdateAnalyticBenchmarkSharingRequest) -> RequestBuilder<GetAnalyticBenchmarkSharingResponse> {
+        let localVariablePath = "/v1/analytics/benchmarks/sharing"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAnalyticBenchmarkSharingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAnalyticBenchmarkSharingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Rename an experiment or change its hypothesis, notes or planned end.
+     
+     - parameter id: (path) The experiment id (a uuid; any other id is a 404). 
+     - parameter updateAnalyticExperimentRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAnalyticExperiment(id: String, updateAnalyticExperimentRequest: UpdateAnalyticExperimentRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AnalyticExperimentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAnalyticExperimentWithRequestBuilder(id: id, updateAnalyticExperimentRequest: updateAnalyticExperimentRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1914,10 +2463,60 @@ open class AnalyticsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path) The experiment id (a uuid; any other id is a 404). 
+     - parameter updateAnalyticExperimentRequest: (body)  
      - returns: RequestBuilder<AnalyticExperimentResponse> 
      */
-    open class func updateAnalyticExperimentWithRequestBuilder(id: String) -> RequestBuilder<AnalyticExperimentResponse> {
+    open class func updateAnalyticExperimentWithRequestBuilder(id: String, updateAnalyticExperimentRequest: UpdateAnalyticExperimentRequest) -> RequestBuilder<AnalyticExperimentResponse> {
         var localVariablePath = "/v1/analytics/experiments/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAnalyticExperimentRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AnalyticExperimentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change a goal’s target or start date, pause it (active false) or resume it.
+     
+     - parameter id: (path) The goal id (a uuid; any other id is a 404). 
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAnalyticGoal(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAnalyticGoalResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAnalyticGoalWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a goal’s target or start date, pause it (active false) or resume it.
+     - PATCH /v1/analytics/goals/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path) The goal id (a uuid; any other id is a 404). 
+     - returns: RequestBuilder<CreateAnalyticGoalResponse> 
+     */
+    open class func updateAnalyticGoalWithRequestBuilder(id: String) -> RequestBuilder<CreateAnalyticGoalResponse> {
+        var localVariablePath = "/v1/analytics/goals/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
@@ -1932,7 +2531,7 @@ open class AnalyticsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AnalyticExperimentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateAnalyticGoalResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

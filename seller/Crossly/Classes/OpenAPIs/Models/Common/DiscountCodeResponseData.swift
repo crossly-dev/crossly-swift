@@ -21,9 +21,9 @@ public struct DiscountCodeResponseData: Codable, JSONEncodable, Hashable {
     public var status: String
     public var storefrontId: String?
     public var kind: String?
-    public var batchId: String?
-    public var sellerUserId: String?
     public var code: String
+    public var sellerUserId: String?
+    public var batchId: String?
     public var startsAt: Date?
     public var discountType: String
     public var percentOffBps: Double?
@@ -37,7 +37,7 @@ public struct DiscountCodeResponseData: Codable, JSONEncodable, Hashable {
     public var parentCodeId: String?
     public var autoApply: Bool
 
-    public init(id: String, name: String? = nil, active: Bool, createdAt: Date, updatedAt: Date, expiresAt: Date? = nil, status: String, storefrontId: String? = nil, kind: String? = nil, batchId: String? = nil, sellerUserId: String? = nil, code: String, startsAt: Date? = nil, discountType: String, percentOffBps: Double? = nil, fixedOffCents: Double? = nil, minOrderCents: Double, platformListingIds: [String]? = nil, maxRedemptions: Double? = nil, redemptionCount: Double, rules: [String: AnyCodable]? = nil, givenCents: Double, parentCodeId: String? = nil, autoApply: Bool) {
+    public init(id: String, name: String? = nil, active: Bool, createdAt: Date, updatedAt: Date, expiresAt: Date? = nil, status: String, storefrontId: String? = nil, kind: String? = nil, code: String, sellerUserId: String? = nil, batchId: String? = nil, startsAt: Date? = nil, discountType: String, percentOffBps: Double? = nil, fixedOffCents: Double? = nil, minOrderCents: Double, platformListingIds: [String]? = nil, maxRedemptions: Double? = nil, redemptionCount: Double, rules: [String: AnyCodable]? = nil, givenCents: Double, parentCodeId: String? = nil, autoApply: Bool) {
         self.id = id
         self.name = name
         self.active = active
@@ -47,9 +47,9 @@ public struct DiscountCodeResponseData: Codable, JSONEncodable, Hashable {
         self.status = status
         self.storefrontId = storefrontId
         self.kind = kind
-        self.batchId = batchId
-        self.sellerUserId = sellerUserId
         self.code = code
+        self.sellerUserId = sellerUserId
+        self.batchId = batchId
         self.startsAt = startsAt
         self.discountType = discountType
         self.percentOffBps = percentOffBps
@@ -74,9 +74,9 @@ public struct DiscountCodeResponseData: Codable, JSONEncodable, Hashable {
         case status
         case storefrontId
         case kind
-        case batchId
-        case sellerUserId
         case code
+        case sellerUserId
+        case batchId
         case startsAt
         case discountType
         case percentOffBps
@@ -104,9 +104,9 @@ public struct DiscountCodeResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encodeIfPresent(kind, forKey: .kind)
-        try container.encodeIfPresent(batchId, forKey: .batchId)
-        try container.encodeIfPresent(sellerUserId, forKey: .sellerUserId)
         try container.encode(code, forKey: .code)
+        try container.encodeIfPresent(sellerUserId, forKey: .sellerUserId)
+        try container.encodeIfPresent(batchId, forKey: .batchId)
         try container.encodeIfPresent(startsAt, forKey: .startsAt)
         try container.encode(discountType, forKey: .discountType)
         try container.encodeIfPresent(percentOffBps, forKey: .percentOffBps)

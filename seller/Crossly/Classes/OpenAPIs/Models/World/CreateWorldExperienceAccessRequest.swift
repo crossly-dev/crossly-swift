@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateWorldExperienceAccessRequest: Codable, JSONEncodable, Hashable {
 
     public enum Visibility: String, Codable, CaseIterable {
+        case _private = "private"
         case unlisted = "unlisted"
         case _public = "public"
-        case _private = "private"
         case friends = "friends"
     }
     public var visibility: Visibility

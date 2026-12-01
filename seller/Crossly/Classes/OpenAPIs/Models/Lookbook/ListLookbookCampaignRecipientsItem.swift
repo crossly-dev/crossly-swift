@@ -16,8 +16,8 @@ public struct ListLookbookCampaignRecipientsItem: Codable, JSONEncodable, Hashab
     public var name: String?
     public var createdAt: Date
     public var status: String
-    public var sentAt: Date?
     public var error: String?
+    public var sentAt: Date?
     public var attempts: Double
     public var emailLower: String
     public var handleLower: String?
@@ -32,13 +32,13 @@ public struct ListLookbookCampaignRecipientsItem: Codable, JSONEncodable, Hashab
     public var complainedAt: Date?
     public var unsubscribedAt: Date?
 
-    public init(id: String, name: String? = nil, createdAt: Date, status: String, sentAt: Date? = nil, error: String? = nil, attempts: Double, emailLower: String, handleLower: String? = nil, campaignId: String, skipReason: String? = nil, providerMessageId: String? = nil, firstOpenedAt: Date? = nil, openCount: Double, firstClickedAt: Date? = nil, clickCount: Double, bouncedAt: Date? = nil, complainedAt: Date? = nil, unsubscribedAt: Date? = nil) {
+    public init(id: String, name: String? = nil, createdAt: Date, status: String, error: String? = nil, sentAt: Date? = nil, attempts: Double, emailLower: String, handleLower: String? = nil, campaignId: String, skipReason: String? = nil, providerMessageId: String? = nil, firstOpenedAt: Date? = nil, openCount: Double, firstClickedAt: Date? = nil, clickCount: Double, bouncedAt: Date? = nil, complainedAt: Date? = nil, unsubscribedAt: Date? = nil) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
         self.status = status
-        self.sentAt = sentAt
         self.error = error
+        self.sentAt = sentAt
         self.attempts = attempts
         self.emailLower = emailLower
         self.handleLower = handleLower
@@ -59,8 +59,8 @@ public struct ListLookbookCampaignRecipientsItem: Codable, JSONEncodable, Hashab
         case name
         case createdAt
         case status
-        case sentAt
         case error
+        case sentAt
         case attempts
         case emailLower
         case handleLower
@@ -84,8 +84,8 @@ public struct ListLookbookCampaignRecipientsItem: Codable, JSONEncodable, Hashab
         try container.encodeIfPresent(name, forKey: .name)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(status, forKey: .status)
-        try container.encodeIfPresent(sentAt, forKey: .sentAt)
         try container.encodeIfPresent(error, forKey: .error)
+        try container.encodeIfPresent(sentAt, forKey: .sentAt)
         try container.encode(attempts, forKey: .attempts)
         try container.encode(emailLower, forKey: .emailLower)
         try container.encodeIfPresent(handleLower, forKey: .handleLower)

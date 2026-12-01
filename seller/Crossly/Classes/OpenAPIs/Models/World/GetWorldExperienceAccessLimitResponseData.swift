@@ -17,14 +17,14 @@ public struct GetWorldExperienceAccessLimitResponseData: Codable, JSONEncodable,
         case all = "all"
         case block = "block"
     }
-    public var ownerCrew: IdName2?
+    public var ownerCrew: IdName?
     /** The crew only its members may join with; null = no crew limit. */
     public var crewId: String?
     public var countryMode: CountryMode
     /** ISO 3166-1 alpha-2, upper-case. Empty when countryMode is 'all'. */
     public var countries: [String]
 
-    public init(ownerCrew: IdName2? = nil, crewId: String? = nil, countryMode: CountryMode, countries: [String]) {
+    public init(ownerCrew: IdName? = nil, crewId: String? = nil, countryMode: CountryMode, countries: [String]) {
         self.ownerCrew = ownerCrew
         self.crewId = crewId
         self.countryMode = countryMode

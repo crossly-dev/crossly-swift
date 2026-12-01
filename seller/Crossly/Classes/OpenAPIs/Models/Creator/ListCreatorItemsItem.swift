@@ -30,8 +30,8 @@ public struct ListCreatorItemsItem: Codable, JSONEncodable, Hashable {
         case retired = "retired"
     }
     public enum Rail: String, Codable, CaseIterable {
-        case cosm = "cosm"
         case cash = "cash"
+        case cosm = "cosm"
     }
     public var kind: Kind
     public var id: String

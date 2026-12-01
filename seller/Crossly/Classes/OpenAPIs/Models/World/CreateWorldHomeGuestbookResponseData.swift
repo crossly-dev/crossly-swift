@@ -13,12 +13,12 @@ import AnyCodable
 public struct CreateWorldHomeGuestbookResponseData: Codable, JSONEncodable, Hashable {
 
     public var id: String
-    public var author: GetHomeResponseGuestbookAuthor
+    public var author: NameObject
     public var body: String
     public var createdAt: String
     public var mine: Bool
 
-    public init(id: String, author: GetHomeResponseGuestbookAuthor, body: String, createdAt: String, mine: Bool) {
+    public init(id: String, author: NameObject, body: String, createdAt: String, mine: Bool) {
         self.id = id
         self.author = author
         self.body = body

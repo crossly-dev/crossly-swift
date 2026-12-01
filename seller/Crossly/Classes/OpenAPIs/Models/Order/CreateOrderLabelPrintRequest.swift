@@ -13,9 +13,9 @@ import AnyCodable
 public struct CreateOrderLabelPrintRequest: Codable, JSONEncodable, Hashable {
 
     public enum Size: String, Codable, CaseIterable {
+        case _4x6 = "4x6"
         case letter = "letter"
         case a4 = "a4"
-        case _4x6 = "4x6"
     }
     public var parcelId: String?
     public var size: Size?

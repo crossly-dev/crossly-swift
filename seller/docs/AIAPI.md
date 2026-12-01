@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**deleteAiKey**](AIAPI.md#deleteaikey) | **DELETE** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
 [**deleteAiKeyById**](AIAPI.md#deleteaikeybyid) | **DELETE** /v1/ai/keys/{id} | Disconnect an AI provider key.
 [**getAiKey**](AIAPI.md#getaikey) | **GET** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
+[**getAiKeyResolution**](AIAPI.md#getaikeyresolution) | **GET** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
 [**getAiProvider**](AIAPI.md#getaiprovider) | **GET** /v1/ai/providers | Static catalog of supported AI providers.
 [**getAiRouting**](AIAPI.md#getairouting) | **GET** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 [**getAiStatus**](AIAPI.md#getaistatus) | **GET** /v1/ai/status | BYO-key state for the calling user.
@@ -188,7 +189,7 @@ SEO-rewrite a listing description.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createAiEnhanceDescriptionRequest = CreateAiEnhanceDescriptionRequest(title: "title_example", description: "description_example", brand: "brand_example", condition: "condition_example", category: "category_example", platformStyle: "platformStyle_example") // CreateAiEnhanceDescriptionRequest | 
+let createAiEnhanceDescriptionRequest = CreateAiEnhanceDescriptionRequest(title: "title_example", description: "description_example", brand: "brand_example", condition: "condition_example", category: "category_example", platformStyle: "platformStyle_example", templateId: "templateId_example") // CreateAiEnhanceDescriptionRequest | 
 
 // SEO-rewrite a listing description.
 AIAPI.createAiEnhanceDescription(createAiEnhanceDescriptionRequest: createAiEnhanceDescriptionRequest) { (response, error) in
@@ -284,7 +285,7 @@ SEO-rewrite a listing title.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createAiEnhanceTitleRequest = CreateAiEnhanceTitleRequest(title: "title_example", brand: "brand_example", category: "category_example") // CreateAiEnhanceTitleRequest | 
+let createAiEnhanceTitleRequest = CreateAiEnhanceTitleRequest(title: "title_example", brand: "brand_example", category: "category_example", templateId: "templateId_example") // CreateAiEnhanceTitleRequest | 
 
 // SEO-rewrite a listing title.
 AIAPI.createAiEnhanceTitle(createAiEnhanceTitleRequest: createAiEnhanceTitleRequest) { (response, error) in
@@ -380,7 +381,7 @@ Generate full listing fields from up to 4 image URLs.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createAiGenerateListingRequest = CreateAiGenerateListingRequest(imageUrls: ["imageUrls_example"], brand: "brand_example", category: "category_example", condition: "condition_example", notes: "notes_example", model: "model_example") // CreateAiGenerateListingRequest | 
+let createAiGenerateListingRequest = CreateAiGenerateListingRequest(imageUrls: ["imageUrls_example"], brand: "brand_example", category: "category_example", condition: "condition_example", notes: "notes_example", model: "model_example", templateId: "templateId_example") // CreateAiGenerateListingRequest | 
 
 // Generate full listing fields from up to 4 image URLs.
 AIAPI.createAiGenerateListing(createAiGenerateListingRequest: createAiGenerateListingRequest) { (response, error) in
@@ -928,6 +929,50 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getAiKeyResolution**
+```swift
+    open class func getAiKeyResolution(completion: @escaping (_ data: GetAiKeyResolutionResponse?, _ error: Error?) -> Void)
+```
+
+Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+AIAPI.getAiKeyResolution() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAiKeyResolutionResponse**
 
 ### Authorization
 

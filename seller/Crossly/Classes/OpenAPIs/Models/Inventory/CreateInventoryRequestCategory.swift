@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** Deprecated and ignored: an inventory item has no category (it is a listing fact). Set it on the listing. */
 public struct CreateInventoryRequestCategory: Codable, JSONEncodable, Hashable {
 
     public var main: String?

@@ -15,17 +15,21 @@ public struct GetAnalyticProgramResponseDataBreakdown: Codable, JSONEncodable, H
     public var title: String
     public var columns: [GetAnalyticProgramResponseDataBreakdownColumns]
     public var rows: [[String: AnyCodable]]
+    /** Optional, one per row: the web page the row's first cell links to (Live: each show's recap). */
+    public var rowLinks: [String]?
 
-    public init(title: String, columns: [GetAnalyticProgramResponseDataBreakdownColumns], rows: [[String: AnyCodable]]) {
+    public init(title: String, columns: [GetAnalyticProgramResponseDataBreakdownColumns], rows: [[String: AnyCodable]], rowLinks: [String]? = nil) {
         self.title = title
         self.columns = columns
         self.rows = rows
+        self.rowLinks = rowLinks
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case title
         case columns
         case rows
+        case rowLinks
     }
 
     // Encodable protocol methods
@@ -35,6 +39,7 @@ public struct GetAnalyticProgramResponseDataBreakdown: Codable, JSONEncodable, H
         try container.encode(title, forKey: .title)
         try container.encode(columns, forKey: .columns)
         try container.encode(rows, forKey: .rows)
+        try container.encodeIfPresent(rowLinks, forKey: .rowLinks)
     }
 }
 

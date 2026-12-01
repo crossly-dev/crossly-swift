@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**listAuthSessions**](AccountAPI.md#listauthsessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
 [**listConnectedApps**](AccountAPI.md#listconnectedapps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 [**updateAccountNotificationPreference**](AccountAPI.md#updateaccountnotificationpreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**updateAccountNotificationPreference2**](AccountAPI.md#updateaccountnotificationpreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 # **createAccountCancelDeletion**
@@ -895,6 +896,54 @@ AccountAPI.updateAccountNotificationPreference(updateAccountNotificationPreferen
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest** |  | 
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateAccountNotificationPreference2**
+```swift
+    open class func updateAccountNotificationPreference2(updateAccountNotificationPreference2Request: UpdateAccountNotificationPreference2Request, completion: @escaping (_ data: GetAccountNotificationPreferenceResponse?, _ error: Error?) -> Void)
+```
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateAccountNotificationPreference2Request = UpdateAccountNotificationPreference2Request(storefrontId: "storefrontId_example", quietHours: UpdateAccountNotificationPreference2RequestQuietHours(start: "start_example", end: "end_example", tz: "tz_example", allowUrgent: ["allowUrgent_example"]), digest: UpdateAccountNotificationPreference2RequestDigest(mode: "mode_example", hour: 123, tz: "tz_example", groups: ["groups_example"], weekday: 123), inherit: [UpdateAccountNotificationPreference2RequestInheritItem()]) // UpdateAccountNotificationPreference2Request | 
+
+// Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+AccountAPI.updateAccountNotificationPreference2(updateAccountNotificationPreference2Request: updateAccountNotificationPreference2Request) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreference2Request** | **UpdateAccountNotificationPreference2Request** |  | 
 
 ### Return type
 

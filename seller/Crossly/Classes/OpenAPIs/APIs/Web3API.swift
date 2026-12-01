@@ -5252,17 +5252,17 @@ open class Web3API {
     /**
      Open NFT listings in the Crossly book — the cheapest per token.
      
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter chain: (query)  (optional)
      - parameter contract: (query)  (optional)
      - parameter sort: (query)  (optional)
-     - parameter page: (query)  (optional)
-     - parameter limit: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWeb3Listings(chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, page: Double? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3ListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWeb3ListingsWithRequestBuilder(chain: chain, contract: contract, sort: sort, page: page, limit: limit).execute(apiResponseQueue) { result in
+    open class func listWeb3Listings(page: Double? = nil, limit: Double? = nil, chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWeb3ListingsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWeb3ListingsWithRequestBuilder(page: page, limit: limit, chain: chain, contract: contract, sort: sort).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -5278,25 +5278,25 @@ open class Web3API {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter page: (query)  (optional)
+     - parameter limit: (query)  (optional)
      - parameter chain: (query)  (optional)
      - parameter contract: (query)  (optional)
      - parameter sort: (query)  (optional)
-     - parameter page: (query)  (optional)
-     - parameter limit: (query)  (optional)
      - returns: RequestBuilder<ListWeb3ListingsResponse> 
      */
-    open class func listWeb3ListingsWithRequestBuilder(chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil, page: Double? = nil, limit: Double? = nil) -> RequestBuilder<ListWeb3ListingsResponse> {
+    open class func listWeb3ListingsWithRequestBuilder(page: Double? = nil, limit: Double? = nil, chain: Chain_listWeb3Listings? = nil, contract: String? = nil, sort: Sort_listWeb3Listings? = nil) -> RequestBuilder<ListWeb3ListingsResponse> {
         let localVariablePath = "/v1/web3/listings"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
             "chain": chain?.encodeToJSON(),
             "contract": contract?.encodeToJSON(),
             "sort": sort?.encodeToJSON(),
-            "page": page?.encodeToJSON(),
-            "limit": limit?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -5516,9 +5516,9 @@ open class Web3API {
      * enum for parameter window
      */
     public enum Window_listWeb3Rankings: String, CaseIterable {
+        case _24h = "24h"
         case _7d = "7d"
         case _30d = "30d"
-        case _24h = "24h"
     }
 
     /**

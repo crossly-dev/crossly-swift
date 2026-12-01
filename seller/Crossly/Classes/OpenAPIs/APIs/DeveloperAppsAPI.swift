@@ -15,12 +15,13 @@ open class DeveloperAppsAPI {
     /**
      Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
      
+     - parameter createDeveloperAppRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createDeveloperApp(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDeveloperAppResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createDeveloperAppWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func createDeveloperApp(createDeveloperAppRequest: CreateDeveloperAppRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDeveloperAppResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createDeveloperAppWithRequestBuilder(createDeveloperAppRequest: createDeveloperAppRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -36,12 +37,13 @@ open class DeveloperAppsAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter createDeveloperAppRequest: (body)  
      - returns: RequestBuilder<CreateDeveloperAppResponse> 
      */
-    open class func createDeveloperAppWithRequestBuilder() -> RequestBuilder<CreateDeveloperAppResponse> {
+    open class func createDeveloperAppWithRequestBuilder(createDeveloperAppRequest: CreateDeveloperAppRequest) -> RequestBuilder<CreateDeveloperAppResponse> {
         let localVariablePath = "/v1/developer/apps"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createDeveloperAppRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -1084,12 +1086,13 @@ open class DeveloperAppsAPI {
      Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
      
      - parameter appId: (path)  
+     - parameter updateDeveloperAppRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateDeveloperApp(appId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateDeveloperAppResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateDeveloperAppWithRequestBuilder(appId: appId).execute(apiResponseQueue) { result in
+    open class func updateDeveloperApp(appId: UUID, updateDeveloperAppRequest: UpdateDeveloperAppRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateDeveloperAppResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateDeveloperAppWithRequestBuilder(appId: appId, updateDeveloperAppRequest: updateDeveloperAppRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1106,15 +1109,16 @@ open class DeveloperAppsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter appId: (path)  
+     - parameter updateDeveloperAppRequest: (body)  
      - returns: RequestBuilder<UpdateDeveloperAppResponse> 
      */
-    open class func updateDeveloperAppWithRequestBuilder(appId: UUID) -> RequestBuilder<UpdateDeveloperAppResponse> {
+    open class func updateDeveloperAppWithRequestBuilder(appId: UUID, updateDeveloperAppRequest: UpdateDeveloperAppRequest) -> RequestBuilder<UpdateDeveloperAppResponse> {
         var localVariablePath = "/v1/developer/apps/{appId}"
         let appIdPreEscape = "\(APIHelper.mapValueToPathItem(appId))"
         let appIdPostEscape = appIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{appId}", with: appIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateDeveloperAppRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

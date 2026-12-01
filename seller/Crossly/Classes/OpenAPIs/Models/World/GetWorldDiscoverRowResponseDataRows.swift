@@ -14,8 +14,8 @@ public struct GetWorldDiscoverRowResponseDataRows: Codable, JSONEncodable, Hasha
 
     public enum Id: String, Codable, CaseIterable {
         case worlds = "worlds"
-        case _continue = "continue"
         case featured = "featured"
+        case _continue = "continue"
         case friends = "friends"
         case classic = "classic"
         case sponsored = "sponsored"

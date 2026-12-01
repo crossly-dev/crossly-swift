@@ -13,9 +13,9 @@ import AnyCodable
 public struct GetWorldPolicyMeResponseData: Codable, JSONEncodable, Hashable {
 
     public enum ChatLevel: String, Codable, CaseIterable {
+        case off = "off"
         case verified = "verified"
         case standard = "standard"
-        case off = "off"
         case strict = "strict"
     }
     public enum RatingCeiling: String, Codable, CaseIterable {
@@ -25,9 +25,9 @@ public struct GetWorldPolicyMeResponseData: Codable, JSONEncodable, Hashable {
     }
     public enum AgeBand: String, Codable, CaseIterable {
         case unknown = "unknown"
+        case adult = "adult"
         case under13 = "under13"
         case _13to17 = "13to17"
-        case adult = "adult"
     }
     /** May join experiences at all (region not blocked; a parent link where the law needs one). */
     public var canPlay: Bool

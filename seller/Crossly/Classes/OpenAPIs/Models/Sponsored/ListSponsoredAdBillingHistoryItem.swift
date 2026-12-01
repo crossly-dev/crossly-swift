@@ -13,8 +13,8 @@ import AnyCodable
 public struct ListSponsoredAdBillingHistoryItem: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case topup = "topup"
         case refund = "refund"
+        case topup = "topup"
         case credit = "credit"
         case charge = "charge"
         case boostFee = "boost_fee"

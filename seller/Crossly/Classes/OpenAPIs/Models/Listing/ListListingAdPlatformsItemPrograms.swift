@@ -14,10 +14,10 @@ public struct ListListingAdPlatformsItemPrograms: Codable, JSONEncodable, Hashab
 
     public enum Kind: String, Codable, CaseIterable {
         case _none = "none"
-        case promotedListingRate = "promoted_listing_rate"
-        case cpcCampaign = "cpc_campaign"
         case bump = "bump"
         case boost = "boost"
+        case promotedListingRate = "promoted_listing_rate"
+        case cpcCampaign = "cpc_campaign"
     }
     public enum Scope: String, Codable, CaseIterable {
         case listing = "listing"

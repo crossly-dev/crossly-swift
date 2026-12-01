@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetFundingOfferResponseDataCriteria: Codable, JSONEncodable, Hashable {
 
     public enum Id: String, Codable, CaseIterable {
-        case business = "business"
         case sales = "sales"
+        case business = "business"
         case standing = "standing"
         case accountAge = "account_age"
         case taxId = "tax_id"

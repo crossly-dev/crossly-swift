@@ -13,6 +13,71 @@ import AnyCodable
 open class WorkflowsAPI {
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_createApprovalDecide: String, CaseIterable {
+        case workflow = "workflow"
+        case reprice = "reprice"
+        case detectedEvent = "detected_event"
+    }
+
+    /**
+     Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+     
+     - parameter kind: (path) The item kind from GET /v1/approvals. 
+     - parameter id: (path) The item id from GET /v1/approvals. 
+     - parameter createApprovalDecideRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createApprovalDecide(kind: Kind_createApprovalDecide, id: UUID, createApprovalDecideRequest: CreateApprovalDecideRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateApprovalDecideResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createApprovalDecideWithRequestBuilder(kind: kind, id: id, createApprovalDecideRequest: createApprovalDecideRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+     - POST /v1/approvals/{kind}/{id}/decide
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter kind: (path) The item kind from GET /v1/approvals. 
+     - parameter id: (path) The item id from GET /v1/approvals. 
+     - parameter createApprovalDecideRequest: (body)  
+     - returns: RequestBuilder<CreateApprovalDecideResponse> 
+     */
+    open class func createApprovalDecideWithRequestBuilder(kind: Kind_createApprovalDecide, id: UUID, createApprovalDecideRequest: CreateApprovalDecideRequest) -> RequestBuilder<CreateApprovalDecideResponse> {
+        var localVariablePath = "/v1/approvals/{kind}/{id}/decide"
+        let kindPreEscape = "\(kind.rawValue)"
+        let kindPostEscape = kindPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{kind}", with: kindPostEscape, options: .literal, range: nil)
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createApprovalDecideRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateApprovalDecideResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
      
      - parameter createWorkflowRequest: (body)  
@@ -356,6 +421,52 @@ open class WorkflowsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<WorkflowResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+     
+     - parameter createWorkflowDraftFromPromptRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest: CreateWorkflowDraftFromPromptRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorkflowDraftFromPromptResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createWorkflowDraftFromPromptWithRequestBuilder(createWorkflowDraftFromPromptRequest: createWorkflowDraftFromPromptRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+     - POST /v1/workflows/draft-from-prompt
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createWorkflowDraftFromPromptRequest: (body)  
+     - returns: RequestBuilder<CreateWorkflowDraftFromPromptResponse> 
+     */
+    open class func createWorkflowDraftFromPromptWithRequestBuilder(createWorkflowDraftFromPromptRequest: CreateWorkflowDraftFromPromptRequest) -> RequestBuilder<CreateWorkflowDraftFromPromptResponse> {
+        let localVariablePath = "/v1/workflows/draft-from-prompt"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWorkflowDraftFromPromptRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateWorkflowDraftFromPromptResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -706,7 +817,7 @@ open class WorkflowsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorkflowSaleEnd(saleEventId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorkflowSaleEndResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createWorkflowSaleEnd(saleEventId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateDiscountSaleEndResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createWorkflowSaleEndWithRequestBuilder(saleEventId: saleEventId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -724,9 +835,9 @@ open class WorkflowsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter saleEventId: (path) Sale id from GET /v1/workflows/sales/active. 
-     - returns: RequestBuilder<CreateWorkflowSaleEndResponse> 
+     - returns: RequestBuilder<CreateDiscountSaleEndResponse> 
      */
-    open class func createWorkflowSaleEndWithRequestBuilder(saleEventId: UUID) -> RequestBuilder<CreateWorkflowSaleEndResponse> {
+    open class func createWorkflowSaleEndWithRequestBuilder(saleEventId: UUID) -> RequestBuilder<CreateDiscountSaleEndResponse> {
         var localVariablePath = "/v1/workflows/sales/{saleEventId}/end"
         let saleEventIdPreEscape = "\(APIHelper.mapValueToPathItem(saleEventId))"
         let saleEventIdPostEscape = saleEventIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -742,7 +853,7 @@ open class WorkflowsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateWorkflowSaleEndResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateDiscountSaleEndResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1262,7 +1373,7 @@ open class WorkflowsAPI {
     }
 
     /**
-     Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+     Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
      
      - parameter id: (path) Workflow id. 
      - parameter pinnedData: (query) Keep the nodes&#39; pinned test data. (optional)
@@ -1282,7 +1393,7 @@ open class WorkflowsAPI {
     }
 
     /**
-     Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+     Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
      - GET /v1/workflows/{id}/export
      - BASIC:
        - type: http
@@ -1414,6 +1525,72 @@ open class WorkflowsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetWorkflowRunNodeResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter state
+     */
+    public enum State_listApprovals: String, CaseIterable {
+        case pending = "pending"
+        case decided = "decided"
+    }
+
+    /**
+     Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+     
+     - parameter kinds: (query) Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+     - parameter state: (query) Waiting or decided. (optional, default to .pending)
+     - parameter page: (query) 1-indexed page. (optional, default to 1)
+     - parameter limit: (query) Rows per page (1-100). (optional, default to 25)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listApprovals(kinds: String? = nil, state: State_listApprovals? = nil, page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListApprovalsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listApprovalsWithRequestBuilder(kinds: kinds, state: state, page: page, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+     - GET /v1/approvals
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter kinds: (query) Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+     - parameter state: (query) Waiting or decided. (optional, default to .pending)
+     - parameter page: (query) 1-indexed page. (optional, default to 1)
+     - parameter limit: (query) Rows per page (1-100). (optional, default to 25)
+     - returns: RequestBuilder<ListApprovalsResponse> 
+     */
+    open class func listApprovalsWithRequestBuilder(kinds: String? = nil, state: State_listApprovals? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListApprovalsResponse> {
+        let localVariablePath = "/v1/approvals"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kinds": kinds?.encodeToJSON(),
+            "state": state?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListApprovalsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1831,19 +2008,27 @@ open class WorkflowsAPI {
     }
 
     /**
+     * enum for parameter triggerFamily
+     */
+    public enum TriggerFamily_listWorkflows: String, CaseIterable {
+        case inbox = "inbox"
+    }
+
+    /**
      List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
      
      - parameter active: (query) Only active (true) or paused (false) workflows. (optional)
      - parameter tag: (query) Only workflows carrying this tag. (optional)
      - parameter trigger: (query) Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+     - parameter triggerFamily: (query) Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. (optional)
      - parameter q: (query) Name contains (case-insensitive). (optional)
      - parameter legacyRef: (query) The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorkflows(active: Active_listWorkflows? = nil, tag: String? = nil, trigger: String? = nil, q: String? = nil, legacyRef: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorkflowsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listWorkflowsWithRequestBuilder(active: active, tag: tag, trigger: trigger, q: q, legacyRef: legacyRef).execute(apiResponseQueue) { result in
+    open class func listWorkflows(active: Active_listWorkflows? = nil, tag: String? = nil, trigger: String? = nil, triggerFamily: TriggerFamily_listWorkflows? = nil, q: String? = nil, legacyRef: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorkflowsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listWorkflowsWithRequestBuilder(active: active, tag: tag, trigger: trigger, triggerFamily: triggerFamily, q: q, legacyRef: legacyRef).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -1862,11 +2047,12 @@ open class WorkflowsAPI {
      - parameter active: (query) Only active (true) or paused (false) workflows. (optional)
      - parameter tag: (query) Only workflows carrying this tag. (optional)
      - parameter trigger: (query) Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+     - parameter triggerFamily: (query) Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. (optional)
      - parameter q: (query) Name contains (case-insensitive). (optional)
      - parameter legacyRef: (query) The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. (optional)
      - returns: RequestBuilder<ListWorkflowsResponse> 
      */
-    open class func listWorkflowsWithRequestBuilder(active: Active_listWorkflows? = nil, tag: String? = nil, trigger: String? = nil, q: String? = nil, legacyRef: String? = nil) -> RequestBuilder<ListWorkflowsResponse> {
+    open class func listWorkflowsWithRequestBuilder(active: Active_listWorkflows? = nil, tag: String? = nil, trigger: String? = nil, triggerFamily: TriggerFamily_listWorkflows? = nil, q: String? = nil, legacyRef: String? = nil) -> RequestBuilder<ListWorkflowsResponse> {
         let localVariablePath = "/v1/workflows"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1876,6 +2062,7 @@ open class WorkflowsAPI {
             "active": active?.encodeToJSON(),
             "tag": tag?.encodeToJSON(),
             "trigger": trigger?.encodeToJSON(),
+            "triggerFamily": triggerFamily?.encodeToJSON(),
             "q": q?.encodeToJSON(),
             "legacyRef": legacyRef?.encodeToJSON(),
         ])

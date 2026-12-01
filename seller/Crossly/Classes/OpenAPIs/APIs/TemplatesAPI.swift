@@ -59,6 +59,58 @@ open class TemplatesAPI {
     }
 
     /**
+     Apply a template to many listings.
+     
+     - parameter id: (path)  
+     - parameter createMeTemplateApplyBulkRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createMeTemplateApplyBulk(id: UUID, createMeTemplateApplyBulkRequest: CreateMeTemplateApplyBulkRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMeTemplateApplyBulkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMeTemplateApplyBulkWithRequestBuilder(id: id, createMeTemplateApplyBulkRequest: createMeTemplateApplyBulkRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Apply a template to many listings.
+     - POST /v1/me/templates/{id}/apply-bulk
+     - Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createMeTemplateApplyBulkRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateMeTemplateApplyBulkResponse> 
+     */
+    open class func createMeTemplateApplyBulkWithRequestBuilder(id: UUID, createMeTemplateApplyBulkRequest: CreateMeTemplateApplyBulkRequest? = nil) -> RequestBuilder<CreateMeTemplateApplyBulkResponse> {
+        var localVariablePath = "/v1/me/templates/{id}/apply-bulk"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMeTemplateApplyBulkRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateMeTemplateApplyBulkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Bulk-create templates from an exported payload.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -352,7 +404,7 @@ open class TemplatesAPI {
     }
 
     /**
-     The seller's default template for a category.
+     The seller's default template for a category (no category: the default for all new listings).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
@@ -370,7 +422,7 @@ open class TemplatesAPI {
     }
 
     /**
-     The seller's default template for a category.
+     The seller's default template for a category (no category: the default for all new listings).
      - GET /v1/me/templates/suggest
      - Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
      - BASIC:

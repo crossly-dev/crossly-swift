@@ -14,6 +14,7 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
 
     public var id: String
     public var status: String
+    public var aprBps: Double
     public var closedAt: Date?
     public var openedAt: Date
     public var vaultItemId: String
@@ -23,7 +24,6 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
     public var feesPaidCents: Double
     public var latePenaltyPaidCents: Double
     public var lenderUserId: String
-    public var aprBps: Double
     public var markCentsAtOpen: Double
     public var feesAccruedCents: String
     public var lenderStorageCents: Double
@@ -32,9 +32,10 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
     public var returnedVaultItemId: String?
     public var latePenaltyAccruedCents: String
 
-    public init(id: String, status: String, closedAt: Date? = nil, openedAt: Date, vaultItemId: String, holderAccountId: String? = nil, positionId: String, bookKey: String, feesPaidCents: Double, latePenaltyPaidCents: Double, lenderUserId: String, aprBps: Double, markCentsAtOpen: Double, feesAccruedCents: String, lenderStorageCents: Double, recalledAt: Date? = nil, recallDueAt: Date? = nil, returnedVaultItemId: String? = nil, latePenaltyAccruedCents: String) {
+    public init(id: String, status: String, aprBps: Double, closedAt: Date? = nil, openedAt: Date, vaultItemId: String, holderAccountId: String? = nil, positionId: String, bookKey: String, feesPaidCents: Double, latePenaltyPaidCents: Double, lenderUserId: String, markCentsAtOpen: Double, feesAccruedCents: String, lenderStorageCents: Double, recalledAt: Date? = nil, recallDueAt: Date? = nil, returnedVaultItemId: String? = nil, latePenaltyAccruedCents: String) {
         self.id = id
         self.status = status
+        self.aprBps = aprBps
         self.closedAt = closedAt
         self.openedAt = openedAt
         self.vaultItemId = vaultItemId
@@ -44,7 +45,6 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
         self.feesPaidCents = feesPaidCents
         self.latePenaltyPaidCents = latePenaltyPaidCents
         self.lenderUserId = lenderUserId
-        self.aprBps = aprBps
         self.markCentsAtOpen = markCentsAtOpen
         self.feesAccruedCents = feesAccruedCents
         self.lenderStorageCents = lenderStorageCents
@@ -57,6 +57,7 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case status
+        case aprBps
         case closedAt
         case openedAt
         case vaultItemId
@@ -66,7 +67,6 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
         case feesPaidCents
         case latePenaltyPaidCents
         case lenderUserId
-        case aprBps
         case markCentsAtOpen
         case feesAccruedCents
         case lenderStorageCents
@@ -82,6 +82,7 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(status, forKey: .status)
+        try container.encode(aprBps, forKey: .aprBps)
         try container.encodeIfPresent(closedAt, forKey: .closedAt)
         try container.encode(openedAt, forKey: .openedAt)
         try container.encode(vaultItemId, forKey: .vaultItemId)
@@ -91,7 +92,6 @@ public struct GetVaultMarketPositionResponseLoans: Codable, JSONEncodable, Hasha
         try container.encode(feesPaidCents, forKey: .feesPaidCents)
         try container.encode(latePenaltyPaidCents, forKey: .latePenaltyPaidCents)
         try container.encode(lenderUserId, forKey: .lenderUserId)
-        try container.encode(aprBps, forKey: .aprBps)
         try container.encode(markCentsAtOpen, forKey: .markCentsAtOpen)
         try container.encode(feesAccruedCents, forKey: .feesAccruedCents)
         try container.encode(lenderStorageCents, forKey: .lenderStorageCents)

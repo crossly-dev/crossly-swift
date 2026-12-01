@@ -32,6 +32,7 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
     public var inventoryItemId: String?
     public var platformListingId: String?
     public var buyerUsername: String?
+    public var orderId: String?
     public var platformConversationId: String
     public var buyerPlatformId: String?
     public var buyerAvatarUrl: String?
@@ -45,8 +46,11 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
     public var lastMessageAt: Date?
     public var supersededAt: Date?
     public var isStarred: Bool
+    public var assigneeUserId: String?
+    public var snoozedUntil: Date?
+    public var firstUnansweredAt: Date?
 
-    public init(messages: [CreateInboxSendOfferResponseMessage], listingId: String? = nil, itemTitle: String? = nil, itemThumbnail: String? = nil, itemUrl: String? = nil, crosslyListingSlug: String? = nil, itemPrice: Double? = nil, itemCurrency: String? = nil, canSendOffer: Bool, id: String, createdAt: Date, userId: String, platform: String, accountSlot: Double, status: String, source: String? = nil, labels: [String], inventoryItemId: String? = nil, platformListingId: String? = nil, buyerUsername: String? = nil, platformConversationId: String, buyerPlatformId: String? = nil, buyerAvatarUrl: String? = nil, subject: String? = nil, isRead: Bool, isHidden: Bool, hasOffer: Bool, offerAmount: String? = nil, offerStatus: String? = nil, platformConversationUrl: String? = nil, lastMessageAt: Date? = nil, supersededAt: Date? = nil, isStarred: Bool) {
+    public init(messages: [CreateInboxSendOfferResponseMessage], listingId: String? = nil, itemTitle: String? = nil, itemThumbnail: String? = nil, itemUrl: String? = nil, crosslyListingSlug: String? = nil, itemPrice: Double? = nil, itemCurrency: String? = nil, canSendOffer: Bool, id: String, createdAt: Date, userId: String, platform: String, accountSlot: Double, status: String, source: String? = nil, labels: [String], inventoryItemId: String? = nil, platformListingId: String? = nil, buyerUsername: String? = nil, orderId: String? = nil, platformConversationId: String, buyerPlatformId: String? = nil, buyerAvatarUrl: String? = nil, subject: String? = nil, isRead: Bool, isHidden: Bool, hasOffer: Bool, offerAmount: String? = nil, offerStatus: String? = nil, platformConversationUrl: String? = nil, lastMessageAt: Date? = nil, supersededAt: Date? = nil, isStarred: Bool, assigneeUserId: String? = nil, snoozedUntil: Date? = nil, firstUnansweredAt: Date? = nil) {
         self.messages = messages
         self.listingId = listingId
         self.itemTitle = itemTitle
@@ -67,6 +71,7 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
         self.inventoryItemId = inventoryItemId
         self.platformListingId = platformListingId
         self.buyerUsername = buyerUsername
+        self.orderId = orderId
         self.platformConversationId = platformConversationId
         self.buyerPlatformId = buyerPlatformId
         self.buyerAvatarUrl = buyerAvatarUrl
@@ -80,6 +85,9 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
         self.lastMessageAt = lastMessageAt
         self.supersededAt = supersededAt
         self.isStarred = isStarred
+        self.assigneeUserId = assigneeUserId
+        self.snoozedUntil = snoozedUntil
+        self.firstUnansweredAt = firstUnansweredAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -103,6 +111,7 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
         case inventoryItemId
         case platformListingId
         case buyerUsername
+        case orderId
         case platformConversationId
         case buyerPlatformId
         case buyerAvatarUrl
@@ -116,6 +125,9 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
         case lastMessageAt
         case supersededAt
         case isStarred
+        case assigneeUserId
+        case snoozedUntil
+        case firstUnansweredAt
     }
 
     // Encodable protocol methods
@@ -142,6 +154,7 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(inventoryItemId, forKey: .inventoryItemId)
         try container.encodeIfPresent(platformListingId, forKey: .platformListingId)
         try container.encodeIfPresent(buyerUsername, forKey: .buyerUsername)
+        try container.encodeIfPresent(orderId, forKey: .orderId)
         try container.encode(platformConversationId, forKey: .platformConversationId)
         try container.encodeIfPresent(buyerPlatformId, forKey: .buyerPlatformId)
         try container.encodeIfPresent(buyerAvatarUrl, forKey: .buyerAvatarUrl)
@@ -155,6 +168,9 @@ public struct GetInboxResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(lastMessageAt, forKey: .lastMessageAt)
         try container.encodeIfPresent(supersededAt, forKey: .supersededAt)
         try container.encode(isStarred, forKey: .isStarred)
+        try container.encodeIfPresent(assigneeUserId, forKey: .assigneeUserId)
+        try container.encodeIfPresent(snoozedUntil, forKey: .snoozedUntil)
+        try container.encodeIfPresent(firstUnansweredAt, forKey: .firstUnansweredAt)
     }
 }
 

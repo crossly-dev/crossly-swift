@@ -15,8 +15,8 @@ public struct GetMarketProductResponseDataVariants: Codable, JSONEncodable, Hash
     public var id: String
     public var label: String
     public var sortKey: Double
-    public var skuId: String
     public var externalId: String?
+    public var skuId: String
     public var externalSource: String?
     public var externalSyncedAt: Date?
     public var lastSaleCents: Double?
@@ -25,12 +25,12 @@ public struct GetMarketProductResponseDataVariants: Codable, JSONEncodable, Hash
     public var bestBidCents: Double?
     public var bestAskCents: Double?
 
-    public init(id: String, label: String, sortKey: Double, skuId: String, externalId: String? = nil, externalSource: String? = nil, externalSyncedAt: Date? = nil, lastSaleCents: Double? = nil, tradesCount: Double, lastSaleAt: Date? = nil, bestBidCents: Double? = nil, bestAskCents: Double? = nil) {
+    public init(id: String, label: String, sortKey: Double, externalId: String? = nil, skuId: String, externalSource: String? = nil, externalSyncedAt: Date? = nil, lastSaleCents: Double? = nil, tradesCount: Double, lastSaleAt: Date? = nil, bestBidCents: Double? = nil, bestAskCents: Double? = nil) {
         self.id = id
         self.label = label
         self.sortKey = sortKey
-        self.skuId = skuId
         self.externalId = externalId
+        self.skuId = skuId
         self.externalSource = externalSource
         self.externalSyncedAt = externalSyncedAt
         self.lastSaleCents = lastSaleCents
@@ -44,8 +44,8 @@ public struct GetMarketProductResponseDataVariants: Codable, JSONEncodable, Hash
         case id
         case label
         case sortKey
-        case skuId
         case externalId
+        case skuId
         case externalSource
         case externalSyncedAt
         case lastSaleCents
@@ -62,8 +62,8 @@ public struct GetMarketProductResponseDataVariants: Codable, JSONEncodable, Hash
         try container.encode(id, forKey: .id)
         try container.encode(label, forKey: .label)
         try container.encode(sortKey, forKey: .sortKey)
-        try container.encode(skuId, forKey: .skuId)
         try container.encodeIfPresent(externalId, forKey: .externalId)
+        try container.encode(skuId, forKey: .skuId)
         try container.encodeIfPresent(externalSource, forKey: .externalSource)
         try container.encodeIfPresent(externalSyncedAt, forKey: .externalSyncedAt)
         try container.encodeIfPresent(lastSaleCents, forKey: .lastSaleCents)

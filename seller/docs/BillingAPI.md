@@ -6,9 +6,11 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createBillingUpgrade**](BillingAPI.md#createbillingupgrade) | **POST** /v1/billing/upgrade | Start an upgrade of a store&#39;s plan.
 [**getBillingUsage**](BillingAPI.md#getbillingusage) | **GET** /v1/billing/usage | A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+[**getBillingUsagePolicy**](BillingAPI.md#getbillingusagepolicy) | **GET** /v1/billing/usage-policy | A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 [**listBillingAppAllowances**](BillingAPI.md#listbillingappallowances) | **GET** /v1/billing/app-allowances | Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
 [**listBillingInvoices**](BillingAPI.md#listbillinginvoices) | **GET** /v1/billing/invoices | List a store&#39;s plan invoices, newest first, with search and filters.
 [**listBillingPlans**](BillingAPI.md#listbillingplans) | **GET** /v1/billing/plans | List the plans with their prices, limits and features.
+[**updateBillingUsagePolicy**](BillingAPI.md#updatebillingusagepolicy) | **PUT** /v1/billing/usage-policy | Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 
 
 # **createBillingUpgrade**
@@ -107,6 +109,52 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getBillingUsagePolicy**
+```swift
+    open class func getBillingUsagePolicy(completion: @escaping (_ data: GetBillingUsagePolicyResponse?, _ error: Error?) -> Void)
+```
+
+A store's usage policy: what happens at 100% of a monthly plan limit.
+
+`atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+
+// A store's usage policy: what happens at 100% of a monthly plan limit.
+BillingAPI.getBillingUsagePolicy() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listBillingAppAllowances**
 ```swift
     open class func listBillingAppAllowances(completion: @escaping (_ data: ListBillingAppAllowancesResponse?, _ error: Error?) -> Void)
@@ -160,7 +208,7 @@ This endpoint does not need any parameter.
 
 List a store's plan invoices, newest first, with search and filters.
 
-The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `pagination.nextCursor` (also in `meta.nextCursor`) of the previous page; null means the last page. Amounts are cents in `currency`.
 
 ### Example
 ```swift
@@ -259,6 +307,56 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateBillingUsagePolicy**
+```swift
+    open class func updateBillingUsagePolicy(updateBillingUsagePolicyRequest: UpdateBillingUsagePolicyRequest, completion: @escaping (_ data: GetBillingUsagePolicyResponse?, _ error: Error?) -> Void)
+```
+
+Set a store's usage policy: what happens at 100% of a monthly plan limit.
+
+`notify` tells the seller only (75%, 90% and 100% notices and the `billing.usage_threshold` event); `pause_low_priority` also holds workflows tagged `low-priority` until the count resets on the 1st or the limit goes up. Switching to `notify` releases a hold at once. The store is `X-Storefront-Id`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let updateBillingUsagePolicyRequest = UpdateBillingUsagePolicyRequest(atLimit: "atLimit_example") // UpdateBillingUsagePolicyRequest | 
+
+// Set a store's usage policy: what happens at 100% of a monthly plan limit.
+BillingAPI.updateBillingUsagePolicy(updateBillingUsagePolicyRequest: updateBillingUsagePolicyRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBillingUsagePolicyRequest** | **UpdateBillingUsagePolicyRequest** |  | 
+
+### Return type
+
+**GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

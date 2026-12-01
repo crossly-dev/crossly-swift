@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 # **createDeveloperApp**
 ```swift
-    open class func createDeveloperApp(completion: @escaping (_ data: CreateDeveloperAppResponse?, _ error: Error?) -> Void)
+    open class func createDeveloperApp(createDeveloperAppRequest: CreateDeveloperAppRequest, completion: @escaping (_ data: CreateDeveloperAppResponse?, _ error: Error?) -> Void)
 ```
 
 Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
@@ -45,9 +45,10 @@ Register an OAuth app for one of your stores (storefrontId; default: the store i
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let createDeveloperAppRequest = CreateDeveloperAppRequest(name: "name_example", description: "description_example", homepageUrl: "homepageUrl_example", logoUrl: "logoUrl_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], isPublic: false, tagline: "tagline_example", category: "category_example", screenshots: ["screenshots_example"], supportEmail: "supportEmail_example", supportUrl: "supportUrl_example", privacyUrl: "privacyUrl_example", termsUrl: "termsUrl_example", monetization: "monetization_example", revShareBps: 123, revShareCapCents: 123, revShareMinOrderCents: 123, payoutMethod: "payoutMethod_example", storefrontId: 123) // CreateDeveloperAppRequest | 
 
 // Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
-DeveloperAppsAPI.createDeveloperApp() { (response, error) in
+DeveloperAppsAPI.createDeveloperApp(createDeveloperAppRequest: createDeveloperAppRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -60,7 +61,10 @@ DeveloperAppsAPI.createDeveloperApp() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDeveloperAppRequest** | **CreateDeveloperAppRequest** |  | 
 
 ### Return type
 
@@ -72,7 +76,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1055,7 +1059,7 @@ Name | Type | Description  | Notes
 
 # **updateDeveloperApp**
 ```swift
-    open class func updateDeveloperApp(appId: UUID, completion: @escaping (_ data: UpdateDeveloperAppResponse?, _ error: Error?) -> Void)
+    open class func updateDeveloperApp(appId: UUID, updateDeveloperAppRequest: UpdateDeveloperAppRequest, completion: @escaping (_ data: UpdateDeveloperAppResponse?, _ error: Error?) -> Void)
 ```
 
 Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
@@ -1066,9 +1070,10 @@ Edit an app's name, redirect URIs, scopes and revenue share. Existing installs k
 import Crossly
 
 let appId = 987 // UUID | 
+let updateDeveloperAppRequest = UpdateDeveloperAppRequest(name: "name_example", description: "description_example", homepageUrl: "homepageUrl_example", logoUrl: "logoUrl_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], isPublic: false, tagline: "tagline_example", category: "category_example", screenshots: ["screenshots_example"], supportEmail: "supportEmail_example", supportUrl: "supportUrl_example", privacyUrl: "privacyUrl_example", termsUrl: "termsUrl_example", monetization: "monetization_example", revShareBps: 123, revShareCapCents: 123, revShareMinOrderCents: 123, payoutMethod: "payoutMethod_example") // UpdateDeveloperAppRequest | 
 
 // Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
-DeveloperAppsAPI.updateDeveloperApp(appId: appId) { (response, error) in
+DeveloperAppsAPI.updateDeveloperApp(appId: appId, updateDeveloperAppRequest: updateDeveloperAppRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1085,6 +1090,7 @@ DeveloperAppsAPI.updateDeveloperApp(appId: appId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **UUID** |  | 
+ **updateDeveloperAppRequest** | **UpdateDeveloperAppRequest** |  | 
 
 ### Return type
 
@@ -1096,7 +1102,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -17,12 +17,13 @@ public struct CreateAiCopyRequest: Codable, JSONEncodable, Hashable {
         case brandingCopy = "branding-copy"
         case policyWording = "policy-wording"
         case lookbookCopy = "lookbook-copy"
+        case emailCopy = "email-copy"
     }
     public enum Tone: String, Codable, CaseIterable {
         case minimal = "minimal"
         case friendly = "friendly"
-        case playful = "playful"
         case professional = "professional"
+        case playful = "playful"
     }
     public var action: Action
     public var kind: String

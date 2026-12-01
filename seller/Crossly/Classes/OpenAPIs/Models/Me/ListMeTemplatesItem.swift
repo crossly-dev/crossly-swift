@@ -32,16 +32,17 @@ public struct ListMeTemplatesItem: Codable, JSONEncodable, Hashable {
     public var sizeSystem: String?
     public var color: String?
     public var tags: [String]?
+    public var sortOrder: Double
     public var weightOz: Double?
     public var title: String?
-    public var sortOrder: Double
     public var scope: String
     public var descriptionVariants: [String]?
     public var titleVariants: [String]?
     public var defaultForCategory: String?
+    public var defaultForAll: Bool
     public var shareToken: String?
 
-    public init(id: String, brand: String? = nil, name: String, createdAt: Date, updatedAt: Date, userId: String, description: String? = nil, notes: String? = nil, isDefault: Bool, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: String? = nil, tags: [String]? = nil, weightOz: Double? = nil, title: String? = nil, sortOrder: Double, scope: String, descriptionVariants: [String]? = nil, titleVariants: [String]? = nil, defaultForCategory: String? = nil, shareToken: String? = nil) {
+    public init(id: String, brand: String? = nil, name: String, createdAt: Date, updatedAt: Date, userId: String, description: String? = nil, notes: String? = nil, isDefault: Bool, condition: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: String? = nil, tags: [String]? = nil, sortOrder: Double, weightOz: Double? = nil, title: String? = nil, scope: String, descriptionVariants: [String]? = nil, titleVariants: [String]? = nil, defaultForCategory: String? = nil, defaultForAll: Bool, shareToken: String? = nil) {
         self.id = id
         self.brand = brand
         self.name = name
@@ -62,13 +63,14 @@ public struct ListMeTemplatesItem: Codable, JSONEncodable, Hashable {
         self.sizeSystem = sizeSystem
         self.color = color
         self.tags = tags
+        self.sortOrder = sortOrder
         self.weightOz = weightOz
         self.title = title
-        self.sortOrder = sortOrder
         self.scope = scope
         self.descriptionVariants = descriptionVariants
         self.titleVariants = titleVariants
         self.defaultForCategory = defaultForCategory
+        self.defaultForAll = defaultForAll
         self.shareToken = shareToken
     }
 
@@ -93,13 +95,14 @@ public struct ListMeTemplatesItem: Codable, JSONEncodable, Hashable {
         case sizeSystem
         case color
         case tags
+        case sortOrder
         case weightOz
         case title
-        case sortOrder
         case scope
         case descriptionVariants
         case titleVariants
         case defaultForCategory
+        case defaultForAll
         case shareToken
     }
 
@@ -127,13 +130,14 @@ public struct ListMeTemplatesItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(sizeSystem, forKey: .sizeSystem)
         try container.encodeIfPresent(color, forKey: .color)
         try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encode(sortOrder, forKey: .sortOrder)
         try container.encodeIfPresent(weightOz, forKey: .weightOz)
         try container.encodeIfPresent(title, forKey: .title)
-        try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(scope, forKey: .scope)
         try container.encodeIfPresent(descriptionVariants, forKey: .descriptionVariants)
         try container.encodeIfPresent(titleVariants, forKey: .titleVariants)
         try container.encodeIfPresent(defaultForCategory, forKey: .defaultForCategory)
+        try container.encode(defaultForAll, forKey: .defaultForAll)
         try container.encodeIfPresent(shareToken, forKey: .shareToken)
     }
 }

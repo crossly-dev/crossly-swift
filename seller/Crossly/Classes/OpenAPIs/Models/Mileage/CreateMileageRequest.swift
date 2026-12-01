@@ -13,28 +13,46 @@ import AnyCodable
 public struct CreateMileageRequest: Codable, JSONEncodable, Hashable {
 
     public var date: String
-    public var miles: AnyCodable?
     public var purpose: String
+    public var miles: AnyCodable?
+    public var repeatWeeklyUntil: String?
+    public var clientEntryId: String?
     public var startLocation: String?
     public var endLocation: String?
     public var notes: String?
+    public var roundTrip: Bool?
+    public var fromPlaceId: String?
+    public var toPlaceId: String?
+    public var sourcingLogRef: String?
 
-    public init(date: String, miles: AnyCodable?, purpose: String, startLocation: String? = nil, endLocation: String? = nil, notes: String? = nil) {
+    public init(date: String, purpose: String, miles: AnyCodable? = nil, repeatWeeklyUntil: String? = nil, clientEntryId: String? = nil, startLocation: String? = nil, endLocation: String? = nil, notes: String? = nil, roundTrip: Bool? = nil, fromPlaceId: String? = nil, toPlaceId: String? = nil, sourcingLogRef: String? = nil) {
         self.date = date
-        self.miles = miles
         self.purpose = purpose
+        self.miles = miles
+        self.repeatWeeklyUntil = repeatWeeklyUntil
+        self.clientEntryId = clientEntryId
         self.startLocation = startLocation
         self.endLocation = endLocation
         self.notes = notes
+        self.roundTrip = roundTrip
+        self.fromPlaceId = fromPlaceId
+        self.toPlaceId = toPlaceId
+        self.sourcingLogRef = sourcingLogRef
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case date
-        case miles
         case purpose
+        case miles
+        case repeatWeeklyUntil
+        case clientEntryId
         case startLocation
         case endLocation
         case notes
+        case roundTrip
+        case fromPlaceId
+        case toPlaceId
+        case sourcingLogRef
     }
 
     // Encodable protocol methods
@@ -42,11 +60,17 @@ public struct CreateMileageRequest: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(date, forKey: .date)
-        try container.encode(miles, forKey: .miles)
         try container.encode(purpose, forKey: .purpose)
+        try container.encodeIfPresent(miles, forKey: .miles)
+        try container.encodeIfPresent(repeatWeeklyUntil, forKey: .repeatWeeklyUntil)
+        try container.encodeIfPresent(clientEntryId, forKey: .clientEntryId)
         try container.encodeIfPresent(startLocation, forKey: .startLocation)
         try container.encodeIfPresent(endLocation, forKey: .endLocation)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(roundTrip, forKey: .roundTrip)
+        try container.encodeIfPresent(fromPlaceId, forKey: .fromPlaceId)
+        try container.encodeIfPresent(toPlaceId, forKey: .toPlaceId)
+        try container.encodeIfPresent(sourcingLogRef, forKey: .sourcingLogRef)
     }
 }
 

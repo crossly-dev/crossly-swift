@@ -277,13 +277,13 @@ open class WorldsGalleryAPI {
      Set the order on the game's page: the ids you list first, the rest after in their current order.
      
      - parameter experienceId: (path)  
-     - parameter createListingByIdRequest: (body)  (optional)
+     - parameter createSaleBulkDeleteRequest: (body)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateWorldExperienceGalleryOrder(experienceId: String, createListingByIdRequest: CreateListingByIdRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: experienceId, createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func updateWorldExperienceGalleryOrder(experienceId: String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateWorldExperienceGalleryRoleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: experienceId, createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -300,16 +300,16 @@ open class WorldsGalleryAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter experienceId: (path)  
-     - parameter createListingByIdRequest: (body)  (optional)
+     - parameter createSaleBulkDeleteRequest: (body)  (optional)
      - returns: RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> 
      */
-    open class func updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: String, createListingByIdRequest: CreateListingByIdRequest? = nil) -> RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> {
+    open class func updateWorldExperienceGalleryOrderWithRequestBuilder(experienceId: String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = nil) -> RequestBuilder<UpdateWorldExperienceGalleryRoleResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/gallery/order"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{experienceId}", with: experienceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

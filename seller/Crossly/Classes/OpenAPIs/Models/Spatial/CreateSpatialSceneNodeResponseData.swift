@@ -18,20 +18,20 @@ public struct CreateSpatialSceneNodeResponseData: Codable, JSONEncodable, Hashab
     public var updatedAt: Date
     public var label: String?
     public var sort: Double
-    public var sceneId: String
     public var parentId: String?
+    public var sceneId: String
     public var unitKey: String
     public var segment: String?
 
-    public init(transform: CreateSpatialSceneNodeResponseDataTransform, id: String, createdAt: Date, updatedAt: Date, label: String? = nil, sort: Double, sceneId: String, parentId: String? = nil, unitKey: String, segment: String? = nil) {
+    public init(transform: CreateSpatialSceneNodeResponseDataTransform, id: String, createdAt: Date, updatedAt: Date, label: String? = nil, sort: Double, parentId: String? = nil, sceneId: String, unitKey: String, segment: String? = nil) {
         self.transform = transform
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.label = label
         self.sort = sort
-        self.sceneId = sceneId
         self.parentId = parentId
+        self.sceneId = sceneId
         self.unitKey = unitKey
         self.segment = segment
     }
@@ -43,8 +43,8 @@ public struct CreateSpatialSceneNodeResponseData: Codable, JSONEncodable, Hashab
         case updatedAt
         case label
         case sort
-        case sceneId
         case parentId
+        case sceneId
         case unitKey
         case segment
     }
@@ -59,8 +59,8 @@ public struct CreateSpatialSceneNodeResponseData: Codable, JSONEncodable, Hashab
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(label, forKey: .label)
         try container.encode(sort, forKey: .sort)
-        try container.encode(sceneId, forKey: .sceneId)
         try container.encodeIfPresent(parentId, forKey: .parentId)
+        try container.encode(sceneId, forKey: .sceneId)
         try container.encode(unitKey, forKey: .unitKey)
         try container.encodeIfPresent(segment, forKey: .segment)
     }

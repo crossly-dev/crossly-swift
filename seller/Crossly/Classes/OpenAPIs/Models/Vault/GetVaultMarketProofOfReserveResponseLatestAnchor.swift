@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetVaultMarketProofOfReserveResponseLatestAnchor: Codable, JSONEncodable, Hashable {
 
     public enum Reason: String, Codable, CaseIterable {
-        case pending = "pending"
         case off = "off"
+        case pending = "pending"
         case retrying = "retrying"
     }
     public var anchored: Bool

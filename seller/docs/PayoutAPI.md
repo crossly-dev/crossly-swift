@@ -214,7 +214,7 @@ This endpoint does not need any parameter.
 
 # **getPayoutEstimate**
 ```swift
-    open class func getPayoutEstimate(completion: @escaping (_ data: GetPayoutEstimateResponse?, _ error: Error?) -> Void)
+    open class func getPayoutEstimate(platform: String, priceCents: Double, shippingCents: Double? = nil, shippingPaidBy: ShippingPaidBy_getPayoutEstimate? = nil, weightOz: Double? = nil, completion: @escaping (_ data: GetPayoutEstimateResponse?, _ error: Error?) -> Void)
 ```
 
 What one platform nets at a given price, after fees and shipping.
@@ -224,9 +224,14 @@ What one platform nets at a given price, after fees and shipping.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let platform = "platform_example" // String | The platform id (e.g. ebay, poshmark).
+let priceCents = 987 // Double | The sale price, in cents.
+let shippingCents = 987 // Double | Shipping charged or paid, in cents. (optional)
+let shippingPaidBy = "shippingPaidBy_example" // String |  (optional)
+let weightOz = 987 // Double | Package weight in ounces, for platforms whose label cost depends on it. (optional)
 
 // What one platform nets at a given price, after fees and shipping.
-PayoutAPI.getPayoutEstimate() { (response, error) in
+PayoutAPI.getPayoutEstimate(platform: platform, priceCents: priceCents, shippingCents: shippingCents, shippingPaidBy: shippingPaidBy, weightOz: weightOz) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -239,7 +244,14 @@ PayoutAPI.getPayoutEstimate() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String** | The platform id (e.g. ebay, poshmark). | 
+ **priceCents** | **Double** | The sale price, in cents. | 
+ **shippingCents** | **Double** | Shipping charged or paid, in cents. | [optional] 
+ **shippingPaidBy** | **String** |  | [optional] 
+ **weightOz** | **Double** | Package weight in ounces, for platforms whose label cost depends on it. | [optional] 
 
 ### Return type
 

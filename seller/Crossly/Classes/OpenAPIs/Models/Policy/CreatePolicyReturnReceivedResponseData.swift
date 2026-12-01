@@ -13,13 +13,16 @@ import AnyCodable
 public struct CreatePolicyReturnReceivedResponseData: Codable, JSONEncodable, Hashable {
 
     public var refundCents: Double
+    public var storeCreditCents: Double?
 
-    public init(refundCents: Double) {
+    public init(refundCents: Double, storeCreditCents: Double? = nil) {
         self.refundCents = refundCents
+        self.storeCreditCents = storeCreditCents
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case refundCents
+        case storeCreditCents
     }
 
     // Encodable protocol methods
@@ -27,6 +30,7 @@ public struct CreatePolicyReturnReceivedResponseData: Codable, JSONEncodable, Ha
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(refundCents, forKey: .refundCents)
+        try container.encodeIfPresent(storeCreditCents, forKey: .storeCreditCents)
     }
 }
 

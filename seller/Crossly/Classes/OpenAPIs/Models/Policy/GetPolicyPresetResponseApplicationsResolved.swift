@@ -15,8 +15,8 @@ public struct GetPolicyPresetResponseApplicationsResolved: Codable, JSONEncodabl
 
     public enum Mode: String, Codable, CaseIterable {
         case push = "push"
-        case marketplace = "marketplace"
         case off = "off"
+        case marketplace = "marketplace"
     }
     public enum Source: String, Codable, CaseIterable {
         case _none = "none"

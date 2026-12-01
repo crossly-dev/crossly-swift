@@ -17,8 +17,8 @@ public struct CreateStallBookResponseBookingQuote: Codable, JSONEncodable, Hasha
         case night = "night"
     }
     public enum Mode: String, Codable, CaseIterable {
-        case both = "both"
         case share = "share"
+        case both = "both"
         case rent = "rent"
     }
     /** 'day' rate or 'night' rate, per unit. */

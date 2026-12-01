@@ -13,8 +13,8 @@ import AnyCodable
 public struct WorldStaffPostingResponseDataRecurrence: Codable, JSONEncodable, Hashable {
 
     public enum Freq: String, Codable, CaseIterable {
-        case _none = "none"
         case weekly = "weekly"
+        case _none = "none"
     }
     public var freq: Freq
     /** 0 = Sunday ... 6 = Saturday, in the posting's timezone. */

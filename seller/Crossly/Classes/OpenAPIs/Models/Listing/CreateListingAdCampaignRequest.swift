@@ -13,10 +13,10 @@ import AnyCodable
 public struct CreateListingAdCampaignRequest: Codable, JSONEncodable, Hashable {
 
     public enum Program: String, Codable, CaseIterable {
-        case promotedListingRate = "promoted_listing_rate"
-        case cpcCampaign = "cpc_campaign"
         case bump = "bump"
         case boost = "boost"
+        case promotedListingRate = "promoted_listing_rate"
+        case cpcCampaign = "cpc_campaign"
     }
     public var program: Program
     public var name: String

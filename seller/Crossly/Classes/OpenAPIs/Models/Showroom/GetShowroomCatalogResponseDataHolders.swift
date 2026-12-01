@@ -14,12 +14,12 @@ public struct GetShowroomCatalogResponseDataHolders: Codable, JSONEncodable, Has
 
     public enum Kind: String, Codable, CaseIterable {
         case table = "table"
+        case bin = "bin"
         case _case = "case"
+        case shelf = "shelf"
         case wall = "wall"
         case plinth = "plinth"
-        case shelf = "shelf"
         case rack = "rack"
-        case bin = "bin"
         case mannequin = "mannequin"
     }
     public var owned: Bool

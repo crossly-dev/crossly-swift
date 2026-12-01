@@ -13,9 +13,11 @@ import AnyCodable
 public struct ListDetectedEventEventsItemPlan: Codable, JSONEncodable, Hashable {
 
     public enum Action: String, Codable, CaseIterable {
-        case ignore = "ignore"
+        case share = "share"
         case relist = "relist"
+        case ignore = "ignore"
         case cancelOrder = "cancel_order"
+        case notify = "notify"
         case ask = "ask"
         case recordSale = "record_sale"
         case voidSale = "void_sale"
@@ -39,7 +41,6 @@ public struct ListDetectedEventEventsItemPlan: Codable, JSONEncodable, Hashable 
         case revertRemoteChange = "revert_remote_change"
         case markEnded = "mark_ended"
         case recordPlatformChange = "record_platform_change"
-        case share = "share"
         case applyOrderEvent = "apply_order_event"
         case acceptCancelRequest = "accept_cancel_request"
         case declineCancelRequest = "decline_cancel_request"
@@ -58,14 +59,13 @@ public struct ListDetectedEventEventsItemPlan: Codable, JSONEncodable, Hashable 
         case awaitConfirmation = "await_confirmation"
         case fireAutomation = "fire_automation"
         case outboundWebhook = "outbound_webhook"
-        case notify = "notify"
         case confirmJob = "confirm_job"
         case logOnly = "log_only"
     }
     public enum Verb: String, Codable, CaseIterable {
+        case relist = "relist"
         case delist = "delist"
         case update = "update"
-        case relist = "relist"
         case ask = "ask"
         case endOption = "end"
         case sync_qty = "sync_qty"

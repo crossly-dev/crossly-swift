@@ -13,8 +13,8 @@ import AnyCodable
 public struct CreateVaultMarketShareAutoInvestRequest: Codable, JSONEncodable, Hashable {
 
     public enum Every: String, Codable, CaseIterable {
-        case monthly = "monthly"
         case weekly = "weekly"
+        case monthly = "monthly"
     }
     public var amountCents: Double
     public var every: Every

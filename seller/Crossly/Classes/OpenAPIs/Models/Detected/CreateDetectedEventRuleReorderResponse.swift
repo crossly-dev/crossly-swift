@@ -14,15 +14,18 @@ public struct CreateDetectedEventRuleReorderResponse: Codable, JSONEncodable, Ha
 
     public var data: [CreateDetectedEventRuleReorderResponseData]
     public var pagination: CreateDetectedEventRuleReorderResponsePagination
+    public var meta: [String: AnyCodable]?
 
-    public init(data: [CreateDetectedEventRuleReorderResponseData], pagination: CreateDetectedEventRuleReorderResponsePagination) {
+    public init(data: [CreateDetectedEventRuleReorderResponseData], pagination: CreateDetectedEventRuleReorderResponsePagination, meta: [String: AnyCodable]? = nil) {
         self.data = data
         self.pagination = pagination
+        self.meta = meta
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case data
         case pagination
+        case meta
     }
 
     // Encodable protocol methods
@@ -31,6 +34,7 @@ public struct CreateDetectedEventRuleReorderResponse: Codable, JSONEncodable, Ha
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(data, forKey: .data)
         try container.encode(pagination, forKey: .pagination)
+        try container.encodeIfPresent(meta, forKey: .meta)
     }
 }
 

@@ -21,8 +21,8 @@ public struct GetPolicyPresetResponseApplicationsRow: Codable, JSONEncodable, Ha
     }
     public enum Mode: String, Codable, CaseIterable {
         case push = "push"
-        case marketplace = "marketplace"
         case off = "off"
+        case marketplace = "marketplace"
     }
     public var id: String?
     /** Null = the account's fallback for every preset of `kind` without a row. */

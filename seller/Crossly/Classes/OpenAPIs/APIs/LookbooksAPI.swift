@@ -503,15 +503,15 @@ open class LookbooksAPI {
      Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
      
      - parameter id: (path)  
-     - parameter status: (query)  (optional)
      - parameter page: (query)  (optional)
      - parameter limit: (query)  (optional)
+     - parameter status: (query)  (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listLookbookCampaignRecipients(id: String, status: Status_listLookbookCampaignRecipients? = nil, page: Double? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listLookbookCampaignRecipientsWithRequestBuilder(id: id, status: status, page: page, limit: limit).execute(apiResponseQueue) { result in
+    open class func listLookbookCampaignRecipients(id: String, page: Double? = nil, limit: Double? = nil, status: Status_listLookbookCampaignRecipients? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLookbookCampaignRecipientsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLookbookCampaignRecipientsWithRequestBuilder(id: id, page: page, limit: limit, status: status).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -528,12 +528,12 @@ open class LookbooksAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - parameter status: (query)  (optional)
      - parameter page: (query)  (optional)
      - parameter limit: (query)  (optional)
+     - parameter status: (query)  (optional)
      - returns: RequestBuilder<ListLookbookCampaignRecipientsResponse> 
      */
-    open class func listLookbookCampaignRecipientsWithRequestBuilder(id: String, status: Status_listLookbookCampaignRecipients? = nil, page: Double? = nil, limit: Double? = nil) -> RequestBuilder<ListLookbookCampaignRecipientsResponse> {
+    open class func listLookbookCampaignRecipientsWithRequestBuilder(id: String, page: Double? = nil, limit: Double? = nil, status: Status_listLookbookCampaignRecipients? = nil) -> RequestBuilder<ListLookbookCampaignRecipientsResponse> {
         var localVariablePath = "/v1/lookbook-campaigns/{id}/recipients"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -543,9 +543,9 @@ open class LookbooksAPI {
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "status": status?.encodeToJSON(),
             "page": page?.encodeToJSON(),
             "limit": limit?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [

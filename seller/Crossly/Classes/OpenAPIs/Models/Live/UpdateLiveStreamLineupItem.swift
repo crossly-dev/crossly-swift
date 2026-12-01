@@ -20,8 +20,9 @@ public struct UpdateLiveStreamLineupItem: Codable, JSONEncodable, Hashable {
     public var imageUrl: String?
     public var available: Bool
     public var pinned: Bool
+    public var fromVault: Bool
 
-    public init(platformListingId: String, position: Double, slug: String? = nil, title: String? = nil, priceCents: Double, imageUrl: String? = nil, available: Bool, pinned: Bool) {
+    public init(platformListingId: String, position: Double, slug: String? = nil, title: String? = nil, priceCents: Double, imageUrl: String? = nil, available: Bool, pinned: Bool, fromVault: Bool) {
         self.platformListingId = platformListingId
         self.position = position
         self.slug = slug
@@ -30,6 +31,7 @@ public struct UpdateLiveStreamLineupItem: Codable, JSONEncodable, Hashable {
         self.imageUrl = imageUrl
         self.available = available
         self.pinned = pinned
+        self.fromVault = fromVault
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +43,7 @@ public struct UpdateLiveStreamLineupItem: Codable, JSONEncodable, Hashable {
         case imageUrl
         case available
         case pinned
+        case fromVault
     }
 
     // Encodable protocol methods
@@ -55,6 +58,7 @@ public struct UpdateLiveStreamLineupItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
         try container.encode(available, forKey: .available)
         try container.encode(pinned, forKey: .pinned)
+        try container.encode(fromVault, forKey: .fromVault)
     }
 }
 

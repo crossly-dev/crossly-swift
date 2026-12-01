@@ -22,8 +22,8 @@ public struct GetCreatorCollectionResponseDataLaunchStatsTimeline: Codable, JSON
     public enum State: String, Codable, CaseIterable {
         case skipped = "skipped"
         case current = "current"
-        case done = "done"
         case upcoming = "upcoming"
+        case done = "done"
     }
     public var key: Key
     public var label: String

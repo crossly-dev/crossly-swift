@@ -20,6 +20,7 @@ public struct CreateWebhookRequest: Codable, JSONEncodable, Hashable {
         case telegram = "telegram"
         case googleChat = "google_chat"
         case mattermost = "mattermost"
+        case basecamp = "basecamp"
         case zapier = "zapier"
     }
     public var kind: Kind?

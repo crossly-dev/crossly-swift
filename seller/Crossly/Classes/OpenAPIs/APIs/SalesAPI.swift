@@ -15,13 +15,13 @@ open class SalesAPI {
     /**
      Bulk soft-delete sales rows.
      
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createSaleBulkDelete(createListingByIdRequest: CreateListingByIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createSaleBulkDeleteWithRequestBuilder(createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func createSaleBulkDelete(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateSaleBulkDeleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createSaleBulkDeleteWithRequestBuilder(createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -37,13 +37,13 @@ open class SalesAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - returns: RequestBuilder<CreateSaleBulkDeleteResponse> 
      */
-    open class func createSaleBulkDeleteWithRequestBuilder(createListingByIdRequest: CreateListingByIdRequest) -> RequestBuilder<CreateSaleBulkDeleteResponse> {
+    open class func createSaleBulkDeleteWithRequestBuilder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) -> RequestBuilder<CreateSaleBulkDeleteResponse> {
         let localVariablePath = "/v1/sales/bulk-delete"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

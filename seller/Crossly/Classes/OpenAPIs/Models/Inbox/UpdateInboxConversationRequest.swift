@@ -20,15 +20,23 @@ public struct UpdateInboxConversationRequest: Codable, JSONEncodable, Hashable {
     }
     public var isRead: Bool?
     public var status: Status?
+    /** Assign to the owner or an active teammate; null = unassign (team permission inbox.assign). */
+    public var assigneeUserId: String?
+    /** Snooze until then (at most SNOOZE_MAX_DAYS ahead); null = bring it back now. */
+    public var snoozedUntil: String?
 
-    public init(isRead: Bool? = nil, status: Status? = nil) {
+    public init(isRead: Bool? = nil, status: Status? = nil, assigneeUserId: String? = nil, snoozedUntil: String? = nil) {
         self.isRead = isRead
         self.status = status
+        self.assigneeUserId = assigneeUserId
+        self.snoozedUntil = snoozedUntil
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case isRead
         case status
+        case assigneeUserId
+        case snoozedUntil
     }
 
     // Encodable protocol methods
@@ -37,6 +45,8 @@ public struct UpdateInboxConversationRequest: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(isRead, forKey: .isRead)
         try container.encodeIfPresent(status, forKey: .status)
+        try container.encodeIfPresent(assigneeUserId, forKey: .assigneeUserId)
+        try container.encodeIfPresent(snoozedUntil, forKey: .snoozedUntil)
     }
 }
 

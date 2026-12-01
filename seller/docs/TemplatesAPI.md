@@ -5,13 +5,14 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createMeTemplate**](TemplatesAPI.md#createmetemplate) | **POST** /v1/me/templates | Create a template.
+[**createMeTemplateApplyBulk**](TemplatesAPI.md#createmetemplateapplybulk) | **POST** /v1/me/templates/{id}/apply-bulk | Apply a template to many listings.
 [**createMeTemplateImport**](TemplatesAPI.md#createmetemplateimport) | **POST** /v1/me/templates/import | Bulk-create templates from an exported payload.
 [**createMeTemplateRender**](TemplatesAPI.md#createmetemplaterender) | **POST** /v1/me/templates/{id}/render | Render a template&#39;s title + description against a context.
 [**createMeTemplateShare**](TemplatesAPI.md#createmetemplateshare) | **POST** /v1/me/templates/{id}/share | Mint or return an existing share token for a template.
 [**deleteMeTemplate**](TemplatesAPI.md#deletemetemplate) | **DELETE** /v1/me/templates/{id} | Delete a template.
 [**deleteMeTemplateShare**](TemplatesAPI.md#deletemetemplateshare) | **DELETE** /v1/me/templates/{id}/share | Revoke a template share link.
 [**getMeTemplate**](TemplatesAPI.md#getmetemplate) | **GET** /v1/me/templates/{id} | Fetch one template in full.
-[**getMeTemplateSuggest**](TemplatesAPI.md#getmetemplatesuggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category.
+[**getMeTemplateSuggest**](TemplatesAPI.md#getmetemplatesuggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category (no category: the default for all new listings).
 [**getPublicTemplate**](TemplatesAPI.md#getpublictemplate) | **GET** /v1/public/templates/{token} | A shared template by its share token (public, no auth).
 [**listMeTemplates**](TemplatesAPI.md#listmetemplates) | **GET** /v1/me/templates | List the seller&#39;s templates.
 [**updateMeTemplate**](TemplatesAPI.md#updatemetemplate) | **PATCH** /v1/me/templates/{id} | Patch a template.
@@ -29,7 +30,7 @@ Create a template.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createMeTemplateRequest = CreateMeTemplateRequest(scope: "scope_example", name: "name_example", notes: "notes_example", description: "description_example", descriptionVariants: ["descriptionVariants_example"], title: "title_example", titleVariants: ["titleVariants_example"], brand: "brand_example", condition: "condition_example", color: "color_example", material: "material_example", size: "size_example", sizeSystem: "sizeSystem_example", weightOz: 123, dimensions: CreateMeTemplateRequestDimensions(lengthIn: 123, widthIn: 123, heightIn: 123), categoryPath: CreateMeTemplateRequestCategoryPath(main: "main_example", sub: "sub_example", sub2: "sub2_example"), department: "department_example", gender: "gender_example", style: "style_example", pattern: "pattern_example", itemType: "itemType_example", tags: ["tags_example"], platformOverrides: "TODO", defaultForCategory: "defaultForCategory_example", isDefault: false, extras: "TODO", sortOrder: 123) // CreateMeTemplateRequest | 
+let createMeTemplateRequest = CreateMeTemplateRequest(scope: "scope_example", name: "name_example", notes: "notes_example", description: "description_example", descriptionVariants: ["descriptionVariants_example"], title: "title_example", titleVariants: ["titleVariants_example"], brand: "brand_example", condition: "condition_example", color: "color_example", material: "material_example", size: "size_example", sizeSystem: "sizeSystem_example", weightOz: 123, dimensions: CreateMeTemplateRequestDimensions(lengthIn: 123, widthIn: 123, heightIn: 123), categoryPath: CreateMeTemplateRequestCategoryPath(main: "main_example", sub: "sub_example", sub2: "sub2_example"), department: "department_example", gender: "gender_example", style: "style_example", pattern: "pattern_example", itemType: "itemType_example", tags: ["tags_example"], platformOverrides: "TODO", defaultForCategory: "defaultForCategory_example", isDefault: false, defaultForAll: false, extras: "TODO", sortOrder: 123) // CreateMeTemplateRequest | 
 
 // Create a template.
 TemplatesAPI.createMeTemplate(createMeTemplateRequest: createMeTemplateRequest) { (response, error) in
@@ -53,6 +54,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListMeTemplatesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createMeTemplateApplyBulk**
+```swift
+    open class func createMeTemplateApplyBulk(id: UUID, createMeTemplateApplyBulkRequest: CreateMeTemplateApplyBulkRequest? = nil, completion: @escaping (_ data: CreateMeTemplateApplyBulkResponse?, _ error: Error?) -> Void)
+```
+
+Apply a template to many listings.
+
+Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let id = 987 // UUID | 
+let createMeTemplateApplyBulkRequest = CreateMeTemplateApplyBulkRequest(ids: ["ids_example"], mode: "mode_example") // CreateMeTemplateApplyBulkRequest |  (optional)
+
+// Apply a template to many listings.
+TemplatesAPI.createMeTemplateApplyBulk(id: id, createMeTemplateApplyBulkRequest: createMeTemplateApplyBulkRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID** |  | 
+ **createMeTemplateApplyBulkRequest** | **CreateMeTemplateApplyBulkRequest** |  | [optional] 
+
+### Return type
+
+**CreateMeTemplateApplyBulkResponse**
 
 ### Authorization
 
@@ -360,7 +413,7 @@ Name | Type | Description  | Notes
     open class func getMeTemplateSuggest(completion: @escaping (_ data: GetMeTemplateSuggestResponse?, _ error: Error?) -> Void)
 ```
 
-The seller's default template for a category.
+The seller's default template for a category (no category: the default for all new listings).
 
 Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
 
@@ -370,7 +423,7 @@ Returns { template: null } rather than 404 when the seller has no default for th
 import Crossly
 
 
-// The seller's default template for a category.
+// The seller's default template for a category (no category: the default for all new listings).
 TemplatesAPI.getMeTemplateSuggest() { (response, error) in
     guard error == nil else {
         print(error)
@@ -512,7 +565,7 @@ Patch a template.
 import Crossly
 
 let id = 987 // UUID | 
-let createMeTemplateRequest = CreateMeTemplateRequest(scope: "scope_example", name: "name_example", notes: "notes_example", description: "description_example", descriptionVariants: ["descriptionVariants_example"], title: "title_example", titleVariants: ["titleVariants_example"], brand: "brand_example", condition: "condition_example", color: "color_example", material: "material_example", size: "size_example", sizeSystem: "sizeSystem_example", weightOz: 123, dimensions: CreateMeTemplateRequestDimensions(lengthIn: 123, widthIn: 123, heightIn: 123), categoryPath: CreateMeTemplateRequestCategoryPath(main: "main_example", sub: "sub_example", sub2: "sub2_example"), department: "department_example", gender: "gender_example", style: "style_example", pattern: "pattern_example", itemType: "itemType_example", tags: ["tags_example"], platformOverrides: "TODO", defaultForCategory: "defaultForCategory_example", isDefault: false, extras: "TODO", sortOrder: 123) // CreateMeTemplateRequest | 
+let createMeTemplateRequest = CreateMeTemplateRequest(scope: "scope_example", name: "name_example", notes: "notes_example", description: "description_example", descriptionVariants: ["descriptionVariants_example"], title: "title_example", titleVariants: ["titleVariants_example"], brand: "brand_example", condition: "condition_example", color: "color_example", material: "material_example", size: "size_example", sizeSystem: "sizeSystem_example", weightOz: 123, dimensions: CreateMeTemplateRequestDimensions(lengthIn: 123, widthIn: 123, heightIn: 123), categoryPath: CreateMeTemplateRequestCategoryPath(main: "main_example", sub: "sub_example", sub2: "sub2_example"), department: "department_example", gender: "gender_example", style: "style_example", pattern: "pattern_example", itemType: "itemType_example", tags: ["tags_example"], platformOverrides: "TODO", defaultForCategory: "defaultForCategory_example", isDefault: false, defaultForAll: false, extras: "TODO", sortOrder: 123) // CreateMeTemplateRequest | 
 
 // Patch a template.
 TemplatesAPI.updateMeTemplate(id: id, createMeTemplateRequest: createMeTemplateRequest) { (response, error) in

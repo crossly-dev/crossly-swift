@@ -26,10 +26,10 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
     public var listedAt: Date?
     public var minOrderQuantity: Double?
     public var sellerUserId: String
+    public var visibility: String
     public var coverImageUrl: String?
     public var minOrderCents: Double?
     public var listed: Bool
-    public var visibility: String
     public var shippingPresetId: String?
     public var returnPresetId: String?
     public var paymentPresetId: String?
@@ -47,7 +47,7 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
     public var backorder: String?
     public var restockEta: String?
 
-    public init(itemCount: Double, grantCount: Double, pendingRequests: Double, id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, description: String? = nil, slug: String, storefrontId: String? = nil, listedAt: Date? = nil, minOrderQuantity: Double? = nil, sellerUserId: String, coverImageUrl: String? = nil, minOrderCents: Double? = nil, listed: Bool, visibility: String, shippingPresetId: String? = nil, returnPresetId: String? = nil, paymentPresetId: String? = nil, autoApprove: String, requiresBusinessVerification: Bool, directoryCategories: [String], shipsFromRegion: String? = nil, directoryBlurb: String? = nil, boostedUntil: Date? = nil, casePack: Double? = nil, leadTimeDays: Double? = nil, verifiedOnly: Bool? = nil, priceVisibility: String? = nil, maxPerOrder: Double? = nil, backorder: String? = nil, restockEta: String? = nil) {
+    public init(itemCount: Double, grantCount: Double, pendingRequests: Double, id: String, name: String, active: Bool, createdAt: Date, updatedAt: Date, description: String? = nil, slug: String, storefrontId: String? = nil, listedAt: Date? = nil, minOrderQuantity: Double? = nil, sellerUserId: String, visibility: String, coverImageUrl: String? = nil, minOrderCents: Double? = nil, listed: Bool, shippingPresetId: String? = nil, returnPresetId: String? = nil, paymentPresetId: String? = nil, autoApprove: String, requiresBusinessVerification: Bool, directoryCategories: [String], shipsFromRegion: String? = nil, directoryBlurb: String? = nil, boostedUntil: Date? = nil, casePack: Double? = nil, leadTimeDays: Double? = nil, verifiedOnly: Bool? = nil, priceVisibility: String? = nil, maxPerOrder: Double? = nil, backorder: String? = nil, restockEta: String? = nil) {
         self.itemCount = itemCount
         self.grantCount = grantCount
         self.pendingRequests = pendingRequests
@@ -62,10 +62,10 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
         self.listedAt = listedAt
         self.minOrderQuantity = minOrderQuantity
         self.sellerUserId = sellerUserId
+        self.visibility = visibility
         self.coverImageUrl = coverImageUrl
         self.minOrderCents = minOrderCents
         self.listed = listed
-        self.visibility = visibility
         self.shippingPresetId = shippingPresetId
         self.returnPresetId = returnPresetId
         self.paymentPresetId = paymentPresetId
@@ -99,10 +99,10 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
         case listedAt
         case minOrderQuantity
         case sellerUserId
+        case visibility
         case coverImageUrl
         case minOrderCents
         case listed
-        case visibility
         case shippingPresetId
         case returnPresetId
         case paymentPresetId
@@ -139,10 +139,10 @@ public struct ListWholesaleCatalogsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(listedAt, forKey: .listedAt)
         try container.encodeIfPresent(minOrderQuantity, forKey: .minOrderQuantity)
         try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encode(visibility, forKey: .visibility)
         try container.encodeIfPresent(coverImageUrl, forKey: .coverImageUrl)
         try container.encodeIfPresent(minOrderCents, forKey: .minOrderCents)
         try container.encode(listed, forKey: .listed)
-        try container.encode(visibility, forKey: .visibility)
         try container.encodeIfPresent(shippingPresetId, forKey: .shippingPresetId)
         try container.encodeIfPresent(returnPresetId, forKey: .returnPresetId)
         try container.encodeIfPresent(paymentPresetId, forKey: .paymentPresetId)

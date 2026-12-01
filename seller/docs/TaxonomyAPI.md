@@ -317,7 +317,7 @@ Name | Type | Description  | Notes
 
 # **listCategorySearch**
 ```swift
-    open class func listCategorySearch(q: String? = nil, path: String? = nil, limit: Int? = nil, completion: @escaping (_ data: ListCategorySearchResponse?, _ error: Error?) -> Void)
+    open class func listCategorySearch(q: String? = nil, nodePath: String? = nil, limit: Int? = nil, completion: @escaping (_ data: ListCategorySearchResponse?, _ error: Error?) -> Void)
 ```
 
 Search or browse Crossly's canonical categories (the ids listings take as categoryId).
@@ -330,11 +330,11 @@ Search or browse Crossly's canonical categories (the ids listings take as catego
 import Crossly
 
 let q = "q_example" // String |  (optional)
-let path = "path_example" // String |  (optional)
+let nodePath = "nodePath_example" // String |  (optional)
 let limit = 987 // Int |  (optional) (default to 25)
 
 // Search or browse Crossly's canonical categories (the ids listings take as categoryId).
-TaxonomyAPI.listCategorySearch(q: q, path: path, limit: limit) { (response, error) in
+TaxonomyAPI.listCategorySearch(q: q, nodePath: nodePath, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -351,7 +351,7 @@ TaxonomyAPI.listCategorySearch(q: q, path: path, limit: limit) { (response, erro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **String** |  | [optional] 
- **path** | **String** |  | [optional] 
+ **nodePath** | **String** |  | [optional] 
  **limit** | **Int** |  | [optional] [default to 25]
 
 ### Return type

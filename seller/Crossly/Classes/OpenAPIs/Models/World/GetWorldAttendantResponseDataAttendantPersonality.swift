@@ -14,8 +14,8 @@ public struct GetWorldAttendantResponseDataAttendantPersonality: Codable, JSONEn
 
     public enum Tone: String, Codable, CaseIterable {
         case friendly = "friendly"
-        case formal = "formal"
         case playful = "playful"
+        case formal = "formal"
         case expert = "expert"
         case calm = "calm"
     }

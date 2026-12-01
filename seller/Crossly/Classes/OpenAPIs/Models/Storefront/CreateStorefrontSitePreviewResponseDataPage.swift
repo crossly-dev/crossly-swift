@@ -19,10 +19,10 @@ public struct CreateStorefrontSitePreviewResponseDataPage: Codable, JSONEncodabl
     public var title: String
     /** In the header nav automatically when no nav is set. */
     public var visible: Bool
-    public var seo: CreateStorefrontSitePreviewResponseDataPageSeo?
+    public var seo: TitleDescription?
     public var sections: [AnyCodable]
 
-    public init(id: String, slug: String, title: String, visible: Bool, seo: CreateStorefrontSitePreviewResponseDataPageSeo? = nil, sections: [AnyCodable]) {
+    public init(id: String, slug: String, title: String, visible: Bool, seo: TitleDescription? = nil, sections: [AnyCodable]) {
         self.id = id
         self.slug = slug
         self.title = title

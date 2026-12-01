@@ -16,9 +16,9 @@ public struct ListWorldExperienceActivityItem: Codable, JSONEncodable, Hashable 
         case api = "api"
         case system = "system"
         case package = "package"
+        case mcp = "mcp"
         case studio = "studio"
         case assistant = "assistant"
-        case mcp = "mcp"
         case cli = "cli"
     }
     public var id: String

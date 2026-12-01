@@ -14,9 +14,9 @@ public struct GetWorldExperienceNotificationOptInResponseData: Codable, JSONEnco
 
     public enum Source: String, Codable, CaseIterable {
         case settings = "settings"
+        case detail = "detail"
         case event = "event"
         case game = "game"
-        case detail = "detail"
     }
     public var experienceId: String
     public var optedIn: Bool

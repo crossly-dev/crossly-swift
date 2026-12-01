@@ -13,8 +13,9 @@ import AnyCodable
 public struct ShareImageResponseData: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case event = "event"
         case drop = "drop"
+        case liveShow = "live_show"
+        case event = "event"
         case groupBuy = "group_buy"
     }
     public var kind: Kind

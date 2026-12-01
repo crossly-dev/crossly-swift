@@ -14,8 +14,8 @@ public struct GetWorldGameMineResponseDataNextSteps: Codable, JSONEncodable, Has
 
     public enum Id: String, Codable, CaseIterable {
         case thumbnail = "thumbnail"
-        case access = "access"
         case publish = "publish"
+        case access = "access"
         case questionnaire = "questionnaire"
         case fixReview = "fix_review"
     }

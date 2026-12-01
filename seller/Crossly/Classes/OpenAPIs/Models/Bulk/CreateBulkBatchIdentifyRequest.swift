@@ -18,8 +18,8 @@ public struct CreateBulkBatchIdentifyRequest: Codable, JSONEncodable, Hashable {
         case auto = "auto"
     }
     public enum MagicMode: String, Codable, CaseIterable {
-        case auto = "auto"
         case off = "off"
+        case auto = "auto"
         case reviewAll = "review_all"
     }
     /** Omit = the batch's route. Given = also stored as the batch's route when itemIds is omitted. */

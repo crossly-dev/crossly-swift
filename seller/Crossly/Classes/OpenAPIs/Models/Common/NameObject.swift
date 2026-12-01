@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct NameObject: Codable, JSONEncodable, Hashable {
 
-    public var name: String?
+    public var name: String
 
-    public init(name: String? = nil) {
+    public init(name: String) {
         self.name = name
     }
 
@@ -26,7 +26,7 @@ public struct NameObject: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(name, forKey: .name)
+        try container.encode(name, forKey: .name)
     }
 }
 

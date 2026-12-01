@@ -27,8 +27,13 @@ public struct TeamMemberStoreResponseDataAccess: Codable, JSONEncodable, Hashabl
     public var legacy: Bool
     public var summary: String
     public var updatedAt: String
+    /** The saved team role it follows (team-custom-roles), with its name; null = not following one. */
+    public var roleId: String?
+    public var roleName: String?
+    /** What it holds on top of the role (empty when not following one). */
+    public var overrides: [String]?
 
-    public init(storefrontId: String? = nil, key: String, storeName: String, permissions: [String], limits: TeamMemberStoreResponseDataAccessLimits, preset: String? = nil, presetLabel: String? = nil, legacy: Bool, summary: String, updatedAt: String) {
+    public init(storefrontId: String? = nil, key: String, storeName: String, permissions: [String], limits: TeamMemberStoreResponseDataAccessLimits, preset: String? = nil, presetLabel: String? = nil, legacy: Bool, summary: String, updatedAt: String, roleId: String? = nil, roleName: String? = nil, overrides: [String]? = nil) {
         self.storefrontId = storefrontId
         self.key = key
         self.storeName = storeName
@@ -39,6 +44,9 @@ public struct TeamMemberStoreResponseDataAccess: Codable, JSONEncodable, Hashabl
         self.legacy = legacy
         self.summary = summary
         self.updatedAt = updatedAt
+        self.roleId = roleId
+        self.roleName = roleName
+        self.overrides = overrides
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -52,6 +60,9 @@ public struct TeamMemberStoreResponseDataAccess: Codable, JSONEncodable, Hashabl
         case legacy
         case summary
         case updatedAt
+        case roleId
+        case roleName
+        case overrides
     }
 
     // Encodable protocol methods
@@ -68,6 +79,9 @@ public struct TeamMemberStoreResponseDataAccess: Codable, JSONEncodable, Hashabl
         try container.encode(legacy, forKey: .legacy)
         try container.encode(summary, forKey: .summary)
         try container.encode(updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(roleId, forKey: .roleId)
+        try container.encodeIfPresent(roleName, forKey: .roleName)
+        try container.encodeIfPresent(overrides, forKey: .overrides)
     }
 }
 

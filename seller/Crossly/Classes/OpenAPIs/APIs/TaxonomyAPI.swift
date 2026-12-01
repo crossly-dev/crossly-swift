@@ -336,14 +336,14 @@ open class TaxonomyAPI {
      Search or browse Crossly's canonical categories (the ids listings take as categoryId).
      
      - parameter q: (query)  (optional)
-     - parameter path: (query)  (optional)
+     - parameter nodePath: (query)  (optional)
      - parameter limit: (query)  (optional, default to 25)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCategorySearch(q: String? = nil, path: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCategorySearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listCategorySearchWithRequestBuilder(q: q, path: path, limit: limit).execute(apiResponseQueue) { result in
+    open class func listCategorySearch(q: String? = nil, nodePath: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCategorySearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listCategorySearchWithRequestBuilder(q: q, nodePath: nodePath, limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -361,11 +361,11 @@ open class TaxonomyAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter q: (query)  (optional)
-     - parameter path: (query)  (optional)
+     - parameter nodePath: (query)  (optional)
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<ListCategorySearchResponse> 
      */
-    open class func listCategorySearchWithRequestBuilder(q: String? = nil, path: String? = nil, limit: Int? = nil) -> RequestBuilder<ListCategorySearchResponse> {
+    open class func listCategorySearchWithRequestBuilder(q: String? = nil, nodePath: String? = nil, limit: Int? = nil) -> RequestBuilder<ListCategorySearchResponse> {
         let localVariablePath = "/v1/categories/search"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -373,7 +373,7 @@ open class TaxonomyAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "q": q?.encodeToJSON(),
-            "path": path?.encodeToJSON(),
+            "nodePath": nodePath?.encodeToJSON(),
             "limit": limit?.encodeToJSON(),
         ])
 

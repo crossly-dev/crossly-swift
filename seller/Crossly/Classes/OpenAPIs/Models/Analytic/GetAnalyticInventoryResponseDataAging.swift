@@ -14,8 +14,8 @@ public struct GetAnalyticInventoryResponseDataAging: Codable, JSONEncodable, Has
 
     public enum SizeBy: String, Codable, CaseIterable {
         case valueOption = "value"
-        case cost = "cost"
         case units = "units"
+        case cost = "cost"
     }
     public var buckets: [GetAnalyticInventoryResponseDataAgingBuckets]
     public var totals: GetAnalyticInventoryResponseDataAgingTotals

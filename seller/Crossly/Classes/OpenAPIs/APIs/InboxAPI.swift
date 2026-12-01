@@ -105,7 +105,7 @@ open class InboxAPI {
     }
 
     /**
-     Bulk mark read / mark unread / soft-delete conversations.
+     Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
      
      - parameter createInboxConversationBulkRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -124,7 +124,7 @@ open class InboxAPI {
     }
 
     /**
-     Bulk mark read / mark unread / soft-delete conversations.
+     Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
      - POST /v1/inbox/conversations/bulk
      - BASIC:
        - type: http
@@ -696,6 +696,50 @@ open class InboxAPI {
     }
 
     /**
+     Who a conversation can be assigned to: the account owner and every active teammate.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getInboxAssignee(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInboxAssigneeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInboxAssigneeWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Who a conversation can be assigned to: the account owner and every active teammate.
+     - GET /v1/inbox/assignees
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetInboxAssigneeResponse> 
+     */
+    open class func getInboxAssigneeWithRequestBuilder() -> RequestBuilder<GetInboxAssigneeResponse> {
+        let localVariablePath = "/v1/inbox/assignees"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInboxAssigneeResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List canned responses in the seller's order.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -877,25 +921,14 @@ open class InboxAPI {
     }
 
     /**
-     * enum for parameter filter
-     */
-    public enum Filter_listInbox: String, CaseIterable {
-        case unread = "unread"
-        case needsReply = "needs_reply"
-    }
-
-    /**
-     List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+     Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
      
-     - parameter page: (query)  (optional, default to 1)
-     - parameter limit: (query)  (optional, default to 25)
-     - parameter filter: (query) unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listInbox(page: Int? = nil, limit: Int? = nil, filter: Filter_listInbox? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInboxResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listInboxWithRequestBuilder(page: page, limit: limit, filter: filter).execute(apiResponseQueue) { result in
+    open class func getInboxSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInboxSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInboxSettingWithRequestBuilder().execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -906,7 +939,64 @@ open class InboxAPI {
     }
 
     /**
-     List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+     Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+     - GET /v1/inbox/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetInboxSettingResponse> 
+     */
+    open class func getInboxSettingWithRequestBuilder() -> RequestBuilder<GetInboxSettingResponse> {
+        let localVariablePath = "/v1/inbox/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInboxSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter filter
+     */
+    public enum Filter_listInbox: String, CaseIterable {
+        case unread = "unread"
+        case needsReply = "needs_reply"
+    }
+
+    /**
+     List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
+     
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - parameter filter: (query) unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+     - parameter assignee: (query) me (the caller) | none (unassigned) | a user id. (optional)
+     - parameter snoozed: (query) true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listInbox(page: Int? = nil, limit: Int? = nil, filter: Filter_listInbox? = nil, assignee: String? = nil, snoozed: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInboxResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listInboxWithRequestBuilder(page: page, limit: limit, filter: filter, assignee: assignee, snoozed: snoozed).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
      - GET /v1/inbox
      - BASIC:
        - type: http
@@ -914,9 +1004,11 @@ open class InboxAPI {
      - parameter page: (query)  (optional, default to 1)
      - parameter limit: (query)  (optional, default to 25)
      - parameter filter: (query) unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+     - parameter assignee: (query) me (the caller) | none (unassigned) | a user id. (optional)
+     - parameter snoozed: (query) true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
      - returns: RequestBuilder<ListInboxResponse> 
      */
-    open class func listInboxWithRequestBuilder(page: Int? = nil, limit: Int? = nil, filter: Filter_listInbox? = nil) -> RequestBuilder<ListInboxResponse> {
+    open class func listInboxWithRequestBuilder(page: Int? = nil, limit: Int? = nil, filter: Filter_listInbox? = nil, assignee: String? = nil, snoozed: Bool? = nil) -> RequestBuilder<ListInboxResponse> {
         let localVariablePath = "/v1/inbox"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -926,6 +1018,8 @@ open class InboxAPI {
             "page": page?.encodeToJSON(),
             "limit": limit?.encodeToJSON(),
             "filter": filter?.encodeToJSON(),
+            "assignee": assignee?.encodeToJSON(),
+            "snoozed": snoozed?.encodeToJSON(),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -1097,7 +1191,7 @@ open class InboxAPI {
     }
 
     /**
-     Mark read / change status / close conversation.
+     Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
      
      - parameter id: (path)  
      - parameter updateInboxConversationRequest: (body)  
@@ -1117,7 +1211,7 @@ open class InboxAPI {
     }
 
     /**
-     Mark read / change status / close conversation.
+     Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
      - PATCH /v1/inbox/conversations/{id}
      - BASIC:
        - type: http
@@ -1145,5 +1239,51 @@ open class InboxAPI {
         let localVariableRequestBuilder: RequestBuilder<UpdateInboxConversationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+     
+     - parameter updateInboxSettingRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateInboxSetting(updateInboxSettingRequest: UpdateInboxSettingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInboxSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateInboxSettingWithRequestBuilder(updateInboxSettingRequest: updateInboxSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+     - PUT /v1/inbox/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateInboxSettingRequest: (body)  
+     - returns: RequestBuilder<GetInboxSettingResponse> 
+     */
+    open class func updateInboxSettingWithRequestBuilder(updateInboxSettingRequest: UpdateInboxSettingRequest) -> RequestBuilder<GetInboxSettingResponse> {
+        let localVariablePath = "/v1/inbox/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateInboxSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInboxSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 }

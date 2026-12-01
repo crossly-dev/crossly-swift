@@ -19,18 +19,18 @@ public struct ListWorldGameMineItem: Codable, JSONEncodable, Hashable {
     public enum Status: String, Codable, CaseIterable {
         case draft = "draft"
         case archived = "archived"
+        case _private = "private"
         case unlisted = "unlisted"
         case _public = "public"
         case inReview = "in_review"
         case changesRequested = "changes_requested"
-        case _private = "private"
         case friends = "friends"
         case deleted = "deleted"
     }
     public enum Role: String, Codable, CaseIterable {
         case owner = "owner"
-        case admin = "admin"
         case editor = "editor"
+        case admin = "admin"
         case scripter = "scripter"
         case builder = "builder"
         case tester = "tester"

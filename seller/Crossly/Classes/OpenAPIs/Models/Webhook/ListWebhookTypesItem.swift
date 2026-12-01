@@ -20,6 +20,7 @@ public struct ListWebhookTypesItem: Codable, JSONEncodable, Hashable {
         case telegram = "telegram"
         case googleChat = "google_chat"
         case mattermost = "mattermost"
+        case basecamp = "basecamp"
         case zapier = "zapier"
     }
     public enum Body: String, Codable, CaseIterable {
@@ -35,16 +36,22 @@ public struct ListWebhookTypesItem: Codable, JSONEncodable, Hashable {
     public var body: Body
     /** The host a pasted URL must be on (null = any https URL, private networks refused by the delivery guard). */
     public var hosts: [String]?
+    /** The URL path a pasted address must match, as a RegExp source (kept a string so the meta serializes). */
+    public var pathPattern: String?
+    /** What to tell the seller when the address is not of this type (default: names the hosts). */
+    public var urlError: String?
     public var fields: [ListWebhookTypesItemFields]
     public var helpUrl: String?
 
-    public init(id: Id, label: String, blurb: String, signs: Bool, body: Body, hosts: [String]? = nil, fields: [ListWebhookTypesItemFields], helpUrl: String? = nil) {
+    public init(id: Id, label: String, blurb: String, signs: Bool, body: Body, hosts: [String]? = nil, pathPattern: String? = nil, urlError: String? = nil, fields: [ListWebhookTypesItemFields], helpUrl: String? = nil) {
         self.id = id
         self.label = label
         self.blurb = blurb
         self.signs = signs
         self.body = body
         self.hosts = hosts
+        self.pathPattern = pathPattern
+        self.urlError = urlError
         self.fields = fields
         self.helpUrl = helpUrl
     }
@@ -56,6 +63,8 @@ public struct ListWebhookTypesItem: Codable, JSONEncodable, Hashable {
         case signs
         case body
         case hosts
+        case pathPattern
+        case urlError
         case fields
         case helpUrl
     }
@@ -70,6 +79,8 @@ public struct ListWebhookTypesItem: Codable, JSONEncodable, Hashable {
         try container.encode(signs, forKey: .signs)
         try container.encode(body, forKey: .body)
         try container.encodeIfPresent(hosts, forKey: .hosts)
+        try container.encodeIfPresent(pathPattern, forKey: .pathPattern)
+        try container.encodeIfPresent(urlError, forKey: .urlError)
         try container.encode(fields, forKey: .fields)
         try container.encodeIfPresent(helpUrl, forKey: .helpUrl)
     }

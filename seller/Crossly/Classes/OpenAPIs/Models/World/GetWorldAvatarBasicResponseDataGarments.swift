@@ -14,9 +14,9 @@ public struct GetWorldAvatarBasicResponseDataGarments: Codable, JSONEncodable, H
 
     public enum Slot: String, Codable, CaseIterable {
         case top = "top"
+        case bottom = "bottom"
         case shoes = "shoes"
         case outer = "outer"
-        case bottom = "bottom"
         case hat = "hat"
     }
     public var key: String

@@ -409,7 +409,7 @@ open class GroupBuysAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateGroupBuy(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func updateGroupBuy(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return updateGroupBuyWithRequestBuilder(id: id, updateGroupBuyRequest: updateGroupBuyRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -428,9 +428,9 @@ open class GroupBuysAPI {
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter updateGroupBuyRequest: (body)  (optional)
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func updateGroupBuyWithRequestBuilder(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func updateGroupBuyWithRequestBuilder(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/group-buys/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -446,7 +446,7 @@ open class GroupBuysAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

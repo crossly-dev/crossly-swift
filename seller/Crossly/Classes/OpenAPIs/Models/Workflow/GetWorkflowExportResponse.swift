@@ -12,6 +12,8 @@ import AnyCodable
 
 public struct GetWorkflowExportResponse: Codable, JSONEncodable, Hashable {
 
+    /** The published JSON Schema (workflow-v1.json), so an editor validates a downloaded file. Ignored on import. */
+    public var schema: String
     public var format: String
     public var exportVersion: Double
     public var exportedAt: String
@@ -23,7 +25,8 @@ public struct GetWorkflowExportResponse: Codable, JSONEncodable, Hashable {
     /** `nodeId.paramKey` / `settings.vars.<key>` paths that were blanked. */
     public var stripped: [String]
 
-    public init(format: String, exportVersion: Double, exportedAt: String, name: String, description: String? = nil, tags: [String], templateId: String? = nil, graph: GetWorkflowExportResponseGraph, stripped: [String]) {
+    public init(schema: String, format: String, exportVersion: Double, exportedAt: String, name: String, description: String? = nil, tags: [String], templateId: String? = nil, graph: GetWorkflowExportResponseGraph, stripped: [String]) {
+        self.schema = schema
         self.format = format
         self.exportVersion = exportVersion
         self.exportedAt = exportedAt
@@ -36,6 +39,7 @@ public struct GetWorkflowExportResponse: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case schema = "$schema"
         case format
         case exportVersion
         case exportedAt
@@ -51,6 +55,7 @@ public struct GetWorkflowExportResponse: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(schema, forKey: .schema)
         try container.encode(format, forKey: .format)
         try container.encode(exportVersion, forKey: .exportVersion)
         try container.encode(exportedAt, forKey: .exportedAt)

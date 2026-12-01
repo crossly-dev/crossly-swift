@@ -53,8 +53,10 @@ public struct CreateInboxSendOfferResponseMessage: Codable, JSONEncodable, Hasha
     public var deliveryStatus: DeliveryStatus?
     public var deliveryError: String?
     public var automation: Automation?
+    public var automationWorkflowId: String?
+    public var automationRunId: String?
 
-    public init(id: String, videoUrl: String? = nil, syncedAt: Date? = nil, offerAmount: String? = nil, offerStatus: OfferStatus? = nil, conversationId: String, platformMessageId: String? = nil, sender: String, body: String? = nil, authorUserId: String? = nil, attachments: [String]? = nil, sentAt: Date, aiIntent: String? = nil, aiUrgency: String? = nil, aiScamScore: Double? = nil, aiSuggestedReply: String? = nil, aiTriagedAt: Date? = nil, stickerId: String? = nil, gifUrl: String? = nil, videoThumbUrl: String? = nil, voiceUrl: String? = nil, voiceDurationSeconds: Double? = nil, readAt: Date? = nil, deliveryStatus: DeliveryStatus? = nil, deliveryError: String? = nil, automation: Automation? = nil) {
+    public init(id: String, videoUrl: String? = nil, syncedAt: Date? = nil, offerAmount: String? = nil, offerStatus: OfferStatus? = nil, conversationId: String, platformMessageId: String? = nil, sender: String, body: String? = nil, authorUserId: String? = nil, attachments: [String]? = nil, sentAt: Date, aiIntent: String? = nil, aiUrgency: String? = nil, aiScamScore: Double? = nil, aiSuggestedReply: String? = nil, aiTriagedAt: Date? = nil, stickerId: String? = nil, gifUrl: String? = nil, videoThumbUrl: String? = nil, voiceUrl: String? = nil, voiceDurationSeconds: Double? = nil, readAt: Date? = nil, deliveryStatus: DeliveryStatus? = nil, deliveryError: String? = nil, automation: Automation? = nil, automationWorkflowId: String? = nil, automationRunId: String? = nil) {
         self.id = id
         self.videoUrl = videoUrl
         self.syncedAt = syncedAt
@@ -81,6 +83,8 @@ public struct CreateInboxSendOfferResponseMessage: Codable, JSONEncodable, Hasha
         self.deliveryStatus = deliveryStatus
         self.deliveryError = deliveryError
         self.automation = automation
+        self.automationWorkflowId = automationWorkflowId
+        self.automationRunId = automationRunId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -110,6 +114,8 @@ public struct CreateInboxSendOfferResponseMessage: Codable, JSONEncodable, Hasha
         case deliveryStatus
         case deliveryError
         case automation
+        case automationWorkflowId
+        case automationRunId
     }
 
     // Encodable protocol methods
@@ -142,6 +148,8 @@ public struct CreateInboxSendOfferResponseMessage: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(deliveryStatus, forKey: .deliveryStatus)
         try container.encodeIfPresent(deliveryError, forKey: .deliveryError)
         try container.encodeIfPresent(automation, forKey: .automation)
+        try container.encodeIfPresent(automationWorkflowId, forKey: .automationWorkflowId)
+        try container.encodeIfPresent(automationRunId, forKey: .automationRunId)
     }
 }
 

@@ -300,6 +300,502 @@ open class IntegrationsAPI {
     }
 
     /**
+     Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection's team (or `teamId`). The body links back to the record in Crossly.
+     
+     - parameter createIntegrationLinearIssueRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationLinearIssue(createIntegrationLinearIssueRequest: CreateIntegrationLinearIssueRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateIntegrationLinearIssueResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationLinearIssueWithRequestBuilder(createIntegrationLinearIssueRequest: createIntegrationLinearIssueRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection's team (or `teamId`). The body links back to the record in Crossly.
+     - POST /v1/integrations/linear/issues
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createIntegrationLinearIssueRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateIntegrationLinearIssueResponse> 
+     */
+    open class func createIntegrationLinearIssueWithRequestBuilder(createIntegrationLinearIssueRequest: CreateIntegrationLinearIssueRequest? = nil) -> RequestBuilder<CreateIntegrationLinearIssueResponse> {
+        let localVariablePath = "/v1/integrations/linear/issues"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createIntegrationLinearIssueRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateIntegrationLinearIssueResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationNotionConnectUrl(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationNotionConnectUrlWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
+     - POST /v1/integrations/notion/connect-url
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse> 
+     */
+    open class func createIntegrationNotionConnectUrlWithRequestBuilder() -> RequestBuilder<IntegrationResponse> {
+        let localVariablePath = "/v1/integrations/notion/connect-url"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationNotionSync(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse2?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationNotionSyncWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+     - POST /v1/integrations/notion/sync
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse2> 
+     */
+    open class func createIntegrationNotionSyncWithRequestBuilder() -> RequestBuilder<IntegrationResponse2> {
+        let localVariablePath = "/v1/integrations/notion/sync"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse2>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationQuickbookAccountDefault(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateIntegrationQuickbookStartResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationQuickbookAccountDefaultWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+     - POST /v1/integrations/quickbooks/accounts/defaults
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateIntegrationQuickbookStartResponse> 
+     */
+    open class func createIntegrationQuickbookAccountDefaultWithRequestBuilder() -> RequestBuilder<CreateIntegrationQuickbookStartResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/accounts/defaults"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateIntegrationQuickbookStartResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Intuit's consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationQuickbookConnectUrl(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationQuickbookConnectUrlWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Intuit's consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+     - POST /v1/integrations/quickbooks/connect-url
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse> 
+     */
+    open class func createIntegrationQuickbookConnectUrlWithRequestBuilder() -> RequestBuilder<IntegrationResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/connect-url"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationQuickbookDocRepost(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateIntegrationQuickbookDocRepostResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationQuickbookDocRepostWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+     - POST /v1/integrations/quickbooks/docs/{id}/repost
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateIntegrationQuickbookDocRepostResponse> 
+     */
+    open class func createIntegrationQuickbookDocRepostWithRequestBuilder(id: String) -> RequestBuilder<CreateIntegrationQuickbookDocRepostResponse> {
+        var localVariablePath = "/v1/integrations/quickbooks/docs/{id}/repost"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateIntegrationQuickbookDocRepostResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationQuickbookStart(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateIntegrationQuickbookStartResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationQuickbookStartWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+     - POST /v1/integrations/quickbooks/start
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<CreateIntegrationQuickbookStartResponse> 
+     */
+    open class func createIntegrationQuickbookStartWithRequestBuilder() -> RequestBuilder<CreateIntegrationQuickbookStartResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/start"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateIntegrationQuickbookStartResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationQuickbookSync(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse2?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationQuickbookSyncWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+     - POST /v1/integrations/quickbooks/sync
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse2> 
+     */
+    open class func createIntegrationQuickbookSyncWithRequestBuilder() -> RequestBuilder<IntegrationResponse2> {
+        let localVariablePath = "/v1/integrations/quickbooks/sync"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse2>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Post a test message to the chosen channel.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationSlackTest(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateIntegrationSlackTestResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationSlackTestWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Post a test message to the chosen channel.
+     - POST /v1/integrations/slack/{id}/test
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateIntegrationSlackTestResponse> 
+     */
+    open class func createIntegrationSlackTestWithRequestBuilder(id: String) -> RequestBuilder<CreateIntegrationSlackTestResponse> {
+        var localVariablePath = "/v1/integrations/slack/{id}/test"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateIntegrationSlackTestResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationSupabaseConnectUrl(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationSupabaseConnectUrlWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+     - POST /v1/integrations/supabase/connect-url
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse> 
+     */
+    open class func createIntegrationSupabaseConnectUrlWithRequestBuilder() -> RequestBuilder<IntegrationResponse> {
+        let localVariablePath = "/v1/integrations/supabase/connect-url"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createIntegrationSupabaseSync(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse2?, _ error: Error?) -> Void)) -> RequestTask {
+        return createIntegrationSupabaseSyncWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+     - POST /v1/integrations/supabase/sync
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse2> 
+     */
+    open class func createIntegrationSupabaseSyncWithRequestBuilder() -> RequestBuilder<IntegrationResponse2> {
+        let localVariablePath = "/v1/integrations/supabase/sync"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse2>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
      
      - parameter createNotificationIntegrationRequest: (body)  
@@ -589,7 +1085,7 @@ open class IntegrationsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteCrmIntegration(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteCrmIntegration(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteCrmIntegrationWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -607,9 +1103,9 @@ open class IntegrationsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteCrmIntegrationWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteCrmIntegrationWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/crm/integrations/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -625,7 +1121,7 @@ open class IntegrationsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -638,7 +1134,7 @@ open class IntegrationsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteDesignTool(tool: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteDesignTool(tool: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteDesignToolWithRequestBuilder(tool: tool).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -656,9 +1152,9 @@ open class IntegrationsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter tool: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteDesignToolWithRequestBuilder(tool: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteDesignToolWithRequestBuilder(tool: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/design-tools/{tool}"
         let toolPreEscape = "\(APIHelper.mapValueToPathItem(tool))"
         let toolPostEscape = toolPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -674,7 +1170,100 @@ open class IntegrationsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect your Discord account: alerts and store commands stop.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteDiscord(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteDiscordResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteDiscordWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect your Discord account: alerts and store commands stop.
+     - DELETE /v1/discord
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<DeleteDiscordResponse> 
+     */
+    open class func deleteDiscordWithRequestBuilder() -> RequestBuilder<DeleteDiscordResponse> {
+        let localVariablePath = "/v1/discord"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteDiscordResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Turn off a store feed you set up in a Discord channel.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteDiscordFeed(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteDiscordFeedWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Turn off a store feed you set up in a Discord channel.
+     - DELETE /v1/discord/feeds/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
+     */
+    open class func deleteDiscordFeedWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
+        var localVariablePath = "/v1/discord/feeds/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -687,7 +1276,7 @@ open class IntegrationsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deleteEmailProvider(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deleteEmailProvider(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deleteEmailProviderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -705,9 +1294,9 @@ open class IntegrationsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deleteEmailProviderWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deleteEmailProviderWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/email-providers/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -723,7 +1312,325 @@ open class IntegrationsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationLinear(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteIntegrationLinearResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationLinearWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+     - DELETE /v1/integrations/linear
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<DeleteIntegrationLinearResponse> 
+     */
+    open class func deleteIntegrationLinearWithRequestBuilder() -> RequestBuilder<DeleteIntegrationLinearResponse> {
+        let localVariablePath = "/v1/integrations/linear"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteIntegrationLinearResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationNotion(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse3?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationNotionWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+     - DELETE /v1/integrations/notion
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse3> 
+     */
+    open class func deleteIntegrationNotionWithRequestBuilder() -> RequestBuilder<IntegrationResponse3> {
+        let localVariablePath = "/v1/integrations/notion"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse3>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationQuickbook(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse3?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationQuickbookWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+     - DELETE /v1/integrations/quickbooks
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse3> 
+     */
+    open class func deleteIntegrationQuickbookWithRequestBuilder() -> RequestBuilder<IntegrationResponse3> {
+        let localVariablePath = "/v1/integrations/quickbooks"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse3>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect the store's Sentry integration (its tokens are deleted).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationSentry(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteIntegrationSentryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationSentryWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect the store's Sentry integration (its tokens are deleted).
+     - DELETE /v1/integrations/sentry
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<DeleteIntegrationSentryResponse> 
+     */
+    open class func deleteIntegrationSentryWithRequestBuilder() -> RequestBuilder<DeleteIntegrationSentryResponse> {
+        let localVariablePath = "/v1/integrations/sentry"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteIntegrationSentryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Unlink one Sentry issue from its Crossly record.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationSentryLink(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SuccessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationSentryLinkWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Unlink one Sentry issue from its Crossly record.
+     - DELETE /v1/integrations/sentry/links/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<SuccessResponse> 
+     */
+    open class func deleteIntegrationSentryLinkWithRequestBuilder(id: String) -> RequestBuilder<SuccessResponse> {
+        var localVariablePath = "/v1/integrations/sentry/links/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SuccessResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationSlack(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationSlackWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+     - DELETE /v1/integrations/slack/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<OkResponse> 
+     */
+    open class func deleteIntegrationSlackWithRequestBuilder(id: String) -> RequestBuilder<OkResponse> {
+        var localVariablePath = "/v1/integrations/slack/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteIntegrationSupabase(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationResponse3?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteIntegrationSupabaseWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+     - DELETE /v1/integrations/supabase
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationResponse3> 
+     */
+    open class func deleteIntegrationSupabaseWithRequestBuilder() -> RequestBuilder<IntegrationResponse3> {
+        let localVariablePath = "/v1/integrations/supabase"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationResponse3>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -785,7 +1692,7 @@ open class IntegrationsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func deletePrintMailCredential(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func deletePrintMailCredential(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return deletePrintMailCredentialWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -803,9 +1710,9 @@ open class IntegrationsAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
-     - returns: RequestBuilder<UpdateGroupBuyResponse> 
+     - returns: RequestBuilder<DeleteLiveClipResponse> 
      */
-    open class func deletePrintMailCredentialWithRequestBuilder(id: String) -> RequestBuilder<UpdateGroupBuyResponse> {
+    open class func deletePrintMailCredentialWithRequestBuilder(id: String) -> RequestBuilder<DeleteLiveClipResponse> {
         var localVariablePath = "/v1/print-mail/credentials/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -821,7 +1728,7 @@ open class IntegrationsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateGroupBuyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteLiveClipResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -876,6 +1783,50 @@ open class IntegrationsAPI {
     }
 
     /**
+     Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getDiscord(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetDiscordResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getDiscordWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
+     - GET /v1/discord
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetDiscordResponse> 
+     */
+    open class func getDiscordWithRequestBuilder() -> RequestBuilder<GetDiscordResponse> {
+        let localVariablePath = "/v1/discord"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDiscordResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -915,6 +1866,319 @@ open class IntegrationsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetIntegrationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationLinear(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationLinearResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationLinearWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
+     - GET /v1/integrations/linear
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetIntegrationLinearResponse> 
+     */
+    open class func getIntegrationLinearWithRequestBuilder() -> RequestBuilder<GetIntegrationLinearResponse> {
+        let localVariablePath = "/v1/integrations/linear"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationLinearResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationNotion(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationNotionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationNotionWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+     - GET /v1/integrations/notion
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<IntegrationNotionResponse> 
+     */
+    open class func getIntegrationNotionWithRequestBuilder() -> RequestBuilder<IntegrationNotionResponse> {
+        let localVariablePath = "/v1/integrations/notion"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationNotionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationQuickbook(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationQuickbookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationQuickbookWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+     - GET /v1/integrations/quickbooks
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetIntegrationQuickbookResponse> 
+     */
+    open class func getIntegrationQuickbookWithRequestBuilder() -> RequestBuilder<GetIntegrationQuickbookResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationQuickbookResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's Sentry integration: configured, install link, linked org and status.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationSentry(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationSentryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationSentryWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's Sentry integration: configured, install link, linked org and status.
+     - GET /v1/integrations/sentry
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetIntegrationSentryResponse> 
+     */
+    open class func getIntegrationSentryWithRequestBuilder() -> RequestBuilder<GetIntegrationSentryResponse> {
+        let localVariablePath = "/v1/integrations/sentry"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationSentryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationSlack(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationSlackResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationSlackWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
+     - GET /v1/integrations/slack
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetIntegrationSlackResponse> 
+     */
+    open class func getIntegrationSlackWithRequestBuilder() -> RequestBuilder<GetIntegrationSlackResponse> {
+        let localVariablePath = "/v1/integrations/slack"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationSlackResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationSlackChannel(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationSlackChannelResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationSlackChannelWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+     - GET /v1/integrations/slack/{id}/channels
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetIntegrationSlackChannelResponse> 
+     */
+    open class func getIntegrationSlackChannelWithRequestBuilder(id: String) -> RequestBuilder<GetIntegrationSlackChannelResponse> {
+        var localVariablePath = "/v1/integrations/slack/{id}/channels"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationSlackChannelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getIntegrationSupabase(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationSupabaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getIntegrationSupabaseWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+     - GET /v1/integrations/supabase
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetIntegrationSupabaseResponse> 
+     */
+    open class func getIntegrationSupabaseWithRequestBuilder() -> RequestBuilder<GetIntegrationSupabaseResponse> {
+        let localVariablePath = "/v1/integrations/supabase"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationSupabaseResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1097,6 +2361,574 @@ open class IntegrationsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListCrmIntegrationsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter recordType
+     */
+    public enum RecordType_listIntegrationLinearIssues: String, CaseIterable {
+        case connection = "connection"
+        case listing = "listing"
+        case workflow = "workflow"
+        case order = "order"
+        case inventoryItem = "inventory_item"
+    }
+
+    /**
+     * enum for parameter state
+     */
+    public enum State_listIntegrationLinearIssues: String, CaseIterable {
+        case _open = "open"
+        case resolved = "resolved"
+    }
+
+    /**
+     Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by `recordType` + `recordId`, or `state`.
+     
+     - parameter recordType: (query)  (optional)
+     - parameter recordId: (query)  (optional)
+     - parameter state: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationLinearIssues(recordType: RecordType_listIntegrationLinearIssues? = nil, recordId: String? = nil, state: State_listIntegrationLinearIssues? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationLinearIssuesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationLinearIssuesWithRequestBuilder(recordType: recordType, recordId: recordId, state: state, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by `recordType` + `recordId`, or `state`.
+     - GET /v1/integrations/linear/issues
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter recordType: (query)  (optional)
+     - parameter recordId: (query)  (optional)
+     - parameter state: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListIntegrationLinearIssuesResponse> 
+     */
+    open class func listIntegrationLinearIssuesWithRequestBuilder(recordType: RecordType_listIntegrationLinearIssues? = nil, recordId: String? = nil, state: State_listIntegrationLinearIssues? = nil, limit: Double? = nil) -> RequestBuilder<ListIntegrationLinearIssuesResponse> {
+        let localVariablePath = "/v1/integrations/linear/issues"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "recordType": recordType?.encodeToJSON(),
+            "recordId": recordId?.encodeToJSON(),
+            "state": state?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationLinearIssuesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A Linear team's labels and the workspace's labels, for `labelIds`.
+     
+     - parameter teamId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationLinearTeamLabels(teamId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationLinearTeamLabelsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationLinearTeamLabelsWithRequestBuilder(teamId: teamId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A Linear team's labels and the workspace's labels, for `labelIds`.
+     - GET /v1/integrations/linear/teams/{teamId}/labels
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter teamId: (path)  
+     - returns: RequestBuilder<ListIntegrationLinearTeamLabelsResponse> 
+     */
+    open class func listIntegrationLinearTeamLabelsWithRequestBuilder(teamId: String) -> RequestBuilder<ListIntegrationLinearTeamLabelsResponse> {
+        var localVariablePath = "/v1/integrations/linear/teams/{teamId}/labels"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationLinearTeamLabelsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     A Linear team's projects, for `projectId`.
+     
+     - parameter teamId: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationLinearTeamProjects(teamId: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationQuickbookTaxCodesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationLinearTeamProjectsWithRequestBuilder(teamId: teamId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     A Linear team's projects, for `projectId`.
+     - GET /v1/integrations/linear/teams/{teamId}/projects
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter teamId: (path)  
+     - returns: RequestBuilder<ListIntegrationQuickbookTaxCodesResponse> 
+     */
+    open class func listIntegrationLinearTeamProjectsWithRequestBuilder(teamId: String) -> RequestBuilder<ListIntegrationQuickbookTaxCodesResponse> {
+        var localVariablePath = "/v1/integrations/linear/teams/{teamId}/projects"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationQuickbookTaxCodesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Teams in the connected Linear workspace, for `teamId`.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationLinearTeams(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationLinearTeamsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationLinearTeamsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Teams in the connected Linear workspace, for `teamId`.
+     - GET /v1/integrations/linear/teams
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListIntegrationLinearTeamsResponse> 
+     */
+    open class func listIntegrationLinearTeamsWithRequestBuilder() -> RequestBuilder<ListIntegrationLinearTeamsResponse> {
+        let localVariablePath = "/v1/integrations/linear/teams"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationLinearTeamsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationNotionPages(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationNotionPagesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationNotionPagesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+     - GET /v1/integrations/notion/pages
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListIntegrationNotionPagesResponse> 
+     */
+    open class func listIntegrationNotionPagesWithRequestBuilder() -> RequestBuilder<ListIntegrationNotionPagesResponse> {
+        let localVariablePath = "/v1/integrations/notion/pages"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationNotionPagesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The QuickBooks company's active accounts (id, name, type), for the account mapping.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationQuickbookAccounts(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationQuickbookAccountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationQuickbookAccountsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The QuickBooks company's active accounts (id, name, type), for the account mapping.
+     - GET /v1/integrations/quickbooks/accounts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListIntegrationQuickbookAccountsResponse> 
+     */
+    open class func listIntegrationQuickbookAccountsWithRequestBuilder() -> RequestBuilder<ListIntegrationQuickbookAccountsResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/accounts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationQuickbookAccountsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listIntegrationQuickbookDocs: String, CaseIterable {
+        case pending = "pending"
+        case failed = "failed"
+        case posted = "posted"
+        case deletedInQbo = "deleted_in_qbo"
+    }
+
+    /**
+     Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with `cursor`.
+     
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationQuickbookDocs(status: Status_listIntegrationQuickbookDocs? = nil, limit: Double? = nil, cursor: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationQuickbookDocsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationQuickbookDocsWithRequestBuilder(status: status, limit: limit, cursor: cursor).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with `cursor`.
+     - GET /v1/integrations/quickbooks/docs
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter cursor: (query)  (optional)
+     - returns: RequestBuilder<ListIntegrationQuickbookDocsResponse> 
+     */
+    open class func listIntegrationQuickbookDocsWithRequestBuilder(status: Status_listIntegrationQuickbookDocs? = nil, limit: Double? = nil, cursor: String? = nil) -> RequestBuilder<ListIntegrationQuickbookDocsResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/docs"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "cursor": cursor?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationQuickbookDocsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The QuickBooks company's tax codes (companies outside the US pick the exempt one every line carries).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationQuickbookTaxCodes(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationQuickbookTaxCodesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationQuickbookTaxCodesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The QuickBooks company's tax codes (companies outside the US pick the exempt one every line carries).
+     - GET /v1/integrations/quickbooks/tax-codes
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListIntegrationQuickbookTaxCodesResponse> 
+     */
+    open class func listIntegrationQuickbookTaxCodesWithRequestBuilder() -> RequestBuilder<ListIntegrationQuickbookTaxCodesResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/tax-codes"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationQuickbookTaxCodesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationSentryActions(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationSentryActionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationSentryActionsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+     - GET /v1/integrations/sentry/actions
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListIntegrationSentryActionsResponse> 
+     */
+    open class func listIntegrationSentryActionsWithRequestBuilder() -> RequestBuilder<ListIntegrationSentryActionsResponse> {
+        let localVariablePath = "/v1/integrations/sentry/actions"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationSentryActionsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter recordType
+     */
+    public enum RecordType_listIntegrationSentryLinks: String, CaseIterable {
+        case listing = "listing"
+        case workflowRun = "workflow_run"
+        case order = "order"
+    }
+
+    /**
+     Sentry issues linked to the store's listings, orders and workflow runs.
+     
+     - parameter recordType: (query)  (optional)
+     - parameter recordId: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationSentryLinks(recordType: RecordType_listIntegrationSentryLinks? = nil, recordId: String? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationSentryLinksResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationSentryLinksWithRequestBuilder(recordType: recordType, recordId: recordId, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sentry issues linked to the store's listings, orders and workflow runs.
+     - GET /v1/integrations/sentry/links
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter recordType: (query)  (optional)
+     - parameter recordId: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListIntegrationSentryLinksResponse> 
+     */
+    open class func listIntegrationSentryLinksWithRequestBuilder(recordType: RecordType_listIntegrationSentryLinks? = nil, recordId: String? = nil, limit: Double? = nil) -> RequestBuilder<ListIntegrationSentryLinksResponse> {
+        let localVariablePath = "/v1/integrations/sentry/links"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "recordType": recordType?.encodeToJSON(),
+            "recordId": recordId?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationSentryLinksResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The connected Supabase account's projects (ref, name, region, status), to pick one.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listIntegrationSupabaseProjects(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListIntegrationSupabaseProjectsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listIntegrationSupabaseProjectsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The connected Supabase account's projects (ref, name, region, status), to pick one.
+     - GET /v1/integrations/supabase/projects
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListIntegrationSupabaseProjectsResponse> 
+     */
+    open class func listIntegrationSupabaseProjectsWithRequestBuilder() -> RequestBuilder<ListIntegrationSupabaseProjectsResponse> {
+        let localVariablePath = "/v1/integrations/supabase/projects"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListIntegrationSupabaseProjectsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1292,6 +3124,52 @@ open class IntegrationsAPI {
     }
 
     /**
+     Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
+     
+     - parameter updateDiscordAlertRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateDiscordAlert(updateDiscordAlertRequest: UpdateDiscordAlertRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateDiscordAlertResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateDiscordAlertWithRequestBuilder(updateDiscordAlertRequest: updateDiscordAlertRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
+     - PATCH /v1/discord/alerts
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateDiscordAlertRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateDiscordAlertResponse> 
+     */
+    open class func updateDiscordAlertWithRequestBuilder(updateDiscordAlertRequest: UpdateDiscordAlertRequest? = nil) -> RequestBuilder<UpdateDiscordAlertResponse> {
+        let localVariablePath = "/v1/discord/alerts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateDiscordAlertRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateDiscordAlertResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
      
      - parameter id: (path)  
@@ -1340,6 +3218,287 @@ open class IntegrationsAPI {
         let localVariableRequestBuilder: RequestBuilder<UpdateEmailProviderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set the team issues are filed in (`teamId`, null stops automatic issues), the project and labels, and which store events file an issue (`events`).
+     
+     - parameter updateIntegrationLinearRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateIntegrationLinear(updateIntegrationLinearRequest: UpdateIntegrationLinearRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateIntegrationLinearResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateIntegrationLinearWithRequestBuilder(updateIntegrationLinearRequest: updateIntegrationLinearRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set the team issues are filed in (`teamId`, null stops automatic issues), the project and labels, and which store events file an issue (`events`).
+     - PATCH /v1/integrations/linear
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateIntegrationLinearRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateIntegrationLinearResponse> 
+     */
+    open class func updateIntegrationLinearWithRequestBuilder(updateIntegrationLinearRequest: UpdateIntegrationLinearRequest? = nil) -> RequestBuilder<UpdateIntegrationLinearResponse> {
+        let localVariablePath = "/v1/integrations/linear"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateIntegrationLinearRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateIntegrationLinearResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+     
+     - parameter updateIntegrationNotionPageRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateIntegrationNotionPage(updateIntegrationNotionPageRequest: UpdateIntegrationNotionPageRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationNotionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateIntegrationNotionPageWithRequestBuilder(updateIntegrationNotionPageRequest: updateIntegrationNotionPageRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+     - PUT /v1/integrations/notion/page
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateIntegrationNotionPageRequest: (body)  (optional)
+     - returns: RequestBuilder<IntegrationNotionResponse> 
+     */
+    open class func updateIntegrationNotionPageWithRequestBuilder(updateIntegrationNotionPageRequest: UpdateIntegrationNotionPageRequest? = nil) -> RequestBuilder<IntegrationNotionResponse> {
+        let localVariablePath = "/v1/integrations/notion/page"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateIntegrationNotionPageRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationNotionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Turn the optional Crossly Listings database on or off.
+     
+     - parameter updateIntegrationNotionSettingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateIntegrationNotionSetting(updateIntegrationNotionSettingRequest: UpdateIntegrationNotionSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: IntegrationNotionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateIntegrationNotionSettingWithRequestBuilder(updateIntegrationNotionSettingRequest: updateIntegrationNotionSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Turn the optional Crossly Listings database on or off.
+     - PATCH /v1/integrations/notion/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateIntegrationNotionSettingRequest: (body)  (optional)
+     - returns: RequestBuilder<IntegrationNotionResponse> 
+     */
+    open class func updateIntegrationNotionSettingWithRequestBuilder(updateIntegrationNotionSettingRequest: UpdateIntegrationNotionSettingRequest? = nil) -> RequestBuilder<IntegrationNotionResponse> {
+        let localVariablePath = "/v1/integrations/notion/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateIntegrationNotionSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IntegrationNotionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+     
+     - parameter updateIntegrationQuickbookSettingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateIntegrationQuickbookSetting(updateIntegrationQuickbookSettingRequest: UpdateIntegrationQuickbookSettingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationQuickbookResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateIntegrationQuickbookSettingWithRequestBuilder(updateIntegrationQuickbookSettingRequest: updateIntegrationQuickbookSettingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+     - PATCH /v1/integrations/quickbooks/settings
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateIntegrationQuickbookSettingRequest: (body)  (optional)
+     - returns: RequestBuilder<GetIntegrationQuickbookResponse> 
+     */
+    open class func updateIntegrationQuickbookSettingWithRequestBuilder(updateIntegrationQuickbookSettingRequest: UpdateIntegrationQuickbookSettingRequest? = nil) -> RequestBuilder<GetIntegrationQuickbookResponse> {
+        let localVariablePath = "/v1/integrations/quickbooks/settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateIntegrationQuickbookSettingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationQuickbookResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set the channel Crossly posts to (`channelId`, null to stop) and which events it posts (`notify`).
+     
+     - parameter id: (path)  
+     - parameter updateIntegrationSlackRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateIntegrationSlack(id: String, updateIntegrationSlackRequest: UpdateIntegrationSlackRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateIntegrationSlackResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateIntegrationSlackWithRequestBuilder(id: id, updateIntegrationSlackRequest: updateIntegrationSlackRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set the channel Crossly posts to (`channelId`, null to stop) and which events it posts (`notify`).
+     - PATCH /v1/integrations/slack/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateIntegrationSlackRequest: (body)  (optional)
+     - returns: RequestBuilder<UpdateIntegrationSlackResponse> 
+     */
+    open class func updateIntegrationSlackWithRequestBuilder(id: String, updateIntegrationSlackRequest: UpdateIntegrationSlackRequest? = nil) -> RequestBuilder<UpdateIntegrationSlackResponse> {
+        var localVariablePath = "/v1/integrations/slack/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateIntegrationSlackRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateIntegrationSlackResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+     
+     - parameter updateIntegrationSupabaseProjectRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateIntegrationSupabaseProject(updateIntegrationSupabaseProjectRequest: UpdateIntegrationSupabaseProjectRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetIntegrationSupabaseResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateIntegrationSupabaseProjectWithRequestBuilder(updateIntegrationSupabaseProjectRequest: updateIntegrationSupabaseProjectRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+     - PUT /v1/integrations/supabase/project
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateIntegrationSupabaseProjectRequest: (body)  (optional)
+     - returns: RequestBuilder<GetIntegrationSupabaseResponse> 
+     */
+    open class func updateIntegrationSupabaseProjectWithRequestBuilder(updateIntegrationSupabaseProjectRequest: UpdateIntegrationSupabaseProjectRequest? = nil) -> RequestBuilder<GetIntegrationSupabaseResponse> {
+        let localVariablePath = "/v1/integrations/supabase/project"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateIntegrationSupabaseProjectRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetIntegrationSupabaseResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**

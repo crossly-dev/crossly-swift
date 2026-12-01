@@ -16,33 +16,42 @@ public struct CreateWorkflowImportRequest: Codable, JSONEncodable, Hashable {
         case crosslyPeriodWorkflow = "crossly.workflow"
     }
     public var graph: AnyCodable?
+    public var schema: String?
     public var format: Format?
     public var exportVersion: Double?
+    public var exportedAt: String?
     public var name: String?
     public var description: String?
     public var tags: [String]?
     public var templateId: String?
+    public var stripped: [String]?
     public var document: CreateWorkflowImportRequestOneOf?
 
-    public init(graph: AnyCodable? = nil, format: Format? = nil, exportVersion: Double? = nil, name: String? = nil, description: String? = nil, tags: [String]? = nil, templateId: String? = nil, document: CreateWorkflowImportRequestOneOf? = nil) {
+    public init(graph: AnyCodable? = nil, schema: String? = nil, format: Format? = nil, exportVersion: Double? = nil, exportedAt: String? = nil, name: String? = nil, description: String? = nil, tags: [String]? = nil, templateId: String? = nil, stripped: [String]? = nil, document: CreateWorkflowImportRequestOneOf? = nil) {
         self.graph = graph
+        self.schema = schema
         self.format = format
         self.exportVersion = exportVersion
+        self.exportedAt = exportedAt
         self.name = name
         self.description = description
         self.tags = tags
         self.templateId = templateId
+        self.stripped = stripped
         self.document = document
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case graph
+        case schema = "$schema"
         case format
         case exportVersion
+        case exportedAt
         case name
         case description
         case tags
         case templateId
+        case stripped
         case document
     }
 
@@ -51,12 +60,15 @@ public struct CreateWorkflowImportRequest: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(graph, forKey: .graph)
+        try container.encodeIfPresent(schema, forKey: .schema)
         try container.encodeIfPresent(format, forKey: .format)
         try container.encodeIfPresent(exportVersion, forKey: .exportVersion)
+        try container.encodeIfPresent(exportedAt, forKey: .exportedAt)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encodeIfPresent(tags, forKey: .tags)
         try container.encodeIfPresent(templateId, forKey: .templateId)
+        try container.encodeIfPresent(stripped, forKey: .stripped)
         try container.encodeIfPresent(document, forKey: .document)
     }
 }

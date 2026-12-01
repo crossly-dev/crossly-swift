@@ -13,10 +13,11 @@ import AnyCodable
 public struct CreateDetectedEventRuleReorderResponsePagination: Codable, JSONEncodable, Hashable {
 
     public var limit: Double
-    public var nextCursor: AnyCodable?
+    /** Pass back as `?cursor=` for the next page; null when this was the last. */
+    public var nextCursor: String?
     public var hasMore: Bool
 
-    public init(limit: Double, nextCursor: AnyCodable?, hasMore: Bool) {
+    public init(limit: Double, nextCursor: String? = nil, hasMore: Bool) {
         self.limit = limit
         self.nextCursor = nextCursor
         self.hasMore = hasMore
@@ -33,7 +34,7 @@ public struct CreateDetectedEventRuleReorderResponsePagination: Codable, JSONEnc
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(limit, forKey: .limit)
-        try container.encode(nextCursor, forKey: .nextCursor)
+        try container.encodeIfPresent(nextCursor, forKey: .nextCursor)
         try container.encode(hasMore, forKey: .hasMore)
     }
 }

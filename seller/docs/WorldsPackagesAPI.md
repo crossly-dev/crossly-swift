@@ -470,7 +470,7 @@ Name | Type | Description  | Notes
 
 # **listWorldPackages**
 ```swift
-    open class func listWorldPackages(archived: Archived_listWorldPackages? = nil, completion: @escaping (_ data: ListWorldPackagesResponse?, _ error: Error?) -> Void)
+    open class func listWorldPackages(archived: Bool? = nil, completion: @escaping (_ data: ListWorldPackagesResponse?, _ error: Error?) -> Void)
 ```
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
@@ -480,7 +480,7 @@ Your package library: reusable models and modules, newest first, with how many p
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let archived = "archived_example" // String |  (optional)
+let archived = true // Bool |  (optional)
 
 // Your package library: reusable models and modules, newest first, with how many places hold copies.
 WorldsPackagesAPI.listWorldPackages(archived: archived) { (response, error) in
@@ -499,7 +499,7 @@ WorldsPackagesAPI.listWorldPackages(archived: archived) { (response, error) in
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **archived** | **String** |  | [optional] 
+ **archived** | **Bool** |  | [optional] 
 
 ### Return type
 

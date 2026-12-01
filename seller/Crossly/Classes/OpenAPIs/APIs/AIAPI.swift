@@ -908,6 +908,50 @@ open class AIAPI {
     }
 
     /**
+     Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAiKeyResolution(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAiKeyResolutionResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAiKeyResolutionWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+     - GET /v1/ai/keys/resolution
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAiKeyResolutionResponse> 
+     */
+    open class func getAiKeyResolutionWithRequestBuilder() -> RequestBuilder<GetAiKeyResolutionResponse> {
+        let localVariablePath = "/v1/ai/keys/resolution"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAiKeyResolutionResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Static catalog of supported AI providers.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.

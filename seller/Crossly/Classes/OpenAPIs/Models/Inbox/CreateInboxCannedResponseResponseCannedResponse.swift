@@ -16,20 +16,20 @@ public struct CreateInboxCannedResponseResponseCannedResponse: Codable, JSONEnco
     public var name: String
     public var createdAt: Date
     public var userId: String
+    public var sortOrder: Double
     public var title: String?
     public var body: String
     public var surface: String
-    public var sortOrder: Double
 
-    public init(id: String, name: String, createdAt: Date, userId: String, title: String? = nil, body: String, surface: String, sortOrder: Double) {
+    public init(id: String, name: String, createdAt: Date, userId: String, sortOrder: Double, title: String? = nil, body: String, surface: String) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
         self.userId = userId
+        self.sortOrder = sortOrder
         self.title = title
         self.body = body
         self.surface = surface
-        self.sortOrder = sortOrder
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -37,10 +37,10 @@ public struct CreateInboxCannedResponseResponseCannedResponse: Codable, JSONEnco
         case name
         case createdAt
         case userId
+        case sortOrder
         case title
         case body
         case surface
-        case sortOrder
     }
 
     // Encodable protocol methods
@@ -51,10 +51,10 @@ public struct CreateInboxCannedResponseResponseCannedResponse: Codable, JSONEnco
         try container.encode(name, forKey: .name)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(userId, forKey: .userId)
+        try container.encode(sortOrder, forKey: .sortOrder)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encode(body, forKey: .body)
         try container.encode(surface, forKey: .surface)
-        try container.encode(sortOrder, forKey: .sortOrder)
     }
 }
 

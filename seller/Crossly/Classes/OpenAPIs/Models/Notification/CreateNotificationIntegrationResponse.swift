@@ -20,6 +20,7 @@ public struct CreateNotificationIntegrationResponse: Codable, JSONEncodable, Has
         case telegram = "telegram"
         case googleChat = "google_chat"
         case mattermost = "mattermost"
+        case basecamp = "basecamp"
         case zapier = "zapier"
     }
     public var id: String

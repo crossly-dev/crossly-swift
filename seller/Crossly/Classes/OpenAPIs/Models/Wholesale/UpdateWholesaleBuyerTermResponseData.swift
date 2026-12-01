@@ -15,18 +15,18 @@ public struct UpdateWholesaleBuyerTermResponseData: Codable, JSONEncodable, Hash
     public var id: String
     public var active: Bool
     public var createdAt: Date
-    public var buyerUserId: String
     public var sellerUserId: String
+    public var buyerUserId: String
     public var netDays: Double
     public var creditLimitCents: Double?
     public var discountPercentBps: Double
 
-    public init(id: String, active: Bool, createdAt: Date, buyerUserId: String, sellerUserId: String, netDays: Double, creditLimitCents: Double? = nil, discountPercentBps: Double) {
+    public init(id: String, active: Bool, createdAt: Date, sellerUserId: String, buyerUserId: String, netDays: Double, creditLimitCents: Double? = nil, discountPercentBps: Double) {
         self.id = id
         self.active = active
         self.createdAt = createdAt
-        self.buyerUserId = buyerUserId
         self.sellerUserId = sellerUserId
+        self.buyerUserId = buyerUserId
         self.netDays = netDays
         self.creditLimitCents = creditLimitCents
         self.discountPercentBps = discountPercentBps
@@ -36,8 +36,8 @@ public struct UpdateWholesaleBuyerTermResponseData: Codable, JSONEncodable, Hash
         case id
         case active
         case createdAt
-        case buyerUserId
         case sellerUserId
+        case buyerUserId
         case netDays
         case creditLimitCents
         case discountPercentBps
@@ -50,8 +50,8 @@ public struct UpdateWholesaleBuyerTermResponseData: Codable, JSONEncodable, Hash
         try container.encode(id, forKey: .id)
         try container.encode(active, forKey: .active)
         try container.encode(createdAt, forKey: .createdAt)
-        try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encode(sellerUserId, forKey: .sellerUserId)
+        try container.encode(buyerUserId, forKey: .buyerUserId)
         try container.encode(netDays, forKey: .netDays)
         try container.encodeIfPresent(creditLimitCents, forKey: .creditLimitCents)
         try container.encode(discountPercentBps, forKey: .discountPercentBps)

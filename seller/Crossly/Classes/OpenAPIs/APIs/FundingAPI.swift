@@ -714,6 +714,52 @@ open class FundingAPI {
     }
 
     /**
+     Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+     
+     - parameter createFundingWaitlistRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createFundingWaitlist(createFundingWaitlistRequest: CreateFundingWaitlistRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateFundingWaitlistResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createFundingWaitlistWithRequestBuilder(createFundingWaitlistRequest: createFundingWaitlistRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+     - POST /v1/funding/waitlist
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createFundingWaitlistRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateFundingWaitlistResponse> 
+     */
+    open class func createFundingWaitlistWithRequestBuilder(createFundingWaitlistRequest: CreateFundingWaitlistRequest? = nil) -> RequestBuilder<CreateFundingWaitlistResponse> {
+        let localVariablePath = "/v1/funding/waitlist"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createFundingWaitlistRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateFundingWaitlistResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Remove a team member’s funding limit: they can no longer draw.
      
      - parameter memberUserId: (path)  

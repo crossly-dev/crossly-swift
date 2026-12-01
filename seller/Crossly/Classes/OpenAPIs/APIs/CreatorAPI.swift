@@ -203,14 +203,6 @@ open class CreatorAPI {
     }
 
     /**
-     * enum for parameter includeRevoked
-     */
-    public enum IncludeRevoked_listCreatorExperienceKeys: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
-    }
-
-    /**
      Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
      
      - parameter includeRevoked: (query)  (optional)
@@ -219,7 +211,7 @@ open class CreatorAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listCreatorExperienceKeys(includeRevoked: IncludeRevoked_listCreatorExperienceKeys? = nil, experienceId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func listCreatorExperienceKeys(includeRevoked: Bool? = nil, experienceId: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return listCreatorExperienceKeysWithRequestBuilder(includeRevoked: includeRevoked, experienceId: experienceId).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -240,7 +232,7 @@ open class CreatorAPI {
      - parameter experienceId: (query)  (optional)
      - returns: RequestBuilder<ListCreatorExperienceKeysResponse> 
      */
-    open class func listCreatorExperienceKeysWithRequestBuilder(includeRevoked: IncludeRevoked_listCreatorExperienceKeys? = nil, experienceId: String? = nil) -> RequestBuilder<ListCreatorExperienceKeysResponse> {
+    open class func listCreatorExperienceKeysWithRequestBuilder(includeRevoked: Bool? = nil, experienceId: String? = nil) -> RequestBuilder<ListCreatorExperienceKeysResponse> {
         let localVariablePath = "/v1/creator/experience-keys"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

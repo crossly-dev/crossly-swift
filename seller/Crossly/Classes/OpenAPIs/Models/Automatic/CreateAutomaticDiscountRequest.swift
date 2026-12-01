@@ -19,14 +19,14 @@ public struct CreateAutomaticDiscountRequest: Codable, JSONEncodable, Hashable {
     public var name: String
     public var kind: Kind
     public var tiers: [MinQtyPercentBps]
-    public var appliesTo: CreateAutomaticDiscountRequestAppliesTo?
+    public var appliesTo: CreatePromoRuleRequestConditionsEligible?
     public var exclusions: CreateAutomaticDiscountRequestExclusions?
     public var channels: [CreateAutomaticDiscountRequestChannelsItem]?
     public var schedule: CreateAutomaticDiscountRequestSchedule?
     public var stacking: CreateAutomaticDiscountRequestStacking?
     public var active: Bool?
 
-    public init(name: String, kind: Kind, tiers: [MinQtyPercentBps], appliesTo: CreateAutomaticDiscountRequestAppliesTo? = nil, exclusions: CreateAutomaticDiscountRequestExclusions? = nil, channels: [CreateAutomaticDiscountRequestChannelsItem]? = nil, schedule: CreateAutomaticDiscountRequestSchedule? = nil, stacking: CreateAutomaticDiscountRequestStacking? = nil, active: Bool? = nil) {
+    public init(name: String, kind: Kind, tiers: [MinQtyPercentBps], appliesTo: CreatePromoRuleRequestConditionsEligible? = nil, exclusions: CreateAutomaticDiscountRequestExclusions? = nil, channels: [CreateAutomaticDiscountRequestChannelsItem]? = nil, schedule: CreateAutomaticDiscountRequestSchedule? = nil, stacking: CreateAutomaticDiscountRequestStacking? = nil, active: Bool? = nil) {
         self.name = name
         self.kind = kind
         self.tiers = tiers

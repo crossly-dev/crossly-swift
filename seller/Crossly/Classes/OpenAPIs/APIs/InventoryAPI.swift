@@ -157,15 +157,67 @@ open class InventoryAPI {
     }
 
     /**
-     Bulk archive inventory items (soft).
+     Adjust stock with a reason.
      
-     - parameter createListingByIdRequest: (body)  
+     - parameter id: (path)  
+     - parameter createInventoryAdjustRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInventoryBulkArchive(createListingByIdRequest: CreateListingByIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryBulkArchiveResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInventoryBulkArchiveWithRequestBuilder(createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func createInventoryAdjust(id: String, createInventoryAdjustRequest: CreateInventoryAdjustRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryAdjustResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInventoryAdjustWithRequestBuilder(id: id, createInventoryAdjustRequest: createInventoryAdjustRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Adjust stock with a reason.
+     - POST /v1/inventory/{id}/adjust
+     - Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createInventoryAdjustRequest: (body)  
+     - returns: RequestBuilder<CreateInventoryAdjustResponse> 
+     */
+    open class func createInventoryAdjustWithRequestBuilder(id: String, createInventoryAdjustRequest: CreateInventoryAdjustRequest) -> RequestBuilder<CreateInventoryAdjustResponse> {
+        var localVariablePath = "/v1/inventory/{id}/adjust"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInventoryAdjustRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateInventoryAdjustResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Bulk archive inventory items (soft).
+     
+     - parameter createSaleBulkDeleteRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createInventoryBulkArchive(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryBulkArchiveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInventoryBulkArchiveWithRequestBuilder(createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -181,13 +233,13 @@ open class InventoryAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - returns: RequestBuilder<CreateInventoryBulkArchiveResponse> 
      */
-    open class func createInventoryBulkArchiveWithRequestBuilder(createListingByIdRequest: CreateListingByIdRequest) -> RequestBuilder<CreateInventoryBulkArchiveResponse> {
+    open class func createInventoryBulkArchiveWithRequestBuilder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) -> RequestBuilder<CreateInventoryBulkArchiveResponse> {
         let localVariablePath = "/v1/inventory/bulk-archive"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -256,7 +308,7 @@ open class InventoryAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInventoryBulkLabel(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateListingBulkUpdateResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createInventoryBulkLabel(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryBulkLabelResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createInventoryBulkLabelWithRequestBuilder(createInventoryBulkLabelRequest: createInventoryBulkLabelRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -274,9 +326,9 @@ open class InventoryAPI {
        - type: http
        - name: PersonalAccessToken
      - parameter createInventoryBulkLabelRequest: (body)  
-     - returns: RequestBuilder<CreateListingBulkUpdateResponse> 
+     - returns: RequestBuilder<CreateInventoryBulkLabelResponse> 
      */
-    open class func createInventoryBulkLabelWithRequestBuilder(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest) -> RequestBuilder<CreateListingBulkUpdateResponse> {
+    open class func createInventoryBulkLabelWithRequestBuilder(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest) -> RequestBuilder<CreateInventoryBulkLabelResponse> {
         let localVariablePath = "/v1/inventory/bulk-labels"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInventoryBulkLabelRequest)
@@ -289,7 +341,7 @@ open class InventoryAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateListingBulkUpdateResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CreateInventoryBulkLabelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -342,13 +394,13 @@ open class InventoryAPI {
     /**
      Restore archived inventory items (status returns to active, or sold_out when no stock).
      
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createInventoryBulkRestore(createListingByIdRequest: CreateListingByIdRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryBulkRestoreResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return createInventoryBulkRestoreWithRequestBuilder(createListingByIdRequest: createListingByIdRequest).execute(apiResponseQueue) { result in
+    open class func createInventoryBulkRestore(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryBulkRestoreResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInventoryBulkRestoreWithRequestBuilder(createSaleBulkDeleteRequest: createSaleBulkDeleteRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -364,13 +416,13 @@ open class InventoryAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
-     - parameter createListingByIdRequest: (body)  
+     - parameter createSaleBulkDeleteRequest: (body)  
      - returns: RequestBuilder<CreateInventoryBulkRestoreResponse> 
      */
-    open class func createInventoryBulkRestoreWithRequestBuilder(createListingByIdRequest: CreateListingByIdRequest) -> RequestBuilder<CreateInventoryBulkRestoreResponse> {
+    open class func createInventoryBulkRestoreWithRequestBuilder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) -> RequestBuilder<CreateInventoryBulkRestoreResponse> {
         let localVariablePath = "/v1/inventory/bulk-restore"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createListingByIdRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createSaleBulkDeleteRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
@@ -579,6 +631,53 @@ open class InventoryAPI {
     }
 
     /**
+     Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+     
+     - parameter createInventoryLabelPrintRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createInventoryLabelPrint(createInventoryLabelPrintRequest: CreateInventoryLabelPrintRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryLabelPrintResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInventoryLabelPrintWithRequestBuilder(createInventoryLabelPrintRequest: createInventoryLabelPrintRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+     - POST /v1/inventory/labels/print
+     - Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createInventoryLabelPrintRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateInventoryLabelPrintResponse> 
+     */
+    open class func createInventoryLabelPrintWithRequestBuilder(createInventoryLabelPrintRequest: CreateInventoryLabelPrintRequest? = nil) -> RequestBuilder<CreateInventoryLabelPrintResponse> {
+        let localVariablePath = "/v1/inventory/labels/print"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInventoryLabelPrintRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateInventoryLabelPrintResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Rename a label across every inventory item.
      
      - parameter createListingTagRenameRequest: (body)  
@@ -671,6 +770,105 @@ open class InventoryAPI {
     }
 
     /**
+     Move inventory items to a location.
+     
+     - parameter createInventoryMoveRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createInventoryMove(createInventoryMoveRequest: CreateInventoryMoveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryMoveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInventoryMoveWithRequestBuilder(createInventoryMoveRequest: createInventoryMoveRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Move inventory items to a location.
+     - POST /v1/inventory/move
+     - Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createInventoryMoveRequest: (body)  
+     - returns: RequestBuilder<CreateInventoryMoveResponse> 
+     */
+    open class func createInventoryMoveWithRequestBuilder(createInventoryMoveRequest: CreateInventoryMoveRequest) -> RequestBuilder<CreateInventoryMoveResponse> {
+        let localVariablePath = "/v1/inventory/move"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInventoryMoveRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateInventoryMoveResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Apply a stock count as a recount.
+     
+     - parameter id: (path)  
+     - parameter createInventoryStockCountApplyRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createInventoryStockCountApply(id: String, createInventoryStockCountApplyRequest: CreateInventoryStockCountApplyRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateInventoryStockCountApplyResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createInventoryStockCountApplyWithRequestBuilder(id: id, createInventoryStockCountApplyRequest: createInventoryStockCountApplyRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Apply a stock count as a recount.
+     - POST /v1/inventory/stock-counts/{id}/apply
+     - Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createInventoryStockCountApplyRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateInventoryStockCountApplyResponse> 
+     */
+    open class func createInventoryStockCountApplyWithRequestBuilder(id: String, createInventoryStockCountApplyRequest: CreateInventoryStockCountApplyRequest? = nil) -> RequestBuilder<CreateInventoryStockCountApplyResponse> {
+        var localVariablePath = "/v1/inventory/stock-counts/{id}/apply"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createInventoryStockCountApplyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateInventoryStockCountApplyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Record a serial, IMEI, or licence key against an inventory item.
      
      - parameter id: (path)  
@@ -723,7 +921,7 @@ open class InventoryAPI {
     }
 
     /**
-     Find a unit by identifier.
+     Find a unit by identifier, or by any scanned code.
      
      - parameter createInventoryUnitLookupRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -742,9 +940,9 @@ open class InventoryAPI {
     }
 
     /**
-     Find a unit by identifier.
+     Find a unit by identifier, or by any scanned code.
      - POST /v1/inventory/units/lookup
-     - \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+     - \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
      - BASIC:
        - type: http
        - name: PersonalAccessToken
@@ -765,6 +963,204 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateInventoryUnitLookupResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Create an inventory location.
+     
+     - parameter createLocationRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createLocation(createLocationRequest: CreateLocationRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LocationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createLocationWithRequestBuilder(createLocationRequest: createLocationRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create an inventory location.
+     - POST /v1/locations
+     - `code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createLocationRequest: (body)  
+     - returns: RequestBuilder<LocationResponse> 
+     */
+    open class func createLocationWithRequestBuilder(createLocationRequest: CreateLocationRequest) -> RequestBuilder<LocationResponse> {
+        let localVariablePath = "/v1/locations"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createLocationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LocationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Create a restock purchase order.
+     
+     - parameter createRestockOrderRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createRestockOrder(createRestockOrderRequest: CreateRestockOrderRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRestockOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createRestockOrderWithRequestBuilder(createRestockOrderRequest: createRestockOrderRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create a restock purchase order.
+     - POST /v1/restock-orders
+     - A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createRestockOrderRequest: (body)  
+     - returns: RequestBuilder<CreateRestockOrderResponse> 
+     */
+    open class func createRestockOrderWithRequestBuilder(createRestockOrderRequest: CreateRestockOrderRequest) -> RequestBuilder<CreateRestockOrderResponse> {
+        let localVariablePath = "/v1/restock-orders"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createRestockOrderRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateRestockOrderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Pay a restock purchase order with Crossly Funding.
+     
+     - parameter id: (path)  
+     - parameter createRestockOrderPayWithFundingRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createRestockOrderPayWithFunding(id: String, createRestockOrderPayWithFundingRequest: CreateRestockOrderPayWithFundingRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRestockOrderPayWithFundingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createRestockOrderPayWithFundingWithRequestBuilder(id: id, createRestockOrderPayWithFundingRequest: createRestockOrderPayWithFundingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Pay a restock purchase order with Crossly Funding.
+     - POST /v1/restock-orders/{id}/pay-with-funding
+     - Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createRestockOrderPayWithFundingRequest: (body)  
+     - returns: RequestBuilder<CreateRestockOrderPayWithFundingResponse> 
+     */
+    open class func createRestockOrderPayWithFundingWithRequestBuilder(id: String, createRestockOrderPayWithFundingRequest: CreateRestockOrderPayWithFundingRequest) -> RequestBuilder<CreateRestockOrderPayWithFundingResponse> {
+        var localVariablePath = "/v1/restock-orders/{id}/pay-with-funding"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createRestockOrderPayWithFundingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateRestockOrderPayWithFundingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Receive units of a restock purchase order into stock.
+     
+     - parameter id: (path)  
+     - parameter createRestockOrderReceiveRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createRestockOrderReceive(id: String, createRestockOrderReceiveRequest: CreateRestockOrderReceiveRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRestockOrderReceiveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createRestockOrderReceiveWithRequestBuilder(id: id, createRestockOrderReceiveRequest: createRestockOrderReceiveRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Receive units of a restock purchase order into stock.
+     - POST /v1/restock-orders/{id}/receive
+     - `lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter createRestockOrderReceiveRequest: (body)  
+     - returns: RequestBuilder<CreateRestockOrderReceiveResponse> 
+     */
+    open class func createRestockOrderReceiveWithRequestBuilder(id: String, createRestockOrderReceiveRequest: CreateRestockOrderReceiveRequest) -> RequestBuilder<CreateRestockOrderReceiveResponse> {
+        var localVariablePath = "/v1/restock-orders/{id}/receive"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createRestockOrderReceiveRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateRestockOrderReceiveResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -1519,6 +1915,106 @@ open class InventoryAPI {
     }
 
     /**
+     Archive an inventory location.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteLocation(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LocationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteLocationWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Archive an inventory location.
+     - DELETE /v1/locations/{id}
+     - Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<LocationResponse> 
+     */
+    open class func deleteLocationWithRequestBuilder(id: UUID) -> RequestBuilder<LocationResponse> {
+        var localVariablePath = "/v1/locations/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LocationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a draft restock purchase order.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteRestockOrder(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteWorldOutfitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteRestockOrderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a draft restock purchase order.
+     - DELETE /v1/restock-orders/{id}
+     - A sent order is closed instead (409 `restock_order_locked`).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteWorldOutfitResponse> 
+     */
+    open class func deleteRestockOrderWithRequestBuilder(id: String) -> RequestBuilder<DeleteWorldOutfitResponse> {
+        var localVariablePath = "/v1/restock-orders/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteWorldOutfitResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Take your shop off a street.
      
      - parameter slug: (path)  
@@ -1990,6 +2486,56 @@ open class InventoryAPI {
     }
 
     /**
+     Get an inventory kit's contents.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getInventoryKit(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInventoryKitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInventoryKitWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get an inventory kit's contents.
+     - GET /v1/inventory/{id}/kit
+     - A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetInventoryKitResponse> 
+     */
+    open class func getInventoryKitWithRequestBuilder(id: String) -> RequestBuilder<GetInventoryKitResponse> {
+        var localVariablePath = "/v1/inventory/{id}/kit"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInventoryKitResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List every distinct label across this user's inventory.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -2029,6 +2575,51 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetInventoryLabelResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The store's default label template and fields, and every template.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getInventoryLabelPrintSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInventoryLabelPrintSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInventoryLabelPrintSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The store's default label template and fields, and every template.
+     - GET /v1/inventory/labels/print-settings
+     - What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetInventoryLabelPrintSettingResponse> 
+     */
+    open class func getInventoryLabelPrintSettingWithRequestBuilder() -> RequestBuilder<GetInventoryLabelPrintSettingResponse> {
+        let localVariablePath = "/v1/inventory/labels/print-settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInventoryLabelPrintSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2179,6 +2770,161 @@ open class InventoryAPI {
     }
 
     /**
+     Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+     
+     - parameter days: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getInventoryStale(days: Double? = nil, page: Double? = nil, pageSize: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInventoryStaleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInventoryStaleWithRequestBuilder(days: days, page: page, pageSize: pageSize).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+     - GET /v1/inventory/stale
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter days: (query)  (optional)
+     - parameter page: (query)  (optional)
+     - parameter pageSize: (query)  (optional)
+     - returns: RequestBuilder<GetInventoryStaleResponse> 
+     */
+    open class func getInventoryStaleWithRequestBuilder(days: Double? = nil, page: Double? = nil, pageSize: Double? = nil) -> RequestBuilder<GetInventoryStaleResponse> {
+        let localVariablePath = "/v1/inventory/stale"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "days": days?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "pageSize": pageSize?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInventoryStaleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get a stock count with its lines.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getInventoryStockCount(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInventoryStockCountResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInventoryStockCountWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get a stock count with its lines.
+     - GET /v1/inventory/stock-counts/{id}
+     - One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetInventoryStockCountResponse> 
+     */
+    open class func getInventoryStockCountWithRequestBuilder(id: String) -> RequestBuilder<GetInventoryStockCountResponse> {
+        var localVariablePath = "/v1/inventory/stock-counts/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInventoryStockCountResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get what a stock count found against the books.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getInventoryStockCountVariance(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInventoryStockCountVarianceResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getInventoryStockCountVarianceWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get what a stock count found against the books.
+     - GET /v1/inventory/stock-counts/{id}/variance
+     - Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetInventoryStockCountVarianceResponse> 
+     */
+    open class func getInventoryStockCountVarianceWithRequestBuilder(id: String) -> RequestBuilder<GetInventoryStockCountVarianceResponse> {
+        var localVariablePath = "/v1/inventory/stock-counts/{id}/variance"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInventoryStockCountVarianceResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
      
      - parameter days: (query)  (optional)
@@ -2223,6 +2969,56 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetInventoryValueHistoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get what is stored in one inventory location.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getLocationContent(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetLocationContentResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getLocationContentWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get what is stored in one inventory location.
+     - GET /v1/locations/{id}/contents
+     - The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetLocationContentResponse> 
+     */
+    open class func getLocationContentWithRequestBuilder(id: UUID) -> RequestBuilder<GetLocationContentResponse> {
+        var localVariablePath = "/v1/locations/{id}/contents"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetLocationContentResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -2404,6 +3200,56 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetReputationMineResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get a restock purchase order with its lines and receipts.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getRestockOrder(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetRestockOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getRestockOrderWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get a restock purchase order with its lines and receipts.
+     - GET /v1/restock-orders/{id}
+     - Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<GetRestockOrderResponse> 
+     */
+    open class func getRestockOrderWithRequestBuilder(id: String) -> RequestBuilder<GetRestockOrderResponse> {
+        var localVariablePath = "/v1/restock-orders/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetRestockOrderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -3669,6 +4515,14 @@ open class InventoryAPI {
     }
 
     /**
+     * enum for parameter kits
+     */
+    public enum Kits_listInventory: String, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      List inventory items.
      
      - parameter page: (query)  (optional, default to 1)
@@ -3678,6 +4532,7 @@ open class InventoryAPI {
      - parameter kind: (query) Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      - parameter platforms: (query) Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      - parameter platformMode: (query) \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     - parameter kits: (query) \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. (optional)
      - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      - parameter sku: (query) Exact SKU match: look up the row a supplier product maps to. (optional)
      - parameter updatedSince: (query) Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
@@ -3685,8 +4540,8 @@ open class InventoryAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listInventory(page: Int? = nil, limit: Int? = nil, search: String? = nil, status: String? = nil, kind: Kind_listInventory? = nil, platforms: String? = nil, platformMode: PlatformMode_listInventory? = nil, assignee: String? = nil, sku: String? = nil, updatedSince: Date? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listInventoryWithRequestBuilder(page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, assignee: assignee, sku: sku, updatedSince: updatedSince).execute(apiResponseQueue) { result in
+    open class func listInventory(page: Int? = nil, limit: Int? = nil, search: String? = nil, status: String? = nil, kind: Kind_listInventory? = nil, platforms: String? = nil, platformMode: PlatformMode_listInventory? = nil, kits: Kits_listInventory? = nil, assignee: String? = nil, sku: String? = nil, updatedSince: Date? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listInventoryWithRequestBuilder(page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, kits: kits, assignee: assignee, sku: sku, updatedSince: updatedSince).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3709,12 +4564,13 @@ open class InventoryAPI {
      - parameter kind: (query) Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      - parameter platforms: (query) Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      - parameter platformMode: (query) \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     - parameter kits: (query) \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. (optional)
      - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      - parameter sku: (query) Exact SKU match: look up the row a supplier product maps to. (optional)
      - parameter updatedSince: (query) Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
      - returns: RequestBuilder<ListInventoryResponse> 
      */
-    open class func listInventoryWithRequestBuilder(page: Int? = nil, limit: Int? = nil, search: String? = nil, status: String? = nil, kind: Kind_listInventory? = nil, platforms: String? = nil, platformMode: PlatformMode_listInventory? = nil, assignee: String? = nil, sku: String? = nil, updatedSince: Date? = nil) -> RequestBuilder<ListInventoryResponse> {
+    open class func listInventoryWithRequestBuilder(page: Int? = nil, limit: Int? = nil, search: String? = nil, status: String? = nil, kind: Kind_listInventory? = nil, platforms: String? = nil, platformMode: PlatformMode_listInventory? = nil, kits: Kits_listInventory? = nil, assignee: String? = nil, sku: String? = nil, updatedSince: Date? = nil) -> RequestBuilder<ListInventoryResponse> {
         let localVariablePath = "/v1/inventory"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -3728,6 +4584,7 @@ open class InventoryAPI {
             "kind": kind?.encodeToJSON(),
             "platforms": platforms?.encodeToJSON(),
             "platformMode": platformMode?.encodeToJSON(),
+            "kits": kits?.encodeToJSON(),
             "assignee": assignee?.encodeToJSON(),
             "sku": sku?.encodeToJSON(),
             "updatedSince": updatedSince?.encodeToJSON(),
@@ -3799,6 +4656,89 @@ open class InventoryAPI {
     }
 
     /**
+     * enum for parameter reason
+     */
+    public enum Reason_listInventoryAdjustments: String, CaseIterable {
+        case sold = "sold"
+        case lost = "lost"
+        case received = "received"
+        case released = "released"
+        case found = "found"
+        case reserved = "reserved"
+        case returned = "returned"
+        case recount = "recount"
+        case damaged = "damaged"
+        case writtenOff = "written_off"
+        case transfer = "transfer"
+        case correction = "correction"
+    }
+
+    /**
+     List stock adjustments (the adjustments ledger).
+     
+     - parameter reason: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter itemId: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listInventoryAdjustments(reason: Reason_listInventoryAdjustments? = nil, from: String? = nil, to: String? = nil, itemId: String? = nil, limit: Double? = nil, before: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryAdjustmentsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listInventoryAdjustmentsWithRequestBuilder(reason: reason, from: from, to: to, itemId: itemId, limit: limit, before: before).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List stock adjustments (the adjustments ledger).
+     - GET /v1/inventory/adjustments
+     - Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter reason: (query)  (optional)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter itemId: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter before: (query)  (optional)
+     - returns: RequestBuilder<ListInventoryAdjustmentsResponse> 
+     */
+    open class func listInventoryAdjustmentsWithRequestBuilder(reason: Reason_listInventoryAdjustments? = nil, from: String? = nil, to: String? = nil, itemId: String? = nil, limit: Double? = nil, before: String? = nil) -> RequestBuilder<ListInventoryAdjustmentsResponse> {
+        let localVariablePath = "/v1/inventory/adjustments"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "reason": reason?.encodeToJSON(),
+            "from": from?.encodeToJSON(),
+            "to": to?.encodeToJSON(),
+            "itemId": itemId?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "before": before?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListInventoryAdjustmentsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      List the stock problems the holds ledger finds.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -3844,14 +4784,6 @@ open class InventoryAPI {
     }
 
     /**
-     * enum for parameter history
-     */
-    public enum History_listInventoryHolds: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
-    }
-
-    /**
      List the holds on an inventory item.
      
      - parameter id: (path)  
@@ -3860,7 +4792,7 @@ open class InventoryAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listInventoryHolds(id: String, history: History_listInventoryHolds? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryHoldsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func listInventoryHolds(id: String, history: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryHoldsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return listInventoryHoldsWithRequestBuilder(id: id, history: history).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -3882,7 +4814,7 @@ open class InventoryAPI {
      - parameter history: (query)  (optional)
      - returns: RequestBuilder<ListInventoryHoldsResponse> 
      */
-    open class func listInventoryHoldsWithRequestBuilder(id: String, history: History_listInventoryHolds? = nil) -> RequestBuilder<ListInventoryHoldsResponse> {
+    open class func listInventoryHoldsWithRequestBuilder(id: String, history: Bool? = nil) -> RequestBuilder<ListInventoryHoldsResponse> {
         var localVariablePath = "/v1/inventory/{id}/holds"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -3909,12 +4841,19 @@ open class InventoryAPI {
     /**
      Filter inventory → return matching id list.
      
+     - parameter status: (query) Exact inventory status (e.g. active, archived). (optional)
+     - parameter search: (query) Matches the title or brand (case-insensitive substring). (optional)
+     - parameter category: (query) Top-level category of a listing the item is on (category.main). (optional)
+     - parameter platform: (query) Only items with a platform listing on this platform. (optional)
+     - parameter labels: (query) Comma-separated labels; an item needs at least one of them. (optional)
+     - parameter kind: (query) &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. (optional)
+     - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listInventoryIds(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingIdsResponse?, _ error: Error?) -> Void)) -> RequestTask {
-        return listInventoryIdsWithRequestBuilder().execute(apiResponseQueue) { result in
+    open class func listInventoryIds(status: String? = nil, search: String? = nil, category: String? = nil, platform: String? = nil, labels: String? = nil, kind: String? = nil, assignee: String? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListListingIdsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listInventoryIdsWithRequestBuilder(status: status, search: search, category: category, platform: platform, labels: labels, kind: kind, assignee: assignee).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3930,14 +4869,30 @@ open class InventoryAPI {
      - BASIC:
        - type: http
        - name: PersonalAccessToken
+     - parameter status: (query) Exact inventory status (e.g. active, archived). (optional)
+     - parameter search: (query) Matches the title or brand (case-insensitive substring). (optional)
+     - parameter category: (query) Top-level category of a listing the item is on (category.main). (optional)
+     - parameter platform: (query) Only items with a platform listing on this platform. (optional)
+     - parameter labels: (query) Comma-separated labels; an item needs at least one of them. (optional)
+     - parameter kind: (query) &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. (optional)
+     - parameter assignee: (query) Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      - returns: RequestBuilder<ListListingIdsResponse> 
      */
-    open class func listInventoryIdsWithRequestBuilder() -> RequestBuilder<ListListingIdsResponse> {
+    open class func listInventoryIdsWithRequestBuilder(status: String? = nil, search: String? = nil, category: String? = nil, platform: String? = nil, labels: String? = nil, kind: String? = nil, assignee: String? = nil) -> RequestBuilder<ListListingIdsResponse> {
         let localVariablePath = "/v1/inventory/ids"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "search": search?.encodeToJSON(),
+            "category": category?.encodeToJSON(),
+            "platform": platform?.encodeToJSON(),
+            "labels": labels?.encodeToJSON(),
+            "kind": kind?.encodeToJSON(),
+            "assignee": assignee?.encodeToJSON(),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -3946,6 +4901,119 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListListingIdsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     List items due a restock (at or below their reorder point).
+     
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listInventoryReorder(limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryReorderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listInventoryReorderWithRequestBuilder(limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List items due a restock (at or below their reorder point).
+     - GET /v1/inventory/reorder
+     - Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListInventoryReorderResponse> 
+     */
+    open class func listInventoryReorderWithRequestBuilder(limit: Double? = nil) -> RequestBuilder<ListInventoryReorderResponse> {
+        let localVariablePath = "/v1/inventory/reorder"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListInventoryReorderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listInventoryStockCounts: String, CaseIterable {
+        case cancelled = "cancelled"
+        case _open = "open"
+        case applied = "applied"
+        case reviewing = "reviewing"
+    }
+
+    /**
+     List stock counts.
+     
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listInventoryStockCounts(status: Status_listInventoryStockCounts? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListInventoryStockCountsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listInventoryStockCountsWithRequestBuilder(status: status, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List stock counts.
+     - GET /v1/inventory/stock-counts
+     - Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListInventoryStockCountsResponse> 
+     */
+    open class func listInventoryStockCountsWithRequestBuilder(status: Status_listInventoryStockCounts? = nil, limit: Double? = nil) -> RequestBuilder<ListInventoryStockCountsResponse> {
+        let localVariablePath = "/v1/inventory/stock-counts"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListInventoryStockCountsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -4102,6 +5170,56 @@ open class InventoryAPI {
     }
 
     /**
+     List the store's inventory locations (warehouses, zones, shelves, bins).
+     
+     - parameter archived: (query) true &#x3D; archived locations too. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listLocations(archived: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListLocationsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLocationsWithRequestBuilder(archived: archived).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List the store's inventory locations (warehouses, zones, shelves, bins).
+     - GET /v1/locations
+     - Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter archived: (query) true &#x3D; archived locations too. (optional)
+     - returns: RequestBuilder<ListLocationsResponse> 
+     */
+    open class func listLocationsWithRequestBuilder(archived: Bool? = nil) -> RequestBuilder<ListLocationsResponse> {
+        let localVariablePath = "/v1/locations"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "archived": archived?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListLocationsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -4141,6 +5259,69 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListMainStageEventsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listRestockOrders: String, CaseIterable {
+        case draft = "draft"
+        case closed = "closed"
+        case received = "received"
+        case ordered = "ordered"
+    }
+
+    /**
+     List restock purchase orders.
+     
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listRestockOrders(status: Status_listRestockOrders? = nil, limit: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListRestockOrdersResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listRestockOrdersWithRequestBuilder(status: status, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List restock purchase orders.
+     - GET /v1/restock-orders
+     - Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter status: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - returns: RequestBuilder<ListRestockOrdersResponse> 
+     */
+    open class func listRestockOrdersWithRequestBuilder(status: Status_listRestockOrders? = nil, limit: Double? = nil) -> RequestBuilder<ListRestockOrdersResponse> {
+        let localVariablePath = "/v1/restock-orders"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "status": status?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListRestockOrdersResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -5023,6 +6204,82 @@ open class InventoryAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_searchInventoryUnits: String, CaseIterable {
+        case available = "available"
+        case sold = "sold"
+        case reserved = "reserved"
+        case returned = "returned"
+        case writtenOff = "written_off"
+    }
+
+    /**
+     Search the identified units of your store (serials, IMEIs) across every item.
+     
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter locationId: (query)  (optional)
+     - parameter itemId: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func searchInventoryUnits(q: String? = nil, status: Status_searchInventoryUnits? = nil, locationId: String? = nil, itemId: String? = nil, limit: Double? = nil, offset: Double? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: SearchInventoryUnitsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return searchInventoryUnitsWithRequestBuilder(q: q, status: status, locationId: locationId, itemId: itemId, limit: limit, offset: offset).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Search the identified units of your store (serials, IMEIs) across every item.
+     - GET /v1/inventory/units
+     - `q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter q: (query)  (optional)
+     - parameter status: (query)  (optional)
+     - parameter locationId: (query)  (optional)
+     - parameter itemId: (query)  (optional)
+     - parameter limit: (query)  (optional)
+     - parameter offset: (query)  (optional)
+     - returns: RequestBuilder<SearchInventoryUnitsResponse> 
+     */
+    open class func searchInventoryUnitsWithRequestBuilder(q: String? = nil, status: Status_searchInventoryUnits? = nil, locationId: String? = nil, itemId: String? = nil, limit: Double? = nil, offset: Double? = nil) -> RequestBuilder<SearchInventoryUnitsResponse> {
+        let localVariablePath = "/v1/inventory/units"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": q?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "locationId": locationId?.encodeToJSON(),
+            "itemId": itemId?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+            "offset": offset?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SearchInventoryUnitsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Update an inventory item (partial).
      
      - parameter id: (path)  
@@ -5162,6 +6419,207 @@ open class InventoryAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<UpdateOrderAssigneeByIdResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set an inventory kit's contents.
+     
+     - parameter id: (path)  
+     - parameter updateInventoryKitRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateInventoryKit(id: String, updateInventoryKitRequest: UpdateInventoryKitRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateInventoryKitResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateInventoryKitWithRequestBuilder(id: id, updateInventoryKitRequest: updateInventoryKitRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set an inventory kit's contents.
+     - PUT /v1/inventory/{id}/kit
+     - Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateInventoryKitRequest: (body)  
+     - returns: RequestBuilder<UpdateInventoryKitResponse> 
+     */
+    open class func updateInventoryKitWithRequestBuilder(id: String, updateInventoryKitRequest: UpdateInventoryKitRequest) -> RequestBuilder<UpdateInventoryKitResponse> {
+        var localVariablePath = "/v1/inventory/{id}/kit"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateInventoryKitRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateInventoryKitResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Set the store's default label template and fields.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateInventoryLabelPrintSetting(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetInventoryLabelPrintSettingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateInventoryLabelPrintSettingWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Set the store's default label template and fields.
+     - PUT /v1/inventory/labels/print-settings
+     - Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetInventoryLabelPrintSettingResponse> 
+     */
+    open class func updateInventoryLabelPrintSettingWithRequestBuilder() -> RequestBuilder<GetInventoryLabelPrintSettingResponse> {
+        let localVariablePath = "/v1/inventory/labels/print-settings"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetInventoryLabelPrintSettingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change an inventory location.
+     
+     - parameter id: (path)  
+     - parameter updateLocationRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateLocation(id: UUID, updateLocationRequest: UpdateLocationRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: LocationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateLocationWithRequestBuilder(id: id, updateLocationRequest: updateLocationRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change an inventory location.
+     - PATCH /v1/locations/{id}
+     - Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateLocationRequest: (body)  
+     - returns: RequestBuilder<LocationResponse> 
+     */
+    open class func updateLocationWithRequestBuilder(id: UUID, updateLocationRequest: UpdateLocationRequest) -> RequestBuilder<LocationResponse> {
+        var localVariablePath = "/v1/locations/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateLocationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LocationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Update a restock purchase order, send it or close it.
+     
+     - parameter id: (path)  
+     - parameter updateRestockOrderRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateRestockOrder(id: String, updateRestockOrderRequest: UpdateRestockOrderRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateRestockOrderResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateRestockOrderWithRequestBuilder(id: id, updateRestockOrderRequest: updateRestockOrderRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Update a restock purchase order, send it or close it.
+     - PATCH /v1/restock-orders/{id}
+     - Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateRestockOrderRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateRestockOrderResponse> 
+     */
+    open class func updateRestockOrderWithRequestBuilder(id: String, updateRestockOrderRequest: UpdateRestockOrderRequest? = nil) -> RequestBuilder<CreateRestockOrderResponse> {
+        var localVariablePath = "/v1/restock-orders/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateRestockOrderRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateRestockOrderResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

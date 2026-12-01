@@ -17,8 +17,8 @@ public struct GetBuyerVaultMarketOptionChainResponseRowsCall: Codable, JSONEncod
         case call = "call"
     }
     public enum Cycle: String, Codable, CaseIterable {
-        case monthly = "monthly"
         case weekly = "weekly"
+        case monthly = "monthly"
     }
     public enum Status: String, Codable, CaseIterable {
         case expired = "expired"

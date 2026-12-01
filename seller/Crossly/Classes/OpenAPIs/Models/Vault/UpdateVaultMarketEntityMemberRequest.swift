@@ -16,8 +16,8 @@ public struct UpdateVaultMarketEntityMemberRequest: Codable, JSONEncodable, Hash
         case viewer = "viewer"
         case trader = "trader"
         case admin = "admin"
-        case risk = "risk"
         case ops = "ops"
+        case risk = "risk"
     }
     public var role: Role?
     public var limits: CreateVaultMarketEntityMemberRequestLimits?

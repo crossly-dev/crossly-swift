@@ -13,6 +13,98 @@ import AnyCodable
 open class AutomationAPI {
 
     /**
+     Pause every automation of the store.
+     
+     - parameter createAutomationPauseRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAutomationPause(createAutomationPauseRequest: CreateAutomationPauseRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAutomationPauseWithRequestBuilder(createAutomationPauseRequest: createAutomationPauseRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Pause every automation of the store.
+     - POST /v1/automation/pause
+     - Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \"Paused\". `until` (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createAutomationPauseRequest: (body)  (optional)
+     - returns: RequestBuilder<AutomationResponse> 
+     */
+    open class func createAutomationPauseWithRequestBuilder(createAutomationPauseRequest: CreateAutomationPauseRequest? = nil) -> RequestBuilder<AutomationResponse> {
+        let localVariablePath = "/v1/automation/pause"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAutomationPauseRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Resume the store's automations.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAutomationResume(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAutomationResumeWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Resume the store's automations.
+     - POST /v1/automation/resume
+     - Lifts the pause.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<AutomationResponse> 
+     */
+    open class func createAutomationResumeWithRequestBuilder() -> RequestBuilder<AutomationResponse> {
+        let localVariablePath = "/v1/automation/resume"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Create an automation rule.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -267,6 +359,101 @@ open class AutomationAPI {
     }
 
     /**
+     Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 = Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+     
+     - parameter createAutomationSharingScheduleRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAutomationSharingSchedule(createAutomationSharingScheduleRequest: CreateAutomationSharingScheduleRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationSharingScheduleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAutomationSharingScheduleWithRequestBuilder(createAutomationSharingScheduleRequest: createAutomationSharingScheduleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 = Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+     - POST /v1/automation/sharing-schedules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createAutomationSharingScheduleRequest: (body)  (optional)
+     - returns: RequestBuilder<AutomationSharingScheduleResponse> 
+     */
+    open class func createAutomationSharingScheduleWithRequestBuilder(createAutomationSharingScheduleRequest: CreateAutomationSharingScheduleRequest? = nil) -> RequestBuilder<AutomationSharingScheduleResponse> {
+        let localVariablePath = "/v1/automation/sharing-schedules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createAutomationSharingScheduleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationSharingScheduleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Share now: run one round of the schedule right away (the store's automation guardrails still apply).
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createAutomationSharingScheduleRun(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateAutomationSharingScheduleRunResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createAutomationSharingScheduleRunWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Share now: run one round of the schedule right away (the store's automation guardrails still apply).
+     - POST /v1/automation/sharing-schedules/{id}/run
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<CreateAutomationSharingScheduleRunResponse> 
+     */
+    open class func createAutomationSharingScheduleRunWithRequestBuilder(id: String) -> RequestBuilder<CreateAutomationSharingScheduleRunResponse> {
+        var localVariablePath = "/v1/automation/sharing-schedules/{id}/run"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAutomationSharingScheduleRunResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
      
      - parameter id: (path)  
@@ -463,6 +650,55 @@ open class AutomationAPI {
     }
 
     /**
+     Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteAutomationSharingSchedule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteStoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteAutomationSharingScheduleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+     - DELETE /v1/automation/sharing-schedules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<DeleteStoryResponse> 
+     */
+    open class func deleteAutomationSharingScheduleWithRequestBuilder(id: String) -> RequestBuilder<DeleteStoryResponse> {
+        var localVariablePath = "/v1/automation/sharing-schedules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DeleteStoryResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
      
      - parameter id: (path)  
@@ -512,6 +748,124 @@ open class AutomationAPI {
     }
 
     /**
+     * enum for parameter range
+     */
+    public enum ModelRange_getAutomationActivity: String, CaseIterable {
+        case _24h = "24h"
+        case _7d = "7d"
+        case _30d = "30d"
+    }
+
+    /**
+     What your sharing and engagement bots did, what runs next, and today's cap usage.
+     
+     - parameter range: (query) The window: last 24 hours, 7 days or 30 days. (optional, default to ._24h)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAutomationActivity(range: ModelRange_getAutomationActivity? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAutomationActivityResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAutomationActivityWithRequestBuilder(range: range).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What your sharing and engagement bots did, what runs next, and today's cap usage.
+     - GET /v1/automation/activity
+     - `summary`: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (`counts`), with `failed` and `skipped`. `next`: the next scheduled fires of the workflows that take those actions. `caps`: today's counters against the daily limits (`used` / `cap`). `summary.partial` is true when the range held more steps than one read covers.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter range: (query) The window: last 24 hours, 7 days or 30 days. (optional, default to ._24h)
+     - returns: RequestBuilder<GetAutomationActivityResponse> 
+     */
+    open class func getAutomationActivityWithRequestBuilder(range: ModelRange_getAutomationActivity? = nil) -> RequestBuilder<GetAutomationActivityResponse> {
+        let localVariablePath = "/v1/automation/activity"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "range": range?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAutomationActivityResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter range
+     */
+    public enum ModelRange_getAutomationActivityOutcome: String, CaseIterable {
+        case _24h = "24h"
+        case _7d = "7d"
+        case _30d = "30d"
+    }
+
+    /**
+     What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+     
+     - parameter range: (query) The window: last 24 hours, 7 days or 30 days. (optional, default to ._24h)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAutomationActivityOutcome(range: ModelRange_getAutomationActivityOutcome? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAutomationActivityOutcomeResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAutomationActivityOutcomeWithRequestBuilder(range: range).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+     - GET /v1/automation/activity/outcomes
+     - `treated`: listings shared, relisted or bumped in the range, with likes, offers and sales `per` action in the 72 hours after it (`byKind` splits share / relist / bump). `untreated`: listings live somewhere with none of those in the range, `per` listing per 72 hours. `lift` = treated ÷ untreated (null when there is nothing to compare).
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter range: (query) The window: last 24 hours, 7 days or 30 days. (optional, default to ._24h)
+     - returns: RequestBuilder<GetAutomationActivityOutcomeResponse> 
+     */
+    open class func getAutomationActivityOutcomeWithRequestBuilder(range: ModelRange_getAutomationActivityOutcome? = nil) -> RequestBuilder<GetAutomationActivityOutcomeResponse> {
+        let localVariablePath = "/v1/automation/activity/outcomes"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "range": range?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAutomationActivityOutcomeResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Supported triggerType / actionType / conditionType values for automation rules.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -551,6 +905,96 @@ open class AutomationAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetAutomationCatalogResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get the store's automation guardrails.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAutomationGuardrail(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAutomationGuardrailWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get the store's automation guardrails.
+     - GET /v1/automation/guardrails
+     - `paused` / `pausedUntil` (and `pausedNow`, whether the pause is in force), `quietHours` ({ start, end, tz, days }), `platformCaps` (the seller's own daily limits; missing = recommended), `limits` (every daily limit in force with its recommended value), and price safety: `maxSingleDropBps`, `maxDropPer30dBps`, `protectedTags`, `minMarginBps` (basis points; null = off). `timezone` is the zone days and quiet hours are counted in.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<AutomationResponse> 
+     */
+    open class func getAutomationGuardrailWithRequestBuilder() -> RequestBuilder<AutomationResponse> {
+        let localVariablePath = "/v1/automation/guardrails"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Get today's automation usage against the daily limits.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAutomationGuardrailUsage(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetAutomationGuardrailUsageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAutomationGuardrailUsageWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Get today's automation usage against the daily limits.
+     - GET /v1/automation/guardrails/usage
+     - One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<GetAutomationGuardrailUsageResponse> 
+     */
+    open class func getAutomationGuardrailUsageWithRequestBuilder() -> RequestBuilder<GetAutomationGuardrailUsageResponse> {
+        let localVariablePath = "/v1/automation/guardrails/usage"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAutomationGuardrailUsageResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -707,6 +1151,55 @@ open class AutomationAPI {
     }
 
     /**
+     One sharing schedule.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getAutomationSharingSchedule(id: String, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationSharingScheduleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getAutomationSharingScheduleWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One sharing schedule.
+     - GET /v1/automation/sharing-schedules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<AutomationSharingScheduleResponse> 
+     */
+    open class func getAutomationSharingScheduleWithRequestBuilder(id: String) -> RequestBuilder<AutomationSharingScheduleResponse> {
+        var localVariablePath = "/v1/automation/sharing-schedules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationSharingScheduleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -746,6 +1239,119 @@ open class AutomationAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetRepricingStrategyResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     * enum for parameter range
+     */
+    public enum ModelRange_listAutomationActivityEvents: String, CaseIterable {
+        case _24h = "24h"
+        case _7d = "7d"
+        case _30d = "30d"
+    }
+
+    /**
+     * enum for parameter view
+     */
+    public enum View_listAutomationActivityEvents: String, CaseIterable {
+        case shares = "shares"
+        case relists = "relists"
+        case offers = "offers"
+        case follows = "follows"
+    }
+
+    /**
+     * enum for parameter action
+     */
+    public enum Action_listAutomationActivityEvents: String, CaseIterable {
+        case selfShare = "self_share"
+        case communityShare = "community_share"
+        case partyShare = "party_share"
+        case relist = "relist"
+        case bump = "bump"
+        case offerSent = "offer_sent"
+        case follow = "follow"
+        case unfollow = "unfollow"
+    }
+
+    /**
+     * enum for parameter status
+     */
+    public enum Status_listAutomationActivityEvents: String, CaseIterable {
+        case done = "done"
+        case failed = "failed"
+        case skipped = "skipped"
+    }
+
+    /**
+     The activity tracker: every share, relist, bump, offer and follow your automations made.
+     
+     - parameter range: (query) The window: last 24 hours, 7 days or 30 days. (optional, default to ._24h)
+     - parameter view: (query) Only one family of actions. (optional)
+     - parameter action: (query)  (optional)
+     - parameter platform: (query) A marketplace id, e.g. poshmark. (optional)
+     - parameter status: (query)  (optional)
+     - parameter workflowId: (query)  (optional)
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listAutomationActivityEvents(range: ModelRange_listAutomationActivityEvents? = nil, view: View_listAutomationActivityEvents? = nil, action: Action_listAutomationActivityEvents? = nil, platform: String? = nil, status: Status_listAutomationActivityEvents? = nil, workflowId: UUID? = nil, page: Int? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAutomationActivityEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listAutomationActivityEventsWithRequestBuilder(range: range, view: view, action: action, platform: platform, status: status, workflowId: workflowId, page: page, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The activity tracker: every share, relist, bump, offer and follow your automations made.
+     - GET /v1/automation/activity/events
+     - Newest first. Each row: `at`, `platform`, `action`, `status` (done | failed | skipped), the `listingId` and `listingTitle` (or the follow `target`), `reason` + `reasonLabel` when skipped (excluded by filter, daily cap reached, likers got an offer recently…), `error` when failed, and the workflow and run.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter range: (query) The window: last 24 hours, 7 days or 30 days. (optional, default to ._24h)
+     - parameter view: (query) Only one family of actions. (optional)
+     - parameter action: (query)  (optional)
+     - parameter platform: (query) A marketplace id, e.g. poshmark. (optional)
+     - parameter status: (query)  (optional)
+     - parameter workflowId: (query)  (optional)
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: RequestBuilder<ListAutomationActivityEventsResponse> 
+     */
+    open class func listAutomationActivityEventsWithRequestBuilder(range: ModelRange_listAutomationActivityEvents? = nil, view: View_listAutomationActivityEvents? = nil, action: Action_listAutomationActivityEvents? = nil, platform: String? = nil, status: Status_listAutomationActivityEvents? = nil, workflowId: UUID? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<ListAutomationActivityEventsResponse> {
+        let localVariablePath = "/v1/automation/activity/events"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "range": range?.encodeToJSON(),
+            "view": view?.encodeToJSON(),
+            "action": action?.encodeToJSON(),
+            "platform": platform?.encodeToJSON(),
+            "status": status?.encodeToJSON(),
+            "workflowId": workflowId?.encodeToJSON(),
+            "page": page?.encodeToJSON(),
+            "limit": limit?.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListAutomationActivityEventsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -851,6 +1457,94 @@ open class AutomationAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListAutomationRunsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listAutomationSharingScheduleOptions(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAutomationSharingScheduleOptionsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listAutomationSharingScheduleOptionsWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+     - GET /v1/automation/sharing-schedules/options
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListAutomationSharingScheduleOptionsResponse> 
+     */
+    open class func listAutomationSharingScheduleOptionsWithRequestBuilder() -> RequestBuilder<ListAutomationSharingScheduleOptionsResponse> {
+        let localVariablePath = "/v1/automation/sharing-schedules/options"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListAutomationSharingScheduleOptionsResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listAutomationSharingSchedules(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListAutomationSharingSchedulesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listAutomationSharingSchedulesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+     - GET /v1/automation/sharing-schedules
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListAutomationSharingSchedulesResponse> 
+     */
+    open class func listAutomationSharingSchedulesWithRequestBuilder() -> RequestBuilder<ListAutomationSharingSchedulesResponse> {
+        let localVariablePath = "/v1/automation/sharing-schedules"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListAutomationSharingSchedulesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -963,6 +1657,53 @@ open class AutomationAPI {
     }
 
     /**
+     Update the store's automation guardrails.
+     
+     - parameter updateAutomationGuardrailRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAutomationGuardrail(updateAutomationGuardrailRequest: UpdateAutomationGuardrailRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAutomationGuardrailWithRequestBuilder(updateAutomationGuardrailRequest: updateAutomationGuardrailRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Update the store's automation guardrails.
+     - PUT /v1/automation/guardrails
+     - Only the fields sent change. `platformCaps` replaces the seller's own daily limits (`{ poshmark: { shares: 6000 } }`; a missing action uses the recommended limit, max 100000). `quietHours` is `{ start: \"HH:MM\", end: \"HH:MM\", tz?, days? }` (days 0 = Sunday) or null. Price safety is in basis points (2500 = 25%), null = off. Returns the guardrails.
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter updateAutomationGuardrailRequest: (body)  (optional)
+     - returns: RequestBuilder<AutomationResponse> 
+     */
+    open class func updateAutomationGuardrailWithRequestBuilder(updateAutomationGuardrailRequest: UpdateAutomationGuardrailRequest? = nil) -> RequestBuilder<AutomationResponse> {
+        let localVariablePath = "/v1/automation/guardrails"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAutomationGuardrailRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Update an automation rule (full replace).
      
      - parameter id: (path)  
@@ -1012,6 +1753,57 @@ open class AutomationAPI {
         let localVariableRequestBuilder: RequestBuilder<GetAutomationRuleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+     
+     - parameter id: (path)  
+     - parameter updateAutomationSharingScheduleRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateAutomationSharingSchedule(id: String, updateAutomationSharingScheduleRequest: UpdateAutomationSharingScheduleRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: AutomationSharingScheduleResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateAutomationSharingScheduleWithRequestBuilder(id: id, updateAutomationSharingScheduleRequest: updateAutomationSharingScheduleRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+     - PATCH /v1/automation/sharing-schedules/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateAutomationSharingScheduleRequest: (body)  (optional)
+     - returns: RequestBuilder<AutomationSharingScheduleResponse> 
+     */
+    open class func updateAutomationSharingScheduleWithRequestBuilder(id: String, updateAutomationSharingScheduleRequest: UpdateAutomationSharingScheduleRequest? = nil) -> RequestBuilder<AutomationSharingScheduleResponse> {
+        var localVariablePath = "/v1/automation/sharing-schedules/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAutomationSharingScheduleRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutomationSharingScheduleResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**

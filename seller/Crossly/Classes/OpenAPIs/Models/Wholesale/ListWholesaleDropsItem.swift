@@ -22,17 +22,16 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
     public var storefrontId: String?
     public var published: Bool
     public var endsAt: Date?
-    public var eventId: String?
+    public var supplierName: String?
+    public var sellerUserId: String
     public var format: String
     public var config: [String: AnyCodable]
-    public var sellerUserId: String
     public var coverImageUrl: String?
     public var platformListingIds: [String]?
     public var dropAt: Date
     public var partnerId: String?
     public var wholesaleUnitCostCents: Double?
     public var unitsPurchased: Double?
-    public var supplierName: String?
     public var poReference: String?
     public var retailUnitPriceCents: Double?
     public var buyerApiEnabled: Bool
@@ -46,6 +45,7 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
     public var countdownAt: Date?
     public var pausedAt: Date?
     public var liveStreamId: String?
+    public var eventId: String?
     public var spatialDropId: String?
     public var timezone: String?
     public var featuredStatus: String?
@@ -59,7 +59,7 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
     public var catalogName: String?
     public var reservations: ListWholesaleDropsItemReservations
 
-    public init(id: String, name: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: String, releasedAt: Date? = nil, storefrontId: String? = nil, published: Bool, endsAt: Date? = nil, eventId: String? = nil, format: String, config: [String: AnyCodable], sellerUserId: String, coverImageUrl: String? = nil, platformListingIds: [String]? = nil, dropAt: Date, partnerId: String? = nil, wholesaleUnitCostCents: Double? = nil, unitsPurchased: Double? = nil, supplierName: String? = nil, poReference: String? = nil, retailUnitPriceCents: Double? = nil, buyerApiEnabled: Bool, perCustomerLimit: Double? = nil, previewFrom: Date? = nil, publishedAt: Date? = nil, reviewNote: String? = nil, reviewedAt: Date? = nil, placements: [String], announceAt: Date? = nil, countdownAt: Date? = nil, pausedAt: Date? = nil, liveStreamId: String? = nil, spatialDropId: String? = nil, timezone: String? = nil, featuredStatus: String? = nil, audience: String, audienceCatalogId: String? = nil, dropKind: String, depositBps: Double? = nil, shipBy: String? = nil, balanceNetDays: Double? = nil, listingCount: Double, catalogName: String? = nil, reservations: ListWholesaleDropsItemReservations) {
+    public init(id: String, name: String, createdAt: Date, updatedAt: Date, description: String? = nil, status: String, releasedAt: Date? = nil, storefrontId: String? = nil, published: Bool, endsAt: Date? = nil, supplierName: String? = nil, sellerUserId: String, format: String, config: [String: AnyCodable], coverImageUrl: String? = nil, platformListingIds: [String]? = nil, dropAt: Date, partnerId: String? = nil, wholesaleUnitCostCents: Double? = nil, unitsPurchased: Double? = nil, poReference: String? = nil, retailUnitPriceCents: Double? = nil, buyerApiEnabled: Bool, perCustomerLimit: Double? = nil, previewFrom: Date? = nil, publishedAt: Date? = nil, reviewNote: String? = nil, reviewedAt: Date? = nil, placements: [String], announceAt: Date? = nil, countdownAt: Date? = nil, pausedAt: Date? = nil, liveStreamId: String? = nil, eventId: String? = nil, spatialDropId: String? = nil, timezone: String? = nil, featuredStatus: String? = nil, audience: String, audienceCatalogId: String? = nil, dropKind: String, depositBps: Double? = nil, shipBy: String? = nil, balanceNetDays: Double? = nil, listingCount: Double, catalogName: String? = nil, reservations: ListWholesaleDropsItemReservations) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
@@ -70,17 +70,16 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
         self.storefrontId = storefrontId
         self.published = published
         self.endsAt = endsAt
-        self.eventId = eventId
+        self.supplierName = supplierName
+        self.sellerUserId = sellerUserId
         self.format = format
         self.config = config
-        self.sellerUserId = sellerUserId
         self.coverImageUrl = coverImageUrl
         self.platformListingIds = platformListingIds
         self.dropAt = dropAt
         self.partnerId = partnerId
         self.wholesaleUnitCostCents = wholesaleUnitCostCents
         self.unitsPurchased = unitsPurchased
-        self.supplierName = supplierName
         self.poReference = poReference
         self.retailUnitPriceCents = retailUnitPriceCents
         self.buyerApiEnabled = buyerApiEnabled
@@ -94,6 +93,7 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
         self.countdownAt = countdownAt
         self.pausedAt = pausedAt
         self.liveStreamId = liveStreamId
+        self.eventId = eventId
         self.spatialDropId = spatialDropId
         self.timezone = timezone
         self.featuredStatus = featuredStatus
@@ -119,17 +119,16 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
         case storefrontId
         case published
         case endsAt
-        case eventId
+        case supplierName
+        case sellerUserId
         case format
         case config
-        case sellerUserId
         case coverImageUrl
         case platformListingIds
         case dropAt
         case partnerId
         case wholesaleUnitCostCents
         case unitsPurchased
-        case supplierName
         case poReference
         case retailUnitPriceCents
         case buyerApiEnabled
@@ -143,6 +142,7 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
         case countdownAt
         case pausedAt
         case liveStreamId
+        case eventId
         case spatialDropId
         case timezone
         case featuredStatus
@@ -171,17 +171,16 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encode(published, forKey: .published)
         try container.encodeIfPresent(endsAt, forKey: .endsAt)
-        try container.encodeIfPresent(eventId, forKey: .eventId)
+        try container.encodeIfPresent(supplierName, forKey: .supplierName)
+        try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encode(format, forKey: .format)
         try container.encode(config, forKey: .config)
-        try container.encode(sellerUserId, forKey: .sellerUserId)
         try container.encodeIfPresent(coverImageUrl, forKey: .coverImageUrl)
         try container.encodeIfPresent(platformListingIds, forKey: .platformListingIds)
         try container.encode(dropAt, forKey: .dropAt)
         try container.encodeIfPresent(partnerId, forKey: .partnerId)
         try container.encodeIfPresent(wholesaleUnitCostCents, forKey: .wholesaleUnitCostCents)
         try container.encodeIfPresent(unitsPurchased, forKey: .unitsPurchased)
-        try container.encodeIfPresent(supplierName, forKey: .supplierName)
         try container.encodeIfPresent(poReference, forKey: .poReference)
         try container.encodeIfPresent(retailUnitPriceCents, forKey: .retailUnitPriceCents)
         try container.encode(buyerApiEnabled, forKey: .buyerApiEnabled)
@@ -195,6 +194,7 @@ public struct ListWholesaleDropsItem: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(countdownAt, forKey: .countdownAt)
         try container.encodeIfPresent(pausedAt, forKey: .pausedAt)
         try container.encodeIfPresent(liveStreamId, forKey: .liveStreamId)
+        try container.encodeIfPresent(eventId, forKey: .eventId)
         try container.encodeIfPresent(spatialDropId, forKey: .spatialDropId)
         try container.encodeIfPresent(timezone, forKey: .timezone)
         try container.encodeIfPresent(featuredStatus, forKey: .featuredStatus)

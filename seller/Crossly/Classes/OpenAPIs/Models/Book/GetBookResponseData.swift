@@ -32,38 +32,52 @@ public struct GetBookResponseData: Codable, JSONEncodable, Hashable {
         case m11 = "m11"
         case m12 = "m12"
     }
+    public enum Method: String, Codable, CaseIterable {
+        case cash = "cash"
+        case accrual = "accrual"
+    }
     public var year: Double
     /** The year of the seller's earliest visible sale (archived included), so the year picker spans first sale to now; null with no sales (readers then offer the current year and four back). */
     public var firstSaleYear: Double?
     public var period: Period
+    /** The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note). */
+    public var method: Method
     public var range: GetBookExpenseResponseDataRange
     public var prevRange: CreateListingTagRenameRequest
     public var kpis: GetBookResponseDataKpis
     public var pnl: GetBookResponseDataPnl
+    public var programs: GetBookResponseDataPrograms?
     public var monthly: [GetBookResponseDataMonthly]
     public var byMarketplace: [GetBookResponseDataByMarketplace]
+    /** Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads. */
+    public var byStore: [GetBookResponseDataByStore]?
     public var cogsDetail: GetBookResponseDataCogsDetail
     public var mileage: GetBookResponseDataMileage
     public var expensesTotals: [GetBookResponseDataExpensesTotals]
     public var estimatedTax: GetBookResponseDataEstimatedTax
     public var salesTax: GetBookResponseDataSalesTax
+    public var liabilities: GetBookResponseDataLiabilities?
     public var health: GetBookResponseDataHealth
 
-    public init(year: Double, firstSaleYear: Double? = nil, period: Period, range: GetBookExpenseResponseDataRange, prevRange: CreateListingTagRenameRequest, kpis: GetBookResponseDataKpis, pnl: GetBookResponseDataPnl, monthly: [GetBookResponseDataMonthly], byMarketplace: [GetBookResponseDataByMarketplace], cogsDetail: GetBookResponseDataCogsDetail, mileage: GetBookResponseDataMileage, expensesTotals: [GetBookResponseDataExpensesTotals], estimatedTax: GetBookResponseDataEstimatedTax, salesTax: GetBookResponseDataSalesTax, health: GetBookResponseDataHealth) {
+    public init(year: Double, firstSaleYear: Double? = nil, period: Period, method: Method, range: GetBookExpenseResponseDataRange, prevRange: CreateListingTagRenameRequest, kpis: GetBookResponseDataKpis, pnl: GetBookResponseDataPnl, programs: GetBookResponseDataPrograms? = nil, monthly: [GetBookResponseDataMonthly], byMarketplace: [GetBookResponseDataByMarketplace], byStore: [GetBookResponseDataByStore]? = nil, cogsDetail: GetBookResponseDataCogsDetail, mileage: GetBookResponseDataMileage, expensesTotals: [GetBookResponseDataExpensesTotals], estimatedTax: GetBookResponseDataEstimatedTax, salesTax: GetBookResponseDataSalesTax, liabilities: GetBookResponseDataLiabilities? = nil, health: GetBookResponseDataHealth) {
         self.year = year
         self.firstSaleYear = firstSaleYear
         self.period = period
+        self.method = method
         self.range = range
         self.prevRange = prevRange
         self.kpis = kpis
         self.pnl = pnl
+        self.programs = programs
         self.monthly = monthly
         self.byMarketplace = byMarketplace
+        self.byStore = byStore
         self.cogsDetail = cogsDetail
         self.mileage = mileage
         self.expensesTotals = expensesTotals
         self.estimatedTax = estimatedTax
         self.salesTax = salesTax
+        self.liabilities = liabilities
         self.health = health
     }
 
@@ -71,17 +85,21 @@ public struct GetBookResponseData: Codable, JSONEncodable, Hashable {
         case year
         case firstSaleYear
         case period
+        case method
         case range
         case prevRange
         case kpis
         case pnl
+        case programs
         case monthly
         case byMarketplace
+        case byStore
         case cogsDetail
         case mileage
         case expensesTotals
         case estimatedTax
         case salesTax
+        case liabilities
         case health
     }
 
@@ -92,17 +110,21 @@ public struct GetBookResponseData: Codable, JSONEncodable, Hashable {
         try container.encode(year, forKey: .year)
         try container.encodeIfPresent(firstSaleYear, forKey: .firstSaleYear)
         try container.encode(period, forKey: .period)
+        try container.encode(method, forKey: .method)
         try container.encode(range, forKey: .range)
         try container.encode(prevRange, forKey: .prevRange)
         try container.encode(kpis, forKey: .kpis)
         try container.encode(pnl, forKey: .pnl)
+        try container.encodeIfPresent(programs, forKey: .programs)
         try container.encode(monthly, forKey: .monthly)
         try container.encode(byMarketplace, forKey: .byMarketplace)
+        try container.encodeIfPresent(byStore, forKey: .byStore)
         try container.encode(cogsDetail, forKey: .cogsDetail)
         try container.encode(mileage, forKey: .mileage)
         try container.encode(expensesTotals, forKey: .expensesTotals)
         try container.encode(estimatedTax, forKey: .estimatedTax)
         try container.encode(salesTax, forKey: .salesTax)
+        try container.encodeIfPresent(liabilities, forKey: .liabilities)
         try container.encode(health, forKey: .health)
     }
 }

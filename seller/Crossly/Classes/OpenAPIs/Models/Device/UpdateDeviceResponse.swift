@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct UpdateDeviceResponse: Codable, JSONEncodable, Hashable {
 
-    public var data: IdName
+    public var data: ListIntegrationQuickbookTaxCodesItem
 
-    public init(data: IdName) {
+    public init(data: ListIntegrationQuickbookTaxCodesItem) {
         self.data = data
     }
 

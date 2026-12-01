@@ -14,9 +14,9 @@ public struct UpdateWorldExperienceNotificationOptInRequest: Codable, JSONEncoda
 
     public enum Source: String, Codable, CaseIterable {
         case settings = "settings"
+        case detail = "detail"
         case event = "event"
         case game = "game"
-        case detail = "detail"
     }
     public var optedIn: Bool
     public var source: Source?

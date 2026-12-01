@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetSpatialPartyResponsePartyMembers: Codable, JSONEncodable, Hashable {
 
     public enum Role: String, Codable, CaseIterable {
-        case leader = "leader"
         case member = "member"
+        case leader = "leader"
     }
     public var userId: String
     public var name: String

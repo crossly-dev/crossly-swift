@@ -13,8 +13,8 @@ import AnyCodable
 public struct GetVaultMarketTaxResponseGiftsOut: Codable, JSONEncodable, Hashable {
 
     public enum Kind: String, Codable, CaseIterable {
-        case giftOut = "gift_out"
         case donate = "donate"
+        case giftOut = "gift_out"
     }
     public var vaultItemId: String
     public var title: String?

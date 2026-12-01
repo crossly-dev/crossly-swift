@@ -27,7 +27,7 @@ Run a group buy on a listing with stock: price tiers by committed quantity, a go
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createGroupBuyRequest = CreateGroupBuyRequest(listingSlug: "listingSlug_example", tiers: [CreateGroupBuyRequestTiers(minBuyers: 123, priceCents: 123)], minBuyers: 123, days: 123) // CreateGroupBuyRequest | 
+let createGroupBuyRequest = CreateGroupBuyRequest(listingSlug: "listingSlug_example", tiers: [MinQtyPriceCents(minQty: 123, priceCents: 123)], title: "title_example", description: "description_example", goalQty: 123, minQtyToProceed: 123, perBuyerMax: 123, endsAt: "endsAt_example", days: 123, paymentMode: "paymentMode_example", goalMiss: "goalMiss_example", extendDays: 123, visibility: "visibility_example", visibilityTierId: "visibilityTierId_example", placement: CreateGroupBuyRequestPlacement(storefront: false, site: false, marketplace: false, pinned: false), shareCopy: "shareCopy_example", shareImageUrl: "shareImageUrl_example") // CreateGroupBuyRequest | 
 
 // Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 GroupBuysAPI.createGroupBuy(createGroupBuyRequest: createGroupBuyRequest) { (response, error) in
@@ -401,7 +401,7 @@ This endpoint does not need any parameter.
 
 # **updateGroupBuy**
 ```swift
-    open class func updateGroupBuy(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil, completion: @escaping (_ data: UpdateGroupBuyResponse?, _ error: Error?) -> Void)
+    open class func updateGroupBuy(id: String, updateGroupBuyRequest: UpdateGroupBuyRequest? = nil, completion: @escaping (_ data: DeleteLiveClipResponse?, _ error: Error?) -> Void)
 ```
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
@@ -436,7 +436,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

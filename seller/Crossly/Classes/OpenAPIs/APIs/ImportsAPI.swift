@@ -59,6 +59,52 @@ open class ImportsAPI {
     }
 
     /**
+     Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+     
+     - parameter createImportCompetitorRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createImportCompetitor(createImportCompetitorRequest: CreateImportCompetitorRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateImportCompetitorResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createImportCompetitorWithRequestBuilder(createImportCompetitorRequest: createImportCompetitorRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+     - POST /v1/imports/competitor
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createImportCompetitorRequest: (body)  
+     - returns: RequestBuilder<CreateImportCompetitorResponse> 
+     */
+    open class func createImportCompetitorWithRequestBuilder(createImportCompetitorRequest: CreateImportCompetitorRequest) -> RequestBuilder<CreateImportCompetitorResponse> {
+        let localVariablePath = "/v1/imports/competitor"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createImportCompetitorRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateImportCompetitorResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Get one import job.
      
      - parameter id: (path)  

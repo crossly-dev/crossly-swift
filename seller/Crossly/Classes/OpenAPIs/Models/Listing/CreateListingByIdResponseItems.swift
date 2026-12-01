@@ -107,6 +107,8 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
     public var source: String
     /** Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing. */
     public var duplicateOfListingId: String?
+    /** The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy. */
+    public var duplicatedFromId: String?
     /** UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft. */
     public var clientDraftId: String?
     /** The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/. */
@@ -118,10 +120,16 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
     public var storefrontId: String?
     /** The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613. */
     public var assigneeMemberId: String?
+    /** When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here. */
+    public var firstListedAt: Date?
+    /** When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt. */
+    public var lastPriceChangeAt: Date?
+    /** scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it. */
+    public var qualityScore: Double?
     public var createdAt: Date
     public var updatedAt: Date
 
-    public init(effectiveTitle: String, effectivePrice: String? = nil, effectiveDescription: String? = nil, effectiveImages: [String], effectiveBrand: String? = nil, effectiveCondition: String? = nil, effectiveSize: String? = nil, effectiveSku: String? = nil, effectiveColor: [String], effectiveTags: [String], platformListings: [[String: AnyCodable]], inventoryItemId: String? = nil, id: String, userId: String, name: String? = nil, title: String? = nil, description: String? = nil, descriptionHtml: String? = nil, price: String? = nil, currency: String? = nil, images: [String]? = nil, videoUrl: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], status: String, condition: String? = nil, gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, brand: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], tags: [String], sku: String? = nil, isDigital: Bool, quantity: Double, quantityAvailable: Double, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, source: String, duplicateOfListingId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil, storefrontId: String? = nil, assigneeMemberId: String? = nil, createdAt: Date, updatedAt: Date) {
+    public init(effectiveTitle: String, effectivePrice: String? = nil, effectiveDescription: String? = nil, effectiveImages: [String], effectiveBrand: String? = nil, effectiveCondition: String? = nil, effectiveSize: String? = nil, effectiveSku: String? = nil, effectiveColor: [String], effectiveTags: [String], platformListings: [[String: AnyCodable]], inventoryItemId: String? = nil, id: String, userId: String, name: String? = nil, title: String? = nil, description: String? = nil, descriptionHtml: String? = nil, price: String? = nil, currency: String? = nil, images: [String]? = nil, videoUrl: String? = nil, aiMediaUrls: [String], aiMediaDeclared: Bool, aiMediaDetectedUrls: [String], status: String, condition: String? = nil, gradeKey: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, brand: String? = nil, size: String? = nil, material: String? = nil, style: String? = nil, pattern: String? = nil, department: String? = nil, gender: String? = nil, itemType: String? = nil, sizeSystem: String? = nil, color: [String], tags: [String], sku: String? = nil, isDigital: Bool, quantity: Double, quantityAvailable: Double, weightLb: String? = nil, weightOz: String? = nil, dimensionLIn: String? = nil, dimensionWIn: String? = nil, dimensionHIn: String? = nil, publishAt: Date? = nil, scheduledPlatforms: [String]? = nil, parentListingId: String? = nil, groupKind: GroupKind? = nil, isBundle: Bool, automationAssignedRuleIds: [String], automationBlockedRuleIds: [String], automationAssignedChainIds: [String], automationBlockedChainIds: [String], workflowBlockedIds: [String], workflowAssignedIds: [String], hsCode: String? = nil, countryOfOrigin: String? = nil, priceFloorCents: Double? = nil, floorIsNet: Bool, delistedAt: Date? = nil, soldAt: Date? = nil, ebayAttributesEnrichedAt: Date? = nil, source: String, duplicateOfListingId: String? = nil, duplicatedFromId: String? = nil, clientDraftId: String? = nil, attributedOauthAppId: String? = nil, attributedGrantId: String? = nil, quotaBucket: String? = nil, storefrontId: String? = nil, assigneeMemberId: String? = nil, firstListedAt: Date? = nil, lastPriceChangeAt: Date? = nil, qualityScore: Double? = nil, createdAt: Date, updatedAt: Date) {
         self.effectiveTitle = effectiveTitle
         self.effectivePrice = effectivePrice
         self.effectiveDescription = effectiveDescription
@@ -191,12 +199,16 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
         self.ebayAttributesEnrichedAt = ebayAttributesEnrichedAt
         self.source = source
         self.duplicateOfListingId = duplicateOfListingId
+        self.duplicatedFromId = duplicatedFromId
         self.clientDraftId = clientDraftId
         self.attributedOauthAppId = attributedOauthAppId
         self.attributedGrantId = attributedGrantId
         self.quotaBucket = quotaBucket
         self.storefrontId = storefrontId
         self.assigneeMemberId = assigneeMemberId
+        self.firstListedAt = firstListedAt
+        self.lastPriceChangeAt = lastPriceChangeAt
+        self.qualityScore = qualityScore
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -271,12 +283,16 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
         case ebayAttributesEnrichedAt
         case source
         case duplicateOfListingId
+        case duplicatedFromId
         case clientDraftId
         case attributedOauthAppId
         case attributedGrantId
         case quotaBucket
         case storefrontId
         case assigneeMemberId
+        case firstListedAt
+        case lastPriceChangeAt
+        case qualityScore
         case createdAt
         case updatedAt
     }
@@ -354,12 +370,16 @@ public struct CreateListingByIdResponseItems: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(ebayAttributesEnrichedAt, forKey: .ebayAttributesEnrichedAt)
         try container.encode(source, forKey: .source)
         try container.encodeIfPresent(duplicateOfListingId, forKey: .duplicateOfListingId)
+        try container.encodeIfPresent(duplicatedFromId, forKey: .duplicatedFromId)
         try container.encodeIfPresent(clientDraftId, forKey: .clientDraftId)
         try container.encodeIfPresent(attributedOauthAppId, forKey: .attributedOauthAppId)
         try container.encodeIfPresent(attributedGrantId, forKey: .attributedGrantId)
         try container.encodeIfPresent(quotaBucket, forKey: .quotaBucket)
         try container.encodeIfPresent(storefrontId, forKey: .storefrontId)
         try container.encodeIfPresent(assigneeMemberId, forKey: .assigneeMemberId)
+        try container.encodeIfPresent(firstListedAt, forKey: .firstListedAt)
+        try container.encodeIfPresent(lastPriceChangeAt, forKey: .lastPriceChangeAt)
+        try container.encodeIfPresent(qualityScore, forKey: .qualityScore)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
     }

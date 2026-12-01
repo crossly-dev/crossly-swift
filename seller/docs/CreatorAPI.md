@@ -203,7 +203,7 @@ This endpoint does not need any parameter.
 
 # **listCreatorExperienceKeys**
 ```swift
-    open class func listCreatorExperienceKeys(includeRevoked: IncludeRevoked_listCreatorExperienceKeys? = nil, experienceId: String? = nil, completion: @escaping (_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)
+    open class func listCreatorExperienceKeys(includeRevoked: Bool? = nil, experienceId: String? = nil, completion: @escaping (_ data: ListCreatorExperienceKeysResponse?, _ error: Error?) -> Void)
 ```
 
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
@@ -213,7 +213,7 @@ Your experience API keys, newest first (never the secret). ?includeRevoked=true 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let includeRevoked = "includeRevoked_example" // String |  (optional)
+let includeRevoked = true // Bool |  (optional)
 let experienceId = "experienceId_example" // String |  (optional)
 
 // Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
@@ -233,7 +233,7 @@ CreatorAPI.listCreatorExperienceKeys(includeRevoked: includeRevoked, experienceI
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeRevoked** | **String** |  | [optional] 
+ **includeRevoked** | **Bool** |  | [optional] 
  **experienceId** | **String** |  | [optional] 
 
 ### Return type

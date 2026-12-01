@@ -29,7 +29,7 @@ public struct GetWorldPropertyRentalResponseData: Codable, JSONEncodable, Hashab
     public var weeksPaid: Double
     public var render: GetWorldPropertyRentalResponseDataRender
     public var photo: GetWorldPropertyRentalResponseDataPhoto
-    public var standing: NameObject2?
+    public var standing: NameObject3?
     public var leaseId: String
     public var plotId: String
     public var label: String
@@ -49,9 +49,9 @@ public struct GetWorldPropertyRentalResponseData: Codable, JSONEncodable, Hashab
     public var autopay: Bool
     /** Renting out: who rents it. Renting: who owns it. Display name only. */
     public var counterparty: String?
-    public var showroom: IdName2?
+    public var showroom: IdName?
 
-    public init(payments: [GetWorldPropertyRentalResponseDataPayments], terms: GetWorldPropertyRentalResponseDataTerms, nextPaymentCents: Double? = nil, weeksPaid: Double, render: GetWorldPropertyRentalResponseDataRender, photo: GetWorldPropertyRentalResponseDataPhoto, standing: NameObject2? = nil, leaseId: String, plotId: String, label: String, street: String, number: Double, status: Status, rentWeeklyCents: Double, paidThrough: String? = nil, nextDueAt: String? = nil, endsIfUnpaidAt: String? = nil, termsFrozenAt: String? = nil, createdAt: String, endedAt: String? = nil, endReason: String? = nil, rail: Rail? = nil, autopay: Bool, counterparty: String? = nil, showroom: IdName2? = nil) {
+    public init(payments: [GetWorldPropertyRentalResponseDataPayments], terms: GetWorldPropertyRentalResponseDataTerms, nextPaymentCents: Double? = nil, weeksPaid: Double, render: GetWorldPropertyRentalResponseDataRender, photo: GetWorldPropertyRentalResponseDataPhoto, standing: NameObject3? = nil, leaseId: String, plotId: String, label: String, street: String, number: Double, status: Status, rentWeeklyCents: Double, paidThrough: String? = nil, nextDueAt: String? = nil, endsIfUnpaidAt: String? = nil, termsFrozenAt: String? = nil, createdAt: String, endedAt: String? = nil, endReason: String? = nil, rail: Rail? = nil, autopay: Bool, counterparty: String? = nil, showroom: IdName? = nil) {
         self.payments = payments
         self.terms = terms
         self.nextPaymentCents = nextPaymentCents

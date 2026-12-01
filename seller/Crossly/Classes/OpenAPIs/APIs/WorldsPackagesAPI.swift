@@ -484,14 +484,6 @@ open class WorldsPackagesAPI {
     }
 
     /**
-     * enum for parameter archived
-     */
-    public enum Archived_listWorldPackages: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
-    }
-
-    /**
      Your package library: reusable models and modules, newest first, with how many places hold copies.
      
      - parameter archived: (query)  (optional)
@@ -499,7 +491,7 @@ open class WorldsPackagesAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldPackages(archived: Archived_listWorldPackages? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldPackagesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func listWorldPackages(archived: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldPackagesResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return listWorldPackagesWithRequestBuilder(archived: archived).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -519,7 +511,7 @@ open class WorldsPackagesAPI {
      - parameter archived: (query)  (optional)
      - returns: RequestBuilder<ListWorldPackagesResponse> 
      */
-    open class func listWorldPackagesWithRequestBuilder(archived: Archived_listWorldPackages? = nil) -> RequestBuilder<ListWorldPackagesResponse> {
+    open class func listWorldPackagesWithRequestBuilder(archived: Bool? = nil) -> RequestBuilder<ListWorldPackagesResponse> {
         let localVariablePath = "/v1/worlds/packages"
         let localVariableURLString = CrosslyAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

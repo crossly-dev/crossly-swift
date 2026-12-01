@@ -12,39 +12,21 @@ import AnyCodable
 
 public struct CreateListingBulkUpdateRequest: Codable, JSONEncodable, Hashable {
 
-    public var listingIds: [String]
-    public var updates: CreateListingBulkUpdateRequestUpdates
-    /** bulk-hard-delete only: also delete listings that are NOT archived/sold. They stay live on the marketplaces (delete never delists — archive does) and Crossly stops tracking them. Without it, such a request 409s with the counts a confirmation needs. */
-    public var allowLive: Bool?
-    /** bulk-hard-delete only: return the counts (found / live / per marketplace) without deleting — what the confirmation dialog shows. */
-    public var dryRun: Bool?
-    public var filters: CreateListingBulkDeleteRequestFilters?
+    public var rows: [CreateListingBulkUpdateRequestRows]
 
-    public init(listingIds: [String], updates: CreateListingBulkUpdateRequestUpdates, allowLive: Bool? = nil, dryRun: Bool? = nil, filters: CreateListingBulkDeleteRequestFilters? = nil) {
-        self.listingIds = listingIds
-        self.updates = updates
-        self.allowLive = allowLive
-        self.dryRun = dryRun
-        self.filters = filters
+    public init(rows: [CreateListingBulkUpdateRequestRows]) {
+        self.rows = rows
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case listingIds
-        case updates
-        case allowLive
-        case dryRun
-        case filters
+        case rows
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(listingIds, forKey: .listingIds)
-        try container.encode(updates, forKey: .updates)
-        try container.encodeIfPresent(allowLive, forKey: .allowLive)
-        try container.encodeIfPresent(dryRun, forKey: .dryRun)
-        try container.encodeIfPresent(filters, forKey: .filters)
+        try container.encode(rows, forKey: .rows)
     }
 }
 

@@ -22,9 +22,9 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
     public var costBasisCents: Double?
     public var title: String?
     public var listingId: String?
-    public var batchId: String
-    public var error: String?
     public var position: Double
+    public var error: String?
+    public var batchId: String
     public var identifyRoute: String?
     public var sourceImageUrl: String
     public var imageUrls: [String]
@@ -45,7 +45,7 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
     public var magicDraftId: String?
     public var scanCaptureId: String?
 
-    public init(id: String, createdAt: Date, status: String, variantId: String? = nil, quantity: Double, condition: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, costBasisCents: Double? = nil, title: String? = nil, listingId: String? = nil, batchId: String, error: String? = nil, position: Double, identifyRoute: String? = nil, sourceImageUrl: String, imageUrls: [String], cellRegion: CreateBulkBatchItemResponseCellRegion? = nil, cropUrl: String? = nil, backImageUrl: String? = nil, backCropUrl: String? = nil, anchorKind: String? = nil, anchorValue: String? = nil, skuId: String? = nil, confidence: Double? = nil, priceSuggestedCents: Double? = nil, priceCents: Double? = nil, priceBasis: String? = nil, priceSampleSize: Double? = nil, matchSource: String? = nil, magicRunId: String? = nil, magicDraftId: String? = nil, scanCaptureId: String? = nil) {
+    public init(id: String, createdAt: Date, status: String, variantId: String? = nil, quantity: Double, condition: String? = nil, grading: CreateBulkBatchItemResponseGrading? = nil, costBasisCents: Double? = nil, title: String? = nil, listingId: String? = nil, position: Double, error: String? = nil, batchId: String, identifyRoute: String? = nil, sourceImageUrl: String, imageUrls: [String], cellRegion: CreateBulkBatchItemResponseCellRegion? = nil, cropUrl: String? = nil, backImageUrl: String? = nil, backCropUrl: String? = nil, anchorKind: String? = nil, anchorValue: String? = nil, skuId: String? = nil, confidence: Double? = nil, priceSuggestedCents: Double? = nil, priceCents: Double? = nil, priceBasis: String? = nil, priceSampleSize: Double? = nil, matchSource: String? = nil, magicRunId: String? = nil, magicDraftId: String? = nil, scanCaptureId: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.status = status
@@ -56,9 +56,9 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
         self.costBasisCents = costBasisCents
         self.title = title
         self.listingId = listingId
-        self.batchId = batchId
-        self.error = error
         self.position = position
+        self.error = error
+        self.batchId = batchId
         self.identifyRoute = identifyRoute
         self.sourceImageUrl = sourceImageUrl
         self.imageUrls = imageUrls
@@ -91,9 +91,9 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
         case costBasisCents
         case title
         case listingId
-        case batchId
-        case error
         case position
+        case error
+        case batchId
         case identifyRoute
         case sourceImageUrl
         case imageUrls
@@ -129,9 +129,9 @@ public struct CreateBulkBatchItemResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(costBasisCents, forKey: .costBasisCents)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(listingId, forKey: .listingId)
-        try container.encode(batchId, forKey: .batchId)
-        try container.encodeIfPresent(error, forKey: .error)
         try container.encode(position, forKey: .position)
+        try container.encodeIfPresent(error, forKey: .error)
+        try container.encode(batchId, forKey: .batchId)
         try container.encodeIfPresent(identifyRoute, forKey: .identifyRoute)
         try container.encode(sourceImageUrl, forKey: .sourceImageUrl)
         try container.encode(imageUrls, forKey: .imageUrls)

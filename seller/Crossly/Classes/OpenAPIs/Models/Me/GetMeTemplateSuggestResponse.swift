@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct GetMeTemplateSuggestResponse: Codable, JSONEncodable, Hashable {
 
-    public var template: AnyCodable?
+    public var template: ListMeTemplatesItem
 
-    public init(template: AnyCodable?) {
+    public init(template: ListMeTemplatesItem) {
         self.template = template
     }
 

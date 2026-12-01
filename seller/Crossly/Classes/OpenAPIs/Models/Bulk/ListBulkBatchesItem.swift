@@ -18,6 +18,7 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
     public var userId: String
     public var status: String
     public var lastError: String?
+    public var stage: String
     public var startedAt: Date?
     public var finishedAt: Date?
     public var totalItems: Double
@@ -27,17 +28,17 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
     public var vertical: String
     public var preset: String?
     public var identifyRoute: String
-    public var stage: String
     public var destinations: [String]
     public var resolvedItems: Double
 
-    public init(id: String, mode: String, createdAt: Date, userId: String, status: String, lastError: String? = nil, startedAt: Date? = nil, finishedAt: Date? = nil, totalItems: Double, failedItems: Double, backSourceImageUrl: String? = nil, backFlipAxis: String? = nil, vertical: String, preset: String? = nil, identifyRoute: String, stage: String, destinations: [String], resolvedItems: Double) {
+    public init(id: String, mode: String, createdAt: Date, userId: String, status: String, lastError: String? = nil, stage: String, startedAt: Date? = nil, finishedAt: Date? = nil, totalItems: Double, failedItems: Double, backSourceImageUrl: String? = nil, backFlipAxis: String? = nil, vertical: String, preset: String? = nil, identifyRoute: String, destinations: [String], resolvedItems: Double) {
         self.id = id
         self.mode = mode
         self.createdAt = createdAt
         self.userId = userId
         self.status = status
         self.lastError = lastError
+        self.stage = stage
         self.startedAt = startedAt
         self.finishedAt = finishedAt
         self.totalItems = totalItems
@@ -47,7 +48,6 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
         self.vertical = vertical
         self.preset = preset
         self.identifyRoute = identifyRoute
-        self.stage = stage
         self.destinations = destinations
         self.resolvedItems = resolvedItems
     }
@@ -59,6 +59,7 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
         case userId
         case status
         case lastError
+        case stage
         case startedAt
         case finishedAt
         case totalItems
@@ -68,7 +69,6 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
         case vertical
         case preset
         case identifyRoute
-        case stage
         case destinations
         case resolvedItems
     }
@@ -83,6 +83,7 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
         try container.encode(userId, forKey: .userId)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(lastError, forKey: .lastError)
+        try container.encode(stage, forKey: .stage)
         try container.encodeIfPresent(startedAt, forKey: .startedAt)
         try container.encodeIfPresent(finishedAt, forKey: .finishedAt)
         try container.encode(totalItems, forKey: .totalItems)
@@ -92,7 +93,6 @@ public struct ListBulkBatchesItem: Codable, JSONEncodable, Hashable {
         try container.encode(vertical, forKey: .vertical)
         try container.encodeIfPresent(preset, forKey: .preset)
         try container.encode(identifyRoute, forKey: .identifyRoute)
-        try container.encode(stage, forKey: .stage)
         try container.encode(destinations, forKey: .destinations)
         try container.encode(resolvedItems, forKey: .resolvedItems)
     }

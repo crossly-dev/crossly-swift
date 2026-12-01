@@ -15,13 +15,13 @@ public struct GetProductFeedResponse: Codable, JSONEncodable, Hashable {
     public enum Channel: String, Codable, CaseIterable {
         case json = "json"
         case google = "google"
+        case csv = "csv"
         case tiktok = "tiktok"
         case meta = "meta"
         case pinterest = "pinterest"
         case bing = "bing"
         case snapchat = "snapchat"
         case rss = "rss"
-        case csv = "csv"
     }
     public enum Kind: String, Codable, CaseIterable {
         case marketplace = "marketplace"

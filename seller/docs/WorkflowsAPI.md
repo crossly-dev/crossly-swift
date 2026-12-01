@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createApprovalDecide**](WorkflowsAPI.md#createapprovaldecide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 [**createWorkflow**](WorkflowsAPI.md#createworkflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \&quot;template\&quot;, templateId, setup?, activate? }) or from an export document ({ from: \&quot;import\&quot;, document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 [**createWorkflowActivate**](WorkflowsAPI.md#createworkflowactivate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 [**createWorkflowApprovalDecide**](WorkflowsAPI.md#createworkflowapprovaldecide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -11,6 +12,7 @@ Method | HTTP request | Description
 [**createWorkflowChainRunNow**](WorkflowsAPI.md#createworkflowchainrunnow) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 [**createWorkflowChainToggle**](WorkflowsAPI.md#createworkflowchaintoggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 [**createWorkflowDeactivate**](WorkflowsAPI.md#createworkflowdeactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+[**createWorkflowDraftFromPrompt**](WorkflowsAPI.md#createworkflowdraftfromprompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 [**createWorkflowDuplicate**](WorkflowsAPI.md#createworkflowduplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 [**createWorkflowExpressionPreview**](WorkflowsAPI.md#createworkflowexpressionpreview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\&quot;{{ $json.priceCents * 0.9 }}\&quot;) with the engine&#39;s evaluator against an item, the trigger item, earlier nodes&#39; items or a stored run. A bad expression is an answer (ok&#x3D;false with the message), not an HTTP error. Changes nothing.
 [**createWorkflowImport**](WorkflowsAPI.md#createworkflowimport) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -29,9 +31,10 @@ Method | HTTP request | Description
 [**getWorkflow**](WorkflowsAPI.md#getworkflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 [**getWorkflowCatalog**](WorkflowsAPI.md#getworkflowcatalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 [**getWorkflowChain**](WorkflowsAPI.md#getworkflowchain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-[**getWorkflowExport**](WorkflowsAPI.md#getworkflowexport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+[**getWorkflowExport**](WorkflowsAPI.md#getworkflowexport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
 [**getWorkflowRun**](WorkflowsAPI.md#getworkflowrun) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 [**getWorkflowRunNode**](WorkflowsAPI.md#getworkflowrunnode) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated&#x3D;true when cut). Data older than the retention window, or not kept by settings.saveSuccessData&#x3D;false, is pruned: that execution has input/output null and pruned&#x3D;true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+[**listApprovals**](WorkflowsAPI.md#listapprovals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 [**listWorkflowApprovals**](WorkflowsAPI.md#listworkflowapprovals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 [**listWorkflowChains**](WorkflowsAPI.md#listworkflowchains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 [**listWorkflowRuns**](WorkflowsAPI.md#listworkflowruns) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -43,6 +46,58 @@ Method | HTTP request | Description
 [**updateWorkflow**](WorkflowsAPI.md#updateworkflow) | **PUT** /v1/workflows/{id} | Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
 [**updateWorkflowChain**](WorkflowsAPI.md#updateworkflowchain) | **PUT** /v1/workflow-chains/{id} | Replace a workflow chain wholesale.
 
+
+# **createApprovalDecide**
+```swift
+    open class func createApprovalDecide(kind: Kind_createApprovalDecide, id: UUID, createApprovalDecideRequest: CreateApprovalDecideRequest, completion: @escaping (_ data: CreateApprovalDecideResponse?, _ error: Error?) -> Void)
+```
+
+Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let kind = "kind_example" // String | The item kind from GET /v1/approvals.
+let id = 987 // UUID | The item id from GET /v1/approvals.
+let createApprovalDecideRequest = CreateApprovalDecideRequest(decision: "decision_example", note: "note_example", itemId: 123) // CreateApprovalDecideRequest | 
+
+// Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+WorkflowsAPI.createApprovalDecide(kind: kind, id: id, createApprovalDecideRequest: createApprovalDecideRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String** | The item kind from GET /v1/approvals. | 
+ **id** | **UUID** | The item id from GET /v1/approvals. | 
+ **createApprovalDecideRequest** | **CreateApprovalDecideRequest** |  | 
+
+### Return type
+
+**CreateApprovalDecideResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorkflow**
 ```swift
@@ -388,6 +443,54 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createWorkflowDraftFromPrompt**
+```swift
+    open class func createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest: CreateWorkflowDraftFromPromptRequest, completion: @escaping (_ data: CreateWorkflowDraftFromPromptResponse?, _ error: Error?) -> Void)
+```
+
+Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let createWorkflowDraftFromPromptRequest = CreateWorkflowDraftFromPromptRequest(prompt: "prompt_example", timezone: "timezone_example") // CreateWorkflowDraftFromPromptRequest | 
+
+// Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+WorkflowsAPI.createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest: createWorkflowDraftFromPromptRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowDraftFromPromptRequest** | **CreateWorkflowDraftFromPromptRequest** |  | 
+
+### Return type
+
+**CreateWorkflowDraftFromPromptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createWorkflowDuplicate**
 ```swift
     open class func createWorkflowDuplicate(id: UUID, createWorkflowDuplicateRequest: CreateWorkflowDuplicateRequest, completion: @escaping (_ data: CreateWorkflowDuplicateResponse?, _ error: Error?) -> Void)
@@ -498,7 +601,7 @@ Import a crossly.workflow export document (or { document, name }) as a new, paus
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
-let createWorkflowImportRequest = CreateWorkflowImportRequest(graph: "TODO", format: "format_example", exportVersion: 123, name: "name_example", description: "description_example", tags: ["tags_example"], templateId: "templateId_example", document: CreateWorkflowImportRequestOneOf(graph: "TODO", format: "format_example", exportVersion: 123, name: "name_example", description: "description_example", tags: ["tags_example"], templateId: "templateId_example")) // CreateWorkflowImportRequest |  (optional)
+let createWorkflowImportRequest = CreateWorkflowImportRequest(graph: "TODO", schema: "schema_example", format: "format_example", exportVersion: 123, exportedAt: "exportedAt_example", name: "name_example", description: "description_example", tags: ["tags_example"], templateId: "templateId_example", stripped: ["stripped_example"], document: CreateWorkflowImportRequestOneOf(graph: "TODO", schema: "schema_example", format: "format_example", exportVersion: 123, exportedAt: "exportedAt_example", name: "name_example", description: "description_example", tags: ["tags_example"], templateId: "templateId_example", stripped: ["stripped_example"])) // CreateWorkflowImportRequest |  (optional)
 
 // Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
 WorkflowsAPI.createWorkflowImport(createWorkflowImportRequest: createWorkflowImportRequest) { (response, error) in
@@ -730,7 +833,7 @@ Name | Type | Description  | Notes
 
 # **createWorkflowSaleEnd**
 ```swift
-    open class func createWorkflowSaleEnd(saleEventId: UUID, completion: @escaping (_ data: CreateWorkflowSaleEndResponse?, _ error: Error?) -> Void)
+    open class func createWorkflowSaleEnd(saleEventId: UUID, completion: @escaping (_ data: CreateDiscountSaleEndResponse?, _ error: Error?) -> Void)
 ```
 
 End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
@@ -763,7 +866,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorkflowSaleEndResponse**
+**CreateDiscountSaleEndResponse**
 
 ### Authorization
 
@@ -1273,7 +1376,7 @@ Name | Type | Description  | Notes
     open class func getWorkflowExport(id: UUID, pinnedData: PinnedData_getWorkflowExport? = nil, completion: @escaping (_ data: GetWorkflowExportResponse?, _ error: Error?) -> Void)
 ```
 
-Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 
 ### Example
 ```swift
@@ -1283,7 +1386,7 @@ import Crossly
 let id = 987 // UUID | Workflow id.
 let pinnedData = "pinnedData_example" // String | Keep the nodes' pinned test data. (optional)
 
-// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 WorkflowsAPI.getWorkflowExport(id: id, pinnedData: pinnedData) { (response, error) in
     guard error == nil else {
         print(error)
@@ -1404,6 +1507,60 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorkflowRunNodeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listApprovals**
+```swift
+    open class func listApprovals(kinds: String? = nil, state: State_listApprovals? = nil, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: ListApprovalsResponse?, _ error: Error?) -> Void)
+```
+
+Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import Crossly
+
+let kinds = "kinds_example" // String | Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+let state = "state_example" // String | Waiting or decided. (optional) (default to .pending)
+let page = 987 // Int | 1-indexed page. (optional) (default to 1)
+let limit = 987 // Int | Rows per page (1-100). (optional) (default to 25)
+
+// Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+WorkflowsAPI.listApprovals(kinds: kinds, state: state, page: page, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kinds** | **String** | Comma-separated: workflow, reprice, detected_event. Default all. | [optional] 
+ **state** | **String** | Waiting or decided. | [optional] [default to .pending]
+ **page** | **Int** | 1-indexed page. | [optional] [default to 1]
+ **limit** | **Int** | Rows per page (1-100). | [optional] [default to 25]
+
+### Return type
+
+**ListApprovalsResponse**
 
 ### Authorization
 
@@ -1780,7 +1937,7 @@ Name | Type | Description  | Notes
 
 # **listWorkflows**
 ```swift
-    open class func listWorkflows(active: Active_listWorkflows? = nil, tag: String? = nil, trigger: String? = nil, q: String? = nil, legacyRef: String? = nil, completion: @escaping (_ data: ListWorkflowsResponse?, _ error: Error?) -> Void)
+    open class func listWorkflows(active: Active_listWorkflows? = nil, tag: String? = nil, trigger: String? = nil, triggerFamily: TriggerFamily_listWorkflows? = nil, q: String? = nil, legacyRef: String? = nil, completion: @escaping (_ data: ListWorkflowsResponse?, _ error: Error?) -> Void)
 ```
 
 List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
@@ -1793,11 +1950,12 @@ import Crossly
 let active = "active_example" // String | Only active (true) or paused (false) workflows. (optional)
 let tag = "tag_example" // String | Only workflows carrying this tag. (optional)
 let trigger = "trigger_example" // String | Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+let triggerFamily = "triggerFamily_example" // String | Only workflows started by any trigger of this group: inbox = a buyer message or offer. (optional)
 let q = "q_example" // String | Name contains (case-insensitive). (optional)
 let legacyRef = "legacyRef_example" // String | The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>. (optional)
 
 // List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
-WorkflowsAPI.listWorkflows(active: active, tag: tag, trigger: trigger, q: q, legacyRef: legacyRef) { (response, error) in
+WorkflowsAPI.listWorkflows(active: active, tag: tag, trigger: trigger, triggerFamily: triggerFamily, q: q, legacyRef: legacyRef) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1816,6 +1974,7 @@ Name | Type | Description  | Notes
  **active** | **String** | Only active (true) or paused (false) workflows. | [optional] 
  **tag** | **String** | Only workflows carrying this tag. | [optional] 
  **trigger** | **String** | Only workflows started by this trigger node type, e.g. on.listing.sold. | [optional] 
+ **triggerFamily** | **String** | Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. | [optional] 
  **q** | **String** | Name contains (case-insensitive). | [optional] 
  **legacyRef** | **String** | The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. | [optional] 
 

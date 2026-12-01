@@ -13,11 +13,11 @@ import AnyCodable
 public struct GetSearchResponseGroups: Codable, JSONEncodable, Hashable {
 
     public enum ModelType: String, Codable, CaseIterable {
+        case sales = "sales"
         case listings = "listings"
         case inventory = "inventory"
         case orders = "orders"
         case offers = "offers"
-        case sales = "sales"
         case conversations = "conversations"
         case returns = "returns"
         case customers = "customers"

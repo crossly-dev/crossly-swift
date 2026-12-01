@@ -21,8 +21,10 @@ public struct CreateSkuPresetPreviewRequestFields: Codable, JSONEncodable, Hasha
     public var size: String?
     public var price: AnyCodable?
     public var source: String?
+    /** The item's location code, for `{location.code}`. */
+    public var locationCode: String?
 
-    public init(itemName: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, color: String? = nil, size: String? = nil, price: AnyCodable? = nil, source: String? = nil) {
+    public init(itemName: String? = nil, brand: String? = nil, category: String? = nil, condition: String? = nil, color: String? = nil, size: String? = nil, price: AnyCodable? = nil, source: String? = nil, locationCode: String? = nil) {
         self.itemName = itemName
         self.brand = brand
         self.category = category
@@ -31,6 +33,7 @@ public struct CreateSkuPresetPreviewRequestFields: Codable, JSONEncodable, Hasha
         self.size = size
         self.price = price
         self.source = source
+        self.locationCode = locationCode
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -42,6 +45,7 @@ public struct CreateSkuPresetPreviewRequestFields: Codable, JSONEncodable, Hasha
         case size
         case price
         case source
+        case locationCode = "location_code"
     }
 
     // Encodable protocol methods
@@ -56,6 +60,7 @@ public struct CreateSkuPresetPreviewRequestFields: Codable, JSONEncodable, Hasha
         try container.encodeIfPresent(size, forKey: .size)
         try container.encodeIfPresent(price, forKey: .price)
         try container.encodeIfPresent(source, forKey: .source)
+        try container.encodeIfPresent(locationCode, forKey: .locationCode)
     }
 }
 

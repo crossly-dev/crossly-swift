@@ -2006,7 +2006,7 @@ open class WorldsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func createWorldParentalChildrenUnlink(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateWorldParentalChildrenUnlinkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func createWorldParentalChildrenUnlink(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: DeleteDiscordResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return createWorldParentalChildrenUnlinkWithRequestBuilder(childId: childId, createWorldParentalChildrenUnlinkRequest: createWorldParentalChildrenUnlinkRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -2025,9 +2025,9 @@ open class WorldsAPI {
        - name: PersonalAccessToken
      - parameter childId: (path)  
      - parameter createWorldParentalChildrenUnlinkRequest: (body)  (optional)
-     - returns: RequestBuilder<CreateWorldParentalChildrenUnlinkResponse> 
+     - returns: RequestBuilder<DeleteDiscordResponse> 
      */
-    open class func createWorldParentalChildrenUnlinkWithRequestBuilder(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil) -> RequestBuilder<CreateWorldParentalChildrenUnlinkResponse> {
+    open class func createWorldParentalChildrenUnlinkWithRequestBuilder(childId: String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = nil) -> RequestBuilder<DeleteDiscordResponse> {
         var localVariablePath = "/v1/worlds/parental/children/{childId}/unlink"
         let childIdPreEscape = "\(APIHelper.mapValueToPathItem(childId))"
         let childIdPostEscape = childIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -2043,7 +2043,7 @@ open class WorldsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateWorldParentalChildrenUnlinkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<DeleteDiscordResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -4840,14 +4840,6 @@ open class WorldsAPI {
     }
 
     /**
-     * enum for parameter includeEnded
-     */
-    public enum IncludeEnded_listWorldExperienceEvents: String, CaseIterable {
-        case _true = "true"
-        case _false = "false"
-    }
-
-    /**
      Scheduled and live events (?includeEnded=true for history).
      
      - parameter experienceId: (path)  
@@ -4856,7 +4848,7 @@ open class WorldsAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func listWorldExperienceEvents(experienceId: String, includeEnded: IncludeEnded_listWorldExperienceEvents? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldExperienceEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func listWorldExperienceEvents(experienceId: String, includeEnded: Bool? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListWorldExperienceEventsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return listWorldExperienceEventsWithRequestBuilder(experienceId: experienceId, includeEnded: includeEnded).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -4877,7 +4869,7 @@ open class WorldsAPI {
      - parameter includeEnded: (query)  (optional)
      - returns: RequestBuilder<ListWorldExperienceEventsResponse> 
      */
-    open class func listWorldExperienceEventsWithRequestBuilder(experienceId: String, includeEnded: IncludeEnded_listWorldExperienceEvents? = nil) -> RequestBuilder<ListWorldExperienceEventsResponse> {
+    open class func listWorldExperienceEventsWithRequestBuilder(experienceId: String, includeEnded: Bool? = nil) -> RequestBuilder<ListWorldExperienceEventsResponse> {
         var localVariablePath = "/v1/worlds/experiences/{experienceId}/events"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -5366,11 +5358,11 @@ open class WorldsAPI {
         case all = "all"
         case draft = "draft"
         case archived = "archived"
+        case _private = "private"
         case unlisted = "unlisted"
         case _public = "public"
         case inReview = "in_review"
         case changesRequested = "changes_requested"
-        case _private = "private"
         case friends = "friends"
         case deleted = "deleted"
     }
@@ -5406,10 +5398,10 @@ open class WorldsAPI {
      */
     public enum Sort_listWorldGameMine: String, CaseIterable {
         case name = "name"
+        case revenue = "revenue"
         case created = "created"
         case updated = "updated"
         case players = "players"
-        case revenue = "revenue"
     }
 
     /**

@@ -153,7 +153,7 @@ Name | Type | Description  | Notes
 
 # **updatePriceRule**
 ```swift
-    open class func updatePriceRule(completion: @escaping (_ data: ListPriceRulesItem?, _ error: Error?) -> Void)
+    open class func updatePriceRule(updatePriceRuleRequest: UpdatePriceRuleRequest, completion: @escaping (_ data: ListPriceRulesItem?, _ error: Error?) -> Void)
 ```
 
 Create or replace the price rule for a platform (and optional account / category).
@@ -163,9 +163,10 @@ Create or replace the price rule for a platform (and optional account / category
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import Crossly
 
+let updatePriceRuleRequest = UpdatePriceRuleRequest(platform: "platform_example", accountSlot: 123, categoryPrefix: "categoryPrefix_example", enabled: false, adjustPercent: 123, adjustFixed: 123, rounding: "rounding_example", minPrice: 123, maxPrice: 123, targetCurrency: "targetCurrency_example", fxBufferPercent: 123, mode: "mode_example", primaryPlatform: "primaryPlatform_example") // UpdatePriceRuleRequest | 
 
 // Create or replace the price rule for a platform (and optional account / category).
-PriceRulesAPI.updatePriceRule() { (response, error) in
+PriceRulesAPI.updatePriceRule(updatePriceRuleRequest: updatePriceRuleRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -178,7 +179,10 @@ PriceRulesAPI.updatePriceRule() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updatePriceRuleRequest** | **UpdatePriceRuleRequest** |  | 
 
 ### Return type
 
@@ -190,14 +194,14 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updatePriceRuleById**
 ```swift
-    open class func updatePriceRuleById(id: UUID, completion: @escaping (_ data: ListPriceRulesItem?, _ error: Error?) -> Void)
+    open class func updatePriceRuleById(id: UUID, updatePriceRuleByIdRequest: UpdatePriceRuleByIdRequest, completion: @escaping (_ data: ListPriceRulesItem?, _ error: Error?) -> Void)
 ```
 
 Update a price rule.
@@ -208,9 +212,10 @@ Update a price rule.
 import Crossly
 
 let id = 987 // UUID | 
+let updatePriceRuleByIdRequest = UpdatePriceRuleByIdRequest(enabled: false, adjustPercent: 123, adjustFixed: 123, rounding: "rounding_example", minPrice: 123, maxPrice: 123, targetCurrency: "targetCurrency_example", fxBufferPercent: 123, mode: "mode_example", primaryPlatform: "primaryPlatform_example") // UpdatePriceRuleByIdRequest | 
 
 // Update a price rule.
-PriceRulesAPI.updatePriceRuleById(id: id) { (response, error) in
+PriceRulesAPI.updatePriceRuleById(id: id, updatePriceRuleByIdRequest: updatePriceRuleByIdRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -227,6 +232,7 @@ PriceRulesAPI.updatePriceRuleById(id: id) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID** |  | 
+ **updatePriceRuleByIdRequest** | **UpdatePriceRuleByIdRequest** |  | 
 
 ### Return type
 
@@ -238,7 +244,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

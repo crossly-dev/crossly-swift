@@ -16,18 +16,26 @@ public struct ErrorError: Codable, JSONEncodable, Hashable {
     public var code: String
     /** Human-readable. May change. */
     public var message: String
-    /** Optional structured context. */
+    /** Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff. */
+    public var retryable: Bool?
+    /** Where this error code is documented. */
+    public var docsUrl: String?
+    /** Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it). */
     public var details: AnyCodable?
 
-    public init(code: String, message: String, details: AnyCodable? = nil) {
+    public init(code: String, message: String, retryable: Bool? = nil, docsUrl: String? = nil, details: AnyCodable? = nil) {
         self.code = code
         self.message = message
+        self.retryable = retryable
+        self.docsUrl = docsUrl
         self.details = details
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case message
+        case retryable
+        case docsUrl
         case details
     }
 
@@ -37,6 +45,8 @@ public struct ErrorError: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encode(message, forKey: .message)
+        try container.encodeIfPresent(retryable, forKey: .retryable)
+        try container.encodeIfPresent(docsUrl, forKey: .docsUrl)
         try container.encodeIfPresent(details, forKey: .details)
     }
 }

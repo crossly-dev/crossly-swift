@@ -13,19 +13,28 @@ import AnyCodable
 public struct UpdateMileageRequest: Codable, JSONEncodable, Hashable {
 
     public var date: String?
+    /** One way when `roundTrip`; the trip's total otherwise. Optional when both places are given and driven before. */
     public var miles: AnyCodable?
     public var purpose: String?
     public var startLocation: String?
     public var endLocation: String?
     public var notes: String?
+    public var roundTrip: Bool?
+    public var fromPlaceId: String?
+    public var toPlaceId: String?
+    public var sourcingLogRef: String?
 
-    public init(date: String? = nil, miles: AnyCodable? = nil, purpose: String? = nil, startLocation: String? = nil, endLocation: String? = nil, notes: String? = nil) {
+    public init(date: String? = nil, miles: AnyCodable? = nil, purpose: String? = nil, startLocation: String? = nil, endLocation: String? = nil, notes: String? = nil, roundTrip: Bool? = nil, fromPlaceId: String? = nil, toPlaceId: String? = nil, sourcingLogRef: String? = nil) {
         self.date = date
         self.miles = miles
         self.purpose = purpose
         self.startLocation = startLocation
         self.endLocation = endLocation
         self.notes = notes
+        self.roundTrip = roundTrip
+        self.fromPlaceId = fromPlaceId
+        self.toPlaceId = toPlaceId
+        self.sourcingLogRef = sourcingLogRef
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +44,10 @@ public struct UpdateMileageRequest: Codable, JSONEncodable, Hashable {
         case startLocation
         case endLocation
         case notes
+        case roundTrip
+        case fromPlaceId
+        case toPlaceId
+        case sourcingLogRef
     }
 
     // Encodable protocol methods
@@ -47,6 +60,10 @@ public struct UpdateMileageRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(startLocation, forKey: .startLocation)
         try container.encodeIfPresent(endLocation, forKey: .endLocation)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(roundTrip, forKey: .roundTrip)
+        try container.encodeIfPresent(fromPlaceId, forKey: .fromPlaceId)
+        try container.encodeIfPresent(toPlaceId, forKey: .toPlaceId)
+        try container.encodeIfPresent(sourcingLogRef, forKey: .sourcingLogRef)
     }
 }
 

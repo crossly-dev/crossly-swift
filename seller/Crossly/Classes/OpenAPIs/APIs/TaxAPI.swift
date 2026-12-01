@@ -13,7 +13,7 @@ import AnyCodable
 open class TaxAPI {
 
     /**
-     Create a mileage entry.
+     Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
      
      - parameter createMileageRequest: (body)  
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -32,7 +32,7 @@ open class TaxAPI {
     }
 
     /**
-     Create a mileage entry.
+     Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
      - POST /v1/mileage
      - BASIC:
        - type: http
@@ -54,6 +54,98 @@ open class TaxAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<CreateMileageResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+     
+     - parameter createMileageFromSourcingRequest: (body)  (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createMileageFromSourcing(createMileageFromSourcingRequest: CreateMileageFromSourcingRequest? = nil, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMileageFromSourcingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMileageFromSourcingWithRequestBuilder(createMileageFromSourcingRequest: createMileageFromSourcingRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+     - POST /v1/mileage/from-sourcing
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createMileageFromSourcingRequest: (body)  (optional)
+     - returns: RequestBuilder<CreateMileageFromSourcingResponse> 
+     */
+    open class func createMileageFromSourcingWithRequestBuilder(createMileageFromSourcingRequest: CreateMileageFromSourcingRequest? = nil) -> RequestBuilder<CreateMileageFromSourcingResponse> {
+        let localVariablePath = "/v1/mileage/from-sourcing"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMileageFromSourcingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateMileageFromSourcingResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+     
+     - parameter createMileagePlaceRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func createMileagePlace(createMileagePlaceRequest: CreateMileagePlaceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMileagePlacesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return createMileagePlaceWithRequestBuilder(createMileagePlaceRequest: createMileagePlaceRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+     - POST /v1/mileage/places
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter createMileagePlaceRequest: (body)  
+     - returns: RequestBuilder<ListMileagePlacesItem> 
+     */
+    open class func createMileagePlaceWithRequestBuilder(createMileagePlaceRequest: CreateMileagePlaceRequest) -> RequestBuilder<ListMileagePlacesItem> {
+        let localVariablePath = "/v1/mileage/places"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMileagePlaceRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMileagePlacesItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
@@ -105,6 +197,156 @@ open class TaxAPI {
         let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Delete a saved mileage place.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteMileagePlace(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: OkResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteMileagePlaceWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Delete a saved mileage place.
+     - DELETE /v1/mileage/places/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<OkResponse> 
+     */
+    open class func deleteMileagePlaceWithRequestBuilder(id: UUID) -> RequestBuilder<OkResponse> {
+        var localVariablePath = "/v1/mileage/places/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<OkResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     One saved mileage place.
+     
+     - parameter id: (path)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getMileagePlace(id: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMileagePlacesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return getMileagePlaceWithRequestBuilder(id: id).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     One saved mileage place.
+     - GET /v1/mileage/places/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - returns: RequestBuilder<ListMileagePlacesItem> 
+     */
+    open class func getMileagePlaceWithRequestBuilder(id: UUID) -> RequestBuilder<ListMileagePlacesItem> {
+        var localVariablePath = "/v1/mileage/places/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMileagePlacesItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+     
+     - parameter fromPlaceId: (query)  
+     - parameter toPlaceId: (query)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getMileagePlaceRoute(fromPlaceId: UUID, toPlaceId: UUID, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: GetMileagePlaceRouteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return getMileagePlaceRouteWithRequestBuilder(fromPlaceId: fromPlaceId, toPlaceId: toPlaceId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+     - GET /v1/mileage/places/route
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter fromPlaceId: (query)  
+     - parameter toPlaceId: (query)  
+     - returns: RequestBuilder<GetMileagePlaceRouteResponse> 
+     */
+    open class func getMileagePlaceRouteWithRequestBuilder(fromPlaceId: UUID, toPlaceId: UUID) -> RequestBuilder<GetMileagePlaceRouteResponse> {
+        let localVariablePath = "/v1/mileage/places/route"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "fromPlaceId": fromPlaceId.encodeToJSON(),
+            "toPlaceId": toPlaceId.encodeToJSON(),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetMileagePlaceRouteResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }
 
     /**
@@ -319,6 +561,50 @@ open class TaxAPI {
     }
 
     /**
+     List saved mileage places (home first).
+     
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listMileagePlaces(apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMileagePlacesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+        return listMileagePlacesWithRequestBuilder().execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     List saved mileage places (home first).
+     - GET /v1/mileage/places
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - returns: RequestBuilder<ListMileagePlacesResponse> 
+     */
+    open class func listMileagePlacesWithRequestBuilder() -> RequestBuilder<ListMileagePlacesResponse> {
+        let localVariablePath = "/v1/mileage/places"
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMileagePlacesResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
      Where Crossly collects sales tax today (its active Stripe Tax registrations).
      
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -421,7 +707,7 @@ open class TaxAPI {
     }
 
     /**
-     Update a mileage entry.
+     Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
      
      - parameter id: (path)  
      - parameter updateMileageRequest: (body)  
@@ -429,7 +715,7 @@ open class TaxAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func updateMileage(id: UUID, updateMileageRequest: UpdateMileageRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: CreateMileageResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func updateMileage(id: UUID, updateMileageRequest: UpdateMileageRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: UpdateMileageResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return updateMileageWithRequestBuilder(id: id, updateMileageRequest: updateMileageRequest).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -441,16 +727,16 @@ open class TaxAPI {
     }
 
     /**
-     Update a mileage entry.
+     Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
      - PATCH /v1/mileage/{id}
      - BASIC:
        - type: http
        - name: PersonalAccessToken
      - parameter id: (path)  
      - parameter updateMileageRequest: (body)  
-     - returns: RequestBuilder<CreateMileageResponse> 
+     - returns: RequestBuilder<UpdateMileageResponse> 
      */
-    open class func updateMileageWithRequestBuilder(id: UUID, updateMileageRequest: UpdateMileageRequest) -> RequestBuilder<CreateMileageResponse> {
+    open class func updateMileageWithRequestBuilder(id: UUID, updateMileageRequest: UpdateMileageRequest) -> RequestBuilder<UpdateMileageResponse> {
         var localVariablePath = "/v1/mileage/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -466,7 +752,58 @@ open class TaxAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateMileageResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<UpdateMileageResponse>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
+    }
+
+    /**
+     Update a saved mileage place.
+     
+     - parameter id: (path)  
+     - parameter updateMileagePlaceRequest: (body)  
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func updateMileagePlace(id: UUID, updateMileagePlaceRequest: UpdateMileagePlaceRequest, apiResponseQueue: DispatchQueue = CrosslyAPI.apiResponseQueue, completion: @escaping ((_ data: ListMileagePlacesItem?, _ error: Error?) -> Void)) -> RequestTask {
+        return updateMileagePlaceWithRequestBuilder(id: id, updateMileagePlaceRequest: updateMileagePlaceRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Update a saved mileage place.
+     - PATCH /v1/mileage/places/{id}
+     - BASIC:
+       - type: http
+       - name: PersonalAccessToken
+     - parameter id: (path)  
+     - parameter updateMileagePlaceRequest: (body)  
+     - returns: RequestBuilder<ListMileagePlacesItem> 
+     */
+    open class func updateMileagePlaceWithRequestBuilder(id: UUID, updateMileagePlaceRequest: UpdateMileagePlaceRequest) -> RequestBuilder<ListMileagePlacesItem> {
+        var localVariablePath = "/v1/mileage/places/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = CrosslyAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateMileagePlaceRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListMileagePlacesItem>.Type = CrosslyAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters)
     }

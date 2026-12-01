@@ -12,23 +12,23 @@ import AnyCodable
 
 public struct GetVaultMarketFollowSharingResponseExplain: Codable, JSONEncodable, Hashable {
 
-    public var orders: String
     public var sales: String
+    public var orders: String
     public var leaderboard: String
     public var deposits: String
     public var hallLoans: String
 
-    public init(orders: String, sales: String, leaderboard: String, deposits: String, hallLoans: String) {
-        self.orders = orders
+    public init(sales: String, orders: String, leaderboard: String, deposits: String, hallLoans: String) {
         self.sales = sales
+        self.orders = orders
         self.leaderboard = leaderboard
         self.deposits = deposits
         self.hallLoans = hallLoans
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case orders
         case sales
+        case orders
         case leaderboard
         case deposits
         case hallLoans
@@ -38,8 +38,8 @@ public struct GetVaultMarketFollowSharingResponseExplain: Codable, JSONEncodable
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(orders, forKey: .orders)
         try container.encode(sales, forKey: .sales)
+        try container.encode(orders, forKey: .orders)
         try container.encode(leaderboard, forKey: .leaderboard)
         try container.encode(deposits, forKey: .deposits)
         try container.encode(hallLoans, forKey: .hallLoans)
