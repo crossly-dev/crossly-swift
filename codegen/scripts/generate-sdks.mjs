@@ -30,6 +30,9 @@
  * why emit-openapi.ts emits 3.0.3 rather than 3.1. Every compile check so far
  * was made against 5.4.0 output; OPENAPI_GENERATOR_VERSION overrides the pick.
  *
+ * Dart is the exception: its repo's workflow sets OPENAPI_GENERATOR_VERSION to a 7.x release on a newer JDK
+ * (tools/sdk-repo/langs/dart.mjs), because only that line writes null-safe Dart.
+ *
  * Raise both together when the toolchain moves: the pin here and the `openapi`
  * version in emit-openapi.ts are one decision, not two.
  *
@@ -185,6 +188,8 @@ function packageOptions(lang, api) {
   if (lang.id === 'dart') {
     return [
       'pubHomepage=https://github.com/crossly-dev/crossly-dart',
+      // pub.dev links and verifies the package against the folder that holds its pubspec (a 7.x option; 5.4.0 ignores it).
+      `pubRepository=https://github.com/crossly-dev/crossly-dart/tree/main/${api.id}`,
       `pubDescription=Crossly ${api.id} API client for Dart (generated from the OpenAPI spec)`,
     ];
   }
@@ -239,6 +244,10 @@ function tidyGoModule(dir) {
  * spec would cost every other language its types. So the one call is
  * rewritten to the cast the template uses for a list of strings. Scoped to
  * that exact call on a declared list field; anything else is left alone.
+ *
+ * The null-safe template (7.x, which Dart is on) still writes the call. There a decoded JSON object is a
+ * Map<String, dynamic>, which is NOT a Map<String, Object>, so a list of free-form objects gets a cast view per
+ * element (`List.cast` alone compiles and then throws on the first element read).
  */
 function castDartFreeFormLists(dir) {
   const walk = (d) =>
@@ -249,12 +258,16 @@ function castDartFreeFormLists(dir) {
   for (const file of walk(join(dir, 'lib', 'model'))) {
     const text = readFileSync(file, 'utf8');
     if (!/\b(Map|Object)\.listFromJson\(/.test(text)) continue;
-    const declared = new Map([...text.matchAll(/^\s+List<(.+)> (\w+);$/gm)].map((m) => [m[2], m[1]]));
+    const declared = new Map([...text.matchAll(/^\s+List<(.+)>\?? (\w+);$/gm)].map((m) => [m[2], m[1]]));
     const next = text.replace(/\b(\w+): (?:Map|Object)\.listFromJson\(json\[r'([^']+)'\]\)/g, (whole, field, key) => {
       const element = declared.get(field);
       if (!element) return whole;
       changed += 1;
-      return `${field}: json[r'${key}'] is List ? (json[r'${key}'] as List).cast<${element}>() : const []`;
+      const map = element.match(/^Map<String, (.+)>$/);
+      const items = map
+        ? `.map((e) => (e as Map).cast<String, ${map[1]}>()).toList(growable: false)`
+        : `.cast<${element}>()`;
+      return `${field}: json[r'${key}'] is List ? (json[r'${key}'] as List)${items} : const []`;
     });
     if (next !== text) writeFileSync(file, next);
   }
@@ -280,7 +293,7 @@ function castDartNestedMaps(dir) {
     const text = readFileSync(file, 'utf8');
     if (!text.includes('.mapFromJson(json[')) continue;
     const declared = new Map(
-      [...text.matchAll(/^\s+Map<String, Map<String, (\w+)>> (\w+);$/gm)].map((m) => [m[2], m[1]]),
+      [...text.matchAll(/^\s+Map<String, Map<String, (\w+)>>\?? (\w+);$/gm)].map((m) => [m[2], m[1]]),
     );
     const next = text.replace(/\b(\w+): (\w+)\.mapFromJson\(json\[r'([^']+)'\]\)/g, (whole, field, cls, key) => {
       const inner = declared.get(field);
@@ -292,6 +305,30 @@ function castDartNestedMaps(dir) {
     if (next !== text) writeFileSync(file, next);
   }
   return changed;
+}
+
+/**
+ * The null-safe dart template (generator 6+) writes a pubspec that is looser than the code it sits on:
+ *   sdk   `>=2.17.0 <4.0.0`, but the client it writes uses http's AbortableRequest (http 1.5, which needs Dart 3.4)
+ *   http  `>=0.13.0 <2.0.0`, same reason: below 1.5.0 the generated api_client.dart does not compile
+ *   intl  `any`, which `dart pub publish` warns about (a dependency needs a version constraint)
+ * pub.dev scores a package by analysing it on the LOWEST versions its pubspec allows, so each bound is the lowest
+ * one the generated code really compiles on (check-dart.sh analyses on those too). A line the template no longer
+ * writes fails the generation instead of shipping an unpinned pubspec.
+ */
+function pinDartPubspec(dir) {
+  const file = join(dir, 'pubspec.yaml');
+  let text = readFileSync(file, 'utf8');
+  for (const [key, value] of [
+    ['sdk', '>=3.4.0 <4.0.0'],
+    ['http', '>=1.5.0 <2.0.0'],
+    ['intl', '>=0.19.0 <1.0.0'],
+  ]) {
+    const line = new RegExp(`^(  ${key}): .*$`, 'm');
+    if (!line.test(text)) throw new Error(`Error: dart pubspec.yaml has no "${key}:" line to pin`);
+    text = text.replace(line, `$1: '${value}'`);
+  }
+  writeFileSync(file, text);
 }
 
 /**
@@ -585,6 +622,7 @@ for (const { api, lang } of jobs) {
     if (lang.id === 'dart') {
       castDartFreeFormLists(out);
       castDartNestedMaps(out);
+      if (Number(GEN_VERSION.split('.')[0]) >= 6) pinDartPubspec(out);
     }
     if (lang.id === 'typescript-fetch') fixTsCollidedParamEnums(out);
     const reduced = tidyGeneratedDocs(out, whereThingsAre(lang.id, api.id, packageName(lang, api)));

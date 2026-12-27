@@ -25,7 +25,7 @@ Generated from the public OpenAPI specs and released automatically when they cha
 | seller | your store: listings, crossposting, orders, analytics | `.package(url: "https://github.com/crossly-dev/crossly-swift", from: "0.2.0") + product "Crossly"` |
 | buyer | shopping: cart, orders, wishlists, offers, cashback | `.package(url: "https://github.com/crossly-dev/crossly-swift", from: "0.2.0") + product "CrosslyBuyer"` |
 
-Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → Developer; see
+Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → API & developers → Personal access tokens; see
 [Two clients, two credentials](#two-clients-two-credentials)):
 
 ```swift
@@ -56,7 +56,7 @@ integer cents. A failed call throws `CrosslyError` (from `send`/`paginate`) with
 
 | client | credential |
 |---|---|
-| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
+| seller | a Personal Access Token (`crossly_pat_…`, Settings → API & developers → Personal access tokens) or a seller OAuth token |
 | buyer | a buyer OAuth token (an Atlas access token) with `buyer:*` scopes; a seller token is refused |
 
 They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
@@ -121,8 +121,9 @@ app.grouped(CrosslyWebhookMiddleware(secret: Environment.get("CROSSLY_WEBHOOK_SE
 
 ## CocoaPods
 
-SwiftPM is the supported install. `seller/Crossly.podspec` and `buyer/CrosslyBuyer.podspec` are the generator's
-and are not published to CocoaPods trunk.
+SwiftPM is the supported install. CocoaPods trunk stopped accepting new pods and new versions in December 2026,
+so `Crossly` and `CrosslyBuyer` 0.3.1 are the last versions there: every later release is SwiftPM only. The
+podspecs in `seller/` and `buyer/` are the generator's and are kept for people who vendor a pod from git.
 
 ## Where things are
 
