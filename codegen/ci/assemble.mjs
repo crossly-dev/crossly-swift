@@ -38,8 +38,11 @@ for (const part of ['seller', 'buyer', 'webhooks']) {
 for (const v of repo.vendor ?? []) {
   const from = join(CODEGEN, 'integrations', v.from);
   const to = join(REPO, v.to);
-  if (!existsSync(dirname(to))) {
-    console.error(`vendor: ${dirname(v.to)} does not exist in the generated client (did the package name change?)`);
+  // The client root (seller/, buyer/, webhooks/…) must exist: a missing one means the generator's output moved.
+  // Folders under it are created, so a vendored file may sit in a package path the generator does not make.
+  const root = v.to.split(/[\\/]/)[0];
+  if (!existsSync(join(REPO, root))) {
+    console.error(`vendor: ${root}/ does not exist in the generated client (did the package name change?)`);
     process.exit(1);
   }
   mkdirSync(dirname(to), { recursive: true });

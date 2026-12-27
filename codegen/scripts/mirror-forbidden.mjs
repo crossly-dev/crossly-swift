@@ -1,13 +1,13 @@
 /**
  * Things that must never reach a public repo, and the scan that enforces it.
- * Shared by sync-public-mirrors.mjs, tools/ci/publish-sdk-specs.mjs and (as a
- * copy, via the publish) the crossly-sdk-gen workflow's mirror push.
+ * Shared by sync-public-mirrors.mjs and (as a copy seeded by tools/sdk-repo/seed.mjs)
+ * every SDK repo's assemble step.
  *
  * Deliberately broad — a false positive costs one look, a miss is permanent,
  * because GitHub forks and caches outlive a delete. Mutation-tested: it does
  * fire. Keep test fixtures under 12 chars after a `crossly_*_` prefix.
  *
- * This file is published (crossly-sdk-gen), so it holds only generic token
+ * This file is published (into every SDK repo), so it holds only generic token
  * shapes. Infrastructure specifics are added by the private callers.
  */
 import { existsSync, readFileSync } from 'node:fs';

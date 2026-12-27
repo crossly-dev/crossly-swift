@@ -7,6 +7,9 @@
  * Change = a different sha256 of the spec's canonical JSON (keys sorted) than codegen/state.json records, so a
  * re-serialisation that reorders keys is not a release. FORCE=true reports a change regardless.
  * Writes `changed=true|false` and `seller=<sha9>` / `buyer=<sha9>` to $GITHUB_OUTPUT when it is set.
+ *
+ * A 404 or 5xx is retried (6 tries, 20 s apart): crossly.net answers both for a minute or two while it deploys, and a
+ * scheduled run that lands in that window should wait it out, not fail the release.
  */
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -29,8 +32,26 @@ mkdirSync(join(CODEGEN, 'specs'), { recursive: true });
 
 const out = {};
 let changed = process.env.FORCE === 'true';
+const RETRY_DELAY_MS = Number(process.env.FETCH_RETRY_DELAY_MS ?? 20_000);
+async function fetchSpec(url) {
+  for (let attempt = 1; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'crossly-sdk-regen' } });
+    } catch (err) {
+      if (attempt >= 6) throw err;
+      console.error(`${url}: ${err.message}; retry ${attempt}/5`);
+      await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+      continue;
+    }
+    if (res.ok || attempt >= 6 || !(res.status === 404 || res.status >= 500)) return res;
+    console.error(`${url}: HTTP ${res.status} (a deploy?); retry ${attempt}/5`);
+    await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+  }
+}
+
 for (const api of APIS) {
-  const res = await fetch(`${BASE}/${api}.json`, { headers: { Accept: 'application/json', 'User-Agent': 'crossly-sdk-regen' } });
+  const res = await fetchSpec(`${BASE}/${api}.json`);
   if (!res.ok) {
     console.error(`${BASE}/${api}.json: HTTP ${res.status}`);
     process.exit(1);
