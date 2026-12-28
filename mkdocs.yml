@@ -1,0 +1,86 @@
+# The documentation site: https://crossly-swift.readthedocs.io/ (built by Read the Docs from .readthedocs.yaml, and by
+# .github/workflows/ci.yml and release.yml with the same pinned docs/requirements.txt and the same command).
+#
+# There is no `nav` and no page under docs/src: docs/hooks.py makes every page and the navigation on each build from
+# README.md, CHANGELOG.md, seller/docs/ and buyer/docs/, so a release that regenerates those needs no change here.
+#
+# Managed by tools/sdk-repo/seed.mjs in the Crossly monorepo: edits here are overwritten on the next seed.
+site_name: Crossly Swift SDK
+site_description: >-
+  Swift clients for the Crossly seller and buyer REST APIs (crosslisting, inventory, orders, webhooks), generated
+  from the OpenAPI specs.
+# Read the Docs serves the site under a language and version path and gives each build its canonical address
+# (https://crossly-swift.readthedocs.io/en/latest/, or a custom domain once one is set there); anywhere else, the root.
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, 'https://crossly-swift.readthedocs.io/']
+repo_url: https://github.com/crossly-dev/crossly-swift
+repo_name: crossly-dev/crossly-swift
+edit_uri: ''
+
+docs_dir: docs/src
+hooks:
+  - docs/hooks.py
+
+# With --strict (CI, and fail_on_warning on Read the Docs) every one of these fails the build.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+theme:
+  name: material
+  font: false
+  palette:
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+extra_css:
+  - stylesheets/crossly.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/crossly-dev/crossly-swift
+      name: crossly-swift on GitHub
+    - icon: material/book-open-variant
+      link: https://crossly.net/docs
+      name: Crossly docs
+    - icon: material/rocket-launch
+      link: https://crossly.net/docs/api-quickstart
+      name: API quickstart
+
+# attr_list is left out on purpose: it would read the `{id}` of a path such as /v1/listings/{id} as attributes.
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.magiclink
+
+plugins:
+  - search

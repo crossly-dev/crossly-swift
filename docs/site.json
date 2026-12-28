@@ -1,0 +1,26 @@
+{
+  "repo": "https://github.com/crossly-dev/crossly-swift",
+  "pages": "docs",
+  "readme": "README.md",
+  "registry": null,
+  "models": {
+    "files": "*/Classes/OpenAPIs/Models/*/*.swift"
+  },
+  "examples": true,
+  "sides": {
+    "seller": {
+      "package": null,
+      "url": null,
+      "install": ".package(url: \"https://github.com/crossly-dev/crossly-swift\", from: \"0.2.0\") + product \"Crossly\"",
+      "import": null,
+      "modelsIn": null
+    },
+    "buyer": {
+      "package": null,
+      "url": null,
+      "install": ".package(url: \"https://github.com/crossly-dev/crossly-swift\", from: \"0.2.0\") + product \"CrosslyBuyer\"",
+      "import": null,
+      "modelsIn": null
+    }
+  }
+}

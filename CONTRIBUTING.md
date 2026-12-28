@@ -8,6 +8,7 @@ Thanks for helping. Most of this repository is generated, which decides where a 
 | `webhooks/` | the hand-written webhook verifier + test vectors | an issue or a PR against `codegen/integrations/webhooks/swift/` |
 | `codegen/` | the pinned generator and this repo's release tooling | an issue: it is synced from the Crossly monorepo |
 | `examples/` | runnable examples | pull requests welcome |
+| `mkdocs.yml`, `docs/`, `.readthedocs.yaml` | the documentation site (MkDocs, built by Read the Docs): every page is made at build time from the README, the CHANGELOG, `seller/docs/` and `buyer/docs/` | an issue: it is synced from the Crossly monorepo |
 
 ## Regenerate locally
 

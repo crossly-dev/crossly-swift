@@ -101,6 +101,33 @@ jobs:
           git add -A seller buyer webhooks
           git archive --format=tar.gz --prefix="crossly-swift-$v/" -o "dist/crossly-swift-$v.tar.gz" "$(git write-tree)"
           ls -l dist
+      # The documentation site (mkdocs.yml, docs/): the build Read the Docs runs for https://crossly-swift.readthedocs.io/.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: docs site, built as Read the Docs builds it (pinned, strict)
+        env:
+          READTHEDOCS_CANONICAL_URL: https://crossly-swift.readthedocs.io/en/latest/
+        run: |
+          python -m venv "$RUNNER_TEMP/rtd-venv"
+          . "$RUNNER_TEMP/rtd-venv/bin/activate"
+          python -m pip install -q --upgrade --no-cache-dir pip setuptools
+          python -m pip install -q --upgrade --no-cache-dir mkdocs
+          python -m pip install -q --exists-action=w --no-cache-dir -r docs/requirements.txt
+          python --version
+          python -m pip freeze --exclude setuptools | sort -f > "$RUNNER_TEMP/rtd-installed.txt"
+          cat "$RUNNER_TEMP/rtd-installed.txt"
+          python -m mkdocs build --clean --site-dir "$RUNNER_TEMP/rtd-html" --config-file mkdocs.yml --strict
+          pages=$(find "$RUNNER_TEMP/rtd-html" -name '*.html' ! -name 404.html | wc -l)
+          sources=$(ls seller/docs/*.md buyer/docs/*.md | wc -l)
+          echo "pages built: $pages (from $sources generated API files, README.md and CHANGELOG.md)"
+          du -sh "$RUNNER_TEMP/rtd-html"
+          ls -l "$RUNNER_TEMP/rtd-html/search/search_index.json"
+          # Every generated API file is a page, plus home and changelog.
+          [ "$pages" -ge "$((sources + 2))" ] || { echo "::error::$pages pages for $sources generated files"; exit 1; }
+          grep -Ev '^[[:space:]]*(#|$)' docs/requirements.txt | sort -f > "$RUNNER_TEMP/rtd-pinned.txt"
+          diff "$RUNNER_TEMP/rtd-pinned.txt" "$RUNNER_TEMP/rtd-installed.txt" \
+            || { echo "::error::docs/requirements.txt (left) does not pin exactly what was installed (right)"; exit 1; }
       - name: commit and tag
         if: github.ref == 'refs/heads/main'
         env:
@@ -139,7 +166,19 @@ jobs:
       - uses: actions/attest-build-provenance@v4
         with:
           subject-path: 'dist/*'
-
+      # The release commit is pushed with GITHUB_TOKEN, which starts no other workflow, so docs-publish.yml does not see
+      # it: ask Read the Docs for the build here. Skipped when the secret is not set.
+      - name: rebuild the documentation site (Read the Docs)
+        env:
+          RTD_TOKEN: ${{ secrets.RTD_TOKEN }}
+        run: |
+          [ -n "$RTD_TOKEN" ] || { echo "RTD_TOKEN is not set: the documentation site was not rebuilt"; exit 0; }
+          for version in latest stable; do
+            curl -fsS -o /dev/null -X POST -H "Authorization: Token $RTD_TOKEN" \
+              "https://readthedocs.org/api/v3/projects/crossly-swift/versions/$version/builds/" \
+              && echo "Read the Docs: build started for $version" \
+              || echo "::warning::Read the Docs did not start a build for $version"
+          done
       - name: GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
